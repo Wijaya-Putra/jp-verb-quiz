@@ -153,7 +153,7 @@ describe('pickQuestionSpec', () => {
         conjugations: bigConjugations,
         transformations: manyTransformations,
         questionPool: Object.keys(bigWords),
-        options: { ...narrowOptions, flags: { ...narrowOptions.flags, n3: true, n5: false, common: false } },
+        options: { ...narrowOptions, flags: { ...narrowOptions.flags, n3: true, n5: false, n4: false, common: false } },
         rng: seededRng(seed * 97 + 3),
         maxAttempts: 800,
       })

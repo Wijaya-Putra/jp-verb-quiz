@@ -74,7 +74,7 @@ describe('validQuestion', () => {
 
   describe('JLPT / common level filtering', () => {
     it('passes through everything when no level filter is active', () => {
-      expect(validQuestion(word, forms, conjugations, transformation, makeOptions({ n5: false, common: false }))).toBe(true)
+      expect(validQuestion(word, forms, conjugations, transformation, makeOptions({ n5: false, n4: false, n3: false, common: false }))).toBe(true)
     })
 
     it('keeps a word tagged with an active level filter', () => {

@@ -60366,5 +60366,1845 @@
             "渡る is a godan verb."
         ],
         "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%82%8F%E3%81%9F%E3%82%8B&kanji=%E6%B8%A1%E3%82%8B"
+    },
+    "大きい": {
+        "group": "i-adjective",
+        "dictionary": "大きい",
+        "meaning": "big",
+        "reading": "おおきい",
+        "level": "N5",
+        "word": "大きい",
+        "id": "4000",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "big"
+        ],
+        "notes": [
+            "大きい is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%8A%E3%81%8A%E3%81%8D%E3%81%84&kanji=%E5%A4%A7%E3%81%8D%E3%81%84"
+    },
+    "小さい": {
+        "group": "i-adjective",
+        "dictionary": "小さい",
+        "meaning": "small",
+        "reading": "ちいさい",
+        "level": "N5",
+        "word": "小さい",
+        "id": "4001",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "small"
+        ],
+        "notes": [
+            "小さい is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%A1%E3%81%84%E3%81%95%E3%81%84&kanji=%E5%B0%8F%E3%81%95%E3%81%84"
+    },
+    "新しい": {
+        "group": "i-adjective",
+        "dictionary": "新しい",
+        "meaning": "new",
+        "reading": "あたらしい",
+        "level": "N5",
+        "word": "新しい",
+        "id": "4002",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "new"
+        ],
+        "notes": [
+            "新しい is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%82%E3%81%9F%E3%82%89%E3%81%97%E3%81%84&kanji=%E6%96%B0%E3%81%97%E3%81%84"
+    },
+    "古い": {
+        "group": "i-adjective",
+        "dictionary": "古い",
+        "meaning": "old",
+        "reading": "ふるい",
+        "level": "N5",
+        "word": "古い",
+        "id": "4003",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "old"
+        ],
+        "notes": [
+            "古い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%B5%E3%82%8B%E3%81%84&kanji=%E5%8F%A4%E3%81%84"
+    },
+    "高い": {
+        "group": "i-adjective",
+        "dictionary": "高い",
+        "meaning": "expensive or tall",
+        "reading": "たかい",
+        "level": "N5",
+        "word": "高い",
+        "id": "4004",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "expensive",
+            "or",
+            "tall"
+        ],
+        "notes": [
+            "高い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%9F%E3%81%8B%E3%81%84&kanji=%E9%AB%98%E3%81%84"
+    },
+    "安い": {
+        "group": "i-adjective",
+        "dictionary": "安い",
+        "meaning": "cheap",
+        "reading": "やすい",
+        "level": "N5",
+        "word": "安い",
+        "id": "4005",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "cheap"
+        ],
+        "notes": [
+            "安い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%82%84%E3%81%99%E3%81%84&kanji=%E5%AE%89%E3%81%84"
+    },
+    "低い": {
+        "group": "i-adjective",
+        "dictionary": "低い",
+        "meaning": "low",
+        "reading": "ひくい",
+        "level": "N5",
+        "word": "低い",
+        "id": "4006",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "low"
+        ],
+        "notes": [
+            "低い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%B2%E3%81%8F%E3%81%84&kanji=%E4%BD%8E%E3%81%84"
+    },
+    "長い": {
+        "group": "i-adjective",
+        "dictionary": "長い",
+        "meaning": "long",
+        "reading": "ながい",
+        "level": "N5",
+        "word": "長い",
+        "id": "4007",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "long"
+        ],
+        "notes": [
+            "長い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%AA%E3%81%8C%E3%81%84&kanji=%E9%95%B7%E3%81%84"
+    },
+    "短い": {
+        "group": "i-adjective",
+        "dictionary": "短い",
+        "meaning": "short",
+        "reading": "みじかい",
+        "level": "N5",
+        "word": "短い",
+        "id": "4008",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "short"
+        ],
+        "notes": [
+            "短い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%BF%E3%81%98%E3%81%8B%E3%81%84&kanji=%E7%9F%AD%E3%81%84"
+    },
+    "早い": {
+        "group": "i-adjective",
+        "dictionary": "早い",
+        "meaning": "early",
+        "reading": "はやい",
+        "level": "N5",
+        "word": "早い",
+        "id": "4009",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "early"
+        ],
+        "notes": [
+            "早い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%AF%E3%82%84%E3%81%84&kanji=%E6%97%A9%E3%81%84"
+    },
+    "速い": {
+        "group": "i-adjective",
+        "dictionary": "速い",
+        "meaning": "fast",
+        "reading": "はやい",
+        "level": "N5",
+        "word": "速い",
+        "id": "4010",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "fast"
+        ],
+        "notes": [
+            "速い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%AF%E3%82%84%E3%81%84&kanji=%E9%80%9F%E3%81%84"
+    },
+    "遅い": {
+        "group": "i-adjective",
+        "dictionary": "遅い",
+        "meaning": "late or slow",
+        "reading": "おそい",
+        "level": "N5",
+        "word": "遅い",
+        "id": "4011",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "late",
+            "or",
+            "slow"
+        ],
+        "notes": [
+            "遅い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%8A%E3%81%9D%E3%81%84&kanji=%E9%81%85%E3%81%84"
+    },
+    "多い": {
+        "group": "i-adjective",
+        "dictionary": "多い",
+        "meaning": "many",
+        "reading": "おおい",
+        "level": "N5",
+        "word": "多い",
+        "id": "4012",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "many"
+        ],
+        "notes": [
+            "多い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%8A%E3%81%8A%E3%81%84&kanji=%E5%A4%9A%E3%81%84"
+    },
+    "少ない": {
+        "group": "i-adjective",
+        "dictionary": "少ない",
+        "meaning": "few",
+        "reading": "すくない",
+        "level": "N5",
+        "word": "少ない",
+        "id": "4013",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "few"
+        ],
+        "notes": [
+            "少ない is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%99%E3%81%8F%E3%81%AA%E3%81%84&kanji=%E5%B0%91%E3%81%AA%E3%81%84"
+    },
+    "暑い": {
+        "group": "i-adjective",
+        "dictionary": "暑い",
+        "meaning": "hot weather",
+        "reading": "あつい",
+        "level": "N5",
+        "word": "暑い",
+        "id": "4014",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "hot",
+            "weather"
+        ],
+        "notes": [
+            "暑い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%82%E3%81%A4%E3%81%84&kanji=%E6%9A%91%E3%81%84"
+    },
+    "寒い": {
+        "group": "i-adjective",
+        "dictionary": "寒い",
+        "meaning": "cold weather",
+        "reading": "さむい",
+        "level": "N5",
+        "word": "寒い",
+        "id": "4015",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "cold",
+            "weather"
+        ],
+        "notes": [
+            "寒い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%95%E3%82%80%E3%81%84&kanji=%E5%AF%92%E3%81%84"
+    },
+    "熱い": {
+        "group": "i-adjective",
+        "dictionary": "熱い",
+        "meaning": "hot to the touch",
+        "reading": "あつい",
+        "level": "N5",
+        "word": "熱い",
+        "id": "4016",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "hot",
+            "to",
+            "the",
+            "touch"
+        ],
+        "notes": [
+            "熱い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%82%E3%81%A4%E3%81%84&kanji=%E7%86%B1%E3%81%84"
+    },
+    "冷たい": {
+        "group": "i-adjective",
+        "dictionary": "冷たい",
+        "meaning": "cold to the touch",
+        "reading": "つめたい",
+        "level": "N5",
+        "word": "冷たい",
+        "id": "4017",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "cold",
+            "to",
+            "the",
+            "touch"
+        ],
+        "notes": [
+            "冷たい is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%A4%E3%82%81%E3%81%9F%E3%81%84&kanji=%E5%86%B7%E3%81%9F%E3%81%84"
+    },
+    "忙しい": {
+        "group": "i-adjective",
+        "dictionary": "忙しい",
+        "meaning": "busy",
+        "reading": "いそがしい",
+        "level": "N5",
+        "word": "忙しい",
+        "id": "4018",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "busy"
+        ],
+        "notes": [
+            "忙しい is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%84%E3%81%9D%E3%81%8C%E3%81%97%E3%81%84&kanji=%E5%BF%99%E3%81%97%E3%81%84"
+    },
+    "楽しい": {
+        "group": "i-adjective",
+        "dictionary": "楽しい",
+        "meaning": "fun",
+        "reading": "たのしい",
+        "level": "N5",
+        "word": "楽しい",
+        "id": "4019",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "fun"
+        ],
+        "notes": [
+            "楽しい is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%9F%E3%81%AE%E3%81%97%E3%81%84&kanji=%E6%A5%BD%E3%81%97%E3%81%84"
+    },
+    "面白い": {
+        "group": "i-adjective",
+        "dictionary": "面白い",
+        "meaning": "interesting",
+        "reading": "おもしろい",
+        "level": "N5",
+        "word": "面白い",
+        "id": "4020",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "interesting"
+        ],
+        "notes": [
+            "面白い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%8A%E3%82%82%E3%81%97%E3%82%8D%E3%81%84&kanji=%E9%9D%A2%E7%99%BD%E3%81%84"
+    },
+    "つまらない": {
+        "group": "i-adjective",
+        "dictionary": "つまらない",
+        "meaning": "boring",
+        "reading": "つまらない",
+        "level": "N5",
+        "word": "つまらない",
+        "id": "4021",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "boring"
+        ],
+        "notes": [
+            "つまらない is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%A4%E3%81%BE%E3%82%89%E3%81%AA%E3%81%84&kanji=%E3%81%A4%E3%81%BE%E3%82%89%E3%81%AA%E3%81%84"
+    },
+    "難しい": {
+        "group": "i-adjective",
+        "dictionary": "難しい",
+        "meaning": "difficult",
+        "reading": "むずかしい",
+        "level": "N5",
+        "word": "難しい",
+        "id": "4022",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "difficult"
+        ],
+        "notes": [
+            "難しい is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%82%80%E3%81%9A%E3%81%8B%E3%81%97%E3%81%84&kanji=%E9%9B%A3%E3%81%97%E3%81%84"
+    },
+    "易しい": {
+        "group": "i-adjective",
+        "dictionary": "易しい",
+        "meaning": "easy",
+        "reading": "やさしい",
+        "level": "N4",
+        "word": "易しい",
+        "id": "4023",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n4",
+            "easy"
+        ],
+        "notes": [
+            "易しい is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%82%84%E3%81%95%E3%81%97%E3%81%84&kanji=%E6%98%93%E3%81%97%E3%81%84"
+    },
+    "優しい": {
+        "group": "i-adjective",
+        "dictionary": "優しい",
+        "meaning": "kind",
+        "reading": "やさしい",
+        "level": "N4",
+        "word": "優しい",
+        "id": "4024",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n4",
+            "kind"
+        ],
+        "notes": [
+            "優しい is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%82%84%E3%81%95%E3%81%97%E3%81%84&kanji=%E5%84%AA%E3%81%97%E3%81%84"
+    },
+    "美味しい": {
+        "group": "i-adjective",
+        "dictionary": "美味しい",
+        "meaning": "delicious",
+        "reading": "おいしい",
+        "level": "N5",
+        "word": "美味しい",
+        "id": "4025",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "delicious"
+        ],
+        "notes": [
+            "美味しい is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%8A%E3%81%84%E3%81%97%E3%81%84&kanji=%E7%BE%8E%E5%91%B3%E3%81%97%E3%81%84"
+    },
+    "まずい": {
+        "group": "i-adjective",
+        "dictionary": "まずい",
+        "meaning": "bad tasting",
+        "reading": "まずい",
+        "level": "N5",
+        "word": "まずい",
+        "id": "4026",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "bad",
+            "tasting"
+        ],
+        "notes": [
+            "まずい is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%BE%E3%81%9A%E3%81%84&kanji=%E3%81%BE%E3%81%9A%E3%81%84"
+    },
+    "可愛い": {
+        "group": "i-adjective",
+        "dictionary": "可愛い",
+        "meaning": "cute",
+        "reading": "かわいい",
+        "level": "N5",
+        "word": "可愛い",
+        "id": "4027",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "cute"
+        ],
+        "notes": [
+            "可愛い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%8B%E3%82%8F%E3%81%84%E3%81%84&kanji=%E5%8F%AF%E6%84%9B%E3%81%84"
+    },
+    "悲しい": {
+        "group": "i-adjective",
+        "dictionary": "悲しい",
+        "meaning": "sad",
+        "reading": "かなしい",
+        "level": "N5",
+        "word": "悲しい",
+        "id": "4028",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "sad"
+        ],
+        "notes": [
+            "悲しい is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%8B%E3%81%AA%E3%81%97%E3%81%84&kanji=%E6%82%B2%E3%81%97%E3%81%84"
+    },
+    "嬉しい": {
+        "group": "i-adjective",
+        "dictionary": "嬉しい",
+        "meaning": "happy",
+        "reading": "うれしい",
+        "level": "N4",
+        "word": "嬉しい",
+        "id": "4029",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n4",
+            "happy"
+        ],
+        "notes": [
+            "嬉しい is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%86%E3%82%8C%E3%81%97%E3%81%84&kanji=%E5%AC%89%E3%81%97%E3%81%84"
+    },
+    "怖い": {
+        "group": "i-adjective",
+        "dictionary": "怖い",
+        "meaning": "scary",
+        "reading": "こわい",
+        "level": "N5",
+        "word": "怖い",
+        "id": "4030",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "scary"
+        ],
+        "notes": [
+            "怖い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%93%E3%82%8F%E3%81%84&kanji=%E6%80%96%E3%81%84"
+    },
+    "痛い": {
+        "group": "i-adjective",
+        "dictionary": "痛い",
+        "meaning": "painful",
+        "reading": "いたい",
+        "level": "N5",
+        "word": "痛い",
+        "id": "4031",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "painful"
+        ],
+        "notes": [
+            "痛い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%84%E3%81%9F%E3%81%84&kanji=%E7%97%9B%E3%81%84"
+    },
+    "眠い": {
+        "group": "i-adjective",
+        "dictionary": "眠い",
+        "meaning": "sleepy",
+        "reading": "ねむい",
+        "level": "N5",
+        "word": "眠い",
+        "id": "4032",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "sleepy"
+        ],
+        "notes": [
+            "眠い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%AD%E3%82%80%E3%81%84&kanji=%E7%9C%A0%E3%81%84"
+    },
+    "汚い": {
+        "group": "i-adjective",
+        "dictionary": "汚い",
+        "meaning": "dirty",
+        "reading": "きたない",
+        "level": "N5",
+        "word": "汚い",
+        "id": "4033",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "dirty"
+        ],
+        "notes": [
+            "汚い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%8D%E3%81%9F%E3%81%AA%E3%81%84&kanji=%E6%B1%9A%E3%81%84"
+    },
+    "明るい": {
+        "group": "i-adjective",
+        "dictionary": "明るい",
+        "meaning": "bright",
+        "reading": "あかるい",
+        "level": "N5",
+        "word": "明るい",
+        "id": "4034",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "bright"
+        ],
+        "notes": [
+            "明るい is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%82%E3%81%8B%E3%82%8B%E3%81%84&kanji=%E6%98%8E%E3%82%8B%E3%81%84"
+    },
+    "暗い": {
+        "group": "i-adjective",
+        "dictionary": "暗い",
+        "meaning": "dark",
+        "reading": "くらい",
+        "level": "N5",
+        "word": "暗い",
+        "id": "4035",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "dark"
+        ],
+        "notes": [
+            "暗い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%8F%E3%82%89%E3%81%84&kanji=%E6%9A%97%E3%81%84"
+    },
+    "強い": {
+        "group": "i-adjective",
+        "dictionary": "強い",
+        "meaning": "strong",
+        "reading": "つよい",
+        "level": "N5",
+        "word": "強い",
+        "id": "4036",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "strong"
+        ],
+        "notes": [
+            "強い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%A4%E3%82%88%E3%81%84&kanji=%E5%BC%B7%E3%81%84"
+    },
+    "弱い": {
+        "group": "i-adjective",
+        "dictionary": "弱い",
+        "meaning": "weak",
+        "reading": "よわい",
+        "level": "N5",
+        "word": "弱い",
+        "id": "4037",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "weak"
+        ],
+        "notes": [
+            "弱い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%82%88%E3%82%8F%E3%81%84&kanji=%E5%BC%B1%E3%81%84"
+    },
+    "重い": {
+        "group": "i-adjective",
+        "dictionary": "重い",
+        "meaning": "heavy",
+        "reading": "おもい",
+        "level": "N5",
+        "word": "重い",
+        "id": "4038",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "heavy"
+        ],
+        "notes": [
+            "重い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%8A%E3%82%82%E3%81%84&kanji=%E9%87%8D%E3%81%84"
+    },
+    "軽い": {
+        "group": "i-adjective",
+        "dictionary": "軽い",
+        "meaning": "light weight",
+        "reading": "かるい",
+        "level": "N5",
+        "word": "軽い",
+        "id": "4039",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "light",
+            "weight"
+        ],
+        "notes": [
+            "軽い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%8B%E3%82%8B%E3%81%84&kanji=%E8%BB%BD%E3%81%84"
+    },
+    "広い": {
+        "group": "i-adjective",
+        "dictionary": "広い",
+        "meaning": "wide or spacious",
+        "reading": "ひろい",
+        "level": "N5",
+        "word": "広い",
+        "id": "4040",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "wide",
+            "or",
+            "spacious"
+        ],
+        "notes": [
+            "広い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%B2%E3%82%8D%E3%81%84&kanji=%E5%BA%83%E3%81%84"
+    },
+    "狭い": {
+        "group": "i-adjective",
+        "dictionary": "狭い",
+        "meaning": "narrow",
+        "reading": "せまい",
+        "level": "N5",
+        "word": "狭い",
+        "id": "4041",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "narrow"
+        ],
+        "notes": [
+            "狭い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%9B%E3%81%BE%E3%81%84&kanji=%E7%8B%AD%E3%81%84"
+    },
+    "近い": {
+        "group": "i-adjective",
+        "dictionary": "近い",
+        "meaning": "close or near",
+        "reading": "ちかい",
+        "level": "N5",
+        "word": "近い",
+        "id": "4042",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "close",
+            "or",
+            "near"
+        ],
+        "notes": [
+            "近い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%A1%E3%81%8B%E3%81%84&kanji=%E8%BF%91%E3%81%84"
+    },
+    "遠い": {
+        "group": "i-adjective",
+        "dictionary": "遠い",
+        "meaning": "far",
+        "reading": "とおい",
+        "level": "N5",
+        "word": "遠い",
+        "id": "4043",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "far"
+        ],
+        "notes": [
+            "遠い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%A8%E3%81%8A%E3%81%84&kanji=%E9%81%A0%E3%81%84"
+    },
+    "悪い": {
+        "group": "i-adjective",
+        "dictionary": "悪い",
+        "meaning": "bad",
+        "reading": "わるい",
+        "level": "N5",
+        "word": "悪い",
+        "id": "4044",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "bad"
+        ],
+        "notes": [
+            "悪い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%82%8F%E3%82%8B%E3%81%84&kanji=%E6%82%AA%E3%81%84"
+    },
+    "甘い": {
+        "group": "i-adjective",
+        "dictionary": "甘い",
+        "meaning": "sweet",
+        "reading": "あまい",
+        "level": "N5",
+        "word": "甘い",
+        "id": "4045",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "sweet"
+        ],
+        "notes": [
+            "甘い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%82%E3%81%BE%E3%81%84&kanji=%E7%94%98%E3%81%84"
+    },
+    "辛い": {
+        "group": "i-adjective",
+        "dictionary": "辛い",
+        "meaning": "spicy",
+        "reading": "からい",
+        "level": "N5",
+        "word": "辛い",
+        "id": "4046",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "spicy"
+        ],
+        "notes": [
+            "辛い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%8B%E3%82%89%E3%81%84&kanji=%E8%BE%9B%E3%81%84"
+    },
+    "若い": {
+        "group": "i-adjective",
+        "dictionary": "若い",
+        "meaning": "young",
+        "reading": "わかい",
+        "level": "N5",
+        "word": "若い",
+        "id": "4047",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "young"
+        ],
+        "notes": [
+            "若い is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%82%8F%E3%81%8B%E3%81%84&kanji=%E8%8B%A5%E3%81%84"
+    },
+    "危ない": {
+        "group": "i-adjective",
+        "dictionary": "危ない",
+        "meaning": "dangerous",
+        "reading": "あぶない",
+        "level": "N5",
+        "word": "危ない",
+        "id": "4048",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "i-adjective",
+            "n5",
+            "dangerous"
+        ],
+        "notes": [
+            "危ない is an い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%82%E3%81%B6%E3%81%AA%E3%81%84&kanji=%E5%8D%B1%E3%81%AA%E3%81%84"
+    },
+    "静かだ": {
+        "group": "na-adjective",
+        "dictionary": "静かだ",
+        "meaning": "quiet",
+        "reading": "しずかだ",
+        "level": "N5",
+        "word": "静かだ",
+        "id": "4049",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n5",
+            "quiet"
+        ],
+        "notes": [
+            "静かだ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%97%E3%81%9A%E3%81%8B%E3%81%A0&kanji=%E9%9D%99%E3%81%8B%E3%81%A0"
+    },
+    "賑やかだ": {
+        "group": "na-adjective",
+        "dictionary": "賑やかだ",
+        "meaning": "lively",
+        "reading": "にぎやかだ",
+        "level": "N5",
+        "word": "賑やかだ",
+        "id": "4050",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n5",
+            "lively"
+        ],
+        "notes": [
+            "賑やかだ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%AB%E3%81%8E%E3%82%84%E3%81%8B%E3%81%A0&kanji=%E8%B3%91%E3%82%84%E3%81%8B%E3%81%A0"
+    },
+    "便利だ": {
+        "group": "na-adjective",
+        "dictionary": "便利だ",
+        "meaning": "convenient",
+        "reading": "べんりだ",
+        "level": "N5",
+        "word": "便利だ",
+        "id": "4051",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n5",
+            "convenient"
+        ],
+        "notes": [
+            "便利だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%B9%E3%82%93%E3%82%8A%E3%81%A0&kanji=%E4%BE%BF%E5%88%A9%E3%81%A0"
+    },
+    "不便だ": {
+        "group": "na-adjective",
+        "dictionary": "不便だ",
+        "meaning": "inconvenient",
+        "reading": "ふべんだ",
+        "level": "N4",
+        "word": "不便だ",
+        "id": "4052",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n4",
+            "inconvenient"
+        ],
+        "notes": [
+            "不便だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%B5%E3%81%B9%E3%82%93%E3%81%A0&kanji=%E4%B8%8D%E4%BE%BF%E3%81%A0"
+    },
+    "有名だ": {
+        "group": "na-adjective",
+        "dictionary": "有名だ",
+        "meaning": "famous",
+        "reading": "ゆうめいだ",
+        "level": "N5",
+        "word": "有名だ",
+        "id": "4053",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n5",
+            "famous"
+        ],
+        "notes": [
+            "有名だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%82%86%E3%81%86%E3%82%81%E3%81%84%E3%81%A0&kanji=%E6%9C%89%E5%90%8D%E3%81%A0"
+    },
+    "元気だ": {
+        "group": "na-adjective",
+        "dictionary": "元気だ",
+        "meaning": "energetic or healthy",
+        "reading": "げんきだ",
+        "level": "N5",
+        "word": "元気だ",
+        "id": "4054",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n5",
+            "energetic",
+            "or",
+            "healthy"
+        ],
+        "notes": [
+            "元気だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%92%E3%82%93%E3%81%8D%E3%81%A0&kanji=%E5%85%83%E6%B0%97%E3%81%A0"
+    },
+    "親切だ": {
+        "group": "na-adjective",
+        "dictionary": "親切だ",
+        "meaning": "kind",
+        "reading": "しんせつだ",
+        "level": "N5",
+        "word": "親切だ",
+        "id": "4055",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n5",
+            "kind"
+        ],
+        "notes": [
+            "親切だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%97%E3%82%93%E3%81%9B%E3%81%A4%E3%81%A0&kanji=%E8%A6%AA%E5%88%87%E3%81%A0"
+    },
+    "大切だ": {
+        "group": "na-adjective",
+        "dictionary": "大切だ",
+        "meaning": "important",
+        "reading": "たいせつだ",
+        "level": "N5",
+        "word": "大切だ",
+        "id": "4056",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n5",
+            "important"
+        ],
+        "notes": [
+            "大切だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%9F%E3%81%84%E3%81%9B%E3%81%A4%E3%81%A0&kanji=%E5%A4%A7%E5%88%87%E3%81%A0"
+    },
+    "大事だ": {
+        "group": "na-adjective",
+        "dictionary": "大事だ",
+        "meaning": "important",
+        "reading": "だいじだ",
+        "level": "N4",
+        "word": "大事だ",
+        "id": "4057",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n4",
+            "important"
+        ],
+        "notes": [
+            "大事だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%A0%E3%81%84%E3%81%98%E3%81%A0&kanji=%E5%A4%A7%E4%BA%8B%E3%81%A0"
+    },
+    "綺麗だ": {
+        "group": "na-adjective",
+        "dictionary": "綺麗だ",
+        "meaning": "pretty or clean",
+        "reading": "きれいだ",
+        "level": "N5",
+        "word": "綺麗だ",
+        "id": "4058",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n5",
+            "pretty",
+            "or",
+            "clean"
+        ],
+        "notes": [
+            "綺麗だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%8D%E3%82%8C%E3%81%84%E3%81%A0&kanji=%E7%B6%BA%E9%BA%97%E3%81%A0"
+    },
+    "上手だ": {
+        "group": "na-adjective",
+        "dictionary": "上手だ",
+        "meaning": "skillful",
+        "reading": "じょうずだ",
+        "level": "N5",
+        "word": "上手だ",
+        "id": "4059",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n5",
+            "skillful"
+        ],
+        "notes": [
+            "上手だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%98%E3%82%87%E3%81%86%E3%81%9A%E3%81%A0&kanji=%E4%B8%8A%E6%89%8B%E3%81%A0"
+    },
+    "下手だ": {
+        "group": "na-adjective",
+        "dictionary": "下手だ",
+        "meaning": "unskillful",
+        "reading": "へただ",
+        "level": "N5",
+        "word": "下手だ",
+        "id": "4060",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n5",
+            "unskillful"
+        ],
+        "notes": [
+            "下手だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%B8%E3%81%9F%E3%81%A0&kanji=%E4%B8%8B%E6%89%8B%E3%81%A0"
+    },
+    "好きだ": {
+        "group": "na-adjective",
+        "dictionary": "好きだ",
+        "meaning": "likable or favorite",
+        "reading": "すきだ",
+        "level": "N5",
+        "word": "好きだ",
+        "id": "4061",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n5",
+            "likable",
+            "or",
+            "favorite"
+        ],
+        "notes": [
+            "好きだ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%99%E3%81%8D%E3%81%A0&kanji=%E5%A5%BD%E3%81%8D%E3%81%A0"
+    },
+    "嫌いだ": {
+        "group": "na-adjective",
+        "dictionary": "嫌いだ",
+        "meaning": "dislikable",
+        "reading": "きらいだ",
+        "level": "N5",
+        "word": "嫌いだ",
+        "id": "4062",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n5",
+            "dislikable"
+        ],
+        "notes": [
+            "嫌いだ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%8D%E3%82%89%E3%81%84%E3%81%A0&kanji=%E5%AB%8C%E3%81%84%E3%81%A0"
+    },
+    "暇だ": {
+        "group": "na-adjective",
+        "dictionary": "暇だ",
+        "meaning": "free time or idle",
+        "reading": "ひまだ",
+        "level": "N5",
+        "word": "暇だ",
+        "id": "4063",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n5",
+            "free",
+            "time",
+            "or",
+            "idle"
+        ],
+        "notes": [
+            "暇だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%B2%E3%81%BE%E3%81%A0&kanji=%E6%9A%87%E3%81%A0"
+    },
+    "簡単だ": {
+        "group": "na-adjective",
+        "dictionary": "簡単だ",
+        "meaning": "simple or easy",
+        "reading": "かんたんだ",
+        "level": "N5",
+        "word": "簡単だ",
+        "id": "4064",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n5",
+            "simple",
+            "or",
+            "easy"
+        ],
+        "notes": [
+            "簡単だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%8B%E3%82%93%E3%81%9F%E3%82%93%E3%81%A0&kanji=%E7%B0%A1%E5%8D%98%E3%81%A0"
+    },
+    "複雑だ": {
+        "group": "na-adjective",
+        "dictionary": "複雑だ",
+        "meaning": "complex",
+        "reading": "ふくざつだ",
+        "level": "N4",
+        "word": "複雑だ",
+        "id": "4065",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n4",
+            "complex"
+        ],
+        "notes": [
+            "複雑だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%B5%E3%81%8F%E3%81%96%E3%81%A4%E3%81%A0&kanji=%E8%A4%87%E9%9B%91%E3%81%A0"
+    },
+    "真面目だ": {
+        "group": "na-adjective",
+        "dictionary": "真面目だ",
+        "meaning": "serious or diligent",
+        "reading": "まじめだ",
+        "level": "N4",
+        "word": "真面目だ",
+        "id": "4066",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n4",
+            "serious",
+            "or",
+            "diligent"
+        ],
+        "notes": [
+            "真面目だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%BE%E3%81%98%E3%82%81%E3%81%A0&kanji=%E7%9C%9F%E9%9D%A2%E7%9B%AE%E3%81%A0"
+    },
+    "素敵だ": {
+        "group": "na-adjective",
+        "dictionary": "素敵だ",
+        "meaning": "lovely or wonderful",
+        "reading": "すてきだ",
+        "level": "N4",
+        "word": "素敵だ",
+        "id": "4067",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n4",
+            "lovely",
+            "or",
+            "wonderful"
+        ],
+        "notes": [
+            "素敵だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%99%E3%81%A6%E3%81%8D%E3%81%A0&kanji=%E7%B4%A0%E6%95%B5%E3%81%A0"
+    },
+    "特別だ": {
+        "group": "na-adjective",
+        "dictionary": "特別だ",
+        "meaning": "special",
+        "reading": "とくべつだ",
+        "level": "N4",
+        "word": "特別だ",
+        "id": "4068",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n4",
+            "special"
+        ],
+        "notes": [
+            "特別だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%A8%E3%81%8F%E3%81%B9%E3%81%A4%E3%81%A0&kanji=%E7%89%B9%E5%88%A5%E3%81%A0"
+    },
+    "安全だ": {
+        "group": "na-adjective",
+        "dictionary": "安全だ",
+        "meaning": "safe",
+        "reading": "あんぜんだ",
+        "level": "N4",
+        "word": "安全だ",
+        "id": "4069",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n4",
+            "safe"
+        ],
+        "notes": [
+            "安全だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%82%E3%82%93%E3%81%9C%E3%82%93%E3%81%A0&kanji=%E5%AE%89%E5%85%A8%E3%81%A0"
+    },
+    "危険だ": {
+        "group": "na-adjective",
+        "dictionary": "危険だ",
+        "meaning": "dangerous",
+        "reading": "きけんだ",
+        "level": "N4",
+        "word": "危険だ",
+        "id": "4070",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n4",
+            "dangerous"
+        ],
+        "notes": [
+            "危険だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%8D%E3%81%91%E3%82%93%E3%81%A0&kanji=%E5%8D%B1%E9%99%BA%E3%81%A0"
+    },
+    "自由だ": {
+        "group": "na-adjective",
+        "dictionary": "自由だ",
+        "meaning": "free as in liberty",
+        "reading": "じゆうだ",
+        "level": "N4",
+        "word": "自由だ",
+        "id": "4071",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n4",
+            "free",
+            "as",
+            "in",
+            "liberty"
+        ],
+        "notes": [
+            "自由だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%98%E3%82%86%E3%81%86%E3%81%A0&kanji=%E8%87%AA%E7%94%B1%E3%81%A0"
+    },
+    "十分だ": {
+        "group": "na-adjective",
+        "dictionary": "十分だ",
+        "meaning": "enough",
+        "reading": "じゅうぶんだ",
+        "level": "N4",
+        "word": "十分だ",
+        "id": "4072",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n4",
+            "enough"
+        ],
+        "notes": [
+            "十分だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%98%E3%82%85%E3%81%86%E3%81%B6%E3%82%93%E3%81%A0&kanji=%E5%8D%81%E5%88%86%E3%81%A0"
+    },
+    "必要だ": {
+        "group": "na-adjective",
+        "dictionary": "必要だ",
+        "meaning": "necessary",
+        "reading": "ひつようだ",
+        "level": "N4",
+        "word": "必要だ",
+        "id": "4073",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n4",
+            "necessary"
+        ],
+        "notes": [
+            "必要だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%B2%E3%81%A4%E3%82%88%E3%81%86%E3%81%A0&kanji=%E5%BF%85%E8%A6%81%E3%81%A0"
+    },
+    "残念だ": {
+        "group": "na-adjective",
+        "dictionary": "残念だ",
+        "meaning": "regrettable",
+        "reading": "ざんねんだ",
+        "level": "N4",
+        "word": "残念だ",
+        "id": "4074",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n4",
+            "regrettable"
+        ],
+        "notes": [
+            "残念だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%96%E3%82%93%E3%81%AD%E3%82%93%E3%81%A0&kanji=%E6%AE%8B%E5%BF%B5%E3%81%A0"
+    },
+    "立派だ": {
+        "group": "na-adjective",
+        "dictionary": "立派だ",
+        "meaning": "splendid",
+        "reading": "りっぱだ",
+        "level": "N3",
+        "word": "立派だ",
+        "id": "4075",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n3",
+            "splendid"
+        ],
+        "notes": [
+            "立派だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%82%8A%E3%81%A3%E3%81%B1%E3%81%A0&kanji=%E7%AB%8B%E6%B4%BE%E3%81%A0"
+    },
+    "熱心だ": {
+        "group": "na-adjective",
+        "dictionary": "熱心だ",
+        "meaning": "enthusiastic",
+        "reading": "ねっしんだ",
+        "level": "N3",
+        "word": "熱心だ",
+        "id": "4076",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n3",
+            "enthusiastic"
+        ],
+        "notes": [
+            "熱心だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%AD%E3%81%A3%E3%81%97%E3%82%93%E3%81%A0&kanji=%E7%86%B1%E5%BF%83%E3%81%A0"
+    },
+    "正直だ": {
+        "group": "na-adjective",
+        "dictionary": "正直だ",
+        "meaning": "honest",
+        "reading": "しょうじきだ",
+        "level": "N3",
+        "word": "正直だ",
+        "id": "4077",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n3",
+            "honest"
+        ],
+        "notes": [
+            "正直だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%97%E3%82%87%E3%81%86%E3%81%98%E3%81%8D%E3%81%A0&kanji=%E6%AD%A3%E7%9B%B4%E3%81%A0"
+    },
+    "丈夫だ": {
+        "group": "na-adjective",
+        "dictionary": "丈夫だ",
+        "meaning": "sturdy or healthy",
+        "reading": "じょうぶだ",
+        "level": "N3",
+        "word": "丈夫だ",
+        "id": "4078",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n3",
+            "sturdy",
+            "or",
+            "healthy"
+        ],
+        "notes": [
+            "丈夫だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%98%E3%82%87%E3%81%86%E3%81%B6%E3%81%A0&kanji=%E4%B8%88%E5%A4%AB%E3%81%A0"
+    },
+    "豊かだ": {
+        "group": "na-adjective",
+        "dictionary": "豊かだ",
+        "meaning": "abundant or rich",
+        "reading": "ゆたかだ",
+        "level": "N3",
+        "word": "豊かだ",
+        "id": "4079",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n3",
+            "abundant",
+            "or",
+            "rich"
+        ],
+        "notes": [
+            "豊かだ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%82%86%E3%81%9F%E3%81%8B%E3%81%A0&kanji=%E8%B1%8A%E3%81%8B%E3%81%A0"
+    },
+    "楽だ": {
+        "group": "na-adjective",
+        "dictionary": "楽だ",
+        "meaning": "comfortable or easy",
+        "reading": "らくだ",
+        "level": "N4",
+        "word": "楽だ",
+        "id": "4080",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n4",
+            "comfortable",
+            "or",
+            "easy"
+        ],
+        "notes": [
+            "楽だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%82%89%E3%81%8F%E3%81%A0&kanji=%E6%A5%BD%E3%81%A0"
+    },
+    "変だ": {
+        "group": "na-adjective",
+        "dictionary": "変だ",
+        "meaning": "strange",
+        "reading": "へんだ",
+        "level": "N4",
+        "word": "変だ",
+        "id": "4081",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n4",
+            "strange"
+        ],
+        "notes": [
+            "変だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%B8%E3%82%93%E3%81%A0&kanji=%E5%A4%89%E3%81%A0"
+    },
+    "適当だ": {
+        "group": "na-adjective",
+        "dictionary": "適当だ",
+        "meaning": "suitable or appropriate",
+        "reading": "てきとうだ",
+        "level": "N3",
+        "word": "適当だ",
+        "id": "4082",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n3",
+            "suitable",
+            "or",
+            "appropriate"
+        ],
+        "notes": [
+            "適当だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%A6%E3%81%8D%E3%81%A8%E3%81%86%E3%81%A0&kanji=%E9%81%A9%E5%BD%93%E3%81%A0"
+    },
+    "平気だ": {
+        "group": "na-adjective",
+        "dictionary": "平気だ",
+        "meaning": "fine or unconcerned",
+        "reading": "へいきだ",
+        "level": "N3",
+        "word": "平気だ",
+        "id": "4083",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n3",
+            "fine",
+            "or",
+            "unconcerned"
+        ],
+        "notes": [
+            "平気だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%B8%E3%81%84%E3%81%8D%E3%81%A0&kanji=%E5%B9%B3%E6%B0%97%E3%81%A0"
+    },
+    "得意だ": {
+        "group": "na-adjective",
+        "dictionary": "得意だ",
+        "meaning": "good at or proud of",
+        "reading": "とくいだ",
+        "level": "N3",
+        "word": "得意だ",
+        "id": "4084",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n3",
+            "good",
+            "at",
+            "or",
+            "proud",
+            "of"
+        ],
+        "notes": [
+            "得意だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%A8%E3%81%8F%E3%81%84%E3%81%A0&kanji=%E5%BE%97%E6%84%8F%E3%81%A0"
+    },
+    "苦手だ": {
+        "group": "na-adjective",
+        "dictionary": "苦手だ",
+        "meaning": "poor at or weak point",
+        "reading": "にがてだ",
+        "level": "N3",
+        "word": "苦手だ",
+        "id": "4085",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "na-adjective",
+            "n3",
+            "poor",
+            "at",
+            "or",
+            "weak",
+            "point"
+        ],
+        "notes": [
+            "苦手だ is a な-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%AB%E3%81%8C%E3%81%A6%E3%81%A0&kanji=%E8%8B%A6%E6%89%8B%E3%81%A0"
+    },
+    "いい": {
+        "group": "ii",
+        "dictionary": "いい",
+        "meaning": "good",
+        "reading": "いい",
+        "level": "N5",
+        "word": "いい",
+        "id": "4086",
+        "sentences": [],
+        "tags": [
+            "adjective",
+            "ii",
+            "n5",
+            "good"
+        ],
+        "notes": [
+            "いい is an irregular い-adjective."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%84%E3%81%84&kanji=%E3%81%84%E3%81%84"
+    },
+    "ある": {
+        "group": "aru",
+        "dictionary": "ある",
+        "meaning": "to exist, inanimate objects",
+        "reading": "ある",
+        "level": "N5",
+        "word": "ある",
+        "id": "4087",
+        "sentences": [],
+        "tags": [
+            "verb",
+            "aru",
+            "n5",
+            "to",
+            "exist,",
+            "inanimate",
+            "objects"
+        ],
+        "notes": [
+            "ある is an irregular verb."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%82%E3%82%8B&kanji=%E3%81%82%E3%82%8B"
+    },
+    "いる": {
+        "group": "iru",
+        "dictionary": "いる",
+        "meaning": "to exist, animate objects",
+        "reading": "いる",
+        "level": "N5",
+        "word": "いる",
+        "id": "4088",
+        "sentences": [],
+        "tags": [
+            "verb",
+            "iru",
+            "n5",
+            "to",
+            "exist,",
+            "animate",
+            "objects"
+        ],
+        "notes": [
+            "いる is an irregular verb."
+        ],
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%84%E3%82%8B&kanji=%E3%81%84%E3%82%8B"
     }
 }
