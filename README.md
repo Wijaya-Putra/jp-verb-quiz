@@ -7,9 +7,22 @@
 Forked from the original Don's Japanese Conjugation Drill, LanDon's Extended version brings a bit more features to help you level up your practice sessions.
 Verb conjugation can be a complicated thing. Drill yourself on conjugation forms to help you recall patterns for different verb types.
 
-The app now lives in [`conjugation/`](conjugation/) as a React + TypeScript + Vite app — see
-[`conjugation/README.md`](conjugation/README.md) for what it does and how to run it. The original
-static HTML/jQuery site has been retired.
+This is a React + TypeScript + Vite app (the original static HTML/jQuery site has been retired).
+
+## Running it
+
+```
+npm install
+npm run dev
+```
+
+Then open the printed local URL.
+
+Other useful commands:
+
+- `npm test` — run the unit test suite (Vitest)
+- `npm run build` — production build to `dist/`
+- `npm run preview` — preview the production build locally
 
 # How to use
 
@@ -38,6 +51,13 @@ So I forked it and figured I could continue that work and learn the code base a 
 - Presets, including a built-in 7-day study curriculum
 - Example sentences and an "Explain" panel
 - A full rewrite to React + TypeScript, with a unit-tested conjugation engine
+
+## Project layout
+
+- `src/lib/engine/` — pure, unit-tested conjugation/quiz logic (no React or DOM dependencies)
+- `src/hooks/useQuizEngine.ts` — wires the engine to React state
+- `src/components/` — the three screens (options, quiz, score) and shadcn/ui components
+- `src/data/` — the word list (`words.json`) and conjugation rules (`rules.json`)
 
 # Who is Landon?
 
