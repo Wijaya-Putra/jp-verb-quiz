@@ -1,0 +1,130 @@
+import type { Transformation, WordConjugations } from './types'
+
+export function arrayDifference<T>(a: T[], b: T[]): T[] {
+  return a.filter((x) => !b.includes(x))
+}
+
+export function arrayUnique<T>(arr: T[]): T[] {
+  return arr.filter((value, index, self) => self.indexOf(value) === index)
+}
+
+export function commaList(items: string[], conjunction = 'and'): string {
+  let result = ''
+  for (let i = 0; i < items.length; i++) {
+    result += items[i]
+    if (i < items.length - 2) result += ', '
+    if (i === items.length - 2) result += ' ' + conjunction + ' '
+  }
+  return result
+}
+
+const FROM_PHRASE: Record<string, string> = {
+  negative: 'affirmative',
+  past: 'present',
+  polite: 'plain',
+  'te-form': 'non-て',
+  potential: 'non-potential',
+  conditional: 'non-conditional',
+  provisional: 'non-provisional',
+  imperative: 'non-imperative',
+  causative: 'non-causative',
+  passive: 'active',
+  progressive: 'non-progressive',
+  desire: "'non-desire'",
+  volitional: 'non-volitional',
+}
+
+const TO_PHRASE: Record<string, string> = {
+  negative: 'negative',
+  past: 'past',
+  polite: 'polite',
+  'te-form': 'て',
+  potential: 'potential',
+  conditional: 'conditional',
+  provisional: 'provisional',
+  imperative: 'imperative',
+  causative: 'causative',
+  passive: 'passive',
+  progressive: 'progressive',
+  desire: "'desire'",
+  volitional: 'volitional',
+}
+
+function getTags(tagString: string): string[] {
+  const tags = tagString.split(' ')
+  if (tags.length === 1 && tags[0] === 'plain') return []
+  return tags
+}
+
+function calculateTags(tagString: string): string[] {
+  const tags = tagString.split(' ')
+  if (!tags.includes('polite')) tags.splice(0, 0, 'plain')
+  const dictionaryIndex = tags.indexOf('dictionary')
+  if (dictionaryIndex !== -1) tags.splice(dictionaryIndex, 1)
+  return tags
+}
+
+/**
+ * Builds the full graph of question transformations (e.g. "plain" -> "negative")
+ * by finding, for every pair of conjugation labels differing by exactly one tag,
+ * a from/to edge in both directions. Also synthesizes "trick" questions: a
+ * transformation whose answer is already in the given form.
+ */
+export function calculateTransformations(words: Record<string, WordConjugations>): Transformation[] {
+  const allTags: Record<string, string[]> = {}
+
+  Object.values(words).forEach((conjugations) => {
+    Object.keys(conjugations).forEach((conjugation) => {
+      const key = conjugation === 'dictionary' ? '' : conjugation
+      allTags[key] = key.split(' ')
+    })
+  })
+
+  const raw: Array<{ from: string; to: string }> = []
+
+  Object.keys(allTags).forEach((srcTag) => {
+    if (srcTag === '') return
+
+    for (let i = 0; i < allTags[srcTag].length; i++) {
+      const tagWithDrop = allTags[srcTag].slice()
+      tagWithDrop.splice(i, 1)
+      const dstTag = tagWithDrop.join(' ')
+
+      if (allTags[dstTag] !== undefined) {
+        const from = srcTag === '' ? 'dictionary' : srcTag
+        const to = dstTag === '' ? 'dictionary' : dstTag
+        raw.push({ from, to })
+        raw.push({ from: to, to: from })
+      }
+    }
+  })
+
+  const transformations: Transformation[] = raw.map(({ from, to }) => {
+    const fromTags = getTags(from)
+    const toTags = getTags(to)
+
+    const phrase = FROM_PHRASE[arrayDifference(fromTags, toTags)[0]] ?? TO_PHRASE[arrayDifference(toTags, fromTags)[0]]
+
+    const from_tags = calculateTags(from)
+    const to_tags = calculateTags(to)
+    const tags = arrayUnique(from_tags.concat(to_tags))
+
+    const diffFromTo = arrayDifference(from_tags, to_tags)
+    let type = diffFromTo.length > 0 ? diffFromTo[0] : arrayDifference(to_tags, from_tags)[0]
+    if (type === 'plain' || type === 'polite') type = 'politeness'
+
+    return { from, to, phrase, type, from_tags, to_tags, tags }
+  })
+
+  const trickForms: Transformation[] = transformations.map((t) => ({
+    from: t.to,
+    to: t.to,
+    phrase: t.phrase,
+    type: t.type,
+    from_tags: t.to_tags,
+    to_tags: t.to_tags,
+    tags: t.tags.concat(['trick']),
+  }))
+
+  return transformations.concat(trickForms)
+}

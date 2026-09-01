@@ -1,0 +1,50 @@
+import { describe, expect, it } from 'vitest'
+import { convertRomajiAtCursor } from './romaji'
+
+describe('convertRomajiAtCursor', () => {
+  it('converts a single vowel', () => {
+    expect(convertRomajiAtCursor('a', 1)).toEqual({ value: 'あ', cursorPos: 1 })
+  })
+
+  it('converts a two-letter kana at the cursor', () => {
+    expect(convertRomajiAtCursor('ka', 2)).toEqual({ value: 'か', cursorPos: 1 })
+  })
+
+  it('prefers the longest match (three letters over two or one)', () => {
+    // "kya" should become きゃ, not accidentally split into か + や territory
+    expect(convertRomajiAtCursor('kya', 3)).toEqual({ value: 'きゃ', cursorPos: 2 })
+  })
+
+  it('builds up a whole word progressively as if typed one character at a time', () => {
+    let value = ''
+    const romaji = 'wakaranakatta'
+    for (const ch of romaji) {
+      value += ch
+      const result = convertRomajiAtCursor(value, value.length)
+      if (result) value = result.value
+    }
+    expect(value).toBe('わからなかった')
+  })
+
+  it('converts っ for a doubled consonant (checked 2 chars back from the cursor)', () => {
+    expect(convertRomajiAtCursor('tta', 2)).toEqual({ value: 'っta', cursorPos: 2 })
+  })
+
+  it('converts ん for a trailing n before a consonant', () => {
+    expect(convertRomajiAtCursor('nk', 2)).toEqual({ value: 'んk', cursorPos: 2 })
+  })
+
+  it('returns null when nothing before the cursor matches', () => {
+    expect(convertRomajiAtCursor('わ', 1)).toBeNull()
+  })
+
+  it('only touches the text before the cursor, leaving the tail untouched', () => {
+    // cursor is after "ka" in "kaXYZ" -> converts to "かXYZ"
+    expect(convertRomajiAtCursor('kaXYZ', 2)).toEqual({ value: 'かXYZ', cursorPos: 1 })
+  })
+
+  it('replaces mid-string when the cursor is not at the end (not just append-only)', () => {
+    // "kaXka" with cursor right after the second "ka" (position 5)
+    expect(convertRomajiAtCursor('kaXka', 5)).toEqual({ value: 'kaXか', cursorPos: 4 })
+  })
+})
