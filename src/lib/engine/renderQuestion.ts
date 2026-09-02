@@ -57,7 +57,10 @@ export interface QuestionData {
   givenWordHtml: string
   answerKanji: string[]
   answerKana: string[]
-  answerDisplay: string[]
+  /** Accepted forms in the user's kanji-vs-kana preference, but never with the kanji-paren reading
+   * annotation — that annotation isn't actually part of a valid answer, so showing it as "the
+   * correct answer" would teach players to type something that always gets marked wrong. */
+  answerPlain: string[]
   isTrick: boolean
   levelLabels: string[]
   explanation: {
@@ -102,10 +105,9 @@ export function buildQuestionData(
     mode,
   )
 
-  const toCandidatesFurigana = forms.furigana[transformation.to]
   const answerKanji = forms.kanji[transformation.to]
   const answerKana = forms.hiragana[transformation.to]
-  const answerDisplay = toCandidatesFurigana.map((w, i) => renderWord(w, answerKanji[i], answerKana[i] ?? answerKana[0] ?? '', mode))
+  const answerPlain = mode === 'kana' ? answerKana : answerKanji
 
   const dictionaryFormKanji = word.group === 'na-adjective' ? conjugations[entry].dictionary.forms[0].replace(/だ$/, '') : conjugations[entry].dictionary.forms[0]
   const dictionaryFormKana = readingConjugations?.[entry]?.dictionary.forms[0] ?? kanaForm(dictionaryFormKanji)
@@ -117,7 +119,7 @@ export function buildQuestionData(
     givenWordHtml,
     answerKanji,
     answerKana,
-    answerDisplay,
+    answerPlain,
     isTrick: transformation.tags.includes('trick'),
     levelLabels: getLevelLabels(word),
     explanation: {

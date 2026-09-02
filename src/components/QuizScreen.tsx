@@ -1,3 +1,4 @@
+import { X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -43,8 +44,8 @@ export function QuizScreen(engine: Engine) {
   return (
     <div className="mx-auto max-w-2xl space-y-6 p-6">
       <div className="flex items-center gap-3">
-        <Button variant="destructive" size="sm" className="shrink-0" onClick={engine.endSession}>
-          End session
+        <Button variant="destructive" size="icon-sm" className="shrink-0" onClick={engine.endSession} aria-label="End session" title="End session">
+          <X />
         </Button>
         <Progress value={progress} className="flex-1" />
         <span className="text-muted-foreground shrink-0 text-sm tabular-nums">
@@ -87,7 +88,7 @@ export function QuizScreen(engine: Engine) {
         <div className="space-y-4">
           {!feedback.correct && (
             <p className="text-center">
-              The correct answer was <span className="jp-text" dangerouslySetInnerHTML={{ __html: questionData.answerDisplay.join(' or ') }} />
+              The correct answer was <span className="jp-text">{questionData.answerPlain.join(' or ')}</span>
             </p>
           )}
           {showExplanation ? (
@@ -133,7 +134,7 @@ function Explanation({ questionData, onNext }: { questionData: NonNullable<Engin
         <h3 className="font-semibold">2. Produce the required form</h3>
         <p>
           The question asked for the <strong>{explanation.transformPhrase}</strong> version, giving the {explanation.answerTags.join(', ')} form:{' '}
-          <span className="jp-text" dangerouslySetInnerHTML={{ __html: questionData.answerDisplay.join(' or ') }} />
+          <span className="jp-text">{questionData.answerPlain.join(' or ')}</span>
         </p>
         {questionData.isTrick && <p className="text-muted-foreground text-sm italic">This was a trick question — the form was already correct.</p>}
       </div>

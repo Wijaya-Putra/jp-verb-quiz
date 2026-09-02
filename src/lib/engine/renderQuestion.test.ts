@@ -32,7 +32,22 @@ describe('buildQuestionData', () => {
     expect(data.givenWordHtml).not.toContain('[')
     expect(data.givenWordHtml).not.toContain('(')
     expect(data.answerKana).toEqual(expected?.forms)
-    expect(data.answerDisplay).toEqual(data.answerKana)
+    expect(data.answerPlain).toEqual(data.answerKana)
+  })
+
+  it('answerPlain never contains the kanji-paren reading annotation, even in kanji-paren mode', () => {
+    // Regression: the "correct answer was X" feedback used to show the
+    // paren-annotated form (e.g. "検討(けんとう)する"), which a player could
+    // reasonably retype verbatim expecting it to be accepted — but the
+    // parenthetical reading was never part of a valid answer, so it always
+    // got marked wrong.
+    const spec: QuestionSpec = { entry: 'なる', transformation: negativeTransformation(), id: 'x' }
+    const data = buildQuestionData(spec, words, conjugations, DEFAULT_OPTIONS, () => 0, readingConjugations)
+    expect(data.answerPlain).toEqual(data.answerKanji)
+    data.answerPlain.forEach((answer) => {
+      expect(answer).not.toContain('(')
+      expect(data.answerKanji.includes(answer) || data.answerKana.includes(answer)).toBe(true)
+    })
   })
 
   it('renders kanji-paren mode with a parenthetical reading per segment for a word whose dictionary form has bracket annotations', () => {

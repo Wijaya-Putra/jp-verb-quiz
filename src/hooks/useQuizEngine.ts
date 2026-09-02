@@ -211,7 +211,7 @@ export function useQuizEngine() {
       question: questionData.questionPhrase,
       givenWordHtml: questionData.givenWordHtml,
       response: trimmed,
-      answer: questionData.answerDisplay,
+      answer: questionData.answerPlain,
       correct,
     })
 

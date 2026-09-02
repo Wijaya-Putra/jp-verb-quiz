@@ -47,7 +47,7 @@ export const DEFAULT_OPTIONS: QuizOptions = {
     volitional: false,
     trick: true,
     go_to_next_question: false,
-    auto_show_explanation: false,
+    auto_show_explanation: true,
     common: true,
     n5: true,
     n4: true,

@@ -61,7 +61,7 @@ export function OptionsScreen(engine: Engine) {
               engine.applyPreset(value)
             }}
           >
-            <SelectTrigger className="w-56">
+            <SelectTrigger className="w-full flex-1">
               <SelectValue placeholder="-- Select preset --" />
             </SelectTrigger>
             <SelectContent>
@@ -217,14 +217,14 @@ function OptionGroup({
     <Card>
       <CardHeader>
         <CardTitle className="text-base">{title}</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-2">
         <div className="flex items-center gap-2">
           <Checkbox id={`${title}-select-all`} checked={allChecked} onCheckedChange={(checked) => onToggleAll(keys, checked === true)} />
           <Label htmlFor={`${title}-select-all`} className="text-muted-foreground text-xs font-normal">
             Select all
           </Label>
         </div>
-      </CardHeader>
-      <CardContent className="space-y-2">
         {keys.map((key) => (
           <div key={key} className="flex items-center gap-2">
             <Checkbox id={key} checked={options.flags[key] ?? false} onCheckedChange={(checked) => onToggle(key, checked === true)} />

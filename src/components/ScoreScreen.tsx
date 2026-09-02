@@ -92,7 +92,7 @@ function GroupSection({ title, tone, groups, showAnswer }: { title: string; tone
                     {last.response}
                     <br />
                     <span className="text-muted-foreground">answer: </span>
-                    <span dangerouslySetInnerHTML={{ __html: last.answer.join(' or ') }} />
+                    <span>{last.answer.join(' or ')}</span>
                   </>
                 ) : (
                   last.response
