@@ -10,7 +10,7 @@ afterEach(cleanup)
 
 function makeQuestionData(overrides: Partial<QuestionData> = {}): QuestionData {
   return {
-    spec: { entry: 'なる', transformation: { from: 'dictionary', to: 'negative', phrase: 'negative', type: 'negative', from_tags: [], to_tags: ['negative'], tags: [] } },
+    spec: { id: 'なる::dictionary::negative', entry: 'なる', transformation: { from: 'dictionary', to: 'negative', phrase: 'negative', type: 'negative', from_tags: [], to_tags: ['negative'], tags: [] } },
     questionPhrase: 'make the following negative',
     questionHighlight: 'negative',
     givenWordHtml: '成(な)る',
