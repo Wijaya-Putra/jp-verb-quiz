@@ -80,7 +80,7 @@ export function useQuizEngine() {
   const [session, setSession] = useState<SessionState | null>(null)
   const [questionData, setQuestionData] = useState<QuestionData | null>(null)
   const [feedback, setFeedback] = useState<Feedback | null>(null)
-  const [showExplanation, setShowExplanation] = useState(false)
+  const [showHint, setShowHint] = useState(false)
   const [startError, setStartError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -174,9 +174,9 @@ export function useQuizEngine() {
   }
 
   function renderCurrent(spec: QuestionSpec) {
-    setQuestionData(buildQuestionData(spec, words, conjugations, options, Math.random, readingConjugations))
+    setQuestionData(buildQuestionData(spec, words, conjugations, options, Math.random, readingConjugations, rules))
     setFeedback(null)
-    setShowExplanation(false)
+    setShowHint(false)
   }
 
   function startQuiz() {
@@ -220,8 +220,6 @@ export function useQuizEngine() {
 
     if (correct && options.flags.go_to_next_question) {
       proceedFrom(nextSession)
-    } else if (!correct && options.flags.auto_show_explanation) {
-      setShowExplanation(true)
     }
   }
 
@@ -244,8 +242,8 @@ export function useQuizEngine() {
     setScreen('score')
   }
 
-  function explain() {
-    setShowExplanation(true)
+  function toggleHint() {
+    setShowHint((prev) => !prev)
   }
 
   function backToStart() {
@@ -263,7 +261,7 @@ export function useQuizEngine() {
     session,
     questionData,
     feedback,
-    showExplanation,
+    showHint,
     startError,
     poolSize,
     history,
@@ -281,7 +279,7 @@ export function useQuizEngine() {
     submitAnswer,
     proceed,
     endSession,
-    explain,
+    toggleHint,
     backToStart,
   }
 }

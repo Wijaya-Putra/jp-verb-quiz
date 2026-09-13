@@ -1,7 +1,8 @@
+import { getConversionHint } from './conversionHint'
 import { getVerbForms } from './conjugate'
 import { kanaForm, kanjiForm, wordWithParenReading } from './furigana'
 import { getLevelLabels } from './options'
-import type { DisplayMode, QuestionSpec, QuizOptions, Word, WordConjugations, WordsMap } from './types'
+import type { DisplayMode, QuestionSpec, QuizOptions, Rules, Word, WordConjugations, WordsMap } from './types'
 
 function renderWord(kanjiRaw: string, kanjiPlain: string, kana: string, mode: DisplayMode): string {
   if (mode === 'kana') return kana
@@ -9,33 +10,39 @@ function renderWord(kanjiRaw: string, kanjiPlain: string, kana: string, mode: Di
   return kanjiPlain
 }
 
-const QUESTION_PHRASES: Record<string, string> = {
-  affirmative: 'make the following affirmative',
-  negative: 'make the following negative',
-  present: 'convert the following to the present tense',
-  past: 'convert the following to the past tense',
-  plain: 'make the following informal',
-  polite: 'make the following polite',
-  て: 'add the て pattern to the following',
-  'non-て': 'remove the て pattern from the following',
-  potential: 'make the following potential',
-  'non-potential': 'make the following non-potential',
-  conditional: 'make the following conditional',
-  'non-conditional': 'make the following non-conditional',
-  provisional: 'make the following provisional',
-  'non-provisional': 'make the following non-provisional',
-  imperative: 'make the following imperative',
-  'non-imperative': 'make the following non-imperative',
-  causative: 'make the following causative',
-  'non-causative': 'make the following non-causative',
-  passive: 'make the following passive',
-  active: 'make the following active',
-  progressive: 'make the following progressive',
-  'non-progressive': 'make the following non-progressive',
-  "'desire'": "convert the following to the 'desire' form",
-  "'non-desire'": "convert the following to the 'non-desire' form",
-  volitional: 'make the following volitional',
-  'non-volitional': 'make the following non-volitional',
+// [prefix, highlight, suffix] - `highlight` is the part of the sentence the UI bolds, kept as a
+// single source of truth alongside the surrounding words so the two can never drift apart.
+const QUESTION_PHRASES: Record<string, [string, string, string]> = {
+  affirmative: ['make the following', 'affirmative', ''],
+  negative: ['make the following', 'negative', ''],
+  present: ['convert the following to the', 'present tense', ''],
+  past: ['convert the following to the', 'past tense', ''],
+  plain: ['make the following', 'informal', ''],
+  polite: ['make the following', 'polite', ''],
+  て: ['add the', 'て pattern', 'to the following'],
+  'non-て': ['remove the', 'て pattern', 'from the following'],
+  potential: ['make the following', 'potential', ''],
+  'non-potential': ['make the following', 'non-potential', ''],
+  conditional: ['make the following', 'conditional', ''],
+  'non-conditional': ['make the following', 'non-conditional', ''],
+  provisional: ['make the following', 'provisional', ''],
+  'non-provisional': ['make the following', 'non-provisional', ''],
+  imperative: ['make the following', 'imperative', ''],
+  'non-imperative': ['make the following', 'non-imperative', ''],
+  causative: ['make the following', 'causative', ''],
+  'non-causative': ['make the following', 'non-causative', ''],
+  passive: ['make the following', 'passive', ''],
+  active: ['make the following', 'active', ''],
+  progressive: ['make the following', 'progressive', ''],
+  'non-progressive': ['make the following', 'non-progressive', ''],
+  "'desire'": ['convert the following to the', "'desire' form", ''],
+  "'non-desire'": ['convert the following to the', "'non-desire' form", ''],
+  volitional: ['make the following', 'volitional', ''],
+  'non-volitional': ['make the following', 'non-volitional', ''],
+}
+
+function joinPhrase(parts: [string, string, string]): string {
+  return parts.filter(Boolean).join(' ')
 }
 
 const GROUP_LABELS: Record<string, string> = {
@@ -54,6 +61,8 @@ const GROUP_LABELS: Record<string, string> = {
 export interface QuestionData {
   spec: QuestionSpec
   questionPhrase: string
+  /** The substring of questionPhrase the UI should bold (e.g. "present tense", "negative"). */
+  questionHighlight: string
   givenWordHtml: string
   answerKanji: string[]
   answerKana: string[]
@@ -61,6 +70,9 @@ export interface QuestionData {
    * annotation — that annotation isn't actually part of a valid answer, so showing it as "the
    * correct answer" would teach players to type something that always gets marked wrong. */
   answerPlain: string[]
+  /** Same forms as answerPlain, but always annotated with the hiragana reading (kanji(かな)) so the
+   * "correct answer" feedback is legible regardless of the player's kanji/kana display preference. */
+  answerReadingHtml: string[]
   isTrick: boolean
   levelLabels: string[]
   explanation: {
@@ -73,6 +85,8 @@ export interface QuestionData {
     givenTags: string[]
     answerTags: string[]
     transformPhrase: string
+    /** Explains the suffix rule for reaching the answer's form, without revealing the answer itself. */
+    conversionHint: string
   }
 }
 
@@ -83,6 +97,7 @@ export function buildQuestionData(
   options: QuizOptions,
   rng: () => number = Math.random,
   readingConjugations?: Record<string, WordConjugations>,
+  rules?: Rules,
 ): QuestionData {
   const { entry, transformation } = spec
   const word: Word = words[entry]
@@ -108,18 +123,24 @@ export function buildQuestionData(
   const answerKanji = forms.kanji[transformation.to]
   const answerKana = forms.hiragana[transformation.to]
   const answerPlain = mode === 'kana' ? answerKana : answerKanji
+  const answerReadingHtml = answerKanji.map((kanji, i) => wordWithParenReading(kanji, answerKana[i] ?? answerKana[0] ?? kanji))
 
-  const dictionaryFormKanji = word.group === 'na-adjective' ? conjugations[entry].dictionary.forms[0].replace(/だ$/, '') : conjugations[entry].dictionary.forms[0]
+  const dictionaryFormRaw = conjugations[entry].dictionary.forms[0]
+  const dictionaryFormKanji = word.group === 'na-adjective' ? dictionaryFormRaw.replace(/だ$/, '') : dictionaryFormRaw
   const dictionaryFormKana = readingConjugations?.[entry]?.dictionary.forms[0] ?? kanaForm(dictionaryFormKanji)
   const dictionaryHtml = renderWord(dictionaryFormKanji, kanjiForm(dictionaryFormKanji), dictionaryFormKana, mode)
 
+  const phraseParts = QUESTION_PHRASES[transformation.phrase] ?? (['', transformation.phrase, ''] as [string, string, string])
+
   return {
     spec,
-    questionPhrase: QUESTION_PHRASES[transformation.phrase] ?? transformation.phrase,
+    questionPhrase: joinPhrase(phraseParts),
+    questionHighlight: phraseParts[1],
     givenWordHtml,
     answerKanji,
     answerKana,
     answerPlain,
+    answerReadingHtml,
     isTrick: transformation.tags.includes('trick'),
     levelLabels: getLevelLabels(word),
     explanation: {
@@ -132,6 +153,7 @@ export function buildQuestionData(
       givenTags: transformation.from_tags,
       answerTags: transformation.to_tags,
       transformPhrase: transformation.phrase,
+      conversionHint: rules ? getConversionHint(word.group, transformation.to, dictionaryFormRaw, rules) : '',
     },
   }
 }

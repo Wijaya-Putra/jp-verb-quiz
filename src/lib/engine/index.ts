@@ -1,5 +1,6 @@
 export * from './builtinPresets'
 export * from './conjugate'
+export * from './conversionHint'
 export * from './furigana'
 export * from './options'
 export * from './pickQuestion'

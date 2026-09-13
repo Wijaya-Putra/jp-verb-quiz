@@ -17,24 +17,19 @@ export function ScoreScreen(engine: Engine) {
   const attemptedCount = history.length
   const totalAttempts = session.log.length
 
-  const title = attemptedCount === 0 ? 'Session ended' : completedNaturally ? 'Great work — session complete!' : 'Session ended early'
+  const title = getPerformanceTitle(attemptedCount, completedNaturally, totalAttempts, session.totalQuestions)
 
   return (
     <div className="mx-auto max-w-2xl space-y-6 p-6">
       <div className="space-y-1 text-center">
         <h1 className="text-2xl font-semibold">{title}</h1>
-        {totalAttempts > attemptedCount && (
-          <p className="text-muted-foreground text-sm">
-            {totalAttempts} attempts total across {attemptedCount} questions, some needed a retry
-          </p>
-        )}
       </div>
 
       {attemptedCount > 0 && (
         <div className="grid grid-cols-3 gap-3">
           <StatCard value={completedGroups.length} label="Correct" tone="text-emerald-600" />
           <StatCard value={incompleteGroups.length} label="Not completed" tone="text-red-700" />
-          <StatCard value={attemptedCount} label="Attempted" tone="text-foreground" />
+          <StatCard value={totalAttempts} label="Total attempts" tone="text-foreground" />
         </div>
       )}
 
@@ -52,6 +47,19 @@ export function ScoreScreen(engine: Engine) {
       </div>
     </div>
   )
+}
+
+/** Titles the session by how it actually went: quit early, or how many retries it took relative to the question count. */
+function getPerformanceTitle(attemptedCount: number, completedNaturally: boolean, totalAttempts: number, totalQuestions: number): string {
+  if (attemptedCount === 0) return 'Session ended'
+  if (!completedNaturally) return 'Session ended early'
+
+  const retryRate = totalAttempts / totalQuestions
+  if (retryRate <= 1) return 'Perfect run — no retries needed!'
+  if (retryRate <= 1.2) return 'Excellent work!'
+  if (retryRate <= 1.5) return 'Great work — session complete!'
+  if (retryRate <= 2) return 'Good effort — keep practicing!'
+  return 'Session complete — lots of retries, keep at it!'
 }
 
 function StatCard({ value, label, tone }: { value: number; label: string; tone: string }) {

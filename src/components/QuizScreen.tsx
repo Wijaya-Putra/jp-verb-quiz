@@ -12,12 +12,27 @@ const JAPANESE_TEXT_PATTERN =
   /^[\u{3040}-\u{309f}\u{30a0}-\u{30ff}\u{3190}-\u{319f}\u{31f0}-\u{31ff}\u{3400}-\u{4dbf}\u{4e00}-\u{9ffc}\u{f900}-\u{faff}\u{ff00}-\u{ffef}]*$/u
 
 export function QuizScreen(engine: Engine) {
-  const { session, questionData, feedback, showExplanation } = engine
+  const { session, questionData, feedback, showHint } = engine
   const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     if (!feedback) inputRef.current?.focus()
   }, [feedback, questionData])
+
+  // Accessibility: once feedback is showing, Tab or Enter advances straight to
+  // the next question instead of requiring a mouse click (or first tabbing to
+  // find the "next question" button), so keyboard-only users stay unblocked.
+  useEffect(() => {
+    if (!feedback) return
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Tab' || e.key === 'Enter') {
+        e.preventDefault()
+        engine.proceed()
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [feedback, engine])
 
   if (!session || !questionData) return null
 
@@ -66,43 +81,88 @@ export function QuizScreen(engine: Engine) {
       <div
         className={'rounded-lg p-6 text-center text-white ' + (feedback ? (feedback.correct ? 'bg-emerald-600' : 'bg-red-700') : 'bg-indigo-600')}
       >
-        <p className="text-lg">{feedback ? feedback.response : questionData.questionPhrase}</p>
-        {!feedback && <p className="jp-text mt-2 text-3xl" dangerouslySetInnerHTML={{ __html: questionData.givenWordHtml }} />}
+        <p className="text-lg">
+          <HighlightedPhrase phrase={questionData.questionPhrase} highlight={questionData.questionHighlight} />
+        </p>
+        <p className="jp-text mt-2 text-3xl" dangerouslySetInnerHTML={{ __html: questionData.givenWordHtml }} />
+        <p className="mt-2 text-sm text-white/80">{questionData.explanation.meaning}</p>
       </div>
 
       {!feedback ? (
-        <form onSubmit={handleSubmit} className="space-y-3">
-          <input
-            ref={inputRef}
-            placeholder="答え"
-            autoComplete="off"
-            autoCapitalize="off"
-            onInput={handleInput}
-            className="jp-text border-input w-full rounded-md border px-4 py-3 text-center text-2xl focus:outline-none"
-          />
-          <Button type="submit" className="w-full">
-            Submit
-          </Button>
-        </form>
+        <div className="space-y-3">
+          {showHint && <Hint questionData={questionData} />}
+          <form onSubmit={handleSubmit} className="space-y-3">
+            <input
+              ref={inputRef}
+              placeholder="答え"
+              aria-label="Your answer"
+              autoComplete="off"
+              autoCapitalize="off"
+              onInput={handleInput}
+              className="jp-text border-input w-full rounded-md border px-4 py-3 text-center text-2xl focus:outline-none"
+            />
+            <div className="flex gap-3">
+              <Button type="button" variant="outline" className="shrink-0" onClick={engine.toggleHint}>
+                {showHint ? 'Hide hint' : 'Hint'}
+              </Button>
+              <Button type="submit" className="flex-1">
+                Submit
+              </Button>
+            </div>
+          </form>
+        </div>
       ) : (
         <div className="space-y-4">
-          {!feedback.correct && (
-            <p className="text-center">
-              The correct answer was <span className="jp-text">{questionData.answerPlain.join(' or ')}</span>
-            </p>
-          )}
-          {showExplanation ? (
-            <Explanation questionData={questionData} onNext={engine.proceed} />
-          ) : (
-            <div className="flex justify-center gap-3">
-              <Button variant="outline" onClick={engine.explain}>
-                Explain
-              </Button>
-              <Button onClick={engine.proceed}>Next question</Button>
-            </div>
-          )}
+          <AnswerComparison questionData={questionData} feedback={feedback} />
+          <Explanation questionData={questionData} onNext={engine.proceed} />
         </div>
       )}
+    </div>
+  )
+}
+
+/** Bolds the `highlight` substring within `phrase`, e.g. "convert the following to the **present tense**". */
+function HighlightedPhrase({ phrase, highlight }: { phrase: string; highlight: string }) {
+  const idx = highlight ? phrase.indexOf(highlight) : -1
+  if (idx === -1) return <>{phrase}</>
+  return (
+    <>
+      {phrase.slice(0, idx)}
+      <strong>{highlight}</strong>
+      {phrase.slice(idx + highlight.length)}
+    </>
+  )
+}
+
+function Hint({ questionData }: { questionData: NonNullable<Engine['questionData']> }) {
+  const { explanation } = questionData
+  return (
+    <div className="space-y-2 rounded-lg border p-4 text-left text-sm">
+      <p>
+        This word is a <strong>{explanation.groupLabel}</strong>.
+      </p>
+      <p>{explanation.conversionHint}</p>
+    </div>
+  )
+}
+
+function AnswerComparison({
+  questionData,
+  feedback,
+}: {
+  questionData: NonNullable<Engine['questionData']>
+  feedback: NonNullable<Engine['feedback']>
+}) {
+  return (
+    <div className="space-y-1 rounded-lg border p-4 text-center">
+      <p>
+        <span className="text-muted-foreground">Your answer: </span>
+        <span className="jp-text">{feedback.response}</span>
+      </p>
+      <p>
+        <span className="text-muted-foreground">Correct answer: </span>
+        <span className="jp-text">{questionData.answerReadingHtml.join(' or ')}</span>
+      </p>
     </div>
   )
 }
@@ -114,7 +174,7 @@ function Explanation({ questionData, onNext }: { questionData: NonNullable<Engin
       <div>
         <h3 className="font-semibold">Root Word</h3>
         <p>
-          <span className="jp-text" dangerouslySetInnerHTML={{ __html: explanation.dictionaryHtml }} /> — meaning: {explanation.meaning}
+          <span className="jp-text" dangerouslySetInnerHTML={{ __html: explanation.dictionaryHtml }} />
         </p>
         {explanation.sentenceJp && (
           <>
@@ -134,7 +194,7 @@ function Explanation({ questionData, onNext }: { questionData: NonNullable<Engin
         <h3 className="font-semibold">2. Produce the required form</h3>
         <p>
           The question asked for the <strong>{explanation.transformPhrase}</strong> version, giving the {explanation.answerTags.join(', ')} form:{' '}
-          <span className="jp-text">{questionData.answerPlain.join(' or ')}</span>
+          <span className="jp-text">{questionData.answerReadingHtml.join(' or ')}</span>
         </p>
         {questionData.isTrick && <p className="text-muted-foreground text-sm italic">This was a trick question — the form was already correct.</p>}
       </div>

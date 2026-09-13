@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import rulesData from '@/data/rules.json'
 import wordsData from '@/data/words.json'
 import { calculateAllConjugations, calculateAllReadingConjugations, calculateConjugation } from './conjugate'
+import { wordWithParenReading } from './furigana'
 import { DEFAULT_OPTIONS } from './options'
 import { buildQuestionData } from './renderQuestion'
 import type { QuestionSpec, Rules, Transformation, WordConjugations, WordsMap } from './types'
@@ -94,5 +95,94 @@ describe('buildQuestionData', () => {
     const spec: QuestionSpec = { entry: 'なる', transformation: trickTransformation, id: 'x' }
     const data = buildQuestionData(spec, words, conjugations, DEFAULT_OPTIONS, () => 0)
     expect(data.isTrick).toBe(true)
+  })
+
+  describe('questionPhrase / questionHighlight', () => {
+    it('highlight is always an exact substring of the full phrase, so the UI can always find it to bold', () => {
+      const spec: QuestionSpec = { entry: 'なる', transformation: negativeTransformation(), id: 'x' }
+      const data = buildQuestionData(spec, words, conjugations, DEFAULT_OPTIONS, () => 0)
+      expect(data.questionPhrase).toBe('make the following negative')
+      expect(data.questionHighlight).toBe('negative')
+      expect(data.questionPhrase.includes(data.questionHighlight)).toBe(true)
+    })
+
+    it('handles a phrase whose highlight sits in the middle, not at the end (て-form)', () => {
+      const teTransformation: Transformation = { ...negativeTransformation(), to: 'te-form', phrase: 'て' }
+      const spec: QuestionSpec = { entry: 'なる', transformation: teTransformation, id: 'x' }
+      const data = buildQuestionData(spec, words, conjugations, DEFAULT_OPTIONS, () => 0)
+      expect(data.questionPhrase).toBe('add the て pattern to the following')
+      expect(data.questionHighlight).toBe('て pattern')
+    })
+
+    it('falls back to the raw phrase key with no highlight for an unmapped transformation phrase', () => {
+      const unknownTransformation: Transformation = { ...negativeTransformation(), phrase: 'some-unmapped-phrase' }
+      const spec: QuestionSpec = { entry: 'なる', transformation: unknownTransformation, id: 'x' }
+      const data = buildQuestionData(spec, words, conjugations, DEFAULT_OPTIONS, () => 0)
+      expect(data.questionPhrase).toBe('some-unmapped-phrase')
+    })
+  })
+
+  describe('explanation.conversionHint', () => {
+    it('is empty when no rules are supplied (callers that do not need it, e.g. most existing tests)', () => {
+      const spec: QuestionSpec = { entry: 'なる', transformation: negativeTransformation(), id: 'x' }
+      const data = buildQuestionData(spec, words, conjugations, DEFAULT_OPTIONS, () => 0)
+      expect(data.explanation.conversionHint).toBe('')
+    })
+
+    it('describes the suffix rule for a regular godan verb when rules are supplied', () => {
+      const spec: QuestionSpec = { entry: 'なる', transformation: negativeTransformation(), id: 'x' }
+      const data = buildQuestionData(spec, words, conjugations, DEFAULT_OPTIONS, () => 0, readingConjugations, rules)
+      expect(data.explanation.conversionHint).toContain('drop 「る」')
+      expect(data.explanation.conversionHint).toContain('add 「らない」')
+    })
+
+    it('never leaks the literal answer for an irregular closed-class word (来る/kuru) end-to-end', () => {
+      const spec: QuestionSpec = { entry: '来る', transformation: negativeTransformation(), id: 'x' }
+      const data = buildQuestionData(spec, words, conjugations, DEFAULT_OPTIONS, () => 0, readingConjugations, rules)
+      expect(data.explanation.conversionHint.toLowerCase()).toContain('irregular')
+      expect(data.explanation.conversionHint).not.toContain(data.answerKanji[0])
+      expect(data.explanation.conversionHint).not.toContain(data.answerKana[0])
+    })
+  })
+
+  describe('answerReadingHtml', () => {
+    it('annotates each kanji answer with its hiragana reading, independent of the kanji-only display mode', () => {
+      const spec: QuestionSpec = { entry: 'なる', transformation: negativeTransformation(), id: 'x' }
+      const options = { ...DEFAULT_OPTIONS, displayMode: 'kanji' as const }
+      const data = buildQuestionData(spec, words, conjugations, options, () => 0, readingConjugations)
+
+      // displayMode is 'kanji', so answerPlain carries no reading at all...
+      expect(data.answerPlain).toEqual(data.answerKanji)
+      // ...but answerReadingHtml still annotates every entry with its reading.
+      expect(data.answerReadingHtml).toHaveLength(data.answerKanji.length)
+      data.answerReadingHtml.forEach((reading, i) => {
+        expect(reading).toBe(wordWithParenReading(data.answerKanji[i], data.answerKana[i]))
+        if (data.answerKanji[i] !== data.answerKana[i]) expect(reading).toContain('(')
+      })
+    })
+
+    it('stays plain (no parens) when the kanji and kana forms are identical, e.g. already-kana words', () => {
+      const kanaOnlyConjugations: Record<string, WordConjugations> = {
+        ...conjugations,
+        __kana_only_test_word__: { dictionary: { forms: ['する'] }, negative: { forms: ['しない'] } },
+      }
+      const kanaOnlyWords: WordsMap = {
+        ...words,
+        __kana_only_test_word__: { ...words['なる'], dictionary: 'する', group: 'suru' },
+      }
+      const spec: QuestionSpec = { entry: '__kana_only_test_word__', transformation: negativeTransformation(), id: 'x' }
+      const data = buildQuestionData(spec, kanaOnlyWords, kanaOnlyConjugations, DEFAULT_OPTIONS, () => 0)
+
+      expect(data.answerReadingHtml).toEqual(['しない'])
+    })
+
+    it('keeps annotating the kanji reading even in kana display mode, where answerPlain drops the kanji entirely', () => {
+      const options = { ...DEFAULT_OPTIONS, displayMode: 'kana' as const }
+      const spec: QuestionSpec = { entry: '守る', transformation: negativeTransformation(), id: 'x' }
+      const data = buildQuestionData(spec, words, conjugations, options, () => 0, readingConjugations)
+
+      expect(data.answerPlain).toEqual(data.answerKana) // the accepted-answer form has no kanji at all...
+      expect(data.answerReadingHtml).toEqual(data.answerKanji.map((k, i) => wordWithParenReading(k, data.answerKana[i]))) // ...but the reveal still shows both
+    })
   })
 })

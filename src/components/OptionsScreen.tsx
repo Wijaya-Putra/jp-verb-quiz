@@ -21,6 +21,23 @@ const LABELS: Record<string, string> = {
   common: 'Top 100 Common Verbs', n5: 'JLPT N5', n4: 'JLPT N4', n3: 'JLPT N3', n2: 'JLPT N2', n1: 'JLPT N1',
 }
 
+const FORM_GLOSSARY: Record<string, string> = {
+  plain: 'The casual dictionary-style form, used with friends and family.',
+  polite: 'The ~ます style form, used in formal or polite speech.',
+  negative: '"not doing/being" — plain ない or polite ません.',
+  past: 'A completed action — plain た or polite ました.',
+  'te-form': 'The ~て form, used to link actions, make requests, or build other forms.',
+  progressive: 'An ongoing action — "~ている" ("is doing").',
+  desire: '"want to" — the ~たい form.',
+  volitional: '"let\'s / shall we" — ~よう or ~ましょう.',
+  potential: '"can do" — the ability form.',
+  conditional: '"if/when" — the ~たら form.',
+  provisional: '"if" — the ~ば form.',
+  imperative: 'A direct command form.',
+  passive: '"is done to" — the passive voice.',
+  causative: '"make/let someone do" — the causative form.',
+}
+
 type Engine = ReturnType<typeof useQuizEngine>
 
 export function OptionsScreen(engine: Engine) {
@@ -191,9 +208,25 @@ export function OptionsScreen(engine: Engine) {
           </div>
           <SwitchRow id="trick" label="Trick questions (answer may match the given form)" options={options} onToggle={engine.setFlag} />
           <SwitchRow id="go_to_next_question" label="Automatically go to the next question on success" options={options} onToggle={engine.setFlag} />
-          <SwitchRow id="auto_show_explanation" label="Automatically show the explanation on error" options={options} onToggle={engine.setFlag} />
         </CardContent>
       </Card>
+
+      <div className="space-y-3 rounded-lg border p-4 text-sm">
+        <h2 className="font-medium">How to use this drill &amp; what each form means</h2>
+        <p className="text-muted-foreground">
+          Pick which conjugation forms, verb groups, and JLPT levels to include below, set how many questions you want, then hit <strong>Go</strong>.
+          Each question shows a word in one form and asks you to convert it to another — type your answer in kanji or hiragana (typing romaji
+          auto-converts to kana as you go). You can request a hint before answering, and every answer shows an explanation once submitted.
+        </p>
+        <dl className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2">
+          {FORM_OPTION_KEYS.map((key) => (
+            <div key={key}>
+              <dt className="inline font-medium">{LABELS[key]}: </dt>
+              <dd className="text-muted-foreground inline">{FORM_GLOSSARY[key]}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </div>
   )
 }
