@@ -50,12 +50,6 @@ const TO_PHRASE: Record<string, string> = {
   volitional: 'volitional',
 }
 
-function getTags(tagString: string): string[] {
-  const tags = tagString.split(' ')
-  if (tags.length === 1 && tags[0] === 'plain') return []
-  return tags
-}
-
 function calculateTags(tagString: string): string[] {
   const tags = tagString.split(' ')
   if (!tags.includes('polite')) tags.splice(0, 0, 'plain')
@@ -91,17 +85,17 @@ export function calculateTransformations(words: Record<string, WordConjugations>
       const dstTag = tagWithDrop.join(' ')
 
       if (allTags[dstTag] !== undefined) {
-        const from = srcTag === '' ? 'dictionary' : srcTag
+        // srcTag can never be '' here - the loop above already returns early for that case.
         const to = dstTag === '' ? 'dictionary' : dstTag
-        raw.push({ from, to })
-        raw.push({ from: to, to: from })
+        raw.push({ from: srcTag, to })
+        raw.push({ from: to, to: srcTag })
       }
     }
   })
 
   const transformations: Transformation[] = raw.map(({ from, to }) => {
-    const fromTags = getTags(from)
-    const toTags = getTags(to)
+    const fromTags = from.split(' ')
+    const toTags = to.split(' ')
 
     const phrase = FROM_PHRASE[arrayDifference(fromTags, toTags)[0]] ?? TO_PHRASE[arrayDifference(toTags, fromTags)[0]]
 

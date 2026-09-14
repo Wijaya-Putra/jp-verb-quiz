@@ -1,18 +1,25 @@
 import { act, renderHook } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
+import { DEFAULT_OPTIONS } from '@/lib/engine'
 import { useQuizEngine } from './useQuizEngine'
+
+function clearCookies() {
+  document.cookie.split(';').forEach((c) => {
+    const name = c.split('=')[0].trim()
+    document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`
+  })
+}
 
 describe('useQuizEngine', () => {
   beforeEach(() => {
     localStorage.clear()
+    clearCookies() // presets are cookie-backed, independent of localStorage
   })
 
   it('toggleHint flips showHint, and it resets to false on the next question', () => {
     const hook = renderHook(() => useQuizEngine())
-    act(() => {
-      hook.result.current.setNumQuestions('3')
-      hook.result.current.startQuiz()
-    })
+    act(() => hook.result.current.setNumQuestions('3'))
+    act(() => hook.result.current.startQuiz())
     expect(hook.result.current.showHint).toBe(false)
 
     act(() => hook.result.current.toggleHint())
@@ -26,10 +33,8 @@ describe('useQuizEngine', () => {
 
   it('always leaves feedback in place after answering (correct or not) so the explanation shows by default', () => {
     const hook = renderHook(() => useQuizEngine())
-    act(() => {
-      hook.result.current.setNumQuestions('3')
-      hook.result.current.startQuiz()
-    })
+    act(() => hook.result.current.setNumQuestions('3'))
+    act(() => hook.result.current.startQuiz())
 
     act(() => hook.result.current.submitAnswer('__never_matches__'))
     expect(hook.result.current.feedback).toEqual({ correct: false, response: '__never_matches__' })
@@ -48,8 +53,8 @@ describe('useQuizEngine', () => {
     act(() => {
       hook.result.current.setFlag('go_to_next_question', true)
       hook.result.current.setNumQuestions('3')
-      hook.result.current.startQuiz()
     })
+    act(() => hook.result.current.startQuiz())
 
     const masteredBefore = hook.result.current.session!.masteredCount
     const rightAnswer = hook.result.current.questionData!.answerKanji[0]
@@ -62,13 +67,224 @@ describe('useQuizEngine', () => {
 
   it('accepts either the kanji or the kana form of the answer as correct', () => {
     const hook = renderHook(() => useQuizEngine())
-    act(() => {
-      hook.result.current.setNumQuestions('3')
-      hook.result.current.startQuiz()
-    })
+    act(() => hook.result.current.setNumQuestions('3'))
+    act(() => hook.result.current.startQuiz())
 
     const kanaAnswer = hook.result.current.questionData!.answerKana[0]
     act(() => hook.result.current.submitAnswer(kanaAnswer))
     expect(hook.result.current.feedback?.correct).toBe(true)
+  })
+
+  describe('option setters', () => {
+    it('setFlag updates a single flag', () => {
+      const hook = renderHook(() => useQuizEngine())
+      act(() => hook.result.current.setFlag('potential', true))
+      expect(hook.result.current.options.flags.potential).toBe(true)
+    })
+
+    it('setFlags updates every listed key to the same value in one go', () => {
+      const hook = renderHook(() => useQuizEngine())
+      act(() => hook.result.current.setFlags(['potential', 'passive', 'causative'], true))
+      expect(hook.result.current.options.flags).toMatchObject({ potential: true, passive: true, causative: true })
+    })
+
+    it('setQuestionFocus updates the focus filter', () => {
+      const hook = renderHook(() => useQuizEngine())
+      act(() => hook.result.current.setQuestionFocus('potential'))
+      expect(hook.result.current.options.questionFocus).toBe('potential')
+    })
+
+    it('setNumQuestions updates the question count', () => {
+      const hook = renderHook(() => useQuizEngine())
+      act(() => hook.result.current.setNumQuestions('42'))
+      expect(hook.result.current.options.numQuestions).toBe('42')
+    })
+
+    it('setDisplayMode updates the display mode', () => {
+      const hook = renderHook(() => useQuizEngine())
+      act(() => hook.result.current.setDisplayMode('kana'))
+      expect(hook.result.current.options.displayMode).toBe('kana')
+    })
+
+    it('resetToDefaults restores every option back to DEFAULT_OPTIONS', () => {
+      const hook = renderHook(() => useQuizEngine())
+      act(() => {
+        hook.result.current.setFlag('potential', true)
+        hook.result.current.setNumQuestions('99')
+        hook.result.current.setDisplayMode('kana')
+      })
+      act(() => hook.result.current.resetToDefaults())
+      expect(hook.result.current.options).toEqual(DEFAULT_OPTIONS)
+    })
+  })
+
+  describe('persisted options', () => {
+    it('persists option changes to localStorage, and a fresh mount picks them up', () => {
+      const hook1 = renderHook(() => useQuizEngine())
+      act(() => hook1.result.current.setNumQuestions('55'))
+      hook1.unmount()
+
+      const hook2 = renderHook(() => useQuizEngine())
+      expect(hook2.result.current.options.numQuestions).toBe('55')
+    })
+
+    it('migrates an old-format flags.kana into the new displayMode field', () => {
+      localStorage.setItem('conjugationDrillOptions', JSON.stringify({ flags: { kana: true } }))
+      const hook = renderHook(() => useQuizEngine())
+      expect(hook.result.current.options.displayMode).toBe('kana')
+    })
+
+    it('migrates an old-format flags.furigana_always into kanji-paren display mode', () => {
+      localStorage.setItem('conjugationDrillOptions', JSON.stringify({ flags: { furigana_always: true } }))
+      const hook = renderHook(() => useQuizEngine())
+      expect(hook.result.current.options.displayMode).toBe('kanji-paren')
+    })
+
+    it('falls back to defaults when the stored value is corrupt JSON, rather than crashing', () => {
+      localStorage.setItem('conjugationDrillOptions', '{not valid json')
+      const hook = renderHook(() => useQuizEngine())
+      expect(hook.result.current.options).toEqual(DEFAULT_OPTIONS)
+    })
+  })
+
+  describe('presets', () => {
+    it("applyPreset loads a built-in preset's options", () => {
+      const hook = renderHook(() => useQuizEngine())
+      act(() => hook.result.current.applyPreset('Core Fundamentals'))
+      expect(hook.result.current.options.numQuestions).toBe('30')
+    })
+
+    it("applyPreset loads a previously-saved custom preset's options", () => {
+      const hook = renderHook(() => useQuizEngine())
+      act(() => hook.result.current.setNumQuestions('17'))
+      act(() => hook.result.current.saveAsNewPreset('My Preset'))
+      act(() => hook.result.current.resetToDefaults())
+      expect(hook.result.current.options.numQuestions).toBe(DEFAULT_OPTIONS.numQuestions)
+
+      act(() => hook.result.current.applyPreset('My Preset'))
+      expect(hook.result.current.options.numQuestions).toBe('17')
+    })
+
+    it('applyPreset with an unknown name is a no-op', () => {
+      const hook = renderHook(() => useQuizEngine())
+      const before = hook.result.current.options
+      act(() => hook.result.current.applyPreset('does-not-exist'))
+      expect(hook.result.current.options).toBe(before) // same reference - state was never touched
+    })
+
+    it('saveAsNewPreset stores the current options under the given name', () => {
+      const hook = renderHook(() => useQuizEngine())
+      act(() => hook.result.current.setNumQuestions('8'))
+      act(() => hook.result.current.saveAsNewPreset('My Preset'))
+      expect(hook.result.current.presets['My Preset'].numQuestions).toBe('8')
+    })
+
+    it('saveAsNewPreset ignores an empty name', () => {
+      const hook = renderHook(() => useQuizEngine())
+      act(() => hook.result.current.saveAsNewPreset(''))
+      expect(hook.result.current.presets).toEqual({})
+    })
+
+    it('saveAsNewPreset refuses to overwrite a built-in preset name', () => {
+      const hook = renderHook(() => useQuizEngine())
+      act(() => hook.result.current.saveAsNewPreset('Core Fundamentals'))
+      expect(hook.result.current.presets).toEqual({})
+    })
+
+    it("updateSelectedPreset overwrites an existing custom preset's saved options", () => {
+      const hook = renderHook(() => useQuizEngine())
+      act(() => hook.result.current.saveAsNewPreset('My Preset'))
+      act(() => hook.result.current.setNumQuestions('99'))
+      act(() => hook.result.current.updateSelectedPreset('My Preset'))
+      expect(hook.result.current.presets['My Preset'].numQuestions).toBe('99')
+    })
+
+    it('removePreset deletes a custom preset', () => {
+      const hook = renderHook(() => useQuizEngine())
+      act(() => hook.result.current.saveAsNewPreset('My Preset'))
+      expect(hook.result.current.presets['My Preset']).toBeDefined()
+
+      act(() => hook.result.current.removePreset('My Preset'))
+      expect(hook.result.current.presets['My Preset']).toBeUndefined()
+    })
+
+    it('updateSelectedPreset and removePreset both ignore built-in preset names', () => {
+      const hook = renderHook(() => useQuizEngine())
+      act(() => hook.result.current.saveAsNewPreset('My Preset'))
+
+      act(() => hook.result.current.updateSelectedPreset('Core Fundamentals'))
+      act(() => hook.result.current.removePreset('Core Fundamentals'))
+
+      expect(hook.result.current.presets['My Preset']).toBeDefined() // untouched by either no-op
+    })
+  })
+
+  describe('poolSize', () => {
+    it('shrinks when a verb group filter is turned off', () => {
+      const hook = renderHook(() => useQuizEngine())
+      const before = hook.result.current.poolSize
+      act(() => hook.result.current.setFlag('godan', false))
+      expect(hook.result.current.poolSize).toBeLessThan(before)
+    })
+  })
+
+  describe('session lifecycle', () => {
+    it('naturally completing the last question (via proceed, not just auto-advance) moves to the score screen', () => {
+      const hook = renderHook(() => useQuizEngine())
+      // Separate act() calls: startQuiz reads options.numQuestions from its own render's
+      // closure, so '1' must actually have taken effect before startQuiz runs.
+      act(() => hook.result.current.setNumQuestions('1'))
+      act(() => hook.result.current.startQuiz())
+      expect(hook.result.current.session!.totalQuestions).toBe(1)
+
+      const rightAnswer = hook.result.current.questionData!.answerKanji[0]
+      act(() => hook.result.current.submitAnswer(rightAnswer))
+      expect(hook.result.current.screen).toBe('quiz') // feedback is showing, not auto-advanced
+
+      act(() => hook.result.current.proceed())
+      expect(hook.result.current.screen).toBe('score')
+    })
+
+    it('endSession moves straight to the score screen without requiring the session to complete', () => {
+      const hook = renderHook(() => useQuizEngine())
+      act(() => hook.result.current.setNumQuestions('5'))
+      act(() => hook.result.current.startQuiz())
+      expect(hook.result.current.screen).toBe('quiz')
+
+      act(() => hook.result.current.endSession())
+      expect(hook.result.current.screen).toBe('score')
+    })
+
+    it('endSession does nothing when no session has started', () => {
+      const hook = renderHook(() => useQuizEngine())
+      act(() => hook.result.current.endSession())
+      expect(hook.result.current.screen).toBe('options')
+    })
+
+    it('backToStart clears the session/questionData and returns to the options screen', () => {
+      const hook = renderHook(() => useQuizEngine())
+      act(() => hook.result.current.setNumQuestions('3'))
+      act(() => hook.result.current.startQuiz())
+      act(() => hook.result.current.endSession())
+
+      act(() => hook.result.current.backToStart())
+      expect(hook.result.current.screen).toBe('options')
+      expect(hook.result.current.session).toBeNull()
+      expect(hook.result.current.questionData).toBeNull()
+    })
+
+    it('startQuiz sets a startError instead of starting when the filters allow no valid questions', () => {
+      const hook = renderHook(() => useQuizEngine())
+      // Separate act() calls: startQuiz reads the memoized questionPool from its own render's
+      // closure, so it must run in a render *after* setFlags has actually taken effect.
+      act(() => {
+        // Turn off every verb/adjective group - no word can pass the filter at all.
+        hook.result.current.setFlags(['godan', 'ichidan', 'iku', 'kuru', 'suru', 'aru', 'iru', 'i-adjective', 'na-adjective', 'ii'], false)
+      })
+      act(() => hook.result.current.startQuiz())
+
+      expect(hook.result.current.startError).toBe('Not enough available questions for the current filters.')
+      expect(hook.result.current.screen).toBe('options')
+    })
   })
 })

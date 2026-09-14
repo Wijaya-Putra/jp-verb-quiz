@@ -63,6 +63,11 @@ describe('validQuestion', () => {
     expect(validQuestion(word, brokenForms, conjugations, transformation, makeOptions())).toBe(false)
   })
 
+  it('rejects when specifically the "from" form is missing, even though "to" exists (checked independently)', () => {
+    const missingFrom: VerbFormSet = { kanji: {}, hiragana: {}, furigana: { negative: ['ならない'] } } // no 'dictionary' key
+    expect(validQuestion(word, missingFrom, conjugations, transformation, makeOptions())).toBe(false)
+  })
+
   // Regression: a before/after suffix rule whose "before" doesn't match the
   // word's ending (e.g. a "suru"-group word missing its する suffix, as found
   // in an imported word list) produces an empty forms array, not a missing

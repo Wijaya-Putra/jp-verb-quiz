@@ -4,7 +4,7 @@
 
 # About
 
-Forked from the original Don's Japanese Conjugation Drill, LanDon's Extended version brings a bit more features to help you level up your practice sessions.
+Forked from [LanDon's Extended version](https://github.com/LandonJPGinn/jp-verb-quiz), itself a fork of the original [Don's Japanese Conjugation Drill](https://github.com/wkdonc/wkdonc.github.io). LanDon's Extended version brings a bit more features to help you level up your practice sessions.
 Verb conjugation can be a complicated thing. Drill yourself on conjugation forms to help you recall patterns for different verb types.
 
 This is a React + TypeScript + Vite app (the original static HTML/jQuery site has been retired).

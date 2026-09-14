@@ -33,7 +33,7 @@ function renderScore(session: SessionState) {
 describe('ScoreScreen', () => {
   it('shows "Session ended" and no stats when nothing was attempted', () => {
     renderScore(startSession([spec('a'), spec('b')]))
-    expect(screen.getByRole('heading')).toHaveTextContent('Session ended')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Session ended')
     expect(screen.getByText('No questions were attempted.')).toBeInTheDocument()
   })
 
@@ -43,7 +43,44 @@ describe('ScoreScreen', () => {
     session = answer(session, 'b', true)
 
     renderScore(session)
-    expect(screen.getByRole('heading')).toHaveTextContent('Perfect run')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Perfect run')
+  })
+
+  it('renders nothing when there is no session yet', () => {
+    const engine = { session: null, history: [], backToStart: () => {} } as unknown as Engine
+    const { container } = render(<ScoreScreen {...engine} />)
+    expect(container).toBeEmptyDOMElement()
+  })
+
+  it('titles a session with a small amount of retrying (retryRate in (1, 1.2]) as "Excellent work!"', () => {
+    let session = startSession([spec('a'), spec('b'), spec('c'), spec('d'), spec('e')])
+    session = answer(session, 'a', true)
+    session = answer(session, 'b', true)
+    session = answer(session, 'c', true)
+    session = answer(session, 'd', true)
+    session = answer(session, 'e', false) // one retry
+    session = answer(session, 'e', true)
+    // 6 attempts / 5 questions = 1.2 -> upper edge of the "Excellent work!" tier
+
+    renderScore(session)
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Excellent work!')
+  })
+
+  it('titles a session with moderate retrying (retryRate in (1.5, 2]) as "Good effort — keep practicing!"', () => {
+    let session = startSession([spec('a'), spec('b'), spec('c'), spec('d'), spec('e')])
+    session = answer(session, 'a', true)
+    session = answer(session, 'b', true)
+    session = answer(session, 'c', true)
+    session = answer(session, 'd', true)
+    session = answer(session, 'e', false)
+    session = answer(session, 'e', false)
+    session = answer(session, 'e', false)
+    session = answer(session, 'e', false)
+    session = answer(session, 'e', true)
+    // 9 attempts / 5 questions = 1.8 -> within the "Good effort" tier
+
+    renderScore(session)
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Good effort')
   })
 
   it('titles a naturally completed session with many retries as needing more practice', () => {
@@ -54,7 +91,7 @@ describe('ScoreScreen', () => {
     session = answer(session, 'a', true) // 4 attempts for 1 question -> retryRate 4
 
     renderScore(session)
-    expect(screen.getByRole('heading')).toHaveTextContent('lots of retries')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('lots of retries')
   })
 
   it('titles an early-ended session as ended early, regardless of retries so far', () => {
@@ -62,7 +99,7 @@ describe('ScoreScreen', () => {
     session = answer(session, 'a', true) // 'b' never attempted -> queue non-empty -> not completed naturally
 
     renderScore(session)
-    expect(screen.getByRole('heading')).toHaveTextContent('Session ended early')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Session ended early')
   })
 
   it('shows total attempts (including retries) in the stat card, not just the distinct question count', () => {
@@ -84,6 +121,16 @@ describe('ScoreScreen', () => {
 
     renderScore(session)
     expect(screen.queryByText(/attempts? across/)).not.toBeInTheDocument()
+  })
+
+  it('exposes "Completed" and "Not completed" as real headings, navigable by screen readers', () => {
+    let session = startSession([spec('a'), spec('b')])
+    session = answer(session, 'a', true)
+    session = answer(session, 'b', false)
+
+    renderScore(session)
+    expect(screen.getByRole('heading', { level: 2, name: /Completed/ })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: /Not completed/ })).toBeInTheDocument()
   })
 
   it('shows multiple accepted answers for a missed question as separate chips, not one "X or Y" line', () => {

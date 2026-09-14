@@ -67,6 +67,34 @@ describe('pickQuestionSpec', () => {
     }
   })
 
+  it('drops a word from the retry pool once it proves invalid for the drawn transformation, and keeps trying the rest', () => {
+    const wordsWithOneInvalid: WordsMap = {
+      ...words,
+      無効: {
+        group: 'godan', dictionary: '無効', meaning: 'invalid test word', reading: 'むこう', level: 'N5',
+        word: '無効', id: '3', sentences: ['', ''], tags: ['n5'], notes: [''], audio: '',
+      },
+    }
+    const conjugationsWithOneInvalid: Record<string, WordConjugations> = {
+      ...conjugations,
+      無効: { dictionary: { forms: ['無効'] } }, // no 'negative' key at all -> always fails validQuestion
+    }
+
+    for (let seed = 0; seed < 30; seed++) {
+      const spec = pickQuestionSpec({
+        words: wordsWithOneInvalid,
+        conjugations: conjugationsWithOneInvalid,
+        transformations,
+        questionPool: ['なる', 'やる', '無効'],
+        options: options(),
+        rng: seededRng(seed),
+        maxAttempts: 100,
+      })
+      expect(spec).toBeDefined()
+      expect(spec!.entry).not.toBe('無効') // the permanently-invalid word must never be returned
+    }
+  })
+
   it('returns undefined when the question pool is empty', () => {
     const spec = pickQuestionSpec({
       words,

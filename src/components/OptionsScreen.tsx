@@ -78,7 +78,7 @@ export function OptionsScreen(engine: Engine) {
               engine.applyPreset(value)
             }}
           >
-            <SelectTrigger className="w-full flex-1">
+            <SelectTrigger className="w-full flex-1" aria-label="Select preset">
               <SelectValue placeholder="-- Select preset --" />
             </SelectTrigger>
             <SelectContent>

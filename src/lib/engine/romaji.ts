@@ -67,13 +67,30 @@ export interface RomajiConversion {
   cursorPos: number
 }
 
+// Hiragana (U+3041-U+3096) and katakana (U+30A1-U+30F6) are a fixed +0x60 apart in Unicode,
+// so shifting codepoints converts one to the other. Characters outside that range (e.g. ヴ,
+// which REPLACE_2 above already writes as katakana since standard hiragana has no equivalent)
+// are left untouched rather than shifted again into an unrelated, invalid codepoint.
+function hiraganaToKatakana(text: string): string {
+  return Array.from(text)
+    .map((char) => {
+      const code = char.codePointAt(0)!
+      return code >= 0x3041 && code <= 0x3096 ? String.fromCodePoint(code + 0x60) : char
+    })
+    .join('')
+}
+
 /**
  * Given the full input value and the cursor position, checks the 3/2/1
  * characters immediately before the cursor for a romaji match (longest
  * match wins) and returns the replaced value + new cursor position, or null
  * if nothing before the cursor matches.
+ *
+ * `useKatakana` converts to katakana instead of hiragana - for loanword verbs
+ * (サボる, コメントする, ...) whose reading is itself katakana, so romaji-assist
+ * typing can actually produce a matching answer instead of only ever hiragana.
  */
-export function convertRomajiAtCursor(value: string, pos: number): RomajiConversion | null {
+export function convertRomajiAtCursor(value: string, pos: number, useKatakana = false): RomajiConversion | null {
   const last1 = value.slice(pos - 1, pos)
   const last2 = value.slice(pos - 2, pos)
   const last3 = value.slice(pos - 3, pos)
@@ -83,8 +100,10 @@ export function convertRomajiAtCursor(value: string, pos: number): RomajiConvers
 
   if (!replacement) return null
 
+  const finalReplacement = useKatakana ? hiraganaToKatakana(replacement) : replacement
+
   return {
-    value: value.slice(0, pos - matchLength) + replacement + value.slice(pos),
-    cursorPos: pos - matchLength + replacement.length,
+    value: value.slice(0, pos - matchLength) + finalReplacement + value.slice(pos),
+    cursorPos: pos - matchLength + finalReplacement.length,
   }
 }

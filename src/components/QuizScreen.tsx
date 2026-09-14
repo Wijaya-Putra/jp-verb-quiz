@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { Volume2, X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { AnswerList } from '@/components/AnswerList'
 import { Badge } from '@/components/ui/badge'
@@ -6,6 +6,13 @@ import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import type { useQuizEngine } from '@/hooks/useQuizEngine'
 import { convertRomajiAtCursor } from '@/lib/engine'
+import { playCorrectSfx, playTypingSfx, playWrongSfx } from '@/lib/sfx'
+
+function playPronunciation(url: string) {
+  // play() returns a Promise that rejects on a broken/unreachable URL - but some environments
+  // (jsdom in tests) don't return a Promise at all, so guard with ?. rather than assuming one.
+  new Audio(url).play()?.catch(() => {})
+}
 
 type Engine = ReturnType<typeof useQuizEngine>
 
@@ -19,6 +26,12 @@ export function QuizScreen(engine: Engine) {
   useEffect(() => {
     if (!feedback) inputRef.current?.focus()
   }, [feedback, questionData])
+
+  useEffect(() => {
+    if (!feedback) return
+    if (feedback.correct) playCorrectSfx()
+    else playWrongSfx()
+  }, [feedback])
 
   // Accessibility: once feedback is showing, Tab or Enter advances straight to
   // the next question instead of requiring a mouse click (or first tabbing to
@@ -48,9 +61,10 @@ export function QuizScreen(engine: Engine) {
   }
 
   function handleInput(e: React.FormEvent<HTMLInputElement>) {
+    playTypingSfx()
     const el = e.currentTarget
     const pos = el.selectionStart ?? el.value.length
-    const result = convertRomajiAtCursor(el.value, pos)
+    const result = convertRomajiAtCursor(el.value, pos, questionData!.isKatakana)
     if (result) {
       el.value = result.value
       el.setSelectionRange(result.cursorPos, result.cursorPos)
@@ -174,8 +188,20 @@ function Explanation({ questionData, onNext }: { questionData: NonNullable<Engin
     <div className="space-y-4 rounded-lg border p-4 text-left">
       <div>
         <h3 className="font-semibold">Root Word</h3>
-        <p>
+        <p className="flex items-center gap-1.5">
           <span className="jp-text" dangerouslySetInnerHTML={{ __html: explanation.dictionaryHtml }} />
+          {explanation.audio && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-xs"
+              onClick={() => playPronunciation(explanation.audio)}
+              aria-label="Play pronunciation"
+              title="Play pronunciation"
+            >
+              <Volume2 />
+            </Button>
+          )}
         </p>
         {explanation.sentenceJp && (
           <>

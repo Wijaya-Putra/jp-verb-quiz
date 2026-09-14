@@ -18,4 +18,11 @@ describe('AnswerList', () => {
     expect(container.querySelectorAll('[data-slot="badge"]')).toHaveLength(2)
     expect(screen.queryByText('食べない or たべない')).not.toBeInTheDocument()
   })
+
+  it('renders nothing (not "undefined") for an empty answers array, rather than crashing', () => {
+    const { container } = render(<AnswerList answers={[]} />)
+    const span = container.querySelector('span')
+    expect(span).not.toBeNull()
+    expect(span).toHaveTextContent('')
+  })
 })

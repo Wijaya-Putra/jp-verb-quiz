@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import rulesData from '@/data/rules.json'
-import type { Rules, WordsMap } from './types'
-import { calculateAllReadingConjugations, calculateConjugation, getVerbForms } from './conjugate'
+import type { Rules, Word, WordConjugations, WordsMap } from './types'
+import { calculateAllConjugations, calculateAllReadingConjugations, calculateConjugation, dictionaryDisplay, getVerbForms } from './conjugate'
 
 const rules = rulesData as unknown as Rules
 
@@ -24,6 +24,14 @@ describe('calculateConjugation', () => {
     expect(calculateConjugation('なる', 'nonexistent-group', 'negative', rules)).toBeUndefined()
   })
 
+  it('calculateAllConjugations handles an unknown word group by producing just the dictionary form, not crashing', () => {
+    const words: WordsMap = {
+      x: { group: 'nonexistent-group', dictionary: 'なる', meaning: '', reading: 'なる', level: '', word: 'なる', id: '1', sentences: ['', ''], tags: [], notes: [''], audio: '' },
+    }
+    const conjugations = calculateAllConjugations(words, rules)
+    expect(conjugations.x).toEqual({ dictionary: { forms: ['なる'] } })
+  })
+
   // Regression: いる's conditional/provisional rules were previously shadowed
   // by a duplicate-key copy-paste from ある (see rules.js history) — the object
   // literal silently kept the LAST "conditional" key, which used ある's stem.
@@ -38,6 +46,35 @@ describe('calculateConjugation', () => {
     expect(calculateConjugation('高い', 'i-adjective', 'provisional', rules)?.forms).toEqual(['高ければ'])
     expect(calculateConjugation('いい', 'ii', 'provisional', rules)?.forms).toEqual(['良[よ]ければ'])
     expect(calculateConjugation('静かだ', 'na-adjective', 'provisional', rules)?.forms).toEqual(['静かならば'])
+  })
+})
+
+describe('dictionaryDisplay', () => {
+  function makeWords(overrides: Partial<Word> = {}): WordsMap {
+    return {
+      test: {
+        group: 'godan', dictionary: 'なる', meaning: 'to become', reading: 'なる', level: 'N5',
+        word: 'なる', id: '1', sentences: ['', ''], tags: [], notes: [''], audio: '', ...overrides,
+      },
+    }
+  }
+
+  it('returns the plain kanji dictionary form for an ordinary word', () => {
+    const words = makeWords()
+    const conjugations: Record<string, WordConjugations> = { test: { dictionary: { forms: ['なる'] } } }
+    expect(dictionaryDisplay('test', words, conjugations)).toBe('なる')
+  })
+
+  it('strips furigana brackets down to just the kanji', () => {
+    const words = makeWords({ group: 'suru', dictionary: '突[とっ]出[しゅつ]する' })
+    const conjugations: Record<string, WordConjugations> = { test: { dictionary: { forms: ['突[とっ]出[しゅつ]する'] } } }
+    expect(dictionaryDisplay('test', words, conjugations)).toBe('突出する')
+  })
+
+  it('strips the trailing だ for na-adjectives, unlike every other group', () => {
+    const words = makeWords({ group: 'na-adjective', dictionary: '静かだ' })
+    const conjugations: Record<string, WordConjugations> = { test: { dictionary: { forms: ['静かだ'] } } }
+    expect(dictionaryDisplay('test', words, conjugations)).toBe('静か')
   })
 })
 

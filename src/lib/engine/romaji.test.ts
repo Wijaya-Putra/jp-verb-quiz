@@ -47,4 +47,31 @@ describe('convertRomajiAtCursor', () => {
     // "kaXka" with cursor right after the second "ka" (position 5)
     expect(convertRomajiAtCursor('kaXka', 5)).toEqual({ value: 'kaXか', cursorPos: 4 })
   })
+
+  describe('useKatakana (for loanword verbs like サボる, コメントする)', () => {
+    it('converts to katakana instead of hiragana when requested', () => {
+      expect(convertRomajiAtCursor('ka', 2, true)).toEqual({ value: 'カ', cursorPos: 1 })
+    })
+
+    it('builds up a whole katakana word progressively, same as the hiragana case', () => {
+      let value = ''
+      const romaji = 'sabo'
+      for (const ch of romaji) {
+        value += ch
+        const result = convertRomajiAtCursor(value, value.length, true)
+        if (result) value = result.value
+      }
+      expect(value).toBe('サボ')
+    })
+
+    it('leaves an already-katakana character (ヴ, which REPLACE_2 writes directly since it has no hiragana form) unshifted, while still converting the rest', () => {
+      // "va" maps to ヴぁ even in "hiragana" mode (ヴ has no hiragana equivalent);
+      // in katakana mode that should become ヴァ - ヴ untouched, ぁ shifted to ァ.
+      expect(convertRomajiAtCursor('va', 2, true)).toEqual({ value: 'ヴァ', cursorPos: 2 })
+    })
+
+    it('defaults to hiragana when the flag is omitted (existing behavior unchanged)', () => {
+      expect(convertRomajiAtCursor('ka', 2)).toEqual({ value: 'か', cursorPos: 1 })
+    })
+  })
 })

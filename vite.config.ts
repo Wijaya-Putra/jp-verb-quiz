@@ -12,6 +12,18 @@ export default defineConfig({
       '@': path.resolve(import.meta.dirname, './src'),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        // words.json/rules.json (~2MB combined) dwarf the actual app code and change far less
+        // often - splitting them into their own chunk lets a returning visitor's browser reuse
+        // the cached data chunk across app updates instead of re-downloading it every deploy.
+        manualChunks(id) {
+          if (id.replace(/\\/g, '/').includes('/src/data/')) return 'data'
+        },
+      },
+    },
+  },
   test: {
     environment: 'jsdom',
     globals: true,

@@ -2,7 +2,10 @@ import { getConversionHint } from './conversionHint'
 import { getVerbForms } from './conjugate'
 import { kanaForm, kanjiForm, wordWithParenReading } from './furigana'
 import { getLevelLabels } from './options'
-import type { DisplayMode, QuestionSpec, QuizOptions, Rules, Word, WordConjugations, WordsMap } from './types'
+import { commaList } from './transformations'
+import type { DisplayMode, QuestionSpec, QuizOptions, Rules, Transformation, Word, WordConjugations, WordsMap } from './types'
+
+const KATAKANA_PATTERN = /[゠-ヿ]/
 
 function renderWord(kanjiRaw: string, kanjiPlain: string, kana: string, mode: DisplayMode): string {
   if (mode === 'kana') return kana
@@ -45,6 +48,18 @@ function joinPhrase(parts: [string, string, string]): string {
   return parts.filter(Boolean).join(' ')
 }
 
+/**
+ * The base phrase (e.g. "make the following non-progressive") only names the ONE tag that
+ * changed - it stays silent about every other tag the answer must also keep (formality,
+ * tense, etc.), which is exactly what's ambiguous about e.g. "non-progressive" on its own:
+ * plain or polite? present or past? This spells those carried-over tags out explicitly.
+ */
+function describeCarriedTags(basePhrase: string, transformation: Transformation): string {
+  const carried = transformation.to_tags.filter((tag) => tag !== 'plain' && transformation.from_tags.includes(tag))
+  if (carried.length === 0) return basePhrase
+  return `${basePhrase}, keeping it ${commaList(carried)}`
+}
+
 const GROUP_LABELS: Record<string, string> = {
   godan: 'godan verb',
   ichidan: 'ichidan verb',
@@ -73,6 +88,9 @@ export interface QuestionData {
   /** Same forms as answerPlain, but always annotated with the hiragana reading (kanji(かな)) so the
    * "correct answer" feedback is legible regardless of the player's kanji/kana display preference. */
   answerReadingHtml: string[]
+  /** True for loanword verbs (サボる, コメントする, ...) whose reading is itself katakana, not
+   * hiragana - lets the UI's romaji-assist typing target the right script automatically. */
+  isKatakana: boolean
   isTrick: boolean
   levelLabels: string[]
   explanation: {
@@ -87,6 +105,8 @@ export interface QuestionData {
     transformPhrase: string
     /** Explains the suffix rule for reaching the answer's form, without revealing the answer itself. */
     conversionHint: string
+    /** Pronunciation audio URL for the dictionary form, or '' when the word has none. */
+    audio: string
   }
 }
 
@@ -134,13 +154,14 @@ export function buildQuestionData(
 
   return {
     spec,
-    questionPhrase: joinPhrase(phraseParts),
+    questionPhrase: describeCarriedTags(joinPhrase(phraseParts), transformation),
     questionHighlight: phraseParts[1],
     givenWordHtml,
     answerKanji,
     answerKana,
     answerPlain,
     answerReadingHtml,
+    isKatakana: KATAKANA_PATTERN.test(word.reading),
     isTrick: transformation.tags.includes('trick'),
     levelLabels: getLevelLabels(word),
     explanation: {
@@ -154,6 +175,7 @@ export function buildQuestionData(
       answerTags: transformation.to_tags,
       transformPhrase: transformation.phrase,
       conversionHint: rules ? getConversionHint(word.group, transformation.to, dictionaryFormRaw, rules) : '',
+      audio: word.audio ?? '',
     },
   }
 }

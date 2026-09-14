@@ -18,6 +18,7 @@ function makeQuestionData(overrides: Partial<QuestionData> = {}): QuestionData {
     answerKana: ['ならない'],
     answerPlain: ['成らない'],
     answerReadingHtml: ['成(な)らない'],
+    isKatakana: false,
     isTrick: false,
     levelLabels: ['N5'],
     explanation: {
@@ -31,6 +32,7 @@ function makeQuestionData(overrides: Partial<QuestionData> = {}): QuestionData {
       answerTags: ['negative'],
       transformPhrase: 'negative',
       conversionHint: 'From the plain dictionary form, drop 「る」 and add 「らない」.',
+      audio: '',
     },
     ...overrides,
   }
@@ -66,6 +68,30 @@ describe('QuizScreen — before answering', () => {
     expect(strong?.parentElement).toHaveTextContent('make the following negative')
   })
 
+  it('falls back to the plain phrase with no bolding when the highlight cannot be found in it', () => {
+    const questionData = makeQuestionData({ questionPhrase: 'some unusual phrase', questionHighlight: 'not present anywhere' })
+    const { container } = render(<QuizScreen {...makeEngine({ questionData })} />)
+    expect(container.querySelector('strong')).toBeNull()
+    expect(screen.getByText('some unusual phrase')).toBeInTheDocument()
+  })
+
+  it('also renders unbolded when there is no highlight at all (empty string)', () => {
+    const questionData = makeQuestionData({ questionPhrase: 'some unmapped phrase', questionHighlight: '' })
+    const { container } = render(<QuizScreen {...makeEngine({ questionData })} />)
+    expect(container.querySelector('strong')).toBeNull()
+    expect(screen.getByText('some unmapped phrase')).toBeInTheDocument()
+  })
+
+  it('romaji-assist types katakana for a loanword verb, and hiragana otherwise', () => {
+    const { rerender } = render(<QuizScreen {...makeEngine({ questionData: makeQuestionData({ isKatakana: false }) })} />)
+    fireEvent.input(screen.getByRole('textbox', { name: 'Your answer' }), { target: { value: 'ka' } })
+    expect(screen.getByRole('textbox', { name: 'Your answer' })).toHaveValue('か')
+
+    rerender(<QuizScreen {...makeEngine({ questionData: makeQuestionData({ isKatakana: true }) })} />)
+    fireEvent.input(screen.getByRole('textbox', { name: 'Your answer' }), { target: { value: 'ka' } })
+    expect(screen.getByRole('textbox', { name: 'Your answer' })).toHaveValue('カ')
+  })
+
   it('shows a Hint button, and no comparison or explanation yet', () => {
     render(<QuizScreen {...makeEngine()} />)
     expect(screen.getByRole('button', { name: 'Hint' })).toBeInTheDocument()
@@ -86,6 +112,31 @@ describe('QuizScreen — before answering', () => {
     expect(screen.getAllByText('to become')).toHaveLength(1)
     // the root/dictionary word display isn't part of the hint either - only the given word (banner) and this stay
     expect(screen.getAllByText('成(な)る')).toHaveLength(1)
+  })
+
+  it('does not submit an empty answer', () => {
+    const engine = makeEngine()
+    render(<QuizScreen {...engine} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Submit' }))
+    expect(engine.submitAnswer).not.toHaveBeenCalled()
+  })
+
+  it('does not submit text that never resolved to Japanese characters (romaji-assist failed to convert it)', () => {
+    const engine = makeEngine()
+    render(<QuizScreen {...engine} />)
+    // "z" alone isn't a romaji token the converter recognizes, so it stays as plain "z" -
+    // handleSubmit's JAPANESE_TEXT_PATTERN check should block submission.
+    fireEvent.input(screen.getByRole('textbox', { name: 'Your answer' }), { target: { value: 'z' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Submit' }))
+    expect(engine.submitAnswer).not.toHaveBeenCalled()
+  })
+
+  it('submits valid Japanese text, trimmed of surrounding whitespace', () => {
+    const engine = makeEngine()
+    render(<QuizScreen {...engine} />)
+    fireEvent.input(screen.getByRole('textbox', { name: 'Your answer' }), { target: { value: ' 成らない ' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Submit' }))
+    expect(engine.submitAnswer).toHaveBeenCalledWith('成らない')
   })
 
   it('calls toggleHint when the Hint button is clicked', () => {
@@ -138,6 +189,32 @@ describe('QuizScreen — after answering', () => {
     expect(screen.queryByText(/meaning:/i)).not.toBeInTheDocument()
   })
 
+  it('shows the example sentence in the explanation when the word has one', () => {
+    const questionData = makeQuestionData({
+      explanation: { ...makeQuestionData().explanation, sentenceJp: '彼はよく成る。', sentenceEn: 'He often becomes (it).' },
+    })
+    render(<QuizScreen {...makeEngine({ feedback: { correct: true, response: '成らない' }, questionData })} />)
+    expect(screen.getByText('彼はよく成る。')).toBeInTheDocument()
+    expect(screen.getByText('He often becomes (it).')).toBeInTheDocument()
+  })
+
+  it('shows no example sentence when the word has none (the default fixture)', () => {
+    render(<QuizScreen {...makeEngine({ feedback: { correct: true, response: '成らない' } })} />)
+    expect(screen.queryByText('He often becomes (it).')).not.toBeInTheDocument()
+  })
+
+  it('shows a note about the word when the word data includes one', () => {
+    const questionData = makeQuestionData({ explanation: { ...makeQuestionData().explanation, notes: '成る is a godan verb.' } })
+    render(<QuizScreen {...makeEngine({ feedback: { correct: true, response: '成らない' }, questionData })} />)
+    expect(screen.getByText('成る is a godan verb.')).toBeInTheDocument()
+  })
+
+  it('notes that a trick question was already in the correct form', () => {
+    const questionData = makeQuestionData({ isTrick: true })
+    render(<QuizScreen {...makeEngine({ feedback: { correct: true, response: '成らない' }, questionData })} />)
+    expect(screen.getByText(/This was a trick question/)).toBeInTheDocument()
+  })
+
   it('shows multiple accepted answers as separate chips, not one run-on "X or Y" line', () => {
     const engine = makeEngine({
       feedback: { correct: true, response: '成らない' },
@@ -150,6 +227,23 @@ describe('QuizScreen — after answering', () => {
     expect(screen.queryByText('成(な)らない or なりません')).not.toBeInTheDocument()
     // one chip per answer in the comparison card and again in the explanation
     expect(container.querySelectorAll('[data-slot="badge"]').length).toBeGreaterThanOrEqual(4)
+  })
+
+  it('shows no pronunciation play button when the word has no audio', () => {
+    render(<QuizScreen {...makeEngine({ feedback: { correct: true, response: '成らない' } })} />)
+    expect(screen.queryByRole('button', { name: 'Play pronunciation' })).not.toBeInTheDocument()
+  })
+
+  it('shows a pronunciation play button when audio is available, and clicking it plays the URL', () => {
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() => Promise.resolve())
+    const questionData = makeQuestionData({ explanation: { ...makeQuestionData().explanation, audio: 'https://example.com/audio.mp3' } })
+    render(<QuizScreen {...makeEngine({ feedback: { correct: true, response: '成らない' }, questionData })} />)
+
+    const button = screen.getByRole('button', { name: 'Play pronunciation' })
+    fireEvent.click(button)
+    expect(play).toHaveBeenCalledTimes(1)
+
+    play.mockRestore()
   })
 
   it('hides the Hint button/card once feedback is showing', () => {
@@ -171,6 +265,14 @@ describe('QuizScreen — after answering', () => {
 
     fireEvent.keyDown(window, { key: 'Enter' })
     expect(engine.proceed).toHaveBeenCalledTimes(1)
+  })
+
+  it('ignores an unrelated key while feedback is showing (only Tab/Enter advance)', () => {
+    const engine = makeEngine({ feedback: { correct: true, response: '成らない' } })
+    render(<QuizScreen {...engine} />)
+
+    fireEvent.keyDown(window, { key: 'a' })
+    expect(engine.proceed).not.toHaveBeenCalled()
   })
 
   it('does not intercept Tab or Enter before an answer has been submitted (Enter still submits the form natively)', () => {

@@ -120,6 +120,32 @@ describe('buildQuestionData', () => {
       const data = buildQuestionData(spec, words, conjugations, DEFAULT_OPTIONS, () => 0)
       expect(data.questionPhrase).toBe('some-unmapped-phrase')
     })
+
+    it('spells out tags carried over from the given form, so e.g. "non-progressive" is not ambiguous about tense/formality', () => {
+      // Regression: a reviewer flagged that "make the following non-progressive" alone doesn't say
+      // whether the target should stay plain or polite, present or past - only the ONE tag that
+      // actually changed (progressive) was ever named, leaving every other required tag implicit.
+      const transformation: Transformation = {
+        from: 'past negative',
+        to: 'desire past negative',
+        phrase: "'desire'",
+        type: 'desire',
+        from_tags: ['plain', 'past', 'negative'],
+        to_tags: ['plain', 'desire', 'past', 'negative'],
+        tags: ['plain', 'past', 'negative', 'desire'],
+      }
+      const spec: QuestionSpec = { entry: 'なる', transformation, id: 'x' }
+      const data = buildQuestionData(spec, words, conjugations, DEFAULT_OPTIONS, () => 0)
+      expect(data.questionPhrase).toBe("convert the following to the 'desire' form, keeping it past and negative")
+      // the highlight substring must still be findable in the now-longer sentence
+      expect(data.questionPhrase.includes(data.questionHighlight)).toBe(true)
+    })
+
+    it('leaves the phrase unchanged when nothing besides the named tag is actually carried over', () => {
+      const spec: QuestionSpec = { entry: 'なる', transformation: negativeTransformation(), id: 'x' }
+      const data = buildQuestionData(spec, words, conjugations, DEFAULT_OPTIONS, () => 0)
+      expect(data.questionPhrase).toBe('make the following negative')
+    })
   })
 
   describe('explanation.conversionHint', () => {
@@ -143,6 +169,45 @@ describe('buildQuestionData', () => {
       expect(data.explanation.conversionHint).not.toContain(data.answerKanji[0])
       expect(data.explanation.conversionHint).not.toContain(data.answerKana[0])
     })
+  })
+
+  describe('isKatakana', () => {
+    it('is true for a loanword verb whose reading is katakana, so the UI can romaji-assist into the matching script', () => {
+      const spec: QuestionSpec = { entry: 'サボる', transformation: negativeTransformation(), id: 'x' }
+      const data = buildQuestionData(spec, words, conjugations, DEFAULT_OPTIONS, () => 0)
+      expect(data.isKatakana).toBe(true)
+      // and the actual accepted answers are indeed katakana-scripted, confirming this isn't a false positive
+      expect(data.answerKana[0]).toMatch(/[゠-ヿ]/)
+    })
+
+    it('is false for an ordinary hiragana-reading word', () => {
+      const spec: QuestionSpec = { entry: 'なる', transformation: negativeTransformation(), id: 'x' }
+      const data = buildQuestionData(spec, words, conjugations, DEFAULT_OPTIONS, () => 0)
+      expect(data.isKatakana).toBe(false)
+    })
+  })
+
+  describe('explanation.audio', () => {
+    it("carries the word's pronunciation URL through so the UI can show a play button", () => {
+      const spec: QuestionSpec = { entry: 'なる', transformation: negativeTransformation(), id: 'x' }
+      const data = buildQuestionData(spec, words, conjugations, DEFAULT_OPTIONS, () => 0)
+      expect(data.explanation.audio).toBe(words['なる'].audio)
+      expect(data.explanation.audio).toMatch(/^https?:\/\//)
+    })
+
+    it('is an empty string (not undefined/null) when the word has no audio, so the UI can hide the button with a simple falsy check', () => {
+      const noAudioWords: WordsMap = { ...words, __no_audio_test_word__: { ...words['なる'], audio: '' } }
+      const noAudioConjugations = { ...conjugations, __no_audio_test_word__: conjugations['なる'] }
+      const spec: QuestionSpec = { entry: '__no_audio_test_word__', transformation: negativeTransformation(), id: 'x' }
+      const data = buildQuestionData(spec, noAudioWords, noAudioConjugations, DEFAULT_OPTIONS, () => 0)
+      expect(data.explanation.audio).toBe('')
+    })
+  })
+
+  it("strips the trailing だ from a na-adjective's dictionary form, matching dictionaryDisplay's behavior", () => {
+    const spec: QuestionSpec = { entry: '静かだ', transformation: negativeTransformation(), id: 'x' }
+    const data = buildQuestionData(spec, words, conjugations, DEFAULT_OPTIONS, () => 0)
+    expect(data.explanation.dictionaryHtml).toBe('静か')
   })
 
   describe('answerReadingHtml', () => {
