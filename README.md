@@ -1,4 +1,4 @@
-# LanDon's Japanese Verb Conjugation Drill
+# Japanese Verb Conjugation Drill
 
 ##### Landon's Extension to the widely popular Don's Japanese Conjugation Drill
 
@@ -58,9 +58,3 @@ So I forked it and figured I could continue that work and learn the code base a 
 - `src/hooks/useQuizEngine.ts` — wires the engine to React state
 - `src/components/` — the three screens (options, quiz, score) and shadcn/ui components
 - `src/data/` — the word list (`words.json`) and conjugation rules (`rules.json`)
-
-# Who is Landon?
-
-You can find a bit of my bio on my page but the short of it is I am a programmer with work history at Disney, Nickelodeon, and worked some time in Japan for a company that made cinematics for Nintendo called Anima.
-I am a technology obsessive with my roots as an artist. I dabble in a whole lot of projects ranging from book authorship, music, photography, youtube, and games... to coffee, dogs, whisky, bouldering and more.
-I am still studying Japanese and need a solid set of tools to help myself learn. So here we are.
