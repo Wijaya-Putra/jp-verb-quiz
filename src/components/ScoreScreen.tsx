@@ -1,3 +1,4 @@
+import { AnswerList } from '@/components/AnswerList'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -100,7 +101,7 @@ function GroupSection({ title, tone, groups, showAnswer }: { title: string; tone
                     {last.response}
                     <br />
                     <span className="text-muted-foreground">answer: </span>
-                    <span>{last.answer.join(' or ')}</span>
+                    <AnswerList answers={last.answer} />
                   </>
                 ) : (
                   last.response

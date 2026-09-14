@@ -138,6 +138,20 @@ describe('QuizScreen — after answering', () => {
     expect(screen.queryByText(/meaning:/i)).not.toBeInTheDocument()
   })
 
+  it('shows multiple accepted answers as separate chips, not one run-on "X or Y" line', () => {
+    const engine = makeEngine({
+      feedback: { correct: true, response: '成らない' },
+      questionData: makeQuestionData({ answerReadingHtml: ['成(な)らない', 'なりません'] }),
+    })
+    const { container } = render(<QuizScreen {...engine} />)
+
+    expect(screen.getAllByText('成(な)らない').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('なりません').length).toBeGreaterThan(0)
+    expect(screen.queryByText('成(な)らない or なりません')).not.toBeInTheDocument()
+    // one chip per answer in the comparison card and again in the explanation
+    expect(container.querySelectorAll('[data-slot="badge"]').length).toBeGreaterThanOrEqual(4)
+  })
+
   it('hides the Hint button/card once feedback is showing', () => {
     render(<QuizScreen {...makeEngine({ feedback: { correct: true, response: '成らない' }, showHint: true })} />)
     expect(screen.queryByRole('button', { name: 'Hint' })).not.toBeInTheDocument()

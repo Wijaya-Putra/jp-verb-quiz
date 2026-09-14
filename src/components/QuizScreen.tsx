@@ -1,5 +1,6 @@
 import { X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
+import { AnswerList } from '@/components/AnswerList'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
@@ -161,7 +162,7 @@ function AnswerComparison({
       </p>
       <p>
         <span className="text-muted-foreground">Correct answer: </span>
-        <span className="jp-text">{questionData.answerReadingHtml.join(' or ')}</span>
+        <AnswerList answers={questionData.answerReadingHtml} />
       </p>
     </div>
   )
@@ -193,8 +194,10 @@ function Explanation({ questionData, onNext }: { questionData: NonNullable<Engin
       <div>
         <h3 className="font-semibold">2. Produce the required form</h3>
         <p>
-          The question asked for the <strong>{explanation.transformPhrase}</strong> version, giving the {explanation.answerTags.join(', ')} form:{' '}
-          <span className="jp-text">{questionData.answerReadingHtml.join(' or ')}</span>
+          The question asked for the <strong>{explanation.transformPhrase}</strong> version, giving the {explanation.answerTags.join(', ')} form:
+        </p>
+        <p>
+          <AnswerList answers={questionData.answerReadingHtml} />
         </p>
         {questionData.isTrick && <p className="text-muted-foreground text-sm italic">This was a trick question — the form was already correct.</p>}
       </div>

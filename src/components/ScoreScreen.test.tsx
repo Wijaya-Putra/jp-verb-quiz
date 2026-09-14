@@ -14,13 +14,13 @@ function spec(id: string): QuestionSpec {
   return { entry: id, transformation, id: `${id}::dictionary::negative` }
 }
 
-function answer(session: SessionState, id: string, correct: boolean, response = correct ? 'right' : 'wrong'): SessionState {
+function answer(session: SessionState, id: string, correct: boolean, response = correct ? 'right' : 'wrong', acceptedAnswers = ['right']): SessionState {
   return recordAnswer(session, { entry: id, transformation: spec(id).transformation, id: `${id}::dictionary::negative` }, {
     id: `${id}::dictionary::negative`,
     question: 'q',
     givenWordHtml: id,
     response,
-    answer: ['right'],
+    answer: acceptedAnswers,
     correct,
   })
 }
@@ -84,5 +84,15 @@ describe('ScoreScreen', () => {
 
     renderScore(session)
     expect(screen.queryByText(/attempts? across/)).not.toBeInTheDocument()
+  })
+
+  it('shows multiple accepted answers for a missed question as separate chips, not one "X or Y" line', () => {
+    let session = startSession([spec('a')])
+    session = answer(session, 'a', false, 'wrong', ['正しい', 'ただしい'])
+
+    renderScore(session)
+    expect(screen.getByText('正しい')).toBeInTheDocument()
+    expect(screen.getByText('ただしい')).toBeInTheDocument()
+    expect(screen.queryByText('正しい or ただしい')).not.toBeInTheDocument()
   })
 })
