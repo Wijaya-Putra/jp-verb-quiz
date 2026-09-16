@@ -171,6 +171,22 @@ describe('buildQuestionData', () => {
     })
   })
 
+  describe('sentenceContext', () => {
+    it('is computed unconditionally (regardless of whether the UI toggle is on)', () => {
+      const spec: QuestionSpec = { entry: 'なる', transformation: negativeTransformation(), id: 'x' }
+      const data = buildQuestionData(spec, words, conjugations, DEFAULT_OPTIONS, () => 0.9)
+      expect(data.sentenceContext.before.length).toBeGreaterThan(0)
+      expect(data.sentenceContext.after).toBe('。') // 'negative' has no special tail
+    })
+
+    it("uses the transformation's type to pick the right tail, e.g. desire", () => {
+      const desireTransformation: Transformation = { ...negativeTransformation(), to: 'desire', phrase: "'desire'", type: 'desire' }
+      const spec: QuestionSpec = { entry: 'なる', transformation: desireTransformation, id: 'x' }
+      const data = buildQuestionData(spec, words, conjugations, DEFAULT_OPTIONS, () => 0.9)
+      expect(data.sentenceContext.after).toBe('と思っている。')
+    })
+  })
+
   describe('isKatakana', () => {
     it('is true for a loanword verb whose reading is katakana, so the UI can romaji-assist into the matching script', () => {
       const spec: QuestionSpec = { entry: 'サボる', transformation: negativeTransformation(), id: 'x' }

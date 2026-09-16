@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { useQuizEngine } from '@/hooks/useQuizEngine'
+import { DEFAULT_OPTIONS } from '@/lib/engine'
 import type { QuestionData } from '@/lib/engine'
 import { QuizScreen } from './QuizScreen'
 
@@ -21,6 +22,7 @@ function makeQuestionData(overrides: Partial<QuestionData> = {}): QuestionData {
     isKatakana: false,
     isTrick: false,
     levelLabels: ['N5'],
+    sentenceContext: { before: '昨日、', after: '。', translation: 'Yesterday, I ___.' },
     explanation: {
       dictionaryHtml: '成(な)る',
       meaning: 'to become',
@@ -44,6 +46,7 @@ function makeEngine(overrides: Partial<Engine> = {}): Engine {
     questionData: makeQuestionData(),
     feedback: null,
     showHint: false,
+    options: DEFAULT_OPTIONS,
     submitAnswer: vi.fn(),
     proceed: vi.fn(),
     endSession: vi.fn(),
@@ -51,6 +54,36 @@ function makeEngine(overrides: Partial<Engine> = {}): Engine {
     ...overrides,
   } as unknown as Engine
 }
+
+describe('QuizScreen — sentence context toggle (off by default)', () => {
+  it('shows no context sentence when the option flag is off (default)', () => {
+    const { container } = render(<QuizScreen {...makeEngine()} />)
+    expect(container.textContent).not.toContain('昨日、')
+  })
+
+  it('shows the context sentence with a blank when the option flag is on', () => {
+    const optionsWithContext = { ...DEFAULT_OPTIONS, flags: { ...DEFAULT_OPTIONS.flags, sentence_context: true } }
+    const { container } = render(<QuizScreen {...makeEngine({ options: optionsWithContext })} />)
+    // the blank itself is a styled <span>, not text, so check the surrounding text landed
+    expect(container.textContent).toContain('昨日、')
+    expect(container.textContent).toContain('。')
+  })
+
+  it('does not otherwise change the question banner - meaning and given word still show', () => {
+    const optionsWithContext = { ...DEFAULT_OPTIONS, flags: { ...DEFAULT_OPTIONS.flags, sentence_context: true } }
+    render(<QuizScreen {...makeEngine({ options: optionsWithContext })} />)
+    expect(screen.getByText('to become')).toBeInTheDocument()
+    expect(screen.getByText('成(な)る')).toBeInTheDocument()
+  })
+
+  it('shows the sentence translation as its own line, distinct from the word meaning', () => {
+    const optionsWithContext = { ...DEFAULT_OPTIONS, flags: { ...DEFAULT_OPTIONS.flags, sentence_context: true } }
+    render(<QuizScreen {...makeEngine({ options: optionsWithContext })} />)
+    // fixture: explanation.meaning = 'to become', sentenceContext.translation = 'Yesterday, I ___.'
+    expect(screen.getByText('to become')).toBeInTheDocument()
+    expect(screen.getByText('Yesterday, I ___.')).toBeInTheDocument()
+  })
+})
 
 describe('QuizScreen — before answering', () => {
   it('shows the word meaning up front, before the player answers, with no "meaning:" label', () => {

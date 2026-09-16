@@ -2,6 +2,7 @@ import { getConversionHint } from './conversionHint'
 import { getVerbForms } from './conjugate'
 import { kanaForm, kanjiForm, wordWithParenReading } from './furigana'
 import { getLevelLabels } from './options'
+import { buildSentenceContext, type SentenceContext } from './sentenceContext'
 import { commaList } from './transformations'
 import type { DisplayMode, QuestionSpec, QuizOptions, Rules, Transformation, Word, WordConjugations, WordsMap } from './types'
 
@@ -93,6 +94,9 @@ export interface QuestionData {
   isKatakana: boolean
   isTrick: boolean
   levelLabels: string[]
+  /** A randomly-assembled context sentence wrapping the answer blank (see sentenceContext.ts) -
+   * always computed, since showing it is a UI-level toggle (options.flags.sentence_context). */
+  sentenceContext: SentenceContext
   explanation: {
     dictionaryHtml: string
     meaning: string
@@ -164,6 +168,7 @@ export function buildQuestionData(
     isKatakana: KATAKANA_PATTERN.test(word.reading),
     isTrick: transformation.tags.includes('trick'),
     levelLabels: getLevelLabels(word),
+    sentenceContext: buildSentenceContext(transformation.type, mode, rng),
     explanation: {
       dictionaryHtml,
       meaning: word.meaning,

@@ -100,6 +100,16 @@ export function QuizScreen(engine: Engine) {
           <HighlightedPhrase phrase={questionData.questionPhrase} highlight={questionData.questionHighlight} />
         </p>
         <p className="jp-text mt-2 text-3xl" dangerouslySetInnerHTML={{ __html: questionData.givenWordHtml }} />
+        {engine.options.flags.sentence_context && (
+          <>
+            <p className="jp-text mt-3 text-lg text-white/90">
+              <ContextSentence context={questionData.sentenceContext} />
+            </p>
+            {/* The sentence's own gloss - deliberately separate from the word's meaning below,
+                since "swim" and "Yesterday, I ___ alone." are two different translations. */}
+            <p className="mt-1 text-sm text-white/70 italic">{questionData.sentenceContext.translation}</p>
+          </>
+        )}
         <p className="mt-2 text-sm text-white/80">{questionData.explanation.meaning}</p>
       </div>
 
@@ -145,6 +155,18 @@ function HighlightedPhrase({ phrase, highlight }: { phrase: string; highlight: s
       {phrase.slice(0, idx)}
       <strong>{highlight}</strong>
       {phrase.slice(idx + highlight.length)}
+    </>
+  )
+}
+
+/** Renders a fill-in-the-blank context sentence, e.g. "私は昨日、＿＿＿。" - the blank is purely
+ * visual, the answer still goes in the same input box as always. */
+function ContextSentence({ context }: { context: NonNullable<Engine['questionData']>['sentenceContext'] }) {
+  return (
+    <>
+      {context.before}
+      <span className="mx-1 inline-block min-w-12 border-b-2 border-white/70">&nbsp;</span>
+      {context.after}
     </>
   )
 }

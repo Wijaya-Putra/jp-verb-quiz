@@ -208,6 +208,7 @@ export function OptionsScreen(engine: Engine) {
           </div>
           <SwitchRow id="trick" label="Trick questions (answer may match the given form)" options={options} onToggle={engine.setFlag} />
           <SwitchRow id="go_to_next_question" label="Automatically go to the next question on success" options={options} onToggle={engine.setFlag} />
+          <SwitchRow id="sentence_context" label="Show a fill-in-the-blank context sentence (beta)" options={options} onToggle={engine.setFlag} />
         </CardContent>
       </Card>
 

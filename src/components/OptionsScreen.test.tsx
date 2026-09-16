@@ -286,4 +286,15 @@ describe('OptionsScreen — display mode and misc switches', () => {
     fireEvent.click(switchEl)
     expect(engine.setFlag).toHaveBeenCalledWith('go_to_next_question', true)
   })
+
+  it('the sentence-context switch reflects its flag and toggling it calls setFlag', () => {
+    const engine = makeEngine()
+    render(<OptionsScreen {...engine} />)
+
+    const switchEl = screen.getByRole('switch', { name: /fill-in-the-blank context sentence/ })
+    expect(switchEl).not.toBeChecked() // off by default - opt-in beta feature
+
+    fireEvent.click(switchEl)
+    expect(engine.setFlag).toHaveBeenCalledWith('sentence_context', true)
+  })
 })
