@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { useState } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -8,8 +9,8 @@ import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
 import { Switch } from '@/components/ui/switch'
-import { BUILTIN_PRESETS, DISPLAY_MODE_OPTIONS, FORM_OPTION_KEYS, GROUP_OPTION_KEYS, LEVEL_OPTION_KEYS } from '@/lib/engine'
-import type { useQuizEngine } from '@/hooks/useQuizEngine'
+import { BUILTIN_PRESETS, DISPLAY_MODE_OPTIONS, FORM_OPTION_KEYS, GROUP_OPTION_KEYS, LEVEL_OPTION_KEYS } from '@/engine'
+import type { useQuizEngine } from '@/features/practice/useQuizEngine'
 
 const LABELS: Record<string, string> = {
   plain: 'Plain', polite: 'Polite', negative: 'Negative', past: 'Past', 'te-form': 'て form',
@@ -176,8 +177,8 @@ export function OptionsScreen(engine: Engine) {
           <Button variant="secondary" onClick={engine.resetToDefaults}>
             Reset
           </Button>
-          <Button variant="outline" onClick={engine.openProgress}>
-            Progress
+          <Button variant="outline" asChild>
+            <Link href="/progress">Progress</Link>
           </Button>
           <Badge variant="secondary" className="ml-auto text-sm">
             {sentencesLoading ? 'Loading example sentences…' : `${options.flags.fill_in_blank ? 'Fill-in-the-Blank Questions' : 'Question pool size'}: ${poolSize}`}
