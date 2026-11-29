@@ -112,8 +112,8 @@ export interface QuestionData {
     transformPhrase: string
     /** Explains the suffix rule for reaching the answer's form, without revealing the answer itself. */
     conversionHint: string
-    /** Pronunciation audio URL for the dictionary form, or '' when the word has none. */
-    audio: string
+    /** The kana reading of the dictionary form, for the browser to speak. */
+    reading: string
   }
 }
 
@@ -186,7 +186,7 @@ export function buildQuestionData(
       answerTags: transformation.to_tags,
       transformPhrase: transformation.phrase,
       conversionHint: rules ? getConversionHint(word.group, transformation.to, dictionaryFormRaw, rules) : '',
-      audio: word.audio ?? '',
+      reading: word.reading,
     },
   }
 }

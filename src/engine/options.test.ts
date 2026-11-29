@@ -7,7 +7,7 @@ import type { Word } from './types'
 function makeWord(tags: string[]): Word {
   return {
     group: 'godan', dictionary: '', meaning: '', reading: '', level: '',
-    word: '', id: '1', sentences: ['', ''], tags, notes: [''], audio: '',
+    word: '', id: '1', sentences: ['', ''], tags, notes: [''],
   }
 }
 
@@ -24,12 +24,8 @@ describe('getLevelLabels', () => {
     expect(getLevelLabels(makeWord(['n1', 'n3', 'n5']))).toEqual(['N5 (est.)', 'N3 (est.)', 'N1 (est.)'])
   })
 
-  it('puts the common-verb badge last, after any JLPT levels', () => {
-    expect(getLevelLabels(makeWord(['common', 'n5']))).toEqual(['N5 (est.)', 'Top 100 Common'])
-  })
-
-  it('returns just the common badge when the word has no JLPT level tag', () => {
-    expect(getLevelLabels(makeWord(['common']))).toEqual(['Top 100 Common'])
+  it('shows no Top 100 badge any more: Common Words replace the Top 100 filter', () => {
+    expect(getLevelLabels(makeWord(['common', 'n5']))).toEqual(['N5 (est.)'])
   })
 })
 

@@ -1,8 +1,8 @@
 import type { QuizOptions, Transformation, VerbFormSet, Word, WordConjugations } from './types'
 
-const LEVEL_FILTER_KEYS = ['n5', 'n4', 'n3', 'n2', 'n1', 'common', 'nolevel']
+const LEVEL_FILTER_KEYS = ['n5', 'n4', 'n3', 'n2', 'n1', 'nolevel']
 
-/** The word-only half of validQuestion: group + JLPT/common level filters, independent of any transformation. */
+/** The word-only half of validQuestion: group + JLPT Level filters, independent of any transformation. */
 export function wordPassesFilters(word: Word, options: QuizOptions): boolean {
   const flags = options.flags
 

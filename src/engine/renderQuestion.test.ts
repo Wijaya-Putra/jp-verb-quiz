@@ -87,7 +87,7 @@ describe('buildQuestionData', () => {
     const spec: QuestionSpec = { entry: 'なる', transformation: negativeTransformation(), id: 'x' }
     const data = buildQuestionData(spec, words, conjugations, DEFAULT_OPTIONS, () => 0)
     expect(data.levelLabels.length).toBeGreaterThan(0)
-    data.levelLabels.forEach((label) => expect(['N5 (est.)', 'N4 (est.)', 'N3 (est.)', 'N2 (est.)', 'N1 (est.)', 'Top 100 Common']).toContain(label))
+    data.levelLabels.forEach((label) => expect(['N5 (est.)', 'N4 (est.)', 'N3 (est.)', 'N2 (est.)', 'N1 (est.)']).toContain(label))
   })
 
   it('marks trick questions via isTrick', () => {
@@ -187,21 +187,10 @@ describe('buildQuestionData', () => {
     })
   })
 
-  describe('explanation.audio', () => {
-    it("carries the word's pronunciation URL through so the UI can show a play button", () => {
-      const spec: QuestionSpec = { entry: 'なる', transformation: negativeTransformation(), id: 'x' }
-      const data = buildQuestionData(spec, words, conjugations, DEFAULT_OPTIONS, () => 0)
-      expect(data.explanation.audio).toBe(words['なる'].audio)
-      expect(data.explanation.audio).toMatch(/^https?:\/\//)
-    })
-
-    it('is an empty string (not undefined/null) when the word has no audio, so the UI can hide the button with a simple falsy check', () => {
-      const noAudioWords: WordsMap = { ...words, __no_audio_test_word__: { ...words['なる'], audio: '' } }
-      const noAudioConjugations = { ...conjugations, __no_audio_test_word__: conjugations['なる'] }
-      const spec: QuestionSpec = { entry: '__no_audio_test_word__', transformation: negativeTransformation(), id: 'x' }
-      const data = buildQuestionData(spec, noAudioWords, noAudioConjugations, DEFAULT_OPTIONS, () => 0)
-      expect(data.explanation.audio).toBe('')
-    })
+  it('carries the reading of the dictionary form, so that the browser can speak it', () => {
+    const spec: QuestionSpec = { entry: 'なる', transformation: negativeTransformation(), id: 'x' }
+    const data = buildQuestionData(spec, words, conjugations, DEFAULT_OPTIONS, () => 0)
+    expect(data.explanation.reading).toBe(words['なる'].reading)
   })
 
   it("strips the trailing だ from a na-adjective's dictionary form, matching dictionaryDisplay's behavior", () => {
