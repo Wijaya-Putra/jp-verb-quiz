@@ -60,10 +60,26 @@ export interface QuizOptions {
   displayMode: DisplayMode
 }
 
+/** A real Japanese sentence that contains one Word in one Form (see scripts/build-sentences.mjs). */
+export interface ExampleSentence {
+  jp: string
+  en: string
+  form: string
+  /** The Accepted Answer as it appears in jp: the part that the question blanks out. */
+  blank: string
+  /** Tatoeba sentence ID; missing for a hand-written sentence. */
+  id?: number
+}
+
+/** Example Sentences per Word key. */
+export type SentencesMap = Record<string, ExampleSentence[]>
+
 export interface QuestionSpec {
   id: string
   entry: string
   transformation: Transformation
+  /** Set for a Fill-in-the-Blank Question. Kept in the spec, so that a resumed quiz shows the same sentence. */
+  sentence?: ExampleSentence
 }
 
 export interface VerbFormSet {

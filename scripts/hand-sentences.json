@@ -1,0 +1,152 @@
+{
+  "来る": [
+    {
+      "jp": "友達が家に来る。",
+      "en": "My friend comes to my house."
+    },
+    {
+      "jp": "春が来る。",
+      "en": "Spring comes."
+    }
+  ],
+  "会う": [
+    {
+      "jp": "私は毎週彼女に会う。",
+      "en": "I meet her every week."
+    },
+    {
+      "jp": "同僚は駅で会う。",
+      "en": "My coworkers meet at the station."
+    }
+  ],
+  "行く": [
+    {
+      "jp": "毎週、家族と公園に行く。",
+      "en": "Every week, I go to the park with my family."
+    },
+    {
+      "jp": "彼女は学校に行く。",
+      "en": "She goes to school."
+    }
+  ],
+  "起きる": [
+    {
+      "jp": "私は六時に起きる。",
+      "en": "I get up at six."
+    },
+    {
+      "jp": "父は早く起きる。",
+      "en": "My father gets up early."
+    }
+  ],
+  "買う": [
+    {
+      "jp": "母はパンを買う。",
+      "en": "My mother buys bread."
+    },
+    {
+      "jp": "私は新しい靴を買う。",
+      "en": "I buy new shoes."
+    }
+  ],
+  "書く": [
+    {
+      "jp": "生徒は手紙を書く。",
+      "en": "The student writes a letter."
+    },
+    {
+      "jp": "私は日記を書く。",
+      "en": "I write a diary."
+    }
+  ],
+  "聞く": [
+    {
+      "jp": "学生は先生の話を聞く。",
+      "en": "The student listens to the teacher."
+    },
+    {
+      "jp": "私は音楽を聞く。",
+      "en": "I listen to music."
+    }
+  ],
+  "食べる": [
+    {
+      "jp": "私は毎日ケーキを食べる。",
+      "en": "I eat cake every day."
+    },
+    {
+      "jp": "猫は魚を食べる。",
+      "en": "The cat eats fish."
+    }
+  ],
+  "寝る": [
+    {
+      "jp": "子供は九時に寝る。",
+      "en": "The child sleeps at nine."
+    },
+    {
+      "jp": "私は遅く寝る。",
+      "en": "I sleep late."
+    }
+  ],
+  "飲む": [
+    {
+      "jp": "彼は毎朝コーヒーを飲む。",
+      "en": "He drinks coffee every morning."
+    },
+    {
+      "jp": "私たちは水を飲む。",
+      "en": "We drink water."
+    }
+  ],
+  "話す": [
+    {
+      "jp": "彼女は英語を話す。",
+      "en": "She speaks English."
+    },
+    {
+      "jp": "私たちは電話で話す。",
+      "en": "We talk on the phone."
+    }
+  ],
+  "待つ": [
+    {
+      "jp": "私は友達を待つ。",
+      "en": "I wait for my friend."
+    },
+    {
+      "jp": "彼女はバスを待つ。",
+      "en": "She waits for the bus."
+    }
+  ],
+  "見る": [
+    {
+      "jp": "子供はテレビを見る。",
+      "en": "The child watches TV."
+    },
+    {
+      "jp": "私は星を見る。",
+      "en": "I look at the stars."
+    }
+  ],
+  "読む": [
+    {
+      "jp": "毎晩、本を読む。",
+      "en": "Every night, I read a book."
+    },
+    {
+      "jp": "彼は新聞を読む。",
+      "en": "He reads the newspaper."
+    }
+  ],
+  "分かる": [
+    {
+      "jp": "私はその質問が分かる。",
+      "en": "I understand that question."
+    },
+    {
+      "jp": "彼は日本語が分かる。",
+      "en": "He understands Japanese."
+    }
+  ]
+}

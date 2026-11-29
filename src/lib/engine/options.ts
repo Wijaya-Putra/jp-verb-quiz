@@ -11,7 +11,7 @@ export const GROUP_OPTION_KEYS = [
 
 export const LEVEL_OPTION_KEYS = ['common', 'n5', 'n4', 'n3', 'n2', 'n1'] as const
 
-export const MISC_OPTION_KEYS = ['trick', 'go_to_next_question'] as const
+export const MISC_OPTION_KEYS = ['trick', 'go_to_next_question', 'fill_in_blank'] as const
 
 export const DISPLAY_MODE_OPTIONS: Array<{ value: DisplayMode; label: string }> = [
   { value: 'kanji', label: 'Kanji only' },
@@ -51,6 +51,7 @@ export const DEFAULT_OPTIONS: QuizOptions = {
     volitional: false,
     trick: true,
     go_to_next_question: false,
+    fill_in_blank: false,
     common: true,
     n5: true,
     n4: true,
