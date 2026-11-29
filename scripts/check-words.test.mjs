@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { checkWord, indexEntries } from './check-words.mjs'
+import { checkWord, indexEntries, suruMeaning } from './check-words.mjs'
 
 const entry = (kanji, kana, pos, kanjiTags = []) => ({
   kanji: kanji.map((text) => ({ text, tags: kanjiTags })),
@@ -47,5 +47,25 @@ describe('checkWord', () => {
 
   it('reports a key that is only a search-only spelling, without changing the key', () => {
     expect(checkWord('詰る', word('godan', '詰まる', 'つまる'), byText)).toMatchObject({ group: 'godan', unverified: false, keyMismatch: true })
+  })
+})
+
+describe('suruMeaning', () => {
+  const nounEntry = entry(['現像'], ['げんぞう'], ['n', 'vs'])
+  const verbEntry = { ...entry(['対'], ['たい'], ['n', 'vs']), sense: [
+    { partOfSpeech: ['prt'], gloss: [{ text: 'to (e.g. score of 4 to 2)' }] },
+    { partOfSpeech: ['vs-s'], gloss: [{ text: 'to face (each other)' }] },
+  ] }
+
+  it('uses the written meaning first', () => {
+    expect(suruMeaning('現像', [nounEntry], { 現像: 'to develop (film)' })).toBe('to develop (film)')
+  })
+
+  it('else uses a "to ..." gloss from a suru sense only', () => {
+    expect(suruMeaning('対', [verbEntry], {})).toBe('to face (each other)')
+  })
+
+  it('gives null when JMdict has only a noun gloss and no meaning is written', () => {
+    expect(suruMeaning('現像', [nounEntry], {})).toBeNull()
   })
 })
