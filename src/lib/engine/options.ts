@@ -68,7 +68,8 @@ export function buildQuestionPool(words: WordsMap, options: QuizOptions): string
 }
 
 const LEVEL_TAG_LABELS: Record<string, string> = {
-  n5: 'N5', n4: 'N4', n3: 'N3', n2: 'N2', n1: 'N1', common: 'Top 100 Common',
+  // No official JLPT word list exists, so every level is an estimate.
+  n5: 'N5 (est.)', n4: 'N4 (est.)', n3: 'N3 (est.)', n2: 'N2 (est.)', n1: 'N1 (est.)', common: 'Top 100 Common',
 }
 
 /** JLPT level / common-verb badges for a word, in a fixed display order, based on its tags. */

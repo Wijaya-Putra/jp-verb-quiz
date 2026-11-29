@@ -87,7 +87,7 @@ describe('buildQuestionData', () => {
     const spec: QuestionSpec = { entry: 'なる', transformation: negativeTransformation(), id: 'x' }
     const data = buildQuestionData(spec, words, conjugations, DEFAULT_OPTIONS, () => 0)
     expect(data.levelLabels.length).toBeGreaterThan(0)
-    data.levelLabels.forEach((label) => expect(['N5', 'N4', 'N3', 'N2', 'N1', 'Top 100 Common']).toContain(label))
+    data.levelLabels.forEach((label) => expect(['N5 (est.)', 'N4 (est.)', 'N3 (est.)', 'N2 (est.)', 'N1 (est.)', 'Top 100 Common']).toContain(label))
   })
 
   it('marks trick questions via isTrick', () => {

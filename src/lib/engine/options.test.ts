@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import wordsData from '@/data/words.json'
-import { buildQuestionPool, DEFAULT_OPTIONS, getLevelLabels } from './options'
+import { buildQuestionPool, DEFAULT_OPTIONS, getLevelLabels, LEVEL_OPTION_KEYS } from './options'
+import { wordPassesFilters } from './validQuestion'
 import type { Word } from './types'
 
 function makeWord(tags: string[]): Word {
@@ -12,7 +13,7 @@ function makeWord(tags: string[]): Word {
 
 describe('getLevelLabels', () => {
   it('returns a single JLPT level label', () => {
-    expect(getLevelLabels(makeWord(['verb', 'godan', 'n4']))).toEqual(['N4'])
+    expect(getLevelLabels(makeWord(['verb', 'godan', 'n4']))).toEqual(['N4 (est.)'])
   })
 
   it('returns nothing when the word has no level/common tags', () => {
@@ -20,11 +21,11 @@ describe('getLevelLabels', () => {
   })
 
   it('orders multiple JLPT levels from N5 to N1', () => {
-    expect(getLevelLabels(makeWord(['n1', 'n3', 'n5']))).toEqual(['N5', 'N3', 'N1'])
+    expect(getLevelLabels(makeWord(['n1', 'n3', 'n5']))).toEqual(['N5 (est.)', 'N3 (est.)', 'N1 (est.)'])
   })
 
   it('puts the common-verb badge last, after any JLPT levels', () => {
-    expect(getLevelLabels(makeWord(['common', 'n5']))).toEqual(['N5', 'Top 100 Common'])
+    expect(getLevelLabels(makeWord(['common', 'n5']))).toEqual(['N5 (est.)', 'Top 100 Common'])
   })
 
   it('returns just the common badge when the word has no JLPT level tag', () => {
@@ -44,5 +45,27 @@ describe('buildQuestionPool', () => {
     const unverified = Object.keys(words).filter((key) => words[key].unverified)
     expect(unverified.length).toBeGreaterThan(0)
     expect(buildQuestionPool(words, allOn).filter((key) => unverified.includes(key))).toEqual([])
+  })
+})
+
+describe('JLPT Levels in words.json', () => {
+  const words = Object.values(wordsData as unknown as Record<string, Word>)
+  const levels = LEVEL_OPTION_KEYS.filter((key) => key !== 'common')
+
+  it('gives every Word exactly one of N5, N4, N3, N2, N1, in its level and in its tags', () => {
+    for (const word of words) {
+      expect(['N5', 'N4', 'N3', 'N2', 'N1'], word.word).toContain(word.level)
+      expect(word.tags.filter((tag) => /^n[1-5]$/.test(tag)), word.word).toEqual([word.level.toLowerCase()])
+    }
+  })
+
+  it('makes each level filter pick exactly the Words of that level', () => {
+    for (const level of levels) {
+      const flags = { ...DEFAULT_OPTIONS.flags, ...Object.fromEntries(LEVEL_OPTION_KEYS.map((key) => [key, key === level])) }
+      const picked = words.filter((word) => wordPassesFilters(word, { ...DEFAULT_OPTIONS, flags }))
+      expect(picked.length, level).toBeGreaterThan(0)
+      expect(picked.every((word) => word.level === level.toUpperCase()), level).toBe(true)
+      expect(picked.length, level).toBe(words.filter((word) => word.level === level.toUpperCase() && flags[word.group] !== false).length)
+    }
   })
 })
