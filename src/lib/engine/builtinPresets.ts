@@ -14,13 +14,13 @@ interface DayPlan {
 // any presets the user saves themselves. Read-only: not stored in the
 // presets cookie, and not editable/deletable from the UI (see OptionsScreen).
 const PLAN: DayPlan[] = [
-  { name: 'Core Fundamentals', numQuestions: '30', questionFocus: 'none', forms: ['plain', 'polite', 'negative', 'past'], groups: ['godan', 'ichidan', 'suru', 'kuru', 'iku', 'aru', 'iru'] },
-  { name: 'Connectors & States', numQuestions: '40', questionFocus: 'none', forms: ['plain', 'te-form', 'progressive', 'desire'], groups: ['godan', 'ichidan', 'suru', 'kuru', 'iku'] },
+  { name: 'Core Fundamentals', numQuestions: '30', questionFocus: 'none', forms: ['plain', 'polite', 'negative', 'past'], groups: ['godan', 'honorific', 'tou', 'ichidan', 'zuru', 'suru', 'kuru', 'iku', 'aru', 'iru'] },
+  { name: 'Connectors & States', numQuestions: '40', questionFocus: 'none', forms: ['plain', 'te-form', 'progressive', 'desire'], groups: ['godan', 'honorific', 'tou', 'ichidan', 'zuru', 'suru', 'kuru', 'iku'] },
   { name: 'Adjective Mastery', numQuestions: '30', questionFocus: 'none', forms: ['plain', 'polite', 'negative', 'past'], groups: ['i-adjective', 'na-adjective', 'ii'] },
-  { name: 'Ability & Intention', numQuestions: '40', questionFocus: 'none', forms: ['plain', 'volitional', 'potential'], groups: ['godan', 'ichidan', 'suru', 'kuru'] },
-  { name: 'Conditionals', numQuestions: '40', questionFocus: 'none', forms: ['plain', 'conditional', 'provisional'], groups: ['godan', 'ichidan', 'suru', 'kuru', 'aru', 'iru', 'i-adjective', 'na-adjective', 'ii'] },
-  { name: 'Advanced Forms', numQuestions: '30', questionFocus: 'none', forms: ['plain', 'imperative', 'passive', 'causative'], groups: ['godan', 'ichidan', 'suru', 'kuru'] },
-  { name: 'Comprehensive Simulation', numQuestions: '50', questionFocus: 'tetakei', forms: ['plain', 'te-form', 'potential', 'passive', 'causative', 'conditional'], groups: ['godan', 'ichidan', 'suru', 'kuru', 'iku', 'aru', 'iru', 'i-adjective', 'na-adjective', 'ii'] },
+  { name: 'Ability & Intention', numQuestions: '40', questionFocus: 'none', forms: ['plain', 'volitional', 'potential'], groups: ['godan', 'honorific', 'tou', 'ichidan', 'zuru', 'suru', 'kuru'] },
+  { name: 'Conditionals', numQuestions: '40', questionFocus: 'none', forms: ['plain', 'conditional', 'provisional'], groups: ['godan', 'honorific', 'tou', 'ichidan', 'zuru', 'suru', 'kuru', 'aru', 'iru', 'i-adjective', 'na-adjective', 'ii'] },
+  { name: 'Advanced Forms', numQuestions: '30', questionFocus: 'none', forms: ['plain', 'imperative', 'passive', 'causative'], groups: ['godan', 'honorific', 'tou', 'ichidan', 'zuru', 'suru', 'kuru'] },
+  { name: 'Comprehensive Simulation', numQuestions: '50', questionFocus: 'tetakei', forms: ['plain', 'te-form', 'potential', 'passive', 'causative', 'conditional'], groups: ['godan', 'honorific', 'tou', 'ichidan', 'zuru', 'suru', 'kuru', 'iku', 'aru', 'iru', 'i-adjective', 'na-adjective', 'ii'] },
 ]
 
 function buildFlags(day: DayPlan): OptionFlags {
