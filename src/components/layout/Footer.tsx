@@ -1,0 +1,36 @@
+import type { ReactNode } from 'react'
+
+function A({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} className="hover:text-foreground underline underline-offset-4" target="_blank" rel="noreferrer">
+      {children}
+    </a>
+  )
+}
+
+export function Footer() {
+  return (
+    <footer className="text-muted-foreground mt-16 border-t">
+      <div className="mx-auto max-w-5xl space-y-3 px-4 py-8 text-sm sm:px-6">
+        <h2 className="text-foreground font-semibold">Credits</h2>
+        <ul className="space-y-2">
+          <li>
+            Forked from <A href="https://github.com/LandonJPGinn/jp-verb-quiz">LanDon&apos;s extended version</A>, itself a fork of{' '}
+            <A href="https://github.com/wkdonc/wkdonc.github.io">Don&apos;s Japanese Conjugation Drill</A>.
+          </li>
+          <li>
+            Words, readings and meanings: <A href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project">JMdict</A>, the property of the{' '}
+            <A href="https://www.edrdg.org/">Electronic Dictionary Research and Development Group</A>, used under its{' '}
+            <A href="https://www.edrdg.org/edrdg/licence.html">licence</A> (CC BY-SA 4.0).
+          </li>
+          <li>
+            Example Sentences: <A href="https://tatoeba.org/">Tatoeba</A>, under <A href="https://creativecommons.org/licenses/by/2.0/fr/">CC BY 2.0 FR</A>.
+          </li>
+          <li>
+            Interface components: <A href="https://ui.shadcn.com/">shadcn/ui</A>.
+          </li>
+        </ul>
+      </div>
+    </footer>
+  )
+}

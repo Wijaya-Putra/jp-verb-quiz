@@ -1,6 +1,4 @@
-# Japanese Verb Conjugation Drill
-
-##### Landon's Extension to the widely popular Don's Japanese Conjugation Drill
+# JP-Verb-Quiz
 
 # About
 
