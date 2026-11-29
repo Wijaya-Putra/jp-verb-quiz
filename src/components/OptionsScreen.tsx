@@ -38,6 +38,9 @@ const FORM_GLOSSARY: Record<string, string> = {
   causative: '"make/let someone do" — the causative form.',
 }
 
+// The first three days of the built-in curriculum: one click from page load to the first question.
+const QUICK_START_PRESETS = Object.keys(BUILTIN_PRESETS).slice(0, 3)
+
 type Engine = ReturnType<typeof useQuizEngine>
 
 export function OptionsScreen(engine: Engine) {
@@ -65,6 +68,20 @@ export function OptionsScreen(engine: Engine) {
         <h1 className="text-3xl font-semibold">Japanese Conjugation Drill</h1>
         <p className="text-muted-foreground text-sm">Select what you want to include or focus on and hit go.</p>
       </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Quick start</CardTitle>
+        </CardHeader>
+        <CardContent className="grid gap-3 sm:grid-cols-3">
+          {QUICK_START_PRESETS.map((name) => (
+            <Button key={name} size="lg" className="h-auto flex-col py-3" onClick={() => engine.startPreset(name)}>
+              <span>{name}</span>
+              <span className="text-xs font-normal opacity-80">{BUILTIN_PRESETS[name].numQuestions} questions</span>
+            </Button>
+          ))}
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader>

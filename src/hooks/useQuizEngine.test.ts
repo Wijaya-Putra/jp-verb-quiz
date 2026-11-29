@@ -1,7 +1,10 @@
 import { act, renderHook } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { DEFAULT_OPTIONS } from '@/lib/engine'
+import wordsData from '@/data/words.json'
+import { BUILTIN_PRESETS, DEFAULT_OPTIONS, transformationPassesFilters, wordPassesFilters, type WordsMap } from '@/lib/engine'
 import { useQuizEngine } from './useQuizEngine'
+
+const words = wordsData as unknown as WordsMap
 
 function clearCookies() {
   document.cookie.split(';').forEach((c) => {
@@ -292,6 +295,28 @@ describe('useQuizEngine', () => {
       expect(new Set(ids).size).toBe(ids.length)
       expect(totalQuestions).toBe(ids.length)
       expect(totalQuestions).toBeLessThanOrEqual(poolSize)
+    })
+
+    it('startPreset applies a built-in preset and starts its quiz in one call', () => {
+      const hook = renderHook(() => useQuizEngine())
+      const preset = BUILTIN_PRESETS['Adjective Mastery']
+      act(() => hook.result.current.startPreset('Adjective Mastery'))
+
+      expect(hook.result.current.screen).toBe('quiz')
+      expect(hook.result.current.options.flags).toEqual(preset.flags)
+      const { queue, totalQuestions } = hook.result.current.session!
+      expect(totalQuestions).toBe(Number(preset.numQuestions))
+      for (const spec of queue) {
+        expect(wordPassesFilters(words[spec.entry], preset)).toBe(true)
+        expect(transformationPassesFilters(spec.transformation, preset)).toBe(true)
+      }
+      expect(hook.result.current.questionData!.spec.id).toBe(queue[0].id)
+    })
+
+    it('startPreset ignores a name that is not a built-in preset', () => {
+      const hook = renderHook(() => useQuizEngine())
+      act(() => hook.result.current.startPreset('No such preset'))
+      expect(hook.result.current.screen).toBe('options')
     })
 
     it('startQuiz sets a startError instead of starting when the filters allow no valid questions', () => {

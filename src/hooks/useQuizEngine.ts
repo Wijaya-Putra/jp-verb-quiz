@@ -29,7 +29,9 @@ import {
   type QuizOptions,
   type Rules,
   type SessionState,
+  type Transformation,
   type VerbFormSet,
+  type WordConjugations,
   type WordsMap,
 } from '@/lib/engine'
 
@@ -60,6 +62,30 @@ function loadStoredOptions(): QuizOptions {
   } catch {
     return DEFAULT_OPTIONS
   }
+}
+
+/** How many valid questions (Word × transformation pairs) the given options allow. */
+function countQuestions(
+  opts: QuizOptions,
+  pool: string[],
+  transformations: Transformation[],
+  formsByWord: Record<string, VerbFormSet>,
+  conjugations: Record<string, WordConjugations>,
+): number {
+  // Word/level and transformation/tag filters don't depend on each other,
+  // so narrowing both up front keeps the remaining (forms-existence) check
+  // - the only part that needs per-pair work - down to a much smaller set.
+  const filteredWords = pool.filter((entry) => wordPassesFilters(words[entry], opts))
+  const filteredTransformations = transformations.filter((t) => transformationPassesFilters(t, opts))
+
+  let total = 0
+  for (const entry of filteredWords) {
+    const forms = formsByWord[entry]
+    for (const transformation of filteredTransformations) {
+      if (validQuestion(words[entry], forms, conjugations[entry], transformation, opts)) total++
+    }
+  }
+  return total
 }
 
 export type Screen = 'options' | 'quiz' | 'score'
@@ -105,22 +131,10 @@ export function useQuizEngine() {
     return map
   }, [conjugations, readingConjugations])
 
-  const poolSize = useMemo(() => {
-    // Word/level and transformation/tag filters don't depend on each other,
-    // so narrowing both up front keeps the remaining (forms-existence) check
-    // - the only part that needs per-pair work - down to a much smaller set.
-    const filteredWords = questionPool.filter((entry) => wordPassesFilters(words[entry], options))
-    const filteredTransformations = transformations.filter((t) => transformationPassesFilters(t, options))
-
-    let total = 0
-    for (const entry of filteredWords) {
-      const forms = formsByWord[entry]
-      for (const transformation of filteredTransformations) {
-        if (validQuestion(words[entry], forms, conjugations[entry], transformation, options)) total++
-      }
-    }
-    return total
-  }, [questionPool, transformations, formsByWord, conjugations, options.flags, options.questionFocus])
+  const poolSize = useMemo(
+    () => countQuestions(options, questionPool, transformations, formsByWord, conjugations),
+    [questionPool, transformations, formsByWord, conjugations, options.flags, options.questionFocus],
+  )
 
   function setFlag(key: string, value: boolean) {
     setOptions((prev) => ({ ...prev, flags: { ...prev.flags, [key]: value } }))
@@ -173,21 +187,35 @@ export function useQuizEngine() {
     setPresets(deletePreset(name))
   }
 
-  function renderCurrent(spec: QuestionSpec) {
-    setQuestionData(buildQuestionData(spec, words, conjugations, options, Math.random, readingConjugations, rules))
+  function renderCurrent(spec: QuestionSpec, opts: QuizOptions = options) {
+    setQuestionData(buildQuestionData(spec, words, conjugations, opts, Math.random, readingConjugations, rules))
     setFeedback(null)
     setShowHint(false)
   }
 
   function startQuiz() {
+    startQuizWith(options, questionPool, poolSize)
+  }
+
+  /** Quick start: applies a built-in preset and starts its quiz in one step (state updates are not visible until the next render). */
+  function startPreset(name: string) {
+    const preset = BUILTIN_PRESETS[name]
+    if (!preset) return
+    const opts = migrateOptions(preset)
+    setOptions(opts)
+    const pool = buildQuestionPool(words, opts)
+    startQuizWith(opts, pool, countQuestions(opts, pool, transformations, formsByWord, conjugations))
+  }
+
+  function startQuizWith(opts: QuizOptions, pool: string[], size: number) {
     // A pool smaller than the requested length gives a shorter quiz, never a repeated question.
-    const numQuestions = Math.min(Math.max(1, parseInt(options.numQuestions, 10) || 0), poolSize)
+    const numQuestions = Math.min(Math.max(1, parseInt(opts.numQuestions, 10) || 0), size)
     const specs: QuestionSpec[] = []
     const pickedIds = new Set<string>()
 
     // Picks are random, so allow extra draws for repeats (and rare trick questions) before giving up.
     for (let draw = 0; specs.length < numQuestions && draw < numQuestions * 20; draw++) {
-      const spec = pickQuestionSpec({ words, conjugations, readingConjugations, transformations, questionPool, options })
+      const spec = pickQuestionSpec({ words, conjugations, readingConjugations, transformations, questionPool: pool, options: opts })
       if (!spec) break
       if (pickedIds.has(spec.id)) continue
       pickedIds.add(spec.id)
@@ -203,7 +231,7 @@ export function useQuizEngine() {
     const newSession = startSession(specs)
     setSession(newSession)
     setScreen('quiz')
-    renderCurrent(currentSpec(newSession)!)
+    renderCurrent(currentSpec(newSession)!, opts)
   }
 
   function submitAnswer(response: string) {
@@ -283,6 +311,7 @@ export function useQuizEngine() {
     updateSelectedPreset,
     removePreset,
     startQuiz,
+    startPreset,
     submitAnswer,
     proceed,
     endSession,
