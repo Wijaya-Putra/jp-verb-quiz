@@ -62,6 +62,7 @@ Terms: see `GLOSSARY.md`. Decisions: see `docs/adr/`.
 - `content/` — Guide prose (`guide/`) and Scenes (`scenes/`).
 - `data/` — the Word data (`words.json`), the conjugation rules (`rules.json`) and the Example Sentences (`sentences.json`). Import it as `@/data/...`.
 - `scripts/check-words.mjs` — `npm run check-words` checks every Word against JMdict and writes `scripts/word-check-report.md`; `scripts/suru-meanings.json` holds the "to do X" meanings of the suru verbs
+- `scripts/build-words.mjs` — `npm run build-words` builds the JMdict Words (`data/jmdict-common.json`, `data/jmdict-uncommon.json`) from the pinned JMdict, sets `common` on the curated Words in `data/words.json` and writes `scripts/word-build-report.md`. Never edit the JMdict files by hand; `data/words.json` holds the hand-curated Words and wins over JMdict
 
 # Credits
 

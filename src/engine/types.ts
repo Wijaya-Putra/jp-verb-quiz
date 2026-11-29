@@ -3,13 +3,18 @@ export interface Word {
   dictionary: string
   meaning: string
   reading: string
-  level: string
+  /** Missing for a JMdict Word: it has no JLPT Level. */
+  level?: string
   word: string
-  id: string
+  id?: string
   sentences: [string, string]
   tags: string[]
   notes: string[]
-  audio: string
+  audio?: string
+  /** A Common Word: JMdict gives it a common-priority tag. Set by scripts/build-words.mjs. */
+  common?: boolean
+  /** The JMdict entry ID of a Word that scripts/build-words.mjs made. */
+  jmdict?: string
   /** Set by scripts/check-words.mjs when JMdict cannot confirm the Word. The Word never appears in a quiz. */
   unverified?: boolean
 }

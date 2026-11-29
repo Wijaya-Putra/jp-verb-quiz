@@ -90,6 +90,21 @@ describe('validQuestion', () => {
       // word has no "n4" tag, so turning n4 on (and n5/common off) should exclude it
       expect(validQuestion(word, forms, conjugations, transformation, makeOptions({ n5: false, common: false, n4: true }))).toBe(false)
     })
+
+    it('keeps a Word with no JLPT Level only when "No level" is on', () => {
+      const newWord: Word = { ...word, level: undefined, tags: [] }
+      expect(validQuestion(newWord, forms, conjugations, transformation, makeOptions({ nolevel: false }))).toBe(false)
+      expect(validQuestion(newWord, forms, conjugations, transformation, makeOptions({ nolevel: true }))).toBe(true)
+    })
+  })
+
+  describe('Common Words', () => {
+    it('rejects a Word that is not a Common Word unless the Quiz Pool is widened', () => {
+      const rare: Word = { ...word, common: false }
+      expect(validQuestion(rare, forms, conjugations, transformation, makeOptions())).toBe(false)
+      expect(validQuestion(rare, forms, conjugations, transformation, makeOptions({ uncommon: true }))).toBe(true)
+      expect(validQuestion({ ...word, common: true }, forms, conjugations, transformation, makeOptions())).toBe(true)
+    })
   })
 
   describe('questionFocus', () => {

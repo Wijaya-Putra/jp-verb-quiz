@@ -44,7 +44,7 @@ import {
   type WordsMap,
 } from '@/engine'
 
-const words = wordsData as unknown as WordsMap
+const curatedWords = wordsData as unknown as WordsMap
 const rules = rulesData as unknown as Rules
 const OPTIONS_STORAGE_KEY = 'conjugationDrillOptions'
 /** The unfinished quiz, saved after every answer so that a closed tab does not lose it. */
@@ -77,6 +77,7 @@ function loadStoredOptions(): QuizOptions {
 
 /** How many valid questions (Word × transformation pairs) the given options allow. */
 function countQuestions(
+  words: WordsMap,
   opts: QuizOptions,
   pool: string[],
   transformations: Transformation[],
@@ -122,11 +123,32 @@ export interface Feedback {
 }
 
 export function useQuizEngine() {
-  const conjugations = useMemo(() => calculateAllConjugations(words, rules), [])
-  const readingConjugations = useMemo(() => calculateAllReadingConjugations(words, rules), [])
+  const [options, setOptions] = useState<QuizOptions>(loadStoredOptions)
+
+  // The JMdict Words have no JLPT Level, so they load only when the Learner turns "No level" on; the uncommon ones only when the Learner also widens the Quiz Pool.
+  const wantCommon = options.flags.nolevel === true
+  const wantUncommon = wantCommon && options.flags.uncommon === true
+  const [jmdict, setJmdict] = useState<{ common?: WordsMap; uncommon?: WordsMap }>({})
+  useEffect(() => {
+    let cancelled = false
+    const store = (part: 'common' | 'uncommon') => (module: { default: unknown }) => {
+      if (!cancelled) setJmdict((prev) => ({ ...prev, [part]: module.default as WordsMap }))
+    }
+    if (wantCommon && !jmdict.common) import('@/data/jmdict-common.json').then(store('common'))
+    if (wantUncommon && !jmdict.uncommon) import('@/data/jmdict-uncommon.json').then(store('uncommon'))
+    return () => {
+      cancelled = true
+    }
+  }, [wantCommon, wantUncommon, jmdict])
+  const wordsLoading = (wantCommon && !jmdict.common) || (wantUncommon && !jmdict.uncommon)
+  // shortcut: with the uncommon Words (~34k Words) the conjugation takes seconds and each filter change recounts the pool for seconds; cache the count per Word when the learner notices.
+  // shortcut: a saved quiz with a JMdict Word is dropped on reload, because the JMdict Words are not loaded yet at start; restore it after the load when that matters.
+  const words = useMemo<WordsMap>(() => ({ ...curatedWords, ...jmdict.common, ...jmdict.uncommon }), [jmdict])
+
+  const conjugations = useMemo(() => calculateAllConjugations(words, rules), [words])
+  const readingConjugations = useMemo(() => calculateAllReadingConjugations(words, rules), [words])
   const transformations = useMemo(() => calculateTransformations(conjugations), [conjugations])
 
-  const [options, setOptions] = useState<QuizOptions>(loadStoredOptions)
   const [presets, setPresets] = useState<PresetMap>(getPresets)
   const [restored] = useState(() => loadSavedSession(conjugations))
   const [screen, setScreen] = useState<Screen>(restored ? 'quiz' : 'options')
@@ -156,7 +178,7 @@ export function useQuizEngine() {
   // (setNumQuestions/setQuestionFocus don't touch it), so depending on it
   // directly - rather than the whole `options` object - skips recomputing
   // the pool and its size while the user is just typing a question count.
-  const questionPool = useMemo(() => buildQuestionPool(words, options), [options.flags])
+  const questionPool = useMemo(() => buildQuestionPool(words, options), [words, options.flags])
 
   // Forms only depend on conjugations (computed once, independent of
   // options), so they're precomputed once instead of re-derived from scratch
@@ -168,7 +190,7 @@ export function useQuizEngine() {
       map[entry] = getVerbForms(conjugations[entry], readingConjugations[entry])
     }
     return map
-  }, [conjugations, readingConjugations])
+  }, [words, conjugations, readingConjugations])
 
   // The Example Sentences are large (~700 KB gzipped), so they load only when the Learner turns Fill-in-the-Blank on.
   const fillMode = options.flags.fill_in_blank === true
@@ -191,8 +213,8 @@ export function useQuizEngine() {
         ? sentences
           ? fillInBlankSpecs(words, sentences, questionPool, formsByWord, options).length
           : 0
-        : countQuestions(options, questionPool, transformations, formsByWord, conjugations),
-    [fillMode, sentences, questionPool, transformations, formsByWord, conjugations, options.flags, options.questionFocus],
+        : countQuestions(words, options, questionPool, transformations, formsByWord, conjugations),
+    [words, fillMode, sentences, questionPool, transformations, formsByWord, conjugations, options.flags, options.questionFocus],
   )
 
   function setFlag(key: string, value: boolean) {
@@ -253,7 +275,8 @@ export function useQuizEngine() {
   }
 
   function startQuiz() {
-    if (fillMode) startFillInBlank()
+    if (wordsLoading) setStartError('The Words are still loading. Try again in a moment.')
+    else if (fillMode) startFillInBlank()
     else startQuizWith(options, questionPool, poolSize)
   }
 
@@ -279,13 +302,13 @@ export function useQuizEngine() {
     const opts = migrateOptions(preset)
     setOptions(opts)
     const pool = buildQuestionPool(words, opts)
-    startQuizWith(opts, pool, countQuestions(opts, pool, transformations, formsByWord, conjugations))
+    startQuizWith(opts, pool, countQuestions(words, opts, pool, transformations, formsByWord, conjugations))
   }
 
   // A Word removed from words.json, or marked unverified, never comes back in a drill.
   const weak = useMemo(
     () => weakPairs(progress, (entry) => !!words[entry] && !words[entry].unverified).map((pair) => ({ ...pair, dictionary: words[pair.entry].dictionary })),
-    [progress],
+    [progress, words],
   )
 
   /** "Drill my weak words": one question for each Weak Pair, asking for the Form that the Learner gets wrong. */
@@ -416,6 +439,7 @@ export function useQuizEngine() {
     startError,
     poolSize,
     sentencesLoading,
+    wordsLoading,
     history,
     progress,
     weakPairs: weak,

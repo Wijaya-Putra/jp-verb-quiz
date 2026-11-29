@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 // Pinned so that each run checks against the same JMdict.
-const JMDICT_VERSION = '3.6.2+20261123231529'
+export const JMDICT_VERSION = '3.6.2+20261123231529'
 const JMDICT_URL = `https://github.com/scriptin/jmdict-simplified/releases/download/${encodeURIComponent(JMDICT_VERSION)}/jmdict-eng-${encodeURIComponent(JMDICT_VERSION)}.json.tgz`
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -23,7 +23,7 @@ const NOUN_MEANING = /^to \w+(ion|ment|ness|ity)\b/
 
 const GODAN = ['v5k', 'v5g', 'v5s', 'v5t', 'v5n', 'v5b', 'v5m', 'v5r', 'v5u']
 /** The JMdict part-of-speech tags that agree with each Verb Group. */
-const ACCEPT = {
+export const ACCEPT = {
   godan: GODAN,
   ichidan: ['v1', 'v1-s'],
   iru: ['v1'],
@@ -45,7 +45,7 @@ const FIXED_FORM = ['suru', 'na-adjective', 'copula']
 /** Checked by hand: JMdict lists だ, not 学生だ. */
 const SKIP = ['copula']
 
-function loadJmdict() {
+export function loadJmdict() {
   mkdirSync(cacheDir, { recursive: true })
   let file = readdirSync(cacheDir).find((f) => f.startsWith(`jmdict-eng-${JMDICT_VERSION.split('+')[0]}`) && f.endsWith('.json'))
   if (!file) {
@@ -80,7 +80,7 @@ function lookup(byText, text, reading) {
   return (byText.get(text) ?? []).filter((entry) => entry.kana.some((k) => k.text === reading))
 }
 
-function candidatesFor(word, byText) {
+export function candidatesFor(word, byText) {
   const { group, dictionary, reading } = word
   if (group === 'na-adjective') return lookup(byText, stripDa(dictionary), stripDa(reading))
   if (group !== 'suru') return lookup(byText, dictionary, reading)

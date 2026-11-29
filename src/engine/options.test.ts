@@ -50,7 +50,7 @@ describe('buildQuestionPool', () => {
 
 describe('JLPT Levels in words.json', () => {
   const words = Object.values(wordsData as unknown as Record<string, Word>)
-  const levels = LEVEL_OPTION_KEYS.filter((key) => key !== 'common')
+  const levels = LEVEL_OPTION_KEYS.filter((key) => /^n[1-5]$/.test(key))
 
   it('gives every Word exactly one of N5, N4, N3, N2, N1, in its level and in its tags', () => {
     for (const word of words) {
@@ -61,7 +61,7 @@ describe('JLPT Levels in words.json', () => {
 
   it('makes each level filter pick exactly the Words of that level', () => {
     for (const level of levels) {
-      const flags = { ...DEFAULT_OPTIONS.flags, ...Object.fromEntries(LEVEL_OPTION_KEYS.map((key) => [key, key === level])) }
+      const flags = { ...DEFAULT_OPTIONS.flags, ...Object.fromEntries(LEVEL_OPTION_KEYS.map((key) => [key, key === level])), uncommon: true }
       const picked = words.filter((word) => wordPassesFilters(word, { ...DEFAULT_OPTIONS, flags }))
       expect(picked.length, level).toBeGreaterThan(0)
       expect(picked.every((word) => word.level === level.toUpperCase()), level).toBe(true)
