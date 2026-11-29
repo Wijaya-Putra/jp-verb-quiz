@@ -52,6 +52,12 @@ export function validQuestion(
   if (!forms.furigana[transformation.from]?.length) return false
   if (!forms.furigana[transformation.to]?.length) return false
 
+  // A trick question still names a Form ("make it non-potential"), so the Word must have that Form.
+  if (transformation.tags.includes('trick')) {
+    const wordTags = new Set(Object.keys(conjugations).flatMap((key) => key.split(' ')))
+    if (transformation.tags.some((tag) => tag !== 'plain' && tag !== 'trick' && !wordTags.has(tag))) return false
+  }
+
   if (options.questionFocus === 'tetakei') {
     if (conjugations[transformation.from]?.tetakei === conjugations[transformation.to]?.tetakei) {
       return false

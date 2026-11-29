@@ -6,7 +6,7 @@ export const FORM_OPTION_KEYS = [
 ] as const
 
 export const GROUP_OPTION_KEYS = [
-  'godan', 'ichidan', 'zuru', 'honorific', 'tou', 'iku', 'kuru', 'suru', 'aru', 'iru', 'i-adjective', 'na-adjective', 'ii',
+  'godan', 'ichidan', 'zuru', 'honorific', 'tou', 'iku', 'kuru', 'suru', 'aru', 'iru', 'i-adjective', 'na-adjective', 'ii', 'copula',
 ] as const
 
 export const LEVEL_OPTION_KEYS = ['common', 'n5', 'n4', 'n3', 'n2', 'n1'] as const
@@ -46,6 +46,7 @@ export const DEFAULT_OPTIONS: QuizOptions = {
     'i-adjective': false,
     'na-adjective': false,
     ii: false,
+    copula: false,
     desire: false,
     volitional: false,
     trick: true,
