@@ -15,11 +15,11 @@ function seededRng(seed: number) {
 const words: WordsMap = {
   なる: {
     group: 'godan', dictionary: 'なる', meaning: 'to become', reading: 'なる', level: 'N5',
-    word: 'なる', id: '1', sentences: ['', ''], tags: ['n5'], notes: [''], audio: '',
+    word: 'なる', id: '1', sentences: ['', ''], tags: ['n5'], notes: [''],
   },
   やる: {
     group: 'godan', dictionary: 'やる', meaning: 'to do', reading: 'やる', level: 'N5',
-    word: 'やる', id: '2', sentences: ['', ''], tags: ['n5'], notes: [''], audio: '',
+    word: 'やる', id: '2', sentences: ['', ''], tags: ['n5'], notes: [''],
   },
 }
 
@@ -72,7 +72,7 @@ describe('pickQuestionSpec', () => {
       ...words,
       無効: {
         group: 'godan', dictionary: '無効', meaning: 'invalid test word', reading: 'むこう', level: 'N5',
-        word: '無効', id: '3', sentences: ['', ''], tags: ['n5'], notes: [''], audio: '',
+        word: '無効', id: '3', sentences: ['', ''], tags: ['n5'], notes: [''],
       },
     }
     const conjugationsWithOneInvalid: Record<string, WordConjugations> = {
@@ -158,7 +158,7 @@ describe('pickQuestionSpec', () => {
       const level = i === 0 ? targetLevel : otherLevels[i % otherLevels.length] // only word0 is n3
       bigWords[key] = {
         group: 'godan', dictionary: key, meaning: '', reading: key, level,
-        word: key, id: String(i), sentences: ['', ''], tags: ['godan', level], notes: [''], audio: '',
+        word: key, id: String(i), sentences: ['', ''], tags: ['godan', level], notes: [''],
       }
       bigConjugations[key] = { dictionary: { forms: [key] }, negative: { forms: [key + 'nai'] } }
     }
@@ -181,7 +181,7 @@ describe('pickQuestionSpec', () => {
         conjugations: bigConjugations,
         transformations: manyTransformations,
         questionPool: Object.keys(bigWords),
-        options: { ...narrowOptions, flags: { ...narrowOptions.flags, n3: true, n5: false, n4: false, common: false } },
+        options: { ...narrowOptions, flags: { ...narrowOptions.flags, n3: true, n5: false, n4: false } },
         rng: seededRng(seed * 97 + 3),
         maxAttempts: 800,
       })

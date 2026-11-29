@@ -1,12 +1,15 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { useQuizEngine } from '@/features/practice/useQuizEngine'
-import { DEFAULT_OPTIONS } from '@/engine'
+import { BUILTIN_PRESETS, DEFAULT_OPTIONS } from '@/engine'
 import { OptionsScreen } from './OptionsScreen'
 
 type Engine = ReturnType<typeof useQuizEngine>
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  vi.unstubAllGlobals()
+})
 
 function makeEngine(overrides: Partial<Engine> = {}): Engine {
   return {
@@ -22,7 +25,6 @@ function makeEngine(overrides: Partial<Engine> = {}): Engine {
     resetToDefaults: vi.fn(),
     applyPreset: vi.fn(),
     saveAsNewPreset: vi.fn(),
-    updateSelectedPreset: vi.fn(),
     removePreset: vi.fn(),
     startQuiz: vi.fn(),
     startPreset: vi.fn(),
@@ -30,275 +32,169 @@ function makeEngine(overrides: Partial<Engine> = {}): Engine {
   } as unknown as Engine
 }
 
-describe('OptionsScreen — quick start', () => {
-  it('shows the first three built-in presets as buttons that each start their quiz in one click', () => {
-    const engine = makeEngine()
-    render(<OptionsScreen {...engine} />)
-    expect(screen.getByRole('heading', { name: 'Quick start' })).toBeInTheDocument()
+function renderScreen(overrides: Partial<Engine> = {}) {
+  const engine = makeEngine(overrides)
+  render(<OptionsScreen {...engine} />)
+  return engine
+}
 
-    for (const name of ['Core Fundamentals', 'Connectors & States', 'Adjective Mastery']) {
-      fireEvent.click(screen.getByRole('button', { name: new RegExp(name) }))
-      expect(engine.startPreset).toHaveBeenLastCalledWith(name)
-    }
-    expect(engine.startPreset).toHaveBeenCalledTimes(3)
+/** Opens the Custom options; on desktop they show inline as an accordion. */
+function openCustom() {
+  fireEvent.click(screen.getByRole('button', { name: 'Custom options' }))
+}
+
+function openSection(name: string) {
+  fireEvent.click(screen.getByRole('button', { name }))
+}
+
+function pickPreset(name: string) {
+  fireEvent.click(screen.getByLabelText('Preset'))
+  fireEvent.click(screen.getByRole('option', { name }))
+}
+
+describe('OptionsScreen — Presets', () => {
+  it('lists every built-in Preset in a dropdown, and Start starts the selected one', () => {
+    const engine = renderScreen()
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }))
+    expect(engine.startPreset).toHaveBeenLastCalledWith(Object.keys(BUILTIN_PRESETS)[0])
+
+    const last = Object.keys(BUILTIN_PRESETS).at(-1)!
+    pickPreset(last)
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }))
+    expect(engine.startPreset).toHaveBeenLastCalledWith(last)
+  })
+
+  it('lists a saved Preset under "My Presets", and only a saved Preset has Delete', () => {
+    const engine = renderScreen({ presets: { 'My Preset': DEFAULT_OPTIONS } })
+    expect(screen.queryByRole('button', { name: /^Delete/ })).not.toBeInTheDocument()
+
+    pickPreset('My Preset')
+    fireEvent.click(screen.getByRole('button', { name: 'Delete My Preset' }))
+    expect(engine.removePreset).toHaveBeenCalledWith('My Preset')
+  })
+
+  it('has no Edit button and no how-to section any more', () => {
+    renderScreen({ presets: { 'My Preset': DEFAULT_OPTIONS } })
+    expect(screen.queryByRole('button', { name: /^Edit/ })).not.toBeInTheDocument()
+    expect(screen.queryByText(/How to use this drill/)).not.toBeInTheDocument()
+  })
+
+  it('shows the start error outside the Custom options, because a Preset can fail to start too', () => {
+    renderScreen({ startError: 'Not enough available questions for the current filters.' })
+    expect(screen.getByText('Not enough available questions for the current filters.')).toBeInTheDocument()
+  })
+
+  it('shows the mode on the same page as the Presets', () => {
+    renderScreen()
+    expect(screen.getByRole('group', { name: 'Mode' })).toBeInTheDocument()
   })
 })
 
-describe('OptionsScreen — home page how-to (item 10)', () => {
-  it('includes a collapsible section explaining how to use the drill and what each conjugation form means', () => {
-    render(<OptionsScreen {...makeEngine()} />)
-
-    expect(screen.getByText('How to use this drill & what each form means')).toBeInTheDocument()
-    expect(screen.getByText(/set how many questions you want, then hit/)).toBeInTheDocument()
-
-    // A glossary entry exists per selectable form, e.g. て-form and causative.
-    expect(screen.getByText(/The ~て form, used to link actions/)).toBeInTheDocument()
-    expect(screen.getByText(/the causative form/)).toBeInTheDocument()
-  })
-})
-
-describe('OptionsScreen — section headings are screen-reader navigable', () => {
-  it('exposes "Preset" and "Forms" as real headings, not just styled text', () => {
-    render(<OptionsScreen {...makeEngine()} />)
-    expect(screen.getByRole('heading', { name: 'Preset' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Forms' })).toBeInTheDocument()
-  })
-})
-
-describe('OptionsScreen — quiz setup controls', () => {
-  it('shows the current question pool size', () => {
-    render(<OptionsScreen {...makeEngine({ poolSize: 42 })} />)
-    expect(screen.getByText('Question pool size: 42')).toBeInTheDocument()
+describe('OptionsScreen — Custom options', () => {
+  it('Custom opens the options in the sections Forms, Word filters and Display', () => {
+    renderScreen()
+    expect(screen.queryByLabelText('Number of Questions')).not.toBeInTheDocument()
+    openCustom()
+    expect(screen.getByRole('button', { name: 'Custom options' })).toHaveAttribute('aria-expanded', 'true')
+    for (const name of ['Forms', 'Word filters', 'Display']) expect(screen.getByRole('button', { name })).toBeInTheDocument()
   })
 
-  it('changing the number-of-questions input calls setNumQuestions with the new value', () => {
-    const engine = makeEngine()
-    render(<OptionsScreen {...engine} />)
-    fireEvent.change(screen.getByLabelText('Number of Questions'), { target: { value: '25' } })
-    expect(engine.setNumQuestions).toHaveBeenCalledWith('25')
+  it('opens in a drawer on a phone-size screen', () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('max-width'), addEventListener() {}, removeEventListener() {} }))
+    renderScreen()
+    openCustom()
+    expect(within(screen.getByRole('dialog', { name: 'Custom options' })).getByLabelText('Number of Questions')).toBeInTheDocument()
   })
 
-  it('picking a question focus calls setQuestionFocus with the selected value', () => {
-    const engine = makeEngine()
-    render(<OptionsScreen {...engine} />)
-
-    fireEvent.click(screen.getByLabelText('Question Focus'))
-    fireEvent.click(screen.getByRole('option', { name: 'Potential' }))
-
-    expect(engine.setQuestionFocus).toHaveBeenCalledWith('potential')
-  })
-
-  it('clicking Go calls startQuiz', () => {
-    const engine = makeEngine()
-    render(<OptionsScreen {...engine} />)
+  it('shows the pool size, and Go starts the quiz', () => {
+    const engine = renderScreen({ poolSize: 42 })
+    openCustom()
+    expect(screen.getByText('Quiz Pool size: 42')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Go' }))
     expect(engine.startQuiz).toHaveBeenCalledTimes(1)
   })
 
-  it('clicking Reset calls resetToDefaults', () => {
-    const engine = makeEngine()
-    render(<OptionsScreen {...engine} />)
+  it('changing the number of questions calls setNumQuestions', () => {
+    const engine = renderScreen()
+    openCustom()
+    fireEvent.change(screen.getByLabelText('Number of Questions'), { target: { value: '25' } })
+    expect(engine.setNumQuestions).toHaveBeenCalledWith('25')
+  })
+
+  it('picking a question focus calls setQuestionFocus', () => {
+    const engine = renderScreen()
+    openCustom()
+    fireEvent.click(screen.getByLabelText('Question Focus'))
+    fireEvent.click(screen.getByRole('option', { name: 'Potential' }))
+    expect(engine.setQuestionFocus).toHaveBeenCalledWith('potential')
+  })
+
+  it('Reset calls resetToDefaults', () => {
+    const engine = renderScreen()
+    openCustom()
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
     expect(engine.resetToDefaults).toHaveBeenCalledTimes(1)
   })
 
-  it('shows the startError message when present, and nothing when absent', () => {
-    const { rerender } = render(<OptionsScreen {...makeEngine({ startError: null })} />)
-    expect(screen.queryByText(/Not enough available questions/)).not.toBeInTheDocument()
-
-    rerender(<OptionsScreen {...makeEngine({ startError: 'Not enough available questions for the current filters.' })} />)
-    expect(screen.getByText('Not enough available questions for the current filters.')).toBeInTheDocument()
-  })
-
-  it("warns when neither Plain nor Polite is selected, and stays quiet when at least one is", () => {
-    const noPlainNoPolite = { ...DEFAULT_OPTIONS, flags: { ...DEFAULT_OPTIONS.flags, plain: false, polite: false } }
-    render(<OptionsScreen {...makeEngine({ options: noPlainNoPolite })} />)
+  it("warns when neither Plain nor Polite is selected", () => {
+    renderScreen({ options: { ...DEFAULT_OPTIONS, flags: { ...DEFAULT_OPTIONS.flags, plain: false, polite: false } } })
+    openCustom()
     expect(screen.getByText("You must select at least one of 'Plain' and 'Polite'.")).toBeInTheDocument()
-
-    cleanup()
-
-    render(<OptionsScreen {...makeEngine({ options: DEFAULT_OPTIONS })} />) // plain: true by default
-    expect(screen.queryByText(/must select at least one/)).not.toBeInTheDocument()
-  })
-})
-
-describe('OptionsScreen — presets', () => {
-  it('selecting a built-in preset calls applyPreset with its name', () => {
-    const engine = makeEngine()
-    render(<OptionsScreen {...engine} />)
-
-    fireEvent.click(screen.getByRole('combobox', { name: /select preset/i }))
-    // Any built-in preset option works for this assertion; grab the first one listed.
-    const option = screen.getAllByRole('option')[0]
-    fireEvent.click(option)
-
-    expect(engine.applyPreset).toHaveBeenCalledWith(option.textContent)
   })
 
-  it('lists custom presets under "My presets", separate from the built-ins', () => {
-    render(<OptionsScreen {...makeEngine({ presets: { 'My Custom Preset': DEFAULT_OPTIONS } })} />)
-    fireEvent.click(screen.getByRole('combobox', { name: /select preset/i }))
-    expect(screen.getByText('My presets')).toBeInTheDocument()
-    expect(screen.getByRole('option', { name: 'My Custom Preset' })).toBeInTheDocument()
-  })
-
-  it('Save New prompts for a name and saves it when given one', () => {
-    const engine = makeEngine()
-    vi.spyOn(window, 'prompt').mockReturnValue('Weekend practice')
-    render(<OptionsScreen {...engine} />)
-
-    fireEvent.click(screen.getByRole('button', { name: 'Save New' }))
-    expect(engine.saveAsNewPreset).toHaveBeenCalledWith('Weekend practice')
-
-    vi.restoreAllMocks()
-  })
-
-  it('Save New does nothing when the prompt is cancelled (returns null)', () => {
-    const engine = makeEngine()
-    vi.spyOn(window, 'prompt').mockReturnValue(null)
-    render(<OptionsScreen {...engine} />)
-
-    fireEvent.click(screen.getByRole('button', { name: 'Save New' }))
-    expect(engine.saveAsNewPreset).not.toHaveBeenCalled()
-
-    vi.restoreAllMocks()
-  })
-
-  it('Save New refuses to overwrite a built-in preset name and warns instead of saving', () => {
-    const engine = makeEngine()
-    vi.spyOn(window, 'prompt').mockReturnValue('Core Fundamentals') // a real BUILTIN_PRESETS name
-    const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {})
-    render(<OptionsScreen {...engine} />)
-
-    fireEvent.click(screen.getByRole('button', { name: 'Save New' }))
-
-    expect(alertSpy).toHaveBeenCalledWith(expect.stringContaining("can't be overwritten"))
-    expect(engine.saveAsNewPreset).not.toHaveBeenCalled()
-
-    vi.restoreAllMocks()
-  })
-
-  it('Update and Delete are disabled until a non-built-in preset is selected', () => {
-    render(<OptionsScreen {...makeEngine({ presets: { 'My Preset': DEFAULT_OPTIONS } })} />)
-    expect(screen.getByRole('button', { name: 'Update' })).toBeDisabled()
-    expect(screen.getByRole('button', { name: 'Delete' })).toBeDisabled()
-
-    fireEvent.click(screen.getByRole('combobox', { name: /select preset/i }))
-    fireEvent.click(screen.getByRole('option', { name: 'My Preset' }))
-
-    expect(screen.getByRole('button', { name: 'Update' })).toBeEnabled()
-    expect(screen.getByRole('button', { name: 'Delete' })).toBeEnabled()
-  })
-
-  it('Update and Delete stay disabled for a built-in preset (only custom presets are editable)', () => {
-    render(<OptionsScreen {...makeEngine()} />)
-    fireEvent.click(screen.getByRole('combobox', { name: /select preset/i }))
-    fireEvent.click(screen.getAllByRole('option')[0]) // a built-in
-
-    expect(screen.getByRole('button', { name: 'Update' })).toBeDisabled()
-    expect(screen.getByRole('button', { name: 'Delete' })).toBeDisabled()
-  })
-
-  it('clicking Update calls updateSelectedPreset with the selected custom preset name', () => {
-    const engine = makeEngine({ presets: { 'My Preset': DEFAULT_OPTIONS } })
-    render(<OptionsScreen {...engine} />)
-    fireEvent.click(screen.getByRole('combobox', { name: /select preset/i }))
-    fireEvent.click(screen.getByRole('option', { name: 'My Preset' }))
-
-    fireEvent.click(screen.getByRole('button', { name: 'Update' }))
-    expect(engine.updateSelectedPreset).toHaveBeenCalledWith('My Preset')
-  })
-
-  it('clicking Delete calls removePreset and clears the current selection', () => {
-    const engine = makeEngine({ presets: { 'My Preset': DEFAULT_OPTIONS } })
-    render(<OptionsScreen {...engine} />)
-    fireEvent.click(screen.getByRole('combobox', { name: /select preset/i }))
-    fireEvent.click(screen.getByRole('option', { name: 'My Preset' }))
-
-    fireEvent.click(screen.getByRole('button', { name: 'Delete' }))
-    expect(engine.removePreset).toHaveBeenCalledWith('My Preset')
-    // selection cleared -> Update/Delete disabled again
-    expect(screen.getByRole('button', { name: 'Update' })).toBeDisabled()
-  })
-})
-
-describe('OptionsScreen — option groups (forms / verbs / adjectives / JLPT)', () => {
-  it('an individual checkbox reflects the current flag and toggling it calls setFlag', () => {
-    const engine = makeEngine()
-    render(<OptionsScreen {...engine} />)
-
-    const negativeCheckbox = screen.getByRole('checkbox', { name: 'Negative' })
-    expect(negativeCheckbox).toBeChecked() // DEFAULT_OPTIONS enables 'negative'
-
-    fireEvent.click(negativeCheckbox)
+  it('a Form checkbox reflects its flag, and toggling it calls setFlag', () => {
+    const engine = renderScreen()
+    openCustom()
+    const negative = screen.getByRole('checkbox', { name: 'Negative' })
+    expect(negative).toBeChecked()
+    fireEvent.click(negative)
     expect(engine.setFlag).toHaveBeenCalledWith('negative', false)
   })
 
-  // CardTitle (Forms/Verbs/Adjectives/JLPT section titles) renders a plain styled <div>, not a
-  // real heading element - see the suggested fix in the review. Scope by its text instead of role.
-  function cardContaining(titleText: string) {
-    return screen.getByText(titleText).closest('[data-slot="card"]') as HTMLElement
-  }
-
-  it('"Select all" is unchecked when not every key in the group is enabled', () => {
-    render(<OptionsScreen {...makeEngine()} />) // Forms group is a mix of true/false by default
-    expect(within(cardContaining('Forms')).getByRole('checkbox', { name: 'Select all' })).not.toBeChecked()
-  })
-
-  it('"Select all" is checked once every key in that group is enabled', () => {
-    const allFormsOn = {
-      ...DEFAULT_OPTIONS,
-      flags: {
-        ...DEFAULT_OPTIONS.flags,
-        plain: true, polite: true, negative: true, past: true, 'te-form': true, progressive: true,
-        desire: true, volitional: true, potential: true, conditional: true, provisional: true,
-        imperative: true, passive: true, causative: true,
-      },
-    }
-    render(<OptionsScreen {...makeEngine({ options: allFormsOn })} />)
-    expect(within(cardContaining('Forms')).getByRole('checkbox', { name: 'Select all' })).toBeChecked()
-  })
-
-  it('clicking "Select all" calls setFlags with every key in that group and the new value', () => {
-    const engine = makeEngine()
-    render(<OptionsScreen {...engine} />)
-
-    fireEvent.click(within(cardContaining('Adjectives')).getByRole('checkbox', { name: 'Select all' }))
-
+  it('"Select all adjectives" calls setFlags with every key of that group', () => {
+    const engine = renderScreen()
+    openCustom()
+    openSection('Word filters')
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Select all: Adjectives' }))
     expect(engine.setFlags).toHaveBeenCalledWith(['i-adjective', 'na-adjective', 'ii'], true)
   })
-})
 
-describe('OptionsScreen — display mode and misc switches', () => {
-  it('picking a display mode calls setDisplayMode with the selected value', () => {
-    const engine = makeEngine()
-    render(<OptionsScreen {...engine} />)
-
-    fireEvent.click(screen.getByLabelText('Word display'))
-    fireEvent.click(screen.getByRole('option', { name: 'Hiragana only' }))
-
-    expect(engine.setDisplayMode).toHaveBeenCalledWith('kana')
+  it('has no Top 100 filter any more', () => {
+    renderScreen()
+    openCustom()
+    openSection('Word filters')
+    expect(screen.queryByText(/Top 100/)).not.toBeInTheDocument()
+    expect(screen.getByRole('checkbox', { name: 'JLPT N5 (est.)' })).toBeInTheDocument()
   })
 
-  it('the trick-question switch reflects its flag and toggling it calls setFlag', () => {
-    const engine = makeEngine()
-    render(<OptionsScreen {...engine} />)
+  it('the display mode and the switches call their setters', () => {
+    const engine = renderScreen()
+    openCustom()
+    openSection('Display')
+    fireEvent.click(screen.getByLabelText('Word display'))
+    fireEvent.click(screen.getByRole('option', { name: 'Hiragana only' }))
+    expect(engine.setDisplayMode).toHaveBeenCalledWith('kana')
 
-    const trickSwitch = screen.getByRole('switch', { name: /Trick questions/ })
-    expect(trickSwitch).toBeChecked() // DEFAULT_OPTIONS enables trick
-
-    fireEvent.click(trickSwitch)
+    const trick = screen.getByRole('switch', { name: /Trick questions/ })
+    expect(trick).toBeChecked()
+    fireEvent.click(trick)
     expect(engine.setFlag).toHaveBeenCalledWith('trick', false)
   })
 
-  it('the go-to-next-question switch reflects its flag and toggling it calls setFlag', () => {
-    const engine = makeEngine()
-    render(<OptionsScreen {...engine} />)
+  it('saves the options as a Preset under the typed name', () => {
+    const engine = renderScreen()
+    openCustom()
+    fireEvent.change(screen.getByLabelText('Preset name'), { target: { value: 'Weekend practice' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Save Preset' }))
+    expect(engine.saveAsNewPreset).toHaveBeenCalledWith('Weekend practice')
+  })
 
-    const switchEl = screen.getByRole('switch', { name: /Automatically go to the next question/ })
-    expect(switchEl).not.toBeChecked() // DEFAULT_OPTIONS has this off
-
-    fireEvent.click(switchEl)
-    expect(engine.setFlag).toHaveBeenCalledWith('go_to_next_question', true)
+  it('refuses a built-in Preset name, and says why', () => {
+    const engine = renderScreen()
+    openCustom()
+    fireEvent.change(screen.getByLabelText('Preset name'), { target: { value: 'Core Fundamentals' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Save Preset' }))
+    expect(engine.saveAsNewPreset).not.toHaveBeenCalled()
+    expect(screen.getByRole('alert')).toHaveTextContent(/built-in/)
   })
 })

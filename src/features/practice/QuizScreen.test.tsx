@@ -6,7 +6,19 @@ import { QuizScreen } from './QuizScreen'
 
 type Engine = ReturnType<typeof useQuizEngine>
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  vi.unstubAllGlobals()
+})
+
+/** A browser with a Japanese voice of the Web Speech API. */
+function stubJapaneseVoice() {
+  const voice = { lang: 'ja-JP', name: 'Kyoko' }
+  const synth = Object.assign(new EventTarget(), { getVoices: () => [voice], speak: vi.fn(), cancel: vi.fn() })
+  vi.stubGlobal('speechSynthesis', synth)
+  vi.stubGlobal('SpeechSynthesisUtterance', class { voice = null; lang = ''; text: string; constructor(text: string) { this.text = text } })
+  return synth
+}
 
 function makeQuestionData(overrides: Partial<QuestionData> = {}): QuestionData {
   return {
@@ -33,7 +45,7 @@ function makeQuestionData(overrides: Partial<QuestionData> = {}): QuestionData {
       answerTags: ['negative'],
       transformPhrase: 'negative',
       conversionHint: 'From the plain dictionary form, drop 「る」 and add 「らない」.',
-      audio: '',
+      reading: 'なる',
     },
     ...overrides,
   }
@@ -257,21 +269,28 @@ describe('QuizScreen — after answering', () => {
     expect(container.querySelectorAll('[data-slot="badge"]').length).toBeGreaterThanOrEqual(4)
   })
 
-  it('shows no pronunciation play button when the word has no audio', () => {
+  it('hides the pronunciation button when the browser has no Japanese voice', () => {
+    vi.stubGlobal('speechSynthesis', Object.assign(new EventTarget(), { getVoices: () => [{ lang: 'en-US' }] }))
     render(<QuizScreen {...makeEngine({ feedback: { correct: true, response: '成らない' } })} />)
     expect(screen.queryByRole('button', { name: 'Play pronunciation' })).not.toBeInTheDocument()
   })
 
-  it('shows a pronunciation play button when audio is available, and clicking it plays the URL', () => {
-    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() => Promise.resolve())
-    const questionData = makeQuestionData({ explanation: { ...makeQuestionData().explanation, audio: 'https://example.com/audio.mp3' } })
-    render(<QuizScreen {...makeEngine({ feedback: { correct: true, response: '成らない' }, questionData })} />)
+  it('speaks the reading of the Word with the Japanese voice', () => {
+    const synth = stubJapaneseVoice()
+    render(<QuizScreen {...makeEngine({ feedback: { correct: true, response: '成らない' } })} />)
 
-    const button = screen.getByRole('button', { name: 'Play pronunciation' })
-    fireEvent.click(button)
-    expect(play).toHaveBeenCalledTimes(1)
+    fireEvent.click(screen.getByRole('button', { name: 'Play pronunciation' }))
+    expect(synth.speak).toHaveBeenCalledWith(expect.objectContaining({ text: 'なる', lang: 'ja-JP' }))
+  })
 
-    play.mockRestore()
+  it('keeps the answer input focused during feedback, so that the phone keyboard stays open and Enter goes on', () => {
+    const engine = makeEngine({ feedback: { correct: true, response: '成らない' } })
+    render(<QuizScreen {...engine} />)
+    const input = screen.getByRole('textbox', { name: 'Your answer' })
+    expect(input).toHaveFocus()
+
+    fireEvent.submit(input)
+    expect(engine.proceed).toHaveBeenCalledTimes(1)
   })
 
   it('hides the Hint button/card once feedback is showing', () => {
@@ -316,8 +335,8 @@ describe('QuizScreen — after answering', () => {
     // The browser turns Enter on a focused button into a native click, so the handler
     // must not also advance - otherwise "OK, next question" would skip two questions,
     // and the audio button could never be used from the keyboard.
-    const questionData = makeQuestionData({ explanation: { ...makeQuestionData().explanation, audio: 'https://example.com/naru.mp3' } })
-    const engine = makeEngine({ feedback: { correct: true, response: '成らない' }, questionData })
+    stubJapaneseVoice()
+    const engine = makeEngine({ feedback: { correct: true, response: '成らない' } })
     render(<QuizScreen {...engine} />)
 
     fireEvent.keyDown(screen.getByRole('button', { name: 'Play pronunciation' }), { key: 'Enter' })

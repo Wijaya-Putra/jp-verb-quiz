@@ -10,7 +10,6 @@ export interface Word {
   sentences: [string, string]
   tags: string[]
   notes: string[]
-  audio?: string
   /** A Common Word: JMdict gives it a common-priority tag. Set by scripts/build-words.mjs. */
   common?: boolean
   /** The JMdict entry ID of a Word that scripts/build-words.mjs made. */
