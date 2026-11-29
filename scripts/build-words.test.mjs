@@ -12,7 +12,7 @@ const entry = (kanji, kana, senses, { common = false, kanjiTags = [] } = {}) => 
 
 const entries = [
   entry(['開く'], ['あく'], [sense(['v5k', 'vi'], 'to open')], { common: true }),
-  entry(['開く'], ['ひらく'], [sense(['v5k', 'vt'], 'to open (a book)')], { common: true }),
+  entry(['開く'], ['ひらく'], [sense(['v5k', 'vt'], 'to open (a book)'), sense(['v5k', 'vi'], 'to bloom'), sense(['v5k'], 'to open (old)', ['arch'])], { common: true }),
   entry(['勉強'], ['べんきょう'], [sense(['n', 'vs'], 'study')], { common: true }),
   entry(['安心'], ['あんしん'], [sense(['n', 'vs', 'adj-na'], 'relief')]),
   entry(['古る'], ['ふる'], [sense(['v5r'], 'to be old', ['arch'])]),
@@ -61,6 +61,14 @@ describe('buildWords', () => {
 
   it('uses the kana spelling when every kanji spelling is rare', () => {
     expect(run().words['まれる']).toMatchObject({ group: 'ichidan', dictionary: 'まれる', word: 'まれる' })
+  })
+
+  it('keeps every meaning of a Word for the Dictionary, one string per JMdict sense, without archaic senses', () => {
+    const { meanings } = run()
+    expect(meanings['開く(ひらく)']).toEqual(['to open (a book)', 'to bloom'])
+    // A curated Word gets the meanings of its JMdict match too.
+    expect(meanings['開く']).toEqual(['to open'])
+    expect(meanings['安心だ']).toEqual(['relief'])
   })
 
   it('never changes the key of a Word from the previous output', () => {

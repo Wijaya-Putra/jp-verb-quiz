@@ -108,3 +108,14 @@ export function convertRomajiAtCursor(value: string, pos: number, useKatakana = 
     cursorPos: pos - matchLength + finalReplacement.length,
   }
 }
+
+/** A whole romaji string as hiragana, as if typed one letter at a time with romaji-assist. A final "n" becomes ん. */
+export function romajiToKana(text: string): string {
+  let value = ''
+  for (const ch of text) {
+    value += ch
+    const result = convertRomajiAtCursor(value, value.length)
+    if (result) value = result.value
+  }
+  return value.replace(/n$/, 'ん')
+}

@@ -1,8 +1,6 @@
 import type { NextConfig } from 'next'
 
-// Static export only: no server, no API routes (docs/adr/0001-nextjs-static-export.md).
-const nextConfig: NextConfig = {
-  output: 'export',
-}
+// No static export: the Dictionary renders rare Words on demand with ISR (docs/adr/0004-isr-on-vercel.md).
+const nextConfig: NextConfig = {}
 
 export default nextConfig
