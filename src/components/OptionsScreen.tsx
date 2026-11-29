@@ -176,6 +176,9 @@ export function OptionsScreen(engine: Engine) {
           <Button variant="secondary" onClick={engine.resetToDefaults}>
             Reset
           </Button>
+          <Button variant="outline" onClick={engine.openProgress}>
+            Progress
+          </Button>
           <Badge variant="secondary" className="ml-auto text-sm">
             Question pool size: {poolSize}
           </Badge>

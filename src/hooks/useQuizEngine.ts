@@ -15,15 +15,22 @@ import {
   getVerbForms,
   groupLogByQuestion,
   isSessionComplete,
+  loadProgress,
   pickQuestionSpec,
   recordAnswer,
+  recordReview,
+  recordSession,
+  parseBackup,
   saveNewPreset,
+  saveProgress,
   startSession,
   transformationPassesFilters,
   updatePreset,
   validQuestion,
+  weakPairs,
   wordPassesFilters,
   type PresetMap,
+  type Progress,
   type QuestionData,
   type QuestionSpec,
   type QuizOptions,
@@ -38,6 +45,8 @@ import {
 const words = wordsData as unknown as WordsMap
 const rules = rulesData as unknown as Rules
 const OPTIONS_STORAGE_KEY = 'conjugationDrillOptions'
+/** The unfinished quiz, saved after every answer so that a closed tab does not lose it. */
+const SESSION_STORAGE_KEY = 'conjugationDrillSession'
 
 // Migrates options saved before the kana/furigana_always switches were
 // replaced by a single displayMode choice, so old localStorage values and
@@ -88,7 +97,22 @@ function countQuestions(
   return total
 }
 
-export type Screen = 'options' | 'quiz' | 'score'
+/** The saved unfinished quiz, or null when there is none or it no longer fits the data (e.g. a Form was removed). */
+function loadSavedSession(conjugations: Record<string, WordConjugations>): SessionState | null {
+  try {
+    const raw = localStorage.getItem(SESSION_STORAGE_KEY)
+    if (!raw) return null
+    const saved = JSON.parse(raw) as SessionState
+    const fits = (spec: QuestionSpec) =>
+      !!conjugations[spec?.entry]?.[spec.transformation?.from]?.forms.length && !!conjugations[spec.entry][spec.transformation.to]?.forms.length
+    if (!Array.isArray(saved.queue) || saved.queue.length === 0 || !Array.isArray(saved.log) || !saved.queue.every(fits)) return null
+    return saved
+  } catch {
+    return null
+  }
+}
+
+export type Screen = 'options' | 'quiz' | 'score' | 'progress'
 
 export interface Feedback {
   correct: boolean
@@ -102,9 +126,13 @@ export function useQuizEngine() {
 
   const [options, setOptions] = useState<QuizOptions>(loadStoredOptions)
   const [presets, setPresets] = useState<PresetMap>(getPresets)
-  const [screen, setScreen] = useState<Screen>('options')
-  const [session, setSession] = useState<SessionState | null>(null)
-  const [questionData, setQuestionData] = useState<QuestionData | null>(null)
+  const [restored] = useState(() => loadSavedSession(conjugations))
+  const [screen, setScreen] = useState<Screen>(restored ? 'quiz' : 'options')
+  const [session, setSession] = useState<SessionState | null>(restored)
+  const [questionData, setQuestionData] = useState<QuestionData | null>(() =>
+    restored ? buildQuestionData(currentSpec(restored)!, words, conjugations, options, Math.random, readingConjugations, rules) : null,
+  )
+  const [progress, setProgress] = useState<Progress>(loadProgress)
   const [feedback, setFeedback] = useState<Feedback | null>(null)
   const [showHint, setShowHint] = useState(false)
   const [startError, setStartError] = useState<string | null>(null)
@@ -112,6 +140,15 @@ export function useQuizEngine() {
   useEffect(() => {
     localStorage.setItem(OPTIONS_STORAGE_KEY, JSON.stringify(options))
   }, [options])
+
+  useEffect(() => {
+    saveProgress(progress)
+  }, [progress])
+
+  useEffect(() => {
+    if (screen === 'quiz' && session) localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session))
+    else localStorage.removeItem(SESSION_STORAGE_KEY)
+  }, [screen, session])
 
   // options.flags is a stable reference unless a checkbox actually changes
   // (setNumQuestions/setQuestionFocus don't touch it), so depending on it
@@ -207,6 +244,23 @@ export function useQuizEngine() {
     startQuizWith(opts, pool, countQuestions(opts, pool, transformations, formsByWord, conjugations))
   }
 
+  // A Word removed from words.json, or marked unverified, never comes back in a drill.
+  const weak = useMemo(
+    () => weakPairs(progress, (entry) => !!words[entry] && !words[entry].unverified).map((pair) => ({ ...pair, dictionary: words[pair.entry].dictionary })),
+    [progress],
+  )
+
+  /** "Drill my weak words": one question for each Weak Pair, asking for the Form that the Learner gets wrong. */
+  function startWeakDrill() {
+    const specs = weak.flatMap(({ entry, form }) => {
+      const forms = formsByWord[entry]
+      const candidates = transformations.filter((t) => t.to === form && !t.tags.includes('trick') && forms.furigana[t.from]?.length && forms.furigana[t.to]?.length)
+      const transformation = candidates[Math.floor(Math.random() * candidates.length)]
+      return transformation ? [{ entry, transformation, id: entry + '::' + transformation.from + '::' + transformation.to }] : []
+    })
+    beginSession(specs, options, 'No Weak Pairs yet: a Weak Pair needs at least 3 attempts and at least one wrong answer.')
+  }
+
   function startQuizWith(opts: QuizOptions, pool: string[], size: number) {
     // A pool smaller than the requested length gives a shorter quiz, never a repeated question.
     const numQuestions = Math.min(Math.max(1, parseInt(opts.numQuestions, 10) || 0), size)
@@ -222,8 +276,12 @@ export function useQuizEngine() {
       specs.push(spec)
     }
 
+    beginSession(specs, opts, 'Not enough available questions for the current filters.')
+  }
+
+  function beginSession(specs: QuestionSpec[], opts: QuizOptions, emptyError: string) {
     if (specs.length === 0) {
-      setStartError('Not enough available questions for the current filters.')
+      setStartError(emptyError)
       return
     }
 
@@ -252,15 +310,24 @@ export function useQuizEngine() {
 
     setSession(nextSession)
     setFeedback({ correct, response: trimmed })
+    setProgress((prev) => recordReview(prev, spec.entry, spec.transformation.to, correct))
 
     if (correct && options.flags.go_to_next_question) {
       proceedFrom(nextSession)
     }
   }
 
+  /** Shows the score screen and adds the quiz to the Session History (when the Learner answered anything). */
+  function finishSession(finished: SessionState) {
+    setScreen('score')
+    if (finished.log.length === 0) return
+    const record = { date: new Date().toISOString(), correct: finished.masteredCount, totalQuestions: finished.totalQuestions, attempts: finished.log.length }
+    setProgress((prev) => recordSession(prev, record))
+  }
+
   function proceedFrom(nextSession: SessionState) {
     if (isSessionComplete(nextSession)) {
-      setScreen('score')
+      finishSession(nextSession)
       return
     }
     renderCurrent(currentSpec(nextSession)!)
@@ -274,7 +341,7 @@ export function useQuizEngine() {
   /** Ends the session early, going straight to the score screen with whatever's been attempted so far. */
   function endSession() {
     if (!session) return
-    setScreen('score')
+    finishSession(session)
   }
 
   function toggleHint() {
@@ -284,7 +351,22 @@ export function useQuizEngine() {
   function backToStart() {
     setSession(null)
     setQuestionData(null)
+    setStartError(null)
     setScreen('options')
+  }
+
+  function openProgress() {
+    setScreen('progress')
+  }
+
+  /** Replaces the progress with a Progress Backup. Returns an error message for a broken or foreign file, which leaves the progress unchanged. */
+  function importProgress(text: string): string | null {
+    try {
+      setProgress(parseBackup(text))
+      return null
+    } catch (error) {
+      return error instanceof Error ? error.message : 'The file could not be read.'
+    }
   }
 
   const history = useMemo(() => (session ? groupLogByQuestion(session.log) : []), [session])
@@ -300,6 +382,8 @@ export function useQuizEngine() {
     startError,
     poolSize,
     history,
+    progress,
+    weakPairs: weak,
     setFlag,
     setFlags,
     setQuestionFocus,
@@ -317,5 +401,8 @@ export function useQuizEngine() {
     endSession,
     toggleHint,
     backToStart,
+    openProgress,
+    importProgress,
+    startWeakDrill,
   }
 }
