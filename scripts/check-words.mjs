@@ -17,6 +17,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const cacheDir = join(root, 'scripts', '.cache')
 const wordsPath = join(root, 'src', 'data', 'words.json')
 const reportPath = join(root, 'scripts', 'word-check-report.md')
+const suruMeaningsPath = join(root, 'scripts', 'suru-meanings.json')
+/** A meaning such as "to development (of film)": a noun gloss with "to" put in front. */
+const NOUN_MEANING = /^to \w+(ion|ment|ness|ity)\b/
 
 const GODAN = ['v5k', 'v5g', 'v5s', 'v5t', 'v5n', 'v5b', 'v5m', 'v5r', 'v5u']
 /** The JMdict part-of-speech tags that agree with each Verb Group. */
@@ -100,6 +103,17 @@ function keyMatches(key, word, entries) {
   return spellings.some((s) => texts.includes(s.text))
 }
 
+/**
+ * The English meaning of a suru Word, in "to do X" wording. JMdict glosses a suru noun as a noun
+ * ("development (of film)"), so suru-meanings.json holds a verb meaning written from the JMdict
+ * gloss ("to develop (film)"). That file wins; else a JMdict verb gloss from a suru sense; else null.
+ */
+export function suruMeaning(key, entries, written) {
+  if (written[key]) return written[key]
+  const suruSenses = entries.flatMap((e) => e.sense).filter((s) => s.partOfSpeech.some((p) => ACCEPT.suru.includes(p)))
+  return suruSenses.flatMap((s) => s.gloss.map((g) => g.text)).find((text) => /^to \w/.test(text)) ?? null
+}
+
 const glosses = (entries) => [...new Set(entries.flatMap((e) => e.sense.flatMap((s) => s.gloss.map((g) => g.text))))].slice(0, 4).join('; ')
 
 /** Pure check of one Word: the new group (or null), whether it is unverified, why, and a key mismatch flag. */
@@ -124,6 +138,10 @@ function main() {
   const corrected = []
   const unverified = []
   const keyMismatches = []
+  const missingMeanings = []
+  const nounMeanings = []
+  const written = JSON.parse(readFileSync(suruMeaningsPath, 'utf8'))
+  let meaningsChanged = 0
 
   for (const [key, word] of Object.entries(words)) {
     const result = checkWord(key, word, byText)
@@ -140,6 +158,15 @@ function main() {
       delete word.unverified
     }
     if (result.keyMismatch) keyMismatches.push(row)
+    if (word.group === 'suru' && !result.unverified) {
+      const meaning = suruMeaning(key, result.entries, written)
+      if (!meaning) missingMeanings.push(row)
+      else if (meaning !== word.meaning) {
+        word.meaning = meaning
+        meaningsChanged++
+      }
+    }
+    if (NOUN_MEANING.test(word.meaning)) nounMeanings.push(`| ${key} | ${word.dictionary} | ${word.meaning} |`)
   }
 
   const eol = raw.includes('\r\n') ? '\r\n' : '\n'
@@ -154,7 +181,7 @@ function main() {
       '',
       `Made by \`node scripts/check-words.mjs\` from JMdict ${jmdict.dictDate} (jmdict-simplified ${JMDICT_VERSION}). Do not edit by hand.`,
       '',
-      `${Object.keys(words).length} Words checked: ${corrected.length} corrected, ${unverified.length} unverified, ${keyMismatches.length} key mismatches.`,
+      `${Object.keys(words).length} Words checked: ${corrected.length} corrected, ${unverified.length} unverified, ${keyMismatches.length} key mismatches, ${meaningsChanged} suru meanings changed.`,
       '',
       `## Corrected Verb Groups (${corrected.length})`,
       '',
@@ -180,9 +207,25 @@ function main() {
       sep,
       ...keyMismatches,
       '',
+      `## Suru Words with no meaning (${missingMeanings.length})`,
+      '',
+      'JMdict has no verb gloss for these Words. Add a "to do X" meaning to scripts/suru-meanings.json, then run the script again.',
+      '',
+      head,
+      sep,
+      ...missingMeanings,
+      '',
+      `## Meanings that look like a noun (${nounMeanings.length})`,
+      '',
+      `These meanings match \`${NOUN_MEANING.source}\`. Each must be a real English verb (for example "to comment").`,
+      '',
+      '| Key | Dictionary form | Meaning |',
+      '|---|---|---|',
+      ...nounMeanings,
+      '',
     ].join('\n'),
   )
-  console.log(`Corrected ${corrected.length}, unverified ${unverified.length}, key mismatches ${keyMismatches.length}. See ${reportPath}`)
+  console.log(`Corrected ${corrected.length}, unverified ${unverified.length}, key mismatches ${keyMismatches.length}, suru meanings changed ${meaningsChanged}, missing ${missingMeanings.length}. See ${reportPath}`)
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main()

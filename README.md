@@ -58,3 +58,8 @@ So I forked it and figured I could continue that work and learn the code base a 
 - `src/hooks/useQuizEngine.ts` — wires the engine to React state
 - `src/components/` — the three screens (options, quiz, score) and shadcn/ui components
 - `src/data/` — the word list (`words.json`) and conjugation rules (`rules.json`)
+- `scripts/check-words.mjs` — `npm run check-words` checks every Word against JMdict and writes `scripts/word-check-report.md`; `scripts/suru-meanings.json` holds the "to do X" meanings of the suru verbs
+
+# Credits
+
+Verb Groups, readings and English meanings are checked against and taken from [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), via [jmdict-simplified](https://github.com/scriptin/jmdict-simplified). JMdict is the property of the [Electronic Dictionary Research and Development Group (EDRDG)](https://www.edrdg.org/) and is used in conformance with the Group's [licence](https://www.edrdg.org/edrdg/licence.html), the Creative Commons Attribution-ShareAlike 4.0 licence (CC BY-SA 4.0). The suru-verb meanings in `scripts/suru-meanings.json` are adapted from JMdict glosses and are shared under the same licence.

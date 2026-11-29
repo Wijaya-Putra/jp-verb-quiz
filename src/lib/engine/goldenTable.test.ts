@@ -764,6 +764,14 @@ describe('Verb Group data', () => {
     }
   })
 
+  it('gives no Word a noun meaning with "to" in front (e.g. "to development"), only real verbs', () => {
+    const REAL_VERBS = ['comment', 'lament', 'pity', 'partition', 'sanction', 'question', 'supplement', 'experiment', 'implement', 'function']
+    const nounLike = Object.values(words)
+      .map((word) => word.meaning)
+      .filter((meaning) => /^to \w+(ion|ment|ness|ity)\b/.test(meaning) && !REAL_VERBS.includes(meaning.split(' ')[1]))
+    expect(nounLike).toEqual([])
+  })
+
   it('never puts brackets or kanji into a kana answer, for any Word', () => {
     const allConj = calculateAllConjugations(words, rules)
     const allReading = calculateAllReadingConjugations(words, rules)
