@@ -1,5 +1,6 @@
 import { getConversionHint } from './conversionHint'
 import { getVerbForms } from './conjugate'
+import { splitSentence } from './fillInBlank'
 import { kanaForm, kanjiForm, wordWithParenReading } from './furigana'
 import { getLevelLabels } from './options'
 import { commaList } from './transformations'
@@ -97,6 +98,8 @@ export interface QuestionData {
   isKatakana: boolean
   isTrick: boolean
   levelLabels: string[]
+  /** The Example Sentence of a Fill-in-the-Blank Question, split around the blank; null for other questions. */
+  sentence: { before: string; after: string; blank: string; en: string; formLabel: string } | null
   explanation: {
     dictionaryHtml: string
     meaning: string
@@ -154,11 +157,14 @@ export function buildQuestionData(
   const dictionaryFormKana = readingConjugations?.[entry]?.dictionary.forms[0] ?? kanaForm(dictionaryFormKanji)
   const dictionaryHtml = renderWord(dictionaryFormKanji, kanjiForm(dictionaryFormKanji), dictionaryFormKana, mode)
 
-  const phraseParts = QUESTION_PHRASES[transformation.phrase] ?? (['', transformation.phrase, ''] as [string, string, string])
+  const formLabel = transformation.to === 'dictionary' ? 'dictionary form' : transformation.to
+  const phraseParts: [string, string, string] = spec.sentence
+    ? ['fill in the blank with the', formLabel, 'of the following']
+    : (QUESTION_PHRASES[transformation.phrase] ?? ['', transformation.phrase, ''])
 
   return {
     spec,
-    questionPhrase: describeCarriedTags(joinPhrase(phraseParts), transformation),
+    questionPhrase: spec.sentence ? joinPhrase(phraseParts) : describeCarriedTags(joinPhrase(phraseParts), transformation),
     questionHighlight: phraseParts[1],
     givenWordHtml,
     answerKanji,
@@ -168,6 +174,7 @@ export function buildQuestionData(
     isKatakana: KATAKANA_PATTERN.test(word.reading),
     isTrick: transformation.tags.includes('trick'),
     levelLabels: getLevelLabels(word),
+    sentence: spec.sentence ? { ...splitSentence(spec.sentence.jp, spec.sentence.blank), blank: spec.sentence.blank, en: spec.sentence.en, formLabel } : null,
     explanation: {
       dictionaryHtml,
       meaning: word.meaning,

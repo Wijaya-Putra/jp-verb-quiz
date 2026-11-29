@@ -44,7 +44,7 @@ const QUICK_START_PRESETS = Object.keys(BUILTIN_PRESETS).slice(0, 3)
 type Engine = ReturnType<typeof useQuizEngine>
 
 export function OptionsScreen(engine: Engine) {
-  const { options, presets, poolSize, startError } = engine
+  const { options, presets, poolSize, sentencesLoading, startError } = engine
   const [selectedPreset, setSelectedPreset] = useState('')
 
   const builtinNames = Object.keys(BUILTIN_PRESETS)
@@ -180,7 +180,7 @@ export function OptionsScreen(engine: Engine) {
             Progress
           </Button>
           <Badge variant="secondary" className="ml-auto text-sm">
-            Question pool size: {poolSize}
+            {sentencesLoading ? 'Loading example sentences…' : `${options.flags.fill_in_blank ? 'Fill-in-the-Blank Questions' : 'Question pool size'}: ${poolSize}`}
           </Badge>
         </CardContent>
       </Card>
@@ -228,6 +228,12 @@ export function OptionsScreen(engine: Engine) {
           </div>
           <SwitchRow id="trick" label="Trick questions (answer may match the given form)" options={options} onToggle={engine.setFlag} />
           <SwitchRow id="go_to_next_question" label="Automatically go to the next question on success" options={options} onToggle={engine.setFlag} />
+          <SwitchRow
+            id="fill_in_blank"
+            label="Fill-in-the-Blank: type the word in the form that a real example sentence uses (only words and forms with a sentence)"
+            options={options}
+            onToggle={engine.setFlag}
+          />
         </CardContent>
       </Card>
 

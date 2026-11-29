@@ -19,7 +19,9 @@ export default defineConfig({
         // often - splitting them into their own chunk lets a returning visitor's browser reuse
         // the cached data chunk across app updates instead of re-downloading it every deploy.
         manualChunks(id) {
-          if (id.replace(/\\/g, '/').includes('/src/data/')) return 'data'
+          const path = id.replace(/\\/g, '/')
+          // sentences.json loads on demand (Fill-in-the-Blank mode), so it keeps a chunk of its own.
+          if (path.includes('/src/data/') && !path.endsWith('/sentences.json')) return 'data'
         },
       },
     },

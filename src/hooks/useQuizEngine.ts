@@ -11,6 +11,7 @@ import {
   currentSpec,
   deletePreset,
   DEFAULT_OPTIONS,
+  fillInBlankSpecs,
   getPresets,
   getVerbForms,
   groupLogByQuestion,
@@ -35,6 +36,7 @@ import {
   type QuestionSpec,
   type QuizOptions,
   type Rules,
+  type SentencesMap,
   type SessionState,
   type Transformation,
   type VerbFormSet,
@@ -168,9 +170,29 @@ export function useQuizEngine() {
     return map
   }, [conjugations, readingConjugations])
 
+  // The Example Sentences are large (~700 KB gzipped), so they load only when the Learner turns Fill-in-the-Blank on.
+  const fillMode = options.flags.fill_in_blank === true
+  const [sentences, setSentences] = useState<SentencesMap | null>(null)
+  useEffect(() => {
+    if (!fillMode || sentences) return
+    let cancelled = false
+    import('@/data/sentences.json').then((module) => {
+      if (!cancelled) setSentences(module.default as unknown as SentencesMap)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [fillMode, sentences])
+  const sentencesLoading = fillMode && !sentences
+
   const poolSize = useMemo(
-    () => countQuestions(options, questionPool, transformations, formsByWord, conjugations),
-    [questionPool, transformations, formsByWord, conjugations, options.flags, options.questionFocus],
+    () =>
+      fillMode
+        ? sentences
+          ? fillInBlankSpecs(words, sentences, questionPool, formsByWord, options).length
+          : 0
+        : countQuestions(options, questionPool, transformations, formsByWord, conjugations),
+    [fillMode, sentences, questionPool, transformations, formsByWord, conjugations, options.flags, options.questionFocus],
   )
 
   function setFlag(key: string, value: boolean) {
@@ -231,7 +253,23 @@ export function useQuizEngine() {
   }
 
   function startQuiz() {
-    startQuizWith(options, questionPool, poolSize)
+    if (fillMode) startFillInBlank()
+    else startQuizWith(options, questionPool, poolSize)
+  }
+
+  /** A quiz of Fill-in-the-Blank Questions: random Word × Form pairs that have an Example Sentence, each with a fresh random sentence. */
+  function startFillInBlank() {
+    if (!sentences) {
+      setStartError('The example sentences are still loading. Try again in a moment.')
+      return
+    }
+    const specs = fillInBlankSpecs(words, sentences, questionPool, formsByWord, options)
+    for (let i = specs.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[specs[i], specs[j]] = [specs[j], specs[i]]
+    }
+    const numQuestions = Math.max(1, parseInt(options.numQuestions, 10) || 0)
+    beginSession(specs.slice(0, numQuestions), options, 'No Fill-in-the-Blank Questions for the current filters.')
   }
 
   /** Quick start: applies a built-in preset and starts its quiz in one step (state updates are not visible until the next render). */
@@ -381,6 +419,7 @@ export function useQuizEngine() {
     showHint,
     startError,
     poolSize,
+    sentencesLoading,
     history,
     progress,
     weakPairs: weak,

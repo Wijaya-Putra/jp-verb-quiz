@@ -107,6 +107,19 @@ export function QuizScreen(engine: Engine) {
         </p>
         <p className="jp-text mt-2 text-3xl" dangerouslySetInnerHTML={{ __html: questionData.givenWordHtml }} />
         <p className="mt-2 text-sm text-white/80">{questionData.explanation.meaning}</p>
+        {questionData.sentence && (
+          <div className="mt-3 border-t border-white/20 pt-3" data-testid="example-sentence">
+            <span className="rounded bg-white/15 px-2 py-0.5 text-xs">{questionData.sentence.formLabel}</span>
+            <p className="jp-text mt-2 text-xl">
+              {questionData.sentence.before}
+              <span className="mx-1 inline-block min-w-16 border-b-2 border-white/70" aria-label="blank">
+                {feedback ? questionData.sentence.blank : '\u00a0'}
+              </span>
+              {questionData.sentence.after}
+            </p>
+            <p className="mt-1 text-sm text-white/80">{questionData.sentence.en}</p>
+          </div>
+        )}
       </div>
 
       {!feedback ? (

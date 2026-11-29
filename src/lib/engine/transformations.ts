@@ -50,6 +50,14 @@ const TO_PHRASE: Record<string, string> = {
   volitional: 'volitional',
 }
 
+export const FILL_IN_BLANK = 'fill-in-blank'
+
+/** The transformation of a Fill-in-the-Blank Question: the Learner sees the dictionary form and types the sentence's Form. */
+export function fillInBlankTransformation(form: string): Transformation {
+  const to_tags = calculateTags(form)
+  return { from: 'dictionary', to: form, phrase: FILL_IN_BLANK, type: FILL_IN_BLANK, from_tags: ['plain'], to_tags, tags: arrayUnique(['plain', ...to_tags]) }
+}
+
 function calculateTags(tagString: string): string[] {
   const tags = tagString.split(' ')
   if (!tags.includes('polite')) tags.splice(0, 0, 'plain')

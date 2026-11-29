@@ -1,4 +1,4 @@
-import { act, renderHook } from '@testing-library/react'
+import { act, renderHook, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
 import wordsData from '@/data/words.json'
 import { BUILTIN_PRESETS, DEFAULT_OPTIONS, GROUP_OPTION_KEYS, toBackup, transformationPassesFilters, wordPassesFilters, type WordsMap } from '@/lib/engine'
@@ -331,6 +331,43 @@ describe('useQuizEngine', () => {
 
       expect(hook.result.current.startError).toBe('Not enough available questions for the current filters.')
       expect(hook.result.current.screen).toBe('options')
+    })
+  })
+
+  describe('Fill-in-the-Blank Questions (issue #9)', () => {
+    async function fillInBlankHook() {
+      const hook = renderHook(() => useQuizEngine())
+      act(() => hook.result.current.setFlag('fill_in_blank', true))
+      expect(hook.result.current.sentencesLoading).toBe(true)
+      await waitFor(() => expect(hook.result.current.sentencesLoading).toBe(false))
+      return hook
+    }
+
+    it('shows how many Fill-in-the-Blank Questions the filters allow, once the sentences load', async () => {
+      const hook = await fillInBlankHook()
+      expect(hook.result.current.poolSize).toBeGreaterThan(100)
+      const all = hook.result.current.poolSize
+      act(() => hook.result.current.setFlag('past', false))
+      expect(hook.result.current.poolSize).toBeLessThan(all)
+    })
+
+    it('shows a sentence in every question, and accepts the Accepted Answers of the sentence Form', async () => {
+      const hook = await fillInBlankHook()
+      act(() => hook.result.current.setNumQuestions('15'))
+      act(() => hook.result.current.startQuiz())
+      expect(hook.result.current.screen).toBe('quiz')
+      expect(hook.result.current.session!.totalQuestions).toBe(15)
+
+      for (let i = 0; i < 15; i++) {
+        const data = hook.result.current.questionData!
+        expect(data.sentence, data.spec.id).not.toBeNull()
+        expect(data.sentence!.before + data.sentence!.blank + data.sentence!.after).toBe(data.spec.sentence!.jp)
+        expect(data.sentence!.formLabel).toBe(data.spec.transformation.to === 'dictionary' ? 'dictionary form' : data.spec.transformation.to)
+        act(() => hook.result.current.submitAnswer(data.sentence!.blank))
+        expect(hook.result.current.feedback!.correct, data.spec.id).toBe(true)
+        act(() => hook.result.current.proceed())
+      }
+      expect(hook.result.current.screen).toBe('score')
     })
   })
 
