@@ -180,16 +180,23 @@ export function useQuizEngine() {
   }
 
   function startQuiz() {
-    const numQuestions = Math.max(1, parseInt(options.numQuestions, 10) || 0)
+    // A pool smaller than the requested length gives a shorter quiz, never a repeated question.
+    const numQuestions = Math.min(Math.max(1, parseInt(options.numQuestions, 10) || 0), poolSize)
     const specs: QuestionSpec[] = []
+    const pickedIds = new Set<string>()
 
-    for (let i = 0; i < numQuestions; i++) {
+    // Picks are random, so allow extra draws for repeats (and rare trick questions) before giving up.
+    for (let draw = 0; specs.length < numQuestions && draw < numQuestions * 20; draw++) {
       const spec = pickQuestionSpec({ words, conjugations, readingConjugations, transformations, questionPool, options })
-      if (!spec) {
-        setStartError('Not enough available questions for the current filters.')
-        return
-      }
+      if (!spec) break
+      if (pickedIds.has(spec.id)) continue
+      pickedIds.add(spec.id)
       specs.push(spec)
+    }
+
+    if (specs.length === 0) {
+      setStartError('Not enough available questions for the current filters.')
+      return
     }
 
     setStartError(null)

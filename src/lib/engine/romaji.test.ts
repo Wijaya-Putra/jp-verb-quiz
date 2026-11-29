@@ -26,6 +26,11 @@ describe('convertRomajiAtCursor', () => {
     expect(value).toBe('わからなかった')
   })
 
+  it('converts "-" to the long-vowel mark ー, in hiragana and katakana mode', () => {
+    expect(convertRomajiAtCursor('コ-', 2, true)).toEqual({ value: 'コー', cursorPos: 2 })
+    expect(convertRomajiAtCursor('こ-', 2)).toEqual({ value: 'こー', cursorPos: 2 })
+  })
+
   it('converts っ for a doubled consonant (checked 2 chars back from the cursor)', () => {
     expect(convertRomajiAtCursor('tta', 2)).toEqual({ value: 'っta', cursorPos: 2 })
   })

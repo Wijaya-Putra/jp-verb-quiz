@@ -1,5 +1,5 @@
 import { Volume2, X } from 'lucide-react'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnswerList } from '@/components/AnswerList'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -22,6 +22,7 @@ const JAPANESE_TEXT_PATTERN =
 export function QuizScreen(engine: Engine) {
   const { session, questionData, feedback, showHint } = engine
   const inputRef = useRef<HTMLInputElement>(null)
+  const [inputError, setInputError] = useState(false)
 
   useEffect(() => {
     if (!feedback) inputRef.current?.focus()
@@ -33,16 +34,15 @@ export function QuizScreen(engine: Engine) {
     else playWrongSfx()
   }, [feedback])
 
-  // Accessibility: once feedback is showing, Tab or Enter advances straight to
-  // the next question instead of requiring a mouse click (or first tabbing to
-  // find the "next question" button), so keyboard-only users stay unblocked.
+  // Accessibility: once feedback is showing, Enter advances straight to the next
+  // question without a mouse click. Tab keeps its normal job (reaching the audio
+  // and End-session buttons), and Enter on a focused button keeps its own action.
   useEffect(() => {
     if (!feedback) return
     function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Tab' || e.key === 'Enter') {
-        e.preventDefault()
-        engine.proceed()
-      }
+      if (e.key !== 'Enter' || (e.target instanceof Element && e.target.closest('button'))) return
+      e.preventDefault()
+      engine.proceed()
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
@@ -55,13 +55,19 @@ export function QuizScreen(engine: Engine) {
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (feedback) return
-    const value = inputRef.current?.value.trim() ?? ''
-    if (!value || !JAPANESE_TEXT_PATTERN.test(value)) return
+    // romaji-assist only turns "n" into ん once the next letter arrives, so a final "n" is still raw
+    const value = (inputRef.current?.value.trim() ?? '').replace(/n$/, questionData!.isKatakana ? 'ン' : 'ん')
+    if (!value) return
+    if (!JAPANESE_TEXT_PATTERN.test(value)) {
+      setInputError(true)
+      return
+    }
     engine.submitAnswer(value)
   }
 
   function handleInput(e: React.FormEvent<HTMLInputElement>) {
     playTypingSfx()
+    setInputError(false)
     const el = e.currentTarget
     const pos = el.selectionStart ?? el.value.length
     const result = convertRomajiAtCursor(el.value, pos, questionData!.isKatakana)
@@ -114,8 +120,15 @@ export function QuizScreen(engine: Engine) {
               autoComplete="off"
               autoCapitalize="off"
               onInput={handleInput}
+              aria-invalid={inputError}
+              aria-describedby={inputError ? 'answer-error' : undefined}
               className="jp-text border-input w-full rounded-md border px-4 py-3 text-center text-2xl focus:outline-none"
             />
+            {inputError && (
+              <p id="answer-error" role="alert" className="text-sm text-red-700 dark:text-red-400">
+                Type your answer in Japanese (kana or kanji). Romaji turns into kana as you type.
+              </p>
+            )}
             <div className="flex gap-3">
               <Button type="button" variant="outline" className="shrink-0" onClick={engine.toggleHint}>
                 {showHint ? 'Hide hint' : 'Hint'}
