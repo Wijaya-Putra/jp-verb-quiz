@@ -62185,5 +62185,23 @@
             "いる is an irregular verb."
         ],
         "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%84%E3%82%8B&kanji=%E3%81%84%E3%82%8B"
+    },
+    "学生だ": {
+        "group": "copula",
+        "dictionary": "学生だ",
+        "meaning": "to be (a student)",
+        "reading": "がくせいだ",
+        "level": "N5",
+        "word": "学生だ",
+        "id": "4089",
+        "sentences": [],
+        "tags": [
+            "copula",
+            "n5"
+        ],
+        "notes": [
+            "だ is the copula (\"to be\"). It follows a noun, here 学生 (student)."
+        ],
+        "audio": ""
     }
 }

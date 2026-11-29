@@ -74,6 +74,7 @@ const GROUP_LABELS: Record<string, string> = {
   'i-adjective': 'い-adjective',
   ii: 'い-adjective',
   'na-adjective': 'な-adjective',
+  copula: 'copula (だ)',
 }
 
 export interface QuestionData {

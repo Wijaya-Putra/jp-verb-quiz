@@ -4,7 +4,9 @@ import { describe, expect, it } from 'vitest'
 import rulesData from '@/data/rules.json'
 import wordsData from '@/data/words.json'
 import { calculateAllConjugations, calculateAllReadingConjugations, getVerbForms } from './conjugate'
-import { GROUP_OPTION_KEYS } from './options'
+import { DEFAULT_OPTIONS, FORM_OPTION_KEYS, GROUP_OPTION_KEYS } from './options'
+import { calculateTransformations } from './transformations'
+import { validQuestion } from './validQuestion'
 import type { Rules, VerbFormSet, WordsMap } from './types'
 
 const words = wordsData as unknown as WordsMap
@@ -454,6 +456,25 @@ provisional = 静かなら, 静かならば, 静かであれば
 provisional negative = 静かでなければ, 静かじゃなければ
 `),
   },
+  学生だ: {
+    group: 'copula',
+    answers: table(`
+dictionary = 学生だ
+negative = 学生ではない, 学生じゃない
+polite = 学生です
+polite negative = 学生ではないです, 学生じゃないです, 学生ではありません, 学生じゃありません
+past = 学生だった
+past negative = 学生ではなかった, 学生じゃなかった
+polite past = 学生でした
+polite past negative = 学生ではなかったです, 学生じゃなかったです, 学生ではありませんでした, 学生じゃありませんでした
+te-form = 学生で
+te-form negative = 学生ではなくて, 学生じゃなくて
+conditional = 学生だったら, 学生なら
+conditional negative = 学生ではなかったら, 学生じゃなかったら
+provisional = 学生であれば
+provisional negative = 学生でなければ, 学生ではなければ, 学生じゃなければ
+`),
+  },
   信ずる: {
     group: 'zuru',
     answers: table(`
@@ -705,6 +726,20 @@ describe('Golden Table', () => {
     const forms = formsOf('来る')
     for (const [form, expected] of Object.entries(KURU_KANA)) {
       expect(forms.hiragana[form], form).toEqual(expected)
+    }
+  })
+
+  it('never asks the copula a Form that does not apply to it', () => {
+    const key = '学生だ'
+    const conjugations = calculateAllConjugations({ [key]: words[key] }, rules)[key]
+    const flags = Object.fromEntries([...FORM_OPTION_KEYS, ...GROUP_OPTION_KEYS, 'trick'].map((k) => [k, true]))
+    const options = { ...DEFAULT_OPTIONS, flags }
+    const asked = calculateTransformations(calculateAllConjugations(words, rules))
+      .filter((t) => validQuestion(words[key], formsOf(key), conjugations, t, options))
+      .flatMap((t) => t.tags)
+    expect(asked).toContain('te-form')
+    for (const form of ['potential', 'passive', 'causative', 'imperative', 'progressive', 'desire', 'volitional']) {
+      expect(asked, form).not.toContain(form)
     }
   })
 
