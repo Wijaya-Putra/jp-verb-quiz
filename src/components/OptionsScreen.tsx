@@ -18,7 +18,7 @@ const LABELS: Record<string, string> = {
   passive: 'Passive', causative: 'Causative',
   godan: 'Godan verbs', ichidan: 'Ichidan verbs', zuru: '〜ずる verbs', honorific: 'Honorific 〜ゃる/〜さる verbs', tou: '問う verb', iku: '行く verb', kuru: '来る verb', suru: 'する verbs',
   aru: 'ある verb', iru: 'いる verbs', 'i-adjective': 'い adjectives', 'na-adjective': 'な adjectives', ii: 'いい adjective', copula: 'Copula (だ)',
-  common: 'Top 100 Common Verbs', n5: 'JLPT N5', n4: 'JLPT N4', n3: 'JLPT N3', n2: 'JLPT N2', n1: 'JLPT N1',
+  common: 'Top 100 Common Verbs', n5: 'JLPT N5 (est.)', n4: 'JLPT N4 (est.)', n3: 'JLPT N3 (est.)', n2: 'JLPT N2 (est.)', n1: 'JLPT N1 (est.)',
 }
 
 const FORM_GLOSSARY: Record<string, string> = {
@@ -199,7 +199,7 @@ export function OptionsScreen(engine: Engine) {
           />
           <OptionGroup title="Adjectives" keys={['i-adjective', 'na-adjective', 'ii']} options={options} onToggle={engine.setFlag} onToggleAll={engine.setFlags} />
         </div>
-        <OptionGroup title="JLPT / Filters" keys={LEVEL_OPTION_KEYS} options={options} onToggle={engine.setFlag} onToggleAll={engine.setFlags} />
+        <OptionGroup title="JLPT (estimated) / Filters" keys={LEVEL_OPTION_KEYS} options={options} onToggle={engine.setFlag} onToggleAll={engine.setFlags} />
       </div>
 
       <Separator />
@@ -231,7 +231,7 @@ export function OptionsScreen(engine: Engine) {
       <div className="space-y-3 rounded-lg border p-4 text-sm">
         <h2 className="font-medium">How to use this drill &amp; what each form means</h2>
         <p className="text-muted-foreground">
-          Pick which conjugation forms, verb groups, and JLPT levels to include below, set how many questions you want, then hit <strong>Go</strong>.
+          Pick which conjugation forms, verb groups, and estimated JLPT levels to include below (no official JLPT word list exists), set how many questions you want, then hit <strong>Go</strong>.
           Each question shows a word in one form and asks you to convert it to another — type your answer in kanji or hiragana (typing romaji
           auto-converts to kana as you go). You can request a hint before answering, and every answer shows an explanation once submitted.
         </p>

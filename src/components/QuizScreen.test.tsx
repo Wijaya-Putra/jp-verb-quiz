@@ -20,7 +20,7 @@ function makeQuestionData(overrides: Partial<QuestionData> = {}): QuestionData {
     answerReadingHtml: ['成(な)らない'],
     isKatakana: false,
     isTrick: false,
-    levelLabels: ['N5'],
+    levelLabels: ['N5 (est.)'],
     explanation: {
       dictionaryHtml: '成(な)る',
       meaning: 'to become',
