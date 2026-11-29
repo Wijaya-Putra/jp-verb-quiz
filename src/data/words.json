@@ -28265,7 +28265,8 @@
         "notes": [
             "為る is a suru verb."
         ],
-        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%99%E3%82%8B&kanji=%E7%82%BA%E3%82%8B"
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%99%E3%82%8B&kanji=%E7%82%BA%E3%82%8B",
+        "unverified": true
     },
     "自衛": {
         "group": "suru",
@@ -37434,7 +37435,8 @@
         "notes": [
             "有る is a godan verb."
         ],
-        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%82%E3%82%8B&kanji=%E6%9C%89%E3%82%8B"
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%82%E3%82%8B&kanji=%E6%9C%89%E3%82%8B",
+        "unverified": true
     },
     "合わせる": {
         "group": "ichidan",
@@ -57646,7 +57648,8 @@
         "notes": [
             "有る is a godan verb."
         ],
-        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%82%E3%82%8B&kanji=%E6%9C%89%E3%82%8B"
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%82%E3%82%8B&kanji=%E6%9C%89%E3%82%8B",
+        "unverified": true
     },
     "有る": {
         "group": "godan",
@@ -57668,7 +57671,8 @@
         "notes": [
             "有る is a godan verb."
         ],
-        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%82%E3%82%8B&kanji=%E6%9C%89%E3%82%8B"
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%82%E3%82%8B&kanji=%E6%9C%89%E3%82%8B",
+        "unverified": true
     },
     "歩く": {
         "group": "godan",
@@ -58849,7 +58853,8 @@
         "notes": [
             "為る is a suru verb."
         ],
-        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%99%E3%82%8B&kanji=%E7%82%BA%E3%82%8B"
+        "audio": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kana=%E3%81%99%E3%82%8B&kanji=%E7%82%BA%E3%82%8B",
+        "unverified": true
     },
     "座る": {
         "group": "godan",

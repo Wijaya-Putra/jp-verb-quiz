@@ -24,3 +24,6 @@ coverage
 *.sln
 *.sw?
 *.swp
+
+# JMdict download for scripts/check-words.mjs
+scripts/.cache

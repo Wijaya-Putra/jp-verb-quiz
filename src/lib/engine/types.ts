@@ -10,6 +10,8 @@ export interface Word {
   tags: string[]
   notes: string[]
   audio: string
+  /** Set by scripts/check-words.mjs when JMdict cannot confirm the Word. The Word never appears in a quiz. */
+  unverified?: boolean
 }
 
 export type WordsMap = Record<string, Word>
