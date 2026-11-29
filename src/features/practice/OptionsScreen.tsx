@@ -20,6 +20,7 @@ const LABELS: Record<string, string> = {
   godan: 'Godan verbs', ichidan: 'Ichidan verbs', zuru: '〜ずる verbs', honorific: 'Honorific 〜ゃる/〜さる verbs', tou: '問う verb', iku: '行く verb', kuru: '来る verb', suru: 'する verbs',
   aru: 'ある verb', iru: 'いる verbs', 'i-adjective': 'い adjectives', 'na-adjective': 'な adjectives', ii: 'いい adjective', copula: 'Copula (だ)',
   common: 'Top 100 Common Verbs', n5: 'JLPT N5 (est.)', n4: 'JLPT N4 (est.)', n3: 'JLPT N3 (est.)', n2: 'JLPT N2 (est.)', n1: 'JLPT N1 (est.)',
+  nolevel: 'No level (words from JMdict)',
 }
 
 const FORM_GLOSSARY: Record<string, string> = {
@@ -45,7 +46,7 @@ const QUICK_START_PRESETS = Object.keys(BUILTIN_PRESETS).slice(0, 3)
 type Engine = ReturnType<typeof useQuizEngine>
 
 export function OptionsScreen(engine: Engine) {
-  const { options, presets, poolSize, sentencesLoading, startError } = engine
+  const { options, presets, poolSize, sentencesLoading, wordsLoading, startError } = engine
   const [selectedPreset, setSelectedPreset] = useState('')
 
   const builtinNames = Object.keys(BUILTIN_PRESETS)
@@ -181,7 +182,7 @@ export function OptionsScreen(engine: Engine) {
             <Link href="/progress">Progress</Link>
           </Button>
           <Badge variant="secondary" className="ml-auto text-sm">
-            {sentencesLoading ? 'Loading example sentences…' : `${options.flags.fill_in_blank ? 'Fill-in-the-Blank Questions' : 'Question pool size'}: ${poolSize}`}
+            {wordsLoading ? 'Loading Words…' : sentencesLoading ? 'Loading example sentences…' : `${options.flags.fill_in_blank ? 'Fill-in-the-Blank Questions' : 'Question pool size'}: ${poolSize}`}
           </Badge>
         </CardContent>
       </Card>
@@ -228,6 +229,7 @@ export function OptionsScreen(engine: Engine) {
             </Select>
           </div>
           <SwitchRow id="trick" label="Trick questions (answer may match the given form)" options={options} onToggle={engine.setFlag} />
+          <SwitchRow id="uncommon" label="Include uncommon words (JMdict gives them no common-priority tag)" options={options} onToggle={engine.setFlag} />
           <SwitchRow id="go_to_next_question" label="Automatically go to the next question on success" options={options} onToggle={engine.setFlag} />
           <SwitchRow
             id="fill_in_blank"

@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "check-words": "node scripts/check-words.mjs",
-    "build-sentences": "node scripts/build-sentences.mjs"
+    "build-sentences": "node scripts/build-sentences.mjs",
+    "build-words": "node scripts/build-words.mjs"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.5",

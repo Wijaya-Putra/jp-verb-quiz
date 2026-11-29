@@ -1,12 +1,13 @@
 import type { QuizOptions, Transformation, VerbFormSet, Word, WordConjugations } from './types'
 
-const LEVEL_FILTER_KEYS = ['n5', 'n4', 'n3', 'n2', 'n1', 'common']
+const LEVEL_FILTER_KEYS = ['n5', 'n4', 'n3', 'n2', 'n1', 'common', 'nolevel']
 
 /** The word-only half of validQuestion: group + JLPT/common level filters, independent of any transformation. */
 export function wordPassesFilters(word: Word, options: QuizOptions): boolean {
   const flags = options.flags
 
   if (flags[word.group] === false) return false
+  if (!flags.uncommon && word.common === false) return false
 
   const activeLevelFilters = LEVEL_FILTER_KEYS.filter((key) => flags[key])
   if (activeLevelFilters.length > 0) {
@@ -14,7 +15,7 @@ export function wordPassesFilters(word: Word, options: QuizOptions): boolean {
     // every flag (as the original app did) let a word's own group tag (e.g.
     // "godan") satisfy this check via the group filter, making the JLPT
     // checkboxes a no-op for any word already passed by the group filter.
-    const matchesActiveFilter = activeLevelFilters.some((key) => word.tags.includes(key))
+    const matchesActiveFilter = activeLevelFilters.some((key) => (key === 'nolevel' ? !word.level : word.tags.includes(key)))
     if (!matchesActiveFilter) return false
   }
 
