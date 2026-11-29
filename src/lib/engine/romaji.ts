@@ -4,6 +4,7 @@
 
 const REPLACE_1: Record<string, string> = {
   a: 'あ', i: 'い', u: 'う', e: 'え', o: 'お',
+  '-': 'ー',
 }
 
 const REPLACE_2: Record<string, string> = {

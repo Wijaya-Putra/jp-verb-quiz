@@ -131,6 +131,33 @@ describe('QuizScreen — before answering', () => {
     expect(engine.submitAnswer).not.toHaveBeenCalled()
   })
 
+  it('shows a message when the answer is not Japanese text, and hides it again on the next keystroke', () => {
+    render(<QuizScreen {...makeEngine()} />)
+    const input = screen.getByRole('textbox', { name: 'Your answer' })
+    fireEvent.input(input, { target: { value: 'z' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Submit' }))
+    expect(screen.getByRole('alert')).toHaveTextContent(/japanese/i)
+
+    fireEvent.input(input, { target: { value: 'な' } })
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  it('turns a final romaji "n" into ん on submit (romaji-assist only converts n once the next letter arrives)', () => {
+    const engine = makeEngine()
+    render(<QuizScreen {...engine} />)
+    fireEvent.input(screen.getByRole('textbox', { name: 'Your answer' }), { target: { value: 'なりませn' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Submit' }))
+    expect(engine.submitAnswer).toHaveBeenCalledWith('なりません')
+  })
+
+  it('turns a final romaji "n" into ン for a katakana word', () => {
+    const engine = makeEngine({ questionData: makeQuestionData({ isKatakana: true }) })
+    render(<QuizScreen {...engine} />)
+    fireEvent.input(screen.getByRole('textbox', { name: 'Your answer' }), { target: { value: 'サボリマセn' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Submit' }))
+    expect(engine.submitAnswer).toHaveBeenCalledWith('サボリマセン')
+  })
+
   it('submits valid Japanese text, trimmed of surrounding whitespace', () => {
     const engine = makeEngine()
     render(<QuizScreen {...engine} />)
@@ -251,12 +278,12 @@ describe('QuizScreen — after answering', () => {
     expect(screen.queryByRole('button', { name: 'Hint' })).not.toBeInTheDocument()
   })
 
-  it('pressing Tab advances straight to the next question (accessibility shortcut)', () => {
+  it('pressing Tab does not advance, so keyboard users can reach the audio and End-session buttons', () => {
     const engine = makeEngine({ feedback: { correct: true, response: '成らない' } })
     render(<QuizScreen {...engine} />)
 
     fireEvent.keyDown(window, { key: 'Tab' })
-    expect(engine.proceed).toHaveBeenCalledTimes(1)
+    expect(engine.proceed).not.toHaveBeenCalled()
   })
 
   it('pressing Enter also advances to the next question, without requiring a mouse click', () => {
@@ -284,18 +311,17 @@ describe('QuizScreen — after answering', () => {
     expect(engine.proceed).not.toHaveBeenCalled()
   })
 
-  it('still advances exactly once when Enter is pressed while the "next question" button already has focus', () => {
-    // Real browsers also fire a native click when Enter activates a focused button;
-    // e.preventDefault() in the handler is what suppresses that, so a keyboard user
-    // tabbing to the button and pressing Enter doesn't skip two questions at once.
-    // jsdom doesn't model that native default action, so this only guards against
-    // our own handler double-firing (e.g. a subscribed-twice listener).
-    const engine = makeEngine({ feedback: { correct: true, response: '成らない' } })
+  it('leaves Enter on a focused button to that button (e.g. Play pronunciation), instead of advancing', () => {
+    // The browser turns Enter on a focused button into a native click, so the handler
+    // must not also advance - otherwise "OK, next question" would skip two questions,
+    // and the audio button could never be used from the keyboard.
+    const questionData = makeQuestionData({ explanation: { ...makeQuestionData().explanation, audio: 'https://example.com/naru.mp3' } })
+    const engine = makeEngine({ feedback: { correct: true, response: '成らない' }, questionData })
     render(<QuizScreen {...engine} />)
 
-    screen.getByRole('button', { name: 'OK, next question' }).focus()
-    fireEvent.keyDown(window, { key: 'Enter' })
-    expect(engine.proceed).toHaveBeenCalledTimes(1)
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Play pronunciation' }), { key: 'Enter' })
+    fireEvent.keyDown(screen.getByRole('button', { name: 'OK, next question' }), { key: 'Enter' })
+    expect(engine.proceed).not.toHaveBeenCalled()
   })
 })
 

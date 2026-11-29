@@ -273,6 +273,27 @@ describe('useQuizEngine', () => {
       expect(hook.result.current.questionData).toBeNull()
     })
 
+    it('never repeats a question, and starts a shorter quiz when the pool is smaller than the requested length', () => {
+      const hook = renderHook(() => useQuizEngine())
+      // Only the いい adjective with two Forms: a pool of a few questions, far fewer than 50.
+      act(() => {
+        hook.result.current.setFlags(['godan', 'ichidan', 'iku', 'kuru', 'suru', 'aru', 'iru', 'i-adjective', 'na-adjective', 'trick'], false)
+        hook.result.current.setFlags(['ii', 'plain', 'negative'], true)
+        hook.result.current.setFlags(['polite', 'past'], false)
+        hook.result.current.setNumQuestions('50')
+      })
+      const poolSize = hook.result.current.poolSize
+      expect(poolSize).toBeGreaterThan(0)
+      expect(poolSize).toBeLessThan(50)
+
+      act(() => hook.result.current.startQuiz())
+      const { queue, totalQuestions } = hook.result.current.session!
+      const ids = queue.map((spec) => spec.id)
+      expect(new Set(ids).size).toBe(ids.length)
+      expect(totalQuestions).toBe(ids.length)
+      expect(totalQuestions).toBeLessThanOrEqual(poolSize)
+    })
+
     it('startQuiz sets a startError instead of starting when the filters allow no valid questions', () => {
       const hook = renderHook(() => useQuizEngine())
       // Separate act() calls: startQuiz reads the memoized questionPool from its own render's
