@@ -1,3 +1,5 @@
+'use client'
+import { usePathname } from 'next/navigation'
 import type { ReactNode } from 'react'
 
 function A({ href, children }: { href: string; children: ReactNode }) {
@@ -9,6 +11,8 @@ function A({ href, children }: { href: string; children: ReactNode }) {
 }
 
 export function Footer() {
+  // The credits stay on every other page; /practice gets the whole screen (the quiz answer bar sits at the bottom).
+  if (usePathname() === '/practice') return null
   return (
     <footer className="text-muted-foreground mt-16 border-t">
       <div className="mx-auto max-w-5xl space-y-3 px-4 py-8 text-sm sm:px-6">

@@ -1,4 +1,4 @@
-import { ArrowLeft, SlidersHorizontal } from 'lucide-react'
+import { SlidersHorizontal } from 'lucide-react'
 import { useState } from 'react'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Badge } from '@/components/ui/badge'
@@ -13,6 +13,7 @@ import { Switch } from '@/components/ui/switch'
 import { BUILTIN_PRESETS, DISPLAY_MODE_OPTIONS, FORM_OPTION_KEYS, GROUP_OPTION_KEYS, LEVEL_OPTION_KEYS, type QuizOptions } from '@/engine'
 import type { useQuizEngine } from '@/features/practice/useQuizEngine'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
+import { ModePicker } from './ModePicker'
 
 const LABELS: Record<string, string> = {
   plain: 'Plain', polite: 'Polite', negative: 'Negative', past: 'Past', 'te-form': 'て form',
@@ -46,14 +47,13 @@ const ADJECTIVE_KEYS = ['i-adjective', 'na-adjective', 'ii']
 const VERB_KEYS = GROUP_OPTION_KEYS.filter((k) => !ADJECTIVE_KEYS.includes(k))
 
 type Engine = ReturnType<typeof useQuizEngine>
-type Props = Engine & { onChangeMode: () => void }
 
 function formSummary(options: QuizOptions) {
   return FORM_OPTION_KEYS.filter((k) => options.flags[k]).map((k) => LABELS[k]).join(', ')
 }
 
-/** Step 2 of /practice for the Conjugation mode: start a Preset, or open the Custom options. */
-export function OptionsScreen({ onChangeMode, ...engine }: Props) {
+/** The start of /practice, on one page: the mode, the Presets, and the Custom options. */
+export function OptionsScreen(engine: Engine) {
   const { presets, startError } = engine
   const [customOpen, setCustomOpen] = useState(false)
   const [presetName, setPresetName] = useState('')
@@ -73,14 +73,9 @@ export function OptionsScreen({ onChangeMode, ...engine }: Props) {
 
   return (
     <main className="mx-auto max-w-4xl space-y-6 p-4 sm:p-6">
-      <div className="flex items-center gap-2">
-        <Button variant="ghost" size="sm" onClick={onChangeMode}>
-          <ArrowLeft />
-          Change mode
-        </Button>
-      </div>
-      <div className="space-y-1 text-center">
-        <h1 className="text-2xl font-semibold sm:text-3xl">Conjugation</h1>
+      <div className="space-y-3">
+        <h1 className="text-2xl font-semibold sm:text-3xl">Practice</h1>
+        <ModePicker />
         <p className="text-muted-foreground text-sm">Start a Preset, or choose your own options.</p>
       </div>
 

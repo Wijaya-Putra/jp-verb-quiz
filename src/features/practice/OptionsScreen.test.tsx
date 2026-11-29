@@ -32,9 +32,9 @@ function makeEngine(overrides: Partial<Engine> = {}): Engine {
   } as unknown as Engine
 }
 
-function renderScreen(overrides: Partial<Engine> = {}, onChangeMode = vi.fn()) {
+function renderScreen(overrides: Partial<Engine> = {}) {
   const engine = makeEngine(overrides)
-  render(<OptionsScreen {...engine} onChangeMode={onChangeMode} />)
+  render(<OptionsScreen {...engine} />)
   return engine
 }
 
@@ -84,11 +84,9 @@ describe('OptionsScreen — Presets', () => {
     expect(screen.getByText('Not enough available questions for the current filters.')).toBeInTheDocument()
   })
 
-  it('"Change mode" goes back to the mode choice', () => {
-    const onChangeMode = vi.fn()
-    renderScreen({}, onChangeMode)
-    fireEvent.click(screen.getByRole('button', { name: 'Change mode' }))
-    expect(onChangeMode).toHaveBeenCalledTimes(1)
+  it('shows the mode on the same page as the Presets', () => {
+    renderScreen()
+    expect(screen.getByRole('group', { name: 'Mode' })).toBeInTheDocument()
   })
 })
 
