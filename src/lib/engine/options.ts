@@ -64,7 +64,7 @@ export const DEFAULT_OPTIONS: QuizOptions = {
 }
 
 export function buildQuestionPool(words: WordsMap, options: QuizOptions): string[] {
-  return Object.keys(words).filter((word) => options.flags[words[word].group] === true)
+  return Object.keys(words).filter((word) => options.flags[words[word].group] === true && !words[word].unverified)
 }
 
 const LEVEL_TAG_LABELS: Record<string, string> = {
