@@ -25,9 +25,24 @@ function makeEngine(overrides: Partial<Engine> = {}): Engine {
     updateSelectedPreset: vi.fn(),
     removePreset: vi.fn(),
     startQuiz: vi.fn(),
+    startPreset: vi.fn(),
     ...overrides,
   } as unknown as Engine
 }
+
+describe('OptionsScreen — quick start', () => {
+  it('shows the first three built-in presets as buttons that each start their quiz in one click', () => {
+    const engine = makeEngine()
+    render(<OptionsScreen {...engine} />)
+    expect(screen.getByRole('heading', { name: 'Quick start' })).toBeInTheDocument()
+
+    for (const name of ['Core Fundamentals', 'Connectors & States', 'Adjective Mastery']) {
+      fireEvent.click(screen.getByRole('button', { name: new RegExp(name) }))
+      expect(engine.startPreset).toHaveBeenLastCalledWith(name)
+    }
+    expect(engine.startPreset).toHaveBeenCalledTimes(3)
+  })
+})
 
 describe('OptionsScreen — home page how-to (item 10)', () => {
   it('includes a collapsible section explaining how to use the drill and what each conjugation form means', () => {
