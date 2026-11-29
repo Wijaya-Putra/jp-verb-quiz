@@ -45,7 +45,7 @@ describe('calculateConjugation', () => {
   it('has provisional rules for i-adjective, ii, and na-adjective (previously missing entirely)', () => {
     expect(calculateConjugation('高い', 'i-adjective', 'provisional', rules)?.forms).toEqual(['高ければ'])
     expect(calculateConjugation('いい', 'ii', 'provisional', rules)?.forms).toEqual(['良[よ]ければ'])
-    expect(calculateConjugation('静かだ', 'na-adjective', 'provisional', rules)?.forms).toEqual(['静かならば'])
+    expect(calculateConjugation('静かだ', 'na-adjective', 'provisional', rules)?.forms).toEqual(['静かなら', '静かならば', '静かであれば'])
   })
 })
 

@@ -72,7 +72,8 @@ export function getVerbForms(conjugations: WordConjugations, readingConjugations
   Object.keys(conjugations).forEach((key) => {
     result.kanji[key] = kanjiForms(conjugations[key].forms)
     result.furigana[key] = conjugations[key].forms
-    result.hiragana[key] = readingConjugations?.[key] ? readingConjugations[key].forms : kanaForms(conjugations[key].forms)
+    // kanaForms on the reading forms too: fixed-result rules (来[こ]ない, 行[い]った) carry brackets even there
+    result.hiragana[key] = kanaForms(readingConjugations?.[key] ? readingConjugations[key].forms : conjugations[key].forms)
   })
 
   return result

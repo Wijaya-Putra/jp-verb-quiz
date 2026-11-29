@@ -16,7 +16,7 @@ const LABELS: Record<string, string> = {
   progressive: 'Progressive', desire: 'Desire', volitional: 'Volitional', potential: 'Potential',
   conditional: 'Conditional (たら)', provisional: 'Provisional (ば)', imperative: 'Imperative',
   passive: 'Passive', causative: 'Causative',
-  godan: 'Godan verbs', ichidan: 'Ichidan verbs', iku: '行く verb', kuru: '来る verb', suru: 'する verbs',
+  godan: 'Godan verbs', ichidan: 'Ichidan verbs', zuru: '〜ずる verbs', honorific: 'Honorific 〜ゃる/〜さる verbs', tou: '問う verb', iku: '行く verb', kuru: '来る verb', suru: 'する verbs',
   aru: 'ある verb', iru: 'いる verbs', 'i-adjective': 'い adjectives', 'na-adjective': 'な adjectives', ii: 'いい adjective',
   common: 'Top 100 Common Verbs', n5: 'JLPT N5', n4: 'JLPT N4', n3: 'JLPT N3', n2: 'JLPT N2', n1: 'JLPT N1',
 }
