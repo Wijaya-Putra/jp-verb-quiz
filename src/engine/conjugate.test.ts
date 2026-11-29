@@ -26,7 +26,7 @@ describe('calculateConjugation', () => {
 
   it('calculateAllConjugations handles an unknown word group by producing just the dictionary form, not crashing', () => {
     const words: WordsMap = {
-      x: { group: 'nonexistent-group', dictionary: 'なる', meaning: '', reading: 'なる', level: '', word: 'なる', id: '1', sentences: ['', ''], tags: [], notes: [''], audio: '' },
+      x: { group: 'nonexistent-group', dictionary: 'なる', meaning: '', reading: 'なる', level: '', word: 'なる', id: '1', sentences: ['', ''], tags: [], notes: [''] },
     }
     const conjugations = calculateAllConjugations(words, rules)
     expect(conjugations.x).toEqual({ dictionary: { forms: ['なる'] } })
@@ -54,7 +54,7 @@ describe('dictionaryDisplay', () => {
     return {
       test: {
         group: 'godan', dictionary: 'なる', meaning: 'to become', reading: 'なる', level: 'N5',
-        word: 'なる', id: '1', sentences: ['', ''], tags: [], notes: [''], audio: '', ...overrides,
+        word: 'なる', id: '1', sentences: ['', ''], tags: [], notes: [''], ...overrides,
       },
     }
   }
@@ -85,7 +85,7 @@ describe('calculateAllReadingConjugations', () => {
   const words: WordsMap = {
     突出する: {
       group: 'suru', dictionary: '突出する', meaning: 'to protrude', reading: 'とっしゅつする', level: 'N1',
-      word: '突出する', id: '1', sentences: ['', ''], tags: [], notes: [''], audio: '',
+      word: '突出する', id: '1', sentences: ['', ''], tags: [], notes: [''],
     },
   }
 

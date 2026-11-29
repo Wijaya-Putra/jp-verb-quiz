@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 import { Footer } from '@/components/layout/Footer'
 import { Navbar } from '@/components/layout/Navbar'
@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   description: 'Practise Japanese verb and adjective conjugation.',
   icons: '/favicon.svg',
 }
+
+// resizes-content: the phone keyboard shrinks the layout, so a sticky-bottom bar (the quiz answer bar) stays above the keyboard.
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, interactiveWidget: 'resizes-content' }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

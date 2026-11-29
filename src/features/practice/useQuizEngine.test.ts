@@ -339,7 +339,8 @@ describe('useQuizEngine', () => {
       const hook = renderHook(() => useQuizEngine())
       act(() => hook.result.current.setFlag('fill_in_blank', true))
       expect(hook.result.current.sentencesLoading).toBe(true)
-      await waitFor(() => expect(hook.result.current.sentencesLoading).toBe(false))
+      // The first import of the sentence data compiles a large JSON file, so it can take longer than the 1 s default.
+      await waitFor(() => expect(hook.result.current.sentencesLoading).toBe(false), { timeout: 10000 })
       return hook
     }
 

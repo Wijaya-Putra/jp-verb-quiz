@@ -9,7 +9,7 @@ export const GROUP_OPTION_KEYS = [
   'godan', 'ichidan', 'zuru', 'honorific', 'tou', 'iku', 'kuru', 'suru', 'aru', 'iru', 'i-adjective', 'na-adjective', 'ii', 'copula',
 ] as const
 
-export const LEVEL_OPTION_KEYS = ['common', 'n5', 'n4', 'n3', 'n2', 'n1', 'nolevel'] as const
+export const LEVEL_OPTION_KEYS = ['n5', 'n4', 'n3', 'n2', 'n1', 'nolevel'] as const
 
 export const MISC_OPTION_KEYS = ['trick', 'go_to_next_question', 'fill_in_blank', 'uncommon'] as const
 
@@ -52,7 +52,6 @@ export const DEFAULT_OPTIONS: QuizOptions = {
     trick: true,
     go_to_next_question: false,
     fill_in_blank: false,
-    common: true,
     n5: true,
     n4: true,
     n3: true,
@@ -72,12 +71,10 @@ export function buildQuestionPool(words: WordsMap, options: QuizOptions): string
 
 const LEVEL_TAG_LABELS: Record<string, string> = {
   // No official JLPT word list exists, so every level is an estimate.
-  n5: 'N5 (est.)', n4: 'N4 (est.)', n3: 'N3 (est.)', n2: 'N2 (est.)', n1: 'N1 (est.)', common: 'Top 100 Common',
+  n5: 'N5 (est.)', n4: 'N4 (est.)', n3: 'N3 (est.)', n2: 'N2 (est.)', n1: 'N1 (est.)'
 }
 
-/** JLPT level / common-verb badges for a word, in a fixed display order, based on its tags. */
+/** JLPT Level badges for a word, from N5 to N1, based on its tags. */
 export function getLevelLabels(word: Word): string[] {
-  return LEVEL_OPTION_KEYS.filter((key) => key !== 'common' && word.tags.includes(key))
-    .map((key) => LEVEL_TAG_LABELS[key])
-    .concat(word.tags.includes('common') ? [LEVEL_TAG_LABELS.common] : [])
+  return LEVEL_OPTION_KEYS.filter((key) => word.tags.includes(key)).map((key) => LEVEL_TAG_LABELS[key])
 }

@@ -1,16 +1,18 @@
-import Link from 'next/link'
+import { SlidersHorizontal } from 'lucide-react'
 import { useState } from 'react'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Separator } from '@/components/ui/separator'
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { Switch } from '@/components/ui/switch'
-import { BUILTIN_PRESETS, DISPLAY_MODE_OPTIONS, FORM_OPTION_KEYS, GROUP_OPTION_KEYS, LEVEL_OPTION_KEYS } from '@/engine'
+import { BUILTIN_PRESETS, DISPLAY_MODE_OPTIONS, FORM_OPTION_KEYS, GROUP_OPTION_KEYS, LEVEL_OPTION_KEYS, type QuizOptions } from '@/engine'
 import type { useQuizEngine } from '@/features/practice/useQuizEngine'
+import { useMediaQuery } from '@/hooks/useMediaQuery'
+import { ModePicker } from './ModePicker'
 
 const LABELS: Record<string, string> = {
   plain: 'Plain', polite: 'Polite', negative: 'Negative', past: 'Past', 'te-form': 'て form',
@@ -19,100 +21,69 @@ const LABELS: Record<string, string> = {
   passive: 'Passive', causative: 'Causative',
   godan: 'Godan verbs', ichidan: 'Ichidan verbs', zuru: '〜ずる verbs', honorific: 'Honorific 〜ゃる/〜さる verbs', tou: '問う verb', iku: '行く verb', kuru: '来る verb', suru: 'する verbs',
   aru: 'ある verb', iru: 'いる verbs', 'i-adjective': 'い adjectives', 'na-adjective': 'な adjectives', ii: 'いい adjective', copula: 'Copula (だ)',
-  common: 'Top 100 Common Verbs', n5: 'JLPT N5 (est.)', n4: 'JLPT N4 (est.)', n3: 'JLPT N3 (est.)', n2: 'JLPT N2 (est.)', n1: 'JLPT N1 (est.)',
+  n5: 'JLPT N5 (est.)', n4: 'JLPT N4 (est.)', n3: 'JLPT N3 (est.)', n2: 'JLPT N2 (est.)', n1: 'JLPT N1 (est.)',
   nolevel: 'No level (words from JMdict)',
 }
 
-const FORM_GLOSSARY: Record<string, string> = {
-  plain: 'The casual dictionary-style form, used with friends and family.',
-  polite: 'The ~ます style form, used in formal or polite speech.',
-  negative: '"not doing/being" — plain ない or polite ません.',
-  past: 'A completed action — plain た or polite ました.',
-  'te-form': 'The ~て form, used to link actions, make requests, or build other forms.',
-  progressive: 'An ongoing action — "~ている" ("is doing").',
-  desire: '"want to" — the ~たい form.',
-  volitional: '"let\'s / shall we" — ~よう or ~ましょう.',
-  potential: '"can do" — the ability form.',
-  conditional: '"if/when" — the ~たら form.',
-  provisional: '"if" — the ~ば form.',
-  imperative: 'A direct command form.',
-  passive: '"is done to" — the passive voice.',
-  causative: '"make/let someone do" — the causative form.',
-}
-
-// The first three days of the built-in curriculum: one click from page load to the first question.
-const QUICK_START_PRESETS = Object.keys(BUILTIN_PRESETS).slice(0, 3)
+const ADJECTIVE_KEYS = ['i-adjective', 'na-adjective', 'ii']
+const VERB_KEYS = GROUP_OPTION_KEYS.filter((k) => !ADJECTIVE_KEYS.includes(k))
 
 type Engine = ReturnType<typeof useQuizEngine>
 
+function formSummary(options: QuizOptions) {
+  return FORM_OPTION_KEYS.filter((k) => options.flags[k]).map((k) => LABELS[k]).join(', ')
+}
+
+const BUILTIN_NAMES = Object.keys(BUILTIN_PRESETS)
+
+/** The start of /practice, on one page: the mode, a Preset to start, and the Custom options. */
 export function OptionsScreen(engine: Engine) {
-  const { options, presets, poolSize, sentencesLoading, wordsLoading, startError } = engine
-  const [selectedPreset, setSelectedPreset] = useState('')
+  const { presets, startError } = engine
+  const [customOpen, setCustomOpen] = useState(false)
+  const [selected, setSelected] = useState(BUILTIN_NAMES[0])
+  const isMobile = useMediaQuery('(max-width: 767px)')
 
-  const builtinNames = Object.keys(BUILTIN_PRESETS)
-  const presetNames = Object.keys(presets).sort()
-  const isBuiltinSelected = builtinNames.includes(selectedPreset)
+  const savedNames = Object.keys(presets).sort()
+  // After a Delete, the selected name no longer exists: fall back to the first built-in Preset.
+  const currentName = BUILTIN_PRESETS[selected] || presets[selected] ? selected : BUILTIN_NAMES[0]
+  const current = BUILTIN_PRESETS[currentName] ?? presets[currentName]
+  const isSaved = !BUILTIN_PRESETS[currentName]
 
-  function handleSaveNew() {
-    const name = window.prompt('Name this preset:')
-    if (!name) return
-    if (builtinNames.includes(name)) {
-      window.alert(`"${name}" is a built-in preset name and can't be overwritten. Please choose a different name.`)
-      return
-    }
-    engine.saveAsNewPreset(name)
-    setSelectedPreset(name)
-  }
+  const custom = <CustomOptions engine={engine} />
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 p-6">
-      <div className="space-y-2 text-center">
-        <h1 className="text-3xl font-semibold">Japanese Conjugation Drill</h1>
-        <p className="text-muted-foreground text-sm">Select what you want to include or focus on and hit go.</p>
+    <main className="mx-auto max-w-4xl space-y-6 p-4 sm:p-6">
+      <div className="space-y-3">
+        <h1 className="text-2xl font-semibold sm:text-3xl">Practice</h1>
+        <ModePicker />
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Quick start</CardTitle>
-        </CardHeader>
-        <CardContent className="grid gap-3 sm:grid-cols-3">
-          {QUICK_START_PRESETS.map((name) => (
-            <Button key={name} size="lg" className="h-auto flex-col py-3" onClick={() => engine.startPreset(name)}>
-              <span>{name}</span>
-              <span className="text-xs font-normal opacity-80">{BUILTIN_PRESETS[name].numQuestions} questions</span>
-            </Button>
-          ))}
-        </CardContent>
-      </Card>
+      {startError && (
+        <p role="alert" className="text-destructive text-sm">
+          {startError}
+        </p>
+      )}
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Preset</CardTitle>
-        </CardHeader>
-        <CardContent className="flex flex-wrap items-center gap-2">
-          <Select
-            value={selectedPreset}
-            onValueChange={(value) => {
-              setSelectedPreset(value)
-              engine.applyPreset(value)
-            }}
-          >
-            <SelectTrigger className="w-full flex-1" aria-label="Select preset">
-              <SelectValue placeholder="-- Select preset --" />
+      <section aria-label="Presets" className="space-y-2">
+        <Label htmlFor="preset">Preset</Label>
+        <div className="flex flex-wrap gap-2">
+          <Select value={currentName} onValueChange={setSelected}>
+            <SelectTrigger id="preset" className="min-w-0 flex-1">
+              <SelectValue />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
                 <SelectLabel>Built-in</SelectLabel>
-                {builtinNames.map((name) => (
+                {BUILTIN_NAMES.map((name) => (
                   <SelectItem key={name} value={name}>
                     {name}
                   </SelectItem>
                 ))}
               </SelectGroup>
-              {presetNames.length > 0 && (
+              {savedNames.length > 0 && (
                 <SelectGroup>
-                  <SelectLabel>My presets</SelectLabel>
-                  {presetNames.map((name) => (
+                  <SelectLabel>My Presets</SelectLabel>
+                  {savedNames.map((name) => (
                     <SelectItem key={name} value={name}>
                       {name}
                     </SelectItem>
@@ -121,192 +92,216 @@ export function OptionsScreen(engine: Engine) {
               )}
             </SelectContent>
           </Select>
-          <Button variant="outline" onClick={handleSaveNew}>
-            Save New
-          </Button>
-          <Button variant="outline" disabled={!selectedPreset || isBuiltinSelected} onClick={() => engine.updateSelectedPreset(selectedPreset)}>
-            Update
-          </Button>
-          <Button
-            variant="outline"
-            disabled={!selectedPreset || isBuiltinSelected}
-            onClick={() => {
-              engine.removePreset(selectedPreset)
-              setSelectedPreset('')
-            }}
-          >
-            Delete
-          </Button>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardContent className="flex flex-wrap items-end gap-6">
-          <div className="space-y-1.5">
-            <Label htmlFor="numQuestions">Number of Questions</Label>
-            <Input
-              id="numQuestions"
-              type="number"
-              min={1}
-              className="w-32"
-              value={options.numQuestions}
-              onChange={(e) => engine.setNumQuestions(e.target.value)}
-            />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="questionFocus">Question Focus</Label>
-            <Select value={options.questionFocus} onValueChange={engine.setQuestionFocus}>
-              <SelectTrigger id="questionFocus" className="w-56">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="none">None</SelectItem>
-                {FORM_OPTION_KEYS.filter((k) => k !== 'plain' && k !== 'polite').map((k) => (
-                  <SelectItem key={k} value={k}>
-                    {LABELS[k]}
-                  </SelectItem>
-                ))}
-                <SelectItem value="tetakei">Godan て / た form</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="flex flex-col items-start gap-2">
-            <Button size="lg" onClick={engine.startQuiz}>
-              Go
+          <Button onClick={() => engine.startPreset(currentName)}>Start</Button>
+          {isSaved && (
+            <Button variant="outline" aria-label={`Delete ${currentName}`} onClick={() => engine.removePreset(currentName)}>
+              Delete
             </Button>
-          </div>
-          <Button variant="secondary" onClick={engine.resetToDefaults}>
+          )}
+        </div>
+        <p className="text-muted-foreground text-sm">
+          {current.numQuestions} questions · {formSummary(current)}
+        </p>
+      </section>
+
+      <Button
+        variant="outline"
+        className="w-full justify-start"
+        aria-expanded={customOpen}
+        aria-controls={isMobile ? undefined : 'custom-options'}
+        onClick={() => setCustomOpen((open) => !open)}
+      >
+        <SlidersHorizontal />
+        Custom options
+      </Button>
+
+      {isMobile ? (
+        <Sheet open={customOpen} onOpenChange={setCustomOpen}>
+          <SheetContent side="bottom" className="max-h-[90svh] overflow-y-auto" aria-describedby={undefined}>
+            <SheetHeader>
+              <SheetTitle>Custom options</SheetTitle>
+            </SheetHeader>
+            <div className="px-4 pb-6">{custom}</div>
+          </SheetContent>
+        </Sheet>
+      ) : (
+        customOpen && (
+          <section id="custom-options" aria-label="Custom options" className="rounded-lg border p-4 sm:p-6">
+            {custom}
+          </section>
+        )
+      )}
+    </main>
+  )
+}
+
+function CustomOptions({ engine }: { engine: Engine }) {
+  const { options, poolSize, sentencesLoading, wordsLoading } = engine
+  const [presetName, setPresetName] = useState('')
+  const [saveError, setSaveError] = useState('')
+
+  function save(e: React.FormEvent) {
+    e.preventDefault()
+    const name = presetName.trim()
+    if (!name) return
+    if (BUILTIN_PRESETS[name]) {
+      setSaveError(`"${name}" is a built-in Preset name. Choose a different name.`)
+      return
+    }
+    setSaveError('')
+    engine.saveAsNewPreset(name)
+  }
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-end gap-4">
+        <div className="space-y-1.5">
+          <Label htmlFor="numQuestions">Number of Questions</Label>
+          <Input id="numQuestions" type="number" inputMode="numeric" min={1} className="w-28" value={options.numQuestions} onChange={(e) => engine.setNumQuestions(e.target.value)} />
+        </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="questionFocus">Question Focus</Label>
+          <Select value={options.questionFocus} onValueChange={engine.setQuestionFocus}>
+            <SelectTrigger id="questionFocus" className="w-52">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="none">None</SelectItem>
+              {FORM_OPTION_KEYS.filter((k) => k !== 'plain' && k !== 'polite').map((k) => (
+                <SelectItem key={k} value={k}>
+                  {LABELS[k]}
+                </SelectItem>
+              ))}
+              <SelectItem value="tetakei">Godan て / た form</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="flex gap-2">
+          <Button size="lg" onClick={engine.startQuiz}>
+            Go
+          </Button>
+          <Button size="lg" variant="secondary" onClick={engine.resetToDefaults}>
             Reset
           </Button>
-          <Button variant="outline" asChild>
-            <Link href="/progress">Progress</Link>
-          </Button>
-          <Badge variant="secondary" className="ml-auto text-sm">
-            {wordsLoading ? 'Loading Words…' : sentencesLoading ? 'Loading example sentences…' : `${options.flags.fill_in_blank ? 'Fill-in-the-Blank Questions' : 'Question pool size'}: ${poolSize}`}
-          </Badge>
-        </CardContent>
-      </Card>
-
-      {startError && <p className="text-destructive text-center text-sm">{startError}</p>}
-      {!options.flags.plain && !options.flags.polite && (
-        <p className="text-destructive text-center text-sm">You must select at least one of 'Plain' and 'Polite'.</p>
-      )}
-
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-        <OptionGroup title="Forms" keys={FORM_OPTION_KEYS} options={options} onToggle={engine.setFlag} onToggleAll={engine.setFlags} />
-        <div className="space-y-6">
-          <OptionGroup
-            title="Verbs"
-            keys={GROUP_OPTION_KEYS.filter((k) => !['i-adjective', 'na-adjective', 'ii'].includes(k))}
-            options={options}
-            onToggle={engine.setFlag}
-            onToggleAll={engine.setFlags}
-          />
-          <OptionGroup title="Adjectives" keys={['i-adjective', 'na-adjective', 'ii']} options={options} onToggle={engine.setFlag} onToggleAll={engine.setFlags} />
         </div>
-        <OptionGroup title="JLPT (estimated) / Filters" keys={LEVEL_OPTION_KEYS} options={options} onToggle={engine.setFlag} onToggleAll={engine.setFlags} />
       </div>
+      <Badge variant="secondary" className="text-sm" aria-live="polite">
+        {wordsLoading ? 'Loading Words…' : sentencesLoading ? 'Loading example sentences…' : `${options.flags.fill_in_blank ? 'Fill-in-the-Blank Questions' : 'Quiz Pool size'}: ${poolSize}`}
+      </Badge>
 
-      <Separator />
+      {!options.flags.plain && !options.flags.polite && <p className="text-destructive text-sm">You must select at least one of 'Plain' and 'Polite'.</p>}
 
-      <Card>
-        <CardContent className="space-y-4">
-          <div className="flex items-center justify-between gap-4">
-            <Label htmlFor="displayMode" className="font-normal">
-              Word display
-            </Label>
-            <Select value={options.displayMode} onValueChange={engine.setDisplayMode}>
-              <SelectTrigger id="displayMode" className="w-48">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {DISPLAY_MODE_OPTIONS.map(({ value, label }) => (
-                  <SelectItem key={value} value={value}>
-                    {label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <SwitchRow id="trick" label="Trick questions (answer may match the given form)" options={options} onToggle={engine.setFlag} />
-          <SwitchRow id="uncommon" label="Include uncommon words (JMdict gives them no common-priority tag)" options={options} onToggle={engine.setFlag} />
-          <SwitchRow id="go_to_next_question" label="Automatically go to the next question on success" options={options} onToggle={engine.setFlag} />
-          <SwitchRow
-            id="fill_in_blank"
-            label="Fill-in-the-Blank: type the word in the form that a real example sentence uses (only words and forms with a sentence)"
-            options={options}
-            onToggle={engine.setFlag}
-          />
-        </CardContent>
-      </Card>
-
-      <div className="space-y-3 rounded-lg border p-4 text-sm">
-        <h2 className="font-medium">How to use this drill &amp; what each form means</h2>
-        <p className="text-muted-foreground">
-          Pick which conjugation forms, verb groups, and estimated JLPT levels to include below (no official JLPT word list exists), set how many questions you want, then hit <strong>Go</strong>.
-          Each question shows a word in one form and asks you to convert it to another — type your answer in kanji or hiragana (typing romaji
-          auto-converts to kana as you go). You can request a hint before answering, and every answer shows an explanation once submitted.
-        </p>
-        <dl className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2">
-          {FORM_OPTION_KEYS.map((key) => (
-            <div key={key}>
-              <dt className="inline font-medium">{LABELS[key]}: </dt>
-              <dd className="text-muted-foreground inline">{FORM_GLOSSARY[key]}</dd>
+      <Accordion type="multiple" defaultValue={['forms']}>
+        <AccordionItem value="forms">
+          <AccordionTrigger>Forms</AccordionTrigger>
+          <AccordionContent>
+            <OptionGroup title="Forms" keys={FORM_OPTION_KEYS} engine={engine} />
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="filters">
+          <AccordionTrigger>Word filters</AccordionTrigger>
+          <AccordionContent className="grid gap-6 sm:grid-cols-3">
+            <OptionGroup title="Verbs" keys={VERB_KEYS} engine={engine} />
+            <OptionGroup title="Adjectives" keys={ADJECTIVE_KEYS} engine={engine} />
+            <div className="space-y-4">
+              <OptionGroup title="JLPT (estimated)" keys={LEVEL_OPTION_KEYS} engine={engine} />
+              <SwitchRow id="uncommon" label="Include uncommon Words (JMdict gives them no common-priority tag)" engine={engine} />
             </div>
-          ))}
-        </dl>
-      </div>
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="display">
+          <AccordionTrigger>Display</AccordionTrigger>
+          <AccordionContent className="space-y-4">
+            <div className="flex items-center justify-between gap-4">
+              <Label htmlFor="displayMode" className="font-normal">
+                Word display
+              </Label>
+              <Select value={options.displayMode} onValueChange={engine.setDisplayMode}>
+                <SelectTrigger id="displayMode" className="w-44">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {DISPLAY_MODE_OPTIONS.map(({ value, label }) => (
+                    <SelectItem key={value} value={value}>
+                      {label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <SwitchRow id="trick" label="Trick questions (answer may match the given form)" engine={engine} />
+            <SwitchRow id="go_to_next_question" label="Automatically go to the next question on success" engine={engine} />
+            <SwitchRow
+              id="fill_in_blank"
+              label="Fill-in-the-Blank: type the word in the form that a real example sentence uses (only words and forms with a sentence)"
+              engine={engine}
+            />
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+
+      <form onSubmit={save} className="flex flex-wrap items-end gap-2">
+        <div className="min-w-40 flex-1 space-y-1.5">
+          <Label htmlFor="presetName">Preset name</Label>
+          <Input
+            id="presetName"
+            value={presetName}
+            aria-invalid={!!saveError}
+            aria-describedby={saveError ? 'preset-error' : undefined}
+            onChange={(e) => {
+              setPresetName(e.target.value)
+              setSaveError('')
+            }}
+          />
+        </div>
+        <Button type="submit" variant="outline">
+          Save Preset
+        </Button>
+        {saveError && (
+          <p id="preset-error" role="alert" className="text-destructive w-full text-sm">
+            {saveError}
+          </p>
+        )}
+      </form>
     </div>
   )
 }
 
-function OptionGroup({
-  title,
-  keys,
-  options,
-  onToggle,
-  onToggleAll,
-}: {
-  title: string
-  keys: readonly string[]
-  options: Engine['options']
-  onToggle: (key: string, value: boolean) => void
-  onToggleAll: (keys: readonly string[], value: boolean) => void
-}) {
+function OptionGroup({ title, keys, engine }: { title: string; keys: readonly string[]; engine: Engine }) {
+  const { options } = engine
   const allChecked = keys.every((key) => options.flags[key] ?? false)
+  const allId = `${title}-select-all`.replace(/\W+/g, '-')
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-base">{title}</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-2">
-        <div className="flex items-center gap-2">
-          <Checkbox id={`${title}-select-all`} checked={allChecked} onCheckedChange={(checked) => onToggleAll(keys, checked === true)} />
-          <Label htmlFor={`${title}-select-all`} className="text-muted-foreground text-xs font-normal">
-            Select all
-          </Label>
-        </div>
+    <fieldset className="space-y-2">
+      <legend className="mb-2 font-medium">{title}</legend>
+      <div className="flex items-center gap-2">
+        <Checkbox id={allId} aria-label={`Select all: ${title}`} checked={allChecked} onCheckedChange={(checked) => engine.setFlags(keys, checked === true)} />
+        <Label htmlFor={allId} className="text-muted-foreground text-xs font-normal">
+          Select all
+        </Label>
+      </div>
+      <div className="grid gap-2 sm:grid-cols-[repeat(auto-fill,minmax(10rem,1fr))]">
         {keys.map((key) => (
           <div key={key} className="flex items-center gap-2">
-            <Checkbox id={key} checked={options.flags[key] ?? false} onCheckedChange={(checked) => onToggle(key, checked === true)} />
+            <Checkbox id={key} checked={options.flags[key] ?? false} onCheckedChange={(checked) => engine.setFlag(key, checked === true)} />
             <Label htmlFor={key} className="font-normal">
               {LABELS[key] ?? key}
             </Label>
           </div>
         ))}
-      </CardContent>
-    </Card>
+      </div>
+    </fieldset>
   )
 }
 
-function SwitchRow({ id, label, options, onToggle }: { id: string; label: string; options: Engine['options']; onToggle: (key: string, value: boolean) => void }) {
+function SwitchRow({ id, label, engine }: { id: string; label: string; engine: Engine }) {
   return (
     <div className="flex items-center justify-between gap-4">
       <Label htmlFor={id} className="font-normal">
         {label}
       </Label>
-      <Switch id={id} checked={options.flags[id] ?? false} onCheckedChange={(checked) => onToggle(id, checked)} />
+      <Switch id={id} checked={engine.options.flags[id] ?? false} onCheckedChange={(checked) => engine.setFlag(id, checked)} />
     </div>
   )
 }

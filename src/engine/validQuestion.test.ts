@@ -19,9 +19,8 @@ const word: Word = {
   word: 'なる',
   id: '1',
   sentences: ['', ''],
-  tags: ['verb', 'godan', 'n5', 'common'],
+  tags: ['verb', 'godan', 'n5'],
   notes: [''],
-  audio: '',
 }
 
 const forms: VerbFormSet = {
@@ -79,7 +78,7 @@ describe('validQuestion', () => {
 
   describe('JLPT / common level filtering', () => {
     it('passes through everything when no level filter is active', () => {
-      expect(validQuestion(word, forms, conjugations, transformation, makeOptions({ n5: false, n4: false, n3: false, common: false }))).toBe(true)
+      expect(validQuestion(word, forms, conjugations, transformation, makeOptions({ n5: false, n4: false, n3: false }))).toBe(true)
     })
 
     it('keeps a word tagged with an active level filter', () => {
@@ -87,8 +86,8 @@ describe('validQuestion', () => {
     })
 
     it('rejects a word once a level filter is active and the word lacks that tag', () => {
-      // word has no "n4" tag, so turning n4 on (and n5/common off) should exclude it
-      expect(validQuestion(word, forms, conjugations, transformation, makeOptions({ n5: false, common: false, n4: true }))).toBe(false)
+      // word has no "n4" tag, so turning n4 on (and n5 off) should exclude it
+      expect(validQuestion(word, forms, conjugations, transformation, makeOptions({ n5: false, n4: true }))).toBe(false)
     })
 
     it('keeps a Word with no JLPT Level only when "No level" is on', () => {

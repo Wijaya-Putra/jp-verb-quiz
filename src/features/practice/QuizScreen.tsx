@@ -1,18 +1,14 @@
-import { Volume2, X } from 'lucide-react'
+import { Check, Volume2, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { AnswerList } from '@/features/practice/AnswerList'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { Progress } from '@/components/ui/progress'
 import type { useQuizEngine } from '@/features/practice/useQuizEngine'
 import { convertRomajiAtCursor } from '@/engine'
+import { speak, useJapaneseVoice } from '@/features/practice/useJapaneseVoice'
 import { playCorrectSfx, playTypingSfx, playWrongSfx } from '@/lib/sfx'
-
-function playPronunciation(url: string) {
-  // play() returns a Promise that rejects on a broken/unreachable URL - but some environments
-  // (jsdom in tests) don't return a Promise at all, so guard with ?. rather than assuming one.
-  new Audio(url).play()?.catch(() => {})
-}
 
 type Engine = ReturnType<typeof useQuizEngine>
 
@@ -24,9 +20,14 @@ export function QuizScreen(engine: Engine) {
   const inputRef = useRef<HTMLInputElement>(null)
   const [inputError, setInputError] = useState(false)
 
+  // The input stays mounted during feedback, so that a phone keeps its keyboard open. Clear it for each new question.
   useEffect(() => {
-    if (!feedback) inputRef.current?.focus()
-  }, [feedback, questionData])
+    if (inputRef.current) inputRef.current.value = ''
+  }, [questionData])
+
+  useEffect(() => {
+    inputRef.current?.focus()
+  }, [feedback, questionData, showHint])
 
   useEffect(() => {
     if (!feedback) return
@@ -54,7 +55,10 @@ export function QuizScreen(engine: Engine) {
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (feedback) return
+    if (feedback) {
+      engine.proceed()
+      return
+    }
     // romaji-assist only turns "n" into ん once the next letter arrives, so a final "n" is still raw
     const value = (inputRef.current?.value.trim() ?? '').replace(/n$/, questionData!.isKatakana ? 'ン' : 'ん')
     if (!value) return
@@ -66,6 +70,7 @@ export function QuizScreen(engine: Engine) {
   }
 
   function handleInput(e: React.FormEvent<HTMLInputElement>) {
+    if (feedback) return
     playTypingSfx()
     setInputError(false)
     const el = e.currentTarget
@@ -78,12 +83,12 @@ export function QuizScreen(engine: Engine) {
   }
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 p-6">
+    <div className="mx-auto flex max-w-2xl flex-col gap-4 px-4 pt-4 sm:px-6 sm:pt-6">
       <div className="flex items-center gap-3">
-        <Button variant="destructive" size="icon-sm" className="shrink-0" onClick={engine.endSession} aria-label="End session" title="End session">
+        <Button variant="destructive" size="icon" className="shrink-0" onClick={engine.endSession} aria-label="End session" title="End session">
           <X />
         </Button>
-        <Progress value={progress} className="flex-1" />
+        <Progress value={progress} className="flex-1" aria-label="Progress" />
         <span className="text-muted-foreground shrink-0 text-sm tabular-nums">
           {session.masteredCount} of {session.totalQuestions}
         </span>
@@ -100,12 +105,12 @@ export function QuizScreen(engine: Engine) {
       )}
 
       <div
-        className={'rounded-lg p-6 text-center text-white ' + (feedback ? (feedback.correct ? 'bg-emerald-600' : 'bg-red-700') : 'bg-indigo-600')}
+        className={'rounded-lg p-4 text-center text-white sm:p-6 ' + (feedback ? (feedback.correct ? 'bg-emerald-600' : 'bg-red-700') : 'bg-indigo-600')}
       >
-        <p className="text-lg">
+        <p className="sm:text-lg">
           <HighlightedPhrase phrase={questionData.questionPhrase} highlight={questionData.questionHighlight} />
         </p>
-        <p className="jp-text mt-2 text-3xl" dangerouslySetInnerHTML={{ __html: questionData.givenWordHtml }} />
+        <p className="jp-text mt-2 text-3xl break-words" dangerouslySetInnerHTML={{ __html: questionData.givenWordHtml }} />
         <p className="mt-2 text-sm text-white/80">{questionData.explanation.meaning}</p>
         {questionData.sentence && (
           <div className="mt-3 border-t border-white/20 pt-3" data-testid="example-sentence">
@@ -113,7 +118,7 @@ export function QuizScreen(engine: Engine) {
             <p className="jp-text mt-2 text-xl">
               {questionData.sentence.before}
               <span className="mx-1 inline-block min-w-16 border-b-2 border-white/70" aria-label="blank">
-                {feedback ? questionData.sentence.blank : '\u00a0'}
+                {feedback ? questionData.sentence.blank : ' '}
               </span>
               {questionData.sentence.after}
             </p>
@@ -122,42 +127,48 @@ export function QuizScreen(engine: Engine) {
         )}
       </div>
 
-      {!feedback ? (
-        <div className="space-y-3">
-          {showHint && <Hint questionData={questionData} />}
-          <form onSubmit={handleSubmit} className="space-y-3">
-            <input
-              ref={inputRef}
-              placeholder="答え"
-              aria-label="Your answer"
-              autoComplete="off"
-              autoCapitalize="off"
-              onInput={handleInput}
-              aria-invalid={inputError}
-              aria-describedby={inputError ? 'answer-error' : undefined}
-              className="jp-text border-input w-full rounded-md border px-4 py-3 text-center text-2xl focus:outline-none"
-            />
-            {inputError && (
-              <p id="answer-error" role="alert" className="text-sm text-red-700 dark:text-red-400">
-                Type your answer in Japanese (kana or kanji). Romaji turns into kana as you type.
-              </p>
-            )}
+      {feedback ? <Explanation questionData={questionData} /> : showHint && <Hint questionData={questionData} />}
+
+      {/* Sticky at the bottom: with interactive-widget=resizes-content (app/layout.tsx), the bottom is right above the phone keyboard. */}
+      <div className="bg-background sticky bottom-0 mt-auto space-y-3 border-t py-3">
+        {feedback && <AnswerComparison questionData={questionData} feedback={feedback} />}
+        <form onSubmit={handleSubmit} className="space-y-3">
+          <Input
+            ref={inputRef}
+            lang="ja"
+            placeholder="答え"
+            aria-label="Your answer"
+            autoComplete="off"
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint={feedback ? 'next' : 'done'}
+            onInput={handleInput}
+            aria-invalid={inputError}
+            aria-describedby={inputError ? 'answer-error' : undefined}
+            className="jp-text h-14 text-center text-2xl md:text-2xl"
+          />
+          {inputError && (
+            <p id="answer-error" role="alert" className="text-sm text-red-700 dark:text-red-400">
+              Type your answer in Japanese (kana or kanji). Romaji turns into kana as you type.
+            </p>
+          )}
+          {feedback ? (
+            <Button type="submit" size="lg" className="w-full">
+              OK, next question
+            </Button>
+          ) : (
             <div className="flex gap-3">
-              <Button type="button" variant="outline" className="shrink-0" onClick={engine.toggleHint}>
+              <Button type="button" variant="outline" size="lg" className="shrink-0" onClick={engine.toggleHint}>
                 {showHint ? 'Hide hint' : 'Hint'}
               </Button>
-              <Button type="submit" className="flex-1">
+              <Button type="submit" size="lg" className="flex-1">
                 Submit
               </Button>
             </div>
-          </form>
-        </div>
-      ) : (
-        <div className="space-y-4">
-          <AnswerComparison questionData={questionData} feedback={feedback} />
-          <Explanation questionData={questionData} onNext={engine.proceed} />
-        </div>
-      )}
+          )}
+        </form>
+      </div>
     </div>
   )
 }
@@ -195,7 +206,11 @@ function AnswerComparison({
   feedback: NonNullable<Engine['feedback']>
 }) {
   return (
-    <div className="space-y-1 rounded-lg border p-4 text-center">
+    <div role="status" className="space-y-1 text-center">
+      <p className={'flex items-center justify-center gap-1.5 font-semibold ' + (feedback.correct ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400')}>
+        {feedback.correct ? <Check className="size-4" aria-hidden /> : <X className="size-4" aria-hidden />}
+        {feedback.correct ? 'Correct' : 'Not quite'}
+      </p>
       <p>
         <span className="text-muted-foreground">Your answer: </span>
         <span className="jp-text">{feedback.response}</span>
@@ -208,20 +223,21 @@ function AnswerComparison({
   )
 }
 
-function Explanation({ questionData, onNext }: { questionData: NonNullable<Engine['questionData']>; onNext: () => void }) {
+function Explanation({ questionData }: { questionData: NonNullable<Engine['questionData']> }) {
   const { explanation } = questionData
+  const voice = useJapaneseVoice()
   return (
     <div className="space-y-4 rounded-lg border p-4 text-left">
       <div>
         <h3 className="font-semibold">Root Word</h3>
         <p className="flex items-center gap-1.5">
           <span className="jp-text" dangerouslySetInnerHTML={{ __html: explanation.dictionaryHtml }} />
-          {explanation.audio && (
+          {voice && (
             <Button
               type="button"
               variant="ghost"
-              size="icon-xs"
-              onClick={() => playPronunciation(explanation.audio)}
+              size="icon-sm"
+              onClick={() => speak(explanation.reading, voice)}
               aria-label="Play pronunciation"
               title="Play pronunciation"
             >
@@ -253,9 +269,6 @@ function Explanation({ questionData, onNext }: { questionData: NonNullable<Engin
         </p>
         {questionData.isTrick && <p className="text-muted-foreground text-sm italic">This was a trick question — the form was already correct.</p>}
       </div>
-      <Button onClick={onNext} className="w-full">
-        OK, next question
-      </Button>
     </div>
   )
 }
