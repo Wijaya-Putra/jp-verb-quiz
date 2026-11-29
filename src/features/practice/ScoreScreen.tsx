@@ -1,9 +1,9 @@
-import { AnswerList } from '@/components/AnswerList'
+import { AnswerList } from '@/features/practice/AnswerList'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import type { useQuizEngine } from '@/hooks/useQuizEngine'
-import type { LogEntry } from '@/lib/engine'
+import type { useQuizEngine } from '@/features/practice/useQuizEngine'
+import type { LogEntry } from '@/engine'
 
 type Engine = ReturnType<typeof useQuizEngine>
 type Group = LogEntry[]

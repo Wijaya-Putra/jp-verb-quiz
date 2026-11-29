@@ -1,9 +1,10 @@
+import Link from 'next/link'
 import { useRef, useState, type ReactNode } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import type { useQuizEngine } from '@/hooks/useQuizEngine'
-import { formAccuracy, toBackup, WEAK_PAIR_MIN_ATTEMPTS } from '@/lib/engine'
+import type { useQuizEngine } from '@/features/practice/useQuizEngine'
+import { formAccuracy, toBackup, WEAK_PAIR_MIN_ATTEMPTS } from '@/engine'
 
 type Engine = ReturnType<typeof useQuizEngine>
 
@@ -48,8 +49,8 @@ export function ProgressScreen(engine: Engine) {
           Import progress
         </Button>
         <input ref={fileInput} type="file" accept="application/json,.json" className="hidden" aria-label="Progress backup file" onChange={(e) => importFile(e.target.files?.[0])} />
-        <Button variant="secondary" onClick={engine.backToStart}>
-          Back to Start
+        <Button variant="secondary" asChild>
+          <Link href="/practice">Back to Start</Link>
         </Button>
       </div>
       {startError && <p className="text-destructive text-center text-sm">{startError}</p>}

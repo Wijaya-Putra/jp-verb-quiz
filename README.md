@@ -7,7 +7,7 @@
 Forked from [LanDon's Extended version](https://github.com/LandonJPGinn/jp-verb-quiz), itself a fork of the original [Don's Japanese Conjugation Drill](https://github.com/wkdonc/wkdonc.github.io). LanDon's Extended version brings a bit more features to help you level up your practice sessions.
 Verb conjugation can be a complicated thing. Drill yourself on conjugation forms to help you recall patterns for different verb types.
 
-This is a React + TypeScript + Vite app (the original static HTML/jQuery site has been retired).
+This is a Next.js + React + TypeScript app, built as static files (see `docs/adr/0001-nextjs-static-export.md`). The original static HTML/jQuery site has been retired.
 
 ## Running it
 
@@ -16,13 +16,13 @@ npm install
 npm run dev
 ```
 
-Then open the printed local URL.
+Then open the printed local URL. The quiz is at `/practice`.
 
 Other useful commands:
 
 - `npm test` — run the unit test suite (Vitest)
-- `npm run build` — production build to `dist/`
-- `npm run preview` — preview the production build locally
+- `npm run build` — static production build to `out/`
+- `npm run lint` — lint with oxlint
 
 # How to use
 
@@ -55,14 +55,18 @@ So I forked it and figured I could continue that work and learn the code base a 
 
 ## Project layout
 
-- `src/lib/engine/` — pure, unit-tested conjugation/quiz logic (no React or DOM dependencies)
-- `src/hooks/useQuizEngine.ts` — wires the engine to React state
-- `src/components/` — the three screens (options, quiz, score) and shadcn/ui components
-- `src/data/` — the word list (`words.json`) and conjugation rules (`rules.json`)
+Terms: see `GLOSSARY.md`. Decisions: see `docs/adr/`.
+
+- `app/` — Next.js routes only. A page file holds no logic: it renders a component from `src/features/`.
+- `src/engine/` — pure, unit-tested conjugation/quiz logic. It imports nothing from React or Next.js.
+- `src/features/<feature>/` — the components and hooks of one feature (`practice`, `progress`).
+- `src/components/ui/` — shadcn/ui components only. `src/components/layout/` — the parts that every page shares.
+- `content/` — Guide prose (`guide/`) and Scenes (`scenes/`).
+- `data/` — the Word data (`words.json`), the conjugation rules (`rules.json`) and the Example Sentences (`sentences.json`). Import it as `@/data/...`.
 - `scripts/check-words.mjs` — `npm run check-words` checks every Word against JMdict and writes `scripts/word-check-report.md`; `scripts/suru-meanings.json` holds the "to do X" meanings of the suru verbs
 
 # Credits
 
-The Example Sentences of the Fill-in-the-Blank mode (`src/data/sentences.json`) come from [Tatoeba](https://tatoeba.org/), under the Creative Commons Attribution 2.0 France licence ([CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/)). Each sentence keeps its Tatoeba ID (`id`), so it links back to `https://tatoeba.org/sentences/show/<id>`. `npm run build-sentences` (`scripts/build-sentences.mjs`) rebuilds them and writes `scripts/sentence-report.md`.
+The Example Sentences of the Fill-in-the-Blank mode (`data/sentences.json`) come from [Tatoeba](https://tatoeba.org/), under the Creative Commons Attribution 2.0 France licence ([CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/)). Each sentence keeps its Tatoeba ID (`id`), so it links back to `https://tatoeba.org/sentences/show/<id>`. `npm run build-sentences` (`scripts/build-sentences.mjs`) rebuilds them and writes `scripts/sentence-report.md`.
 
 Verb Groups, readings and English meanings are checked against and taken from [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), via [jmdict-simplified](https://github.com/scriptin/jmdict-simplified). JMdict is the property of the [Electronic Dictionary Research and Development Group (EDRDG)](https://www.edrdg.org/) and is used in conformance with the Group's [licence](https://www.edrdg.org/edrdg/licence.html), the Creative Commons Attribution-ShareAlike 4.0 licence (CC BY-SA 4.0). The suru-verb meanings in `scripts/suru-meanings.json` are adapted from JMdict glosses and are shared under the same licence.

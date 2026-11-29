@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { useQuizEngine } from '@/hooks/useQuizEngine'
-import { DEFAULT_OPTIONS } from '@/lib/engine'
+import type { useQuizEngine } from '@/features/practice/useQuizEngine'
+import { DEFAULT_OPTIONS } from '@/engine'
 import { OptionsScreen } from './OptionsScreen'
 
 type Engine = ReturnType<typeof useQuizEngine>

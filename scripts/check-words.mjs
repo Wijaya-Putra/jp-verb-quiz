@@ -1,9 +1,9 @@
-// Checks every Word in src/data/words.json against JMdict (issue #2).
+// Checks every Word in data/words.json against JMdict (issue #2).
 //   node scripts/check-words.mjs
 // - Corrects a Word's Verb Group when JMdict clearly gives a different one.
 // - Marks a Word `"unverified": true` when JMdict has no match or the match is ambiguous.
 // - Reports Word keys that are not a JMdict spelling of the Word.
-// Writes src/data/words.json and scripts/word-check-report.md. Same input gives the same output.
+// Writes data/words.json and scripts/word-check-report.md. Same input gives the same output.
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -15,7 +15,7 @@ const JMDICT_URL = `https://github.com/scriptin/jmdict-simplified/releases/downl
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const cacheDir = join(root, 'scripts', '.cache')
-const wordsPath = join(root, 'src', 'data', 'words.json')
+const wordsPath = join(root, 'data', 'words.json')
 const reportPath = join(root, 'scripts', 'word-check-report.md')
 const suruMeaningsPath = join(root, 'scripts', 'suru-meanings.json')
 /** A meaning such as "to development (of film)": a noun gloss with "to" put in front. */

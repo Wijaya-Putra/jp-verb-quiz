@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { useQuizEngine } from '@/hooks/useQuizEngine'
-import type { QuestionData } from '@/lib/engine'
+import type { useQuizEngine } from '@/features/practice/useQuizEngine'
+import type { QuestionData } from '@/engine'
 import { QuizScreen } from './QuizScreen'
 
 type Engine = ReturnType<typeof useQuizEngine>

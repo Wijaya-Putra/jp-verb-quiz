@@ -42,7 +42,7 @@ import {
   type VerbFormSet,
   type WordConjugations,
   type WordsMap,
-} from '@/lib/engine'
+} from '@/engine'
 
 const words = wordsData as unknown as WordsMap
 const rules = rulesData as unknown as Rules
@@ -114,7 +114,7 @@ function loadSavedSession(conjugations: Record<string, WordConjugations>): Sessi
   }
 }
 
-export type Screen = 'options' | 'quiz' | 'score' | 'progress'
+export type Screen = 'options' | 'quiz' | 'score'
 
 export interface Feedback {
   correct: boolean
@@ -393,10 +393,6 @@ export function useQuizEngine() {
     setScreen('options')
   }
 
-  function openProgress() {
-    setScreen('progress')
-  }
-
   /** Replaces the progress with a Progress Backup. Returns an error message for a broken or foreign file, which leaves the progress unchanged. */
   function importProgress(text: string): string | null {
     try {
@@ -440,7 +436,6 @@ export function useQuizEngine() {
     endSession,
     toggleHint,
     backToStart,
-    openProgress,
     importProgress,
     startWeakDrill,
   }

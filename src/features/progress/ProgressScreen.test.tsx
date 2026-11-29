@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { useQuizEngine } from '@/hooks/useQuizEngine'
-import { EMPTY_PROGRESS, recordReview, recordSession, type Progress } from '@/lib/engine'
+import type { useQuizEngine } from '@/features/practice/useQuizEngine'
+import { EMPTY_PROGRESS, recordReview, recordSession, type Progress } from '@/engine'
 import { ProgressScreen } from './ProgressScreen'
 
 type Engine = ReturnType<typeof useQuizEngine>
@@ -15,7 +15,6 @@ function renderProgress(progress: Progress, overrides: Partial<Engine> = {}) {
     startError: null,
     importProgress: () => null,
     startWeakDrill: () => {},
-    backToStart: () => {},
     ...overrides,
   } as unknown as Engine
   render(<ProgressScreen {...engine} />)

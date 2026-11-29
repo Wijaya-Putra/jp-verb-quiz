@@ -1,11 +1,11 @@
 import { Volume2, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { AnswerList } from '@/components/AnswerList'
+import { AnswerList } from '@/features/practice/AnswerList'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
-import type { useQuizEngine } from '@/hooks/useQuizEngine'
-import { convertRomajiAtCursor } from '@/lib/engine'
+import type { useQuizEngine } from '@/features/practice/useQuizEngine'
+import { convertRomajiAtCursor } from '@/engine'
 import { playCorrectSfx, playTypingSfx, playWrongSfx } from '@/lib/sfx'
 
 function playPronunciation(url: string) {

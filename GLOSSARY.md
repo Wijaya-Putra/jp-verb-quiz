@@ -1,0 +1,69 @@
+# JP-Verb-Quiz
+
+A website where a learner practises Japanese conjugation and looks up how Japanese verbs and adjectives conjugate.
+
+## Language
+
+### Words and conjugation
+
+**Word**:
+One Japanese verb or adjective in its dictionary form, with its reading, English meaning, Verb Group and JLPT Level.
+_Avoid_: Verb (when adjectives are included), entry, term
+
+**Verb Group**:
+The conjugation class of a Word (godan, ichidan, suru, i-adjective, an irregular, etc.).
+_Avoid_: Verb type, class
+
+**Form**:
+One conjugation of a Word, such as te-form, negative past or causative-passive.
+_Avoid_: Tense, conjugation (as a noun for the target)
+
+**JLPT Level**:
+The one estimated JLPT level (N5–N1) of a Word.
+
+**Common Word**:
+A Word that JMdict marks with a common-priority tag. Only Common Words are in the default Quiz Pool.
+_Avoid_: Frequent word, popular word
+
+### Practice
+
+**Quiz Pool**:
+The set of Words that a quiz can ask about, after the learner's filters.
+_Avoid_: Word list, deck
+
+**Preset**:
+A saved set of quiz options that the learner can load in one step.
+_Avoid_: Profile, template
+
+**Accepted Answer**:
+A spelling of a Word in a Form that counts as correct.
+_Avoid_: Correct answer, solution
+
+**Example Sentence**:
+A real Japanese sentence that contains one Word in one Form, with its English translation.
+_Avoid_: Sample sentence, example
+
+**Fill-in-the-Blank Question**:
+A question that shows a real example sentence with one Word blanked out; the learner types that Word in the Form the sentence uses.
+
+**Meaning Quiz**:
+A quiz mode that shows an English meaning; the learner types the Japanese Word.
+_Avoid_: Translation mode, reverse quiz
+
+**Scene**:
+A short scripted dialogue in which each turn asks the learner to reply with a target Word in a target Form.
+_Avoid_: Conversation, chat, roleplay
+
+**Review**:
+One Word in one Form that the learner practises on a spaced-repetition schedule; it is due when its delay has passed.
+_Avoid_: Card, flashcard, item
+
+### Reference
+
+**Guide**:
+The reference pages that explain each Form: its use, its rule for each Verb Group, and its exceptions.
+_Avoid_: Wiki, docs, grammar pages
+
+**Dictionary**:
+The pages where a learner looks up any Word and sees all of its Forms.
+_Avoid_: Verb dictionary, word list

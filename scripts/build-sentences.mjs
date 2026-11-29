@@ -5,7 +5,7 @@
 //   1. A native-level Japanese speaker owns the sentence.
 //   2. The sentence has 30 characters or fewer.
 //   3. The sentence contains exactly one Accepted Answer of the Word.
-// Writes src/data/sentences.json and scripts/sentence-report.md. The same cached export gives the same output.
+// Writes data/sentences.json and scripts/sentence-report.md. The same cached export gives the same output.
 import { execFileSync, spawn } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const cacheDir = join(root, 'scripts', '.cache', 'tatoeba')
-const outPath = join(root, 'src', 'data', 'sentences.json')
+const outPath = join(root, 'data', 'sentences.json')
 const reportPath = join(root, 'scripts', 'sentence-report.md')
 const handPath = join(root, 'scripts', 'hand-sentences.json')
 
@@ -132,9 +132,9 @@ async function* lines(name) {
 
 async function loadEngine() {
   const { createServer } = await import('vite')
-  const server = await createServer({ configFile: join(root, 'vite.config.ts'), server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error' })
+  const server = await createServer({ configFile: join(root, 'vitest.config.ts'), server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error' })
   try {
-    return await server.ssrLoadModule('/src/lib/engine/index.ts')
+    return await server.ssrLoadModule('/src/engine/index.ts')
   } finally {
     await server.close()
   }
@@ -143,8 +143,8 @@ async function loadEngine() {
 async function main() {
   download(process.argv.includes('--refresh'))
   const engine = await loadEngine()
-  const words = JSON.parse(readFileSync(join(root, 'src', 'data', 'words.json'), 'utf8'))
-  const rules = JSON.parse(readFileSync(join(root, 'src', 'data', 'rules.json'), 'utf8'))
+  const words = JSON.parse(readFileSync(join(root, 'data', 'words.json'), 'utf8'))
+  const rules = JSON.parse(readFileSync(join(root, 'data', 'rules.json'), 'utf8'))
   const conjugations = engine.calculateAllConjugations(words, rules)
   const readings = engine.calculateAllReadingConjugations(words, rules)
   const wordForms = {}
