@@ -40,43 +40,43 @@ function renderScreen(overrides: Partial<Engine> = {}) {
 
 /** Opens the Custom options; on desktop they show inline as an accordion. */
 function openCustom() {
-  fireEvent.click(screen.getByRole('button', { name: /^Custom/ }))
+  fireEvent.click(screen.getByRole('button', { name: 'Custom options' }))
 }
 
 function openSection(name: string) {
   fireEvent.click(screen.getByRole('button', { name }))
 }
 
+function pickPreset(name: string) {
+  fireEvent.click(screen.getByLabelText('Preset'))
+  fireEvent.click(screen.getByRole('option', { name }))
+}
+
 describe('OptionsScreen — Presets', () => {
-  it('shows every built-in Preset as a card that starts its quiz in one click', () => {
+  it('lists every built-in Preset in a dropdown, and Start starts the selected one', () => {
     const engine = renderScreen()
-    for (const name of Object.keys(BUILTIN_PRESETS)) {
-      expect(screen.getByRole('heading', { name })).toBeInTheDocument()
-      fireEvent.click(screen.getByRole('button', { name: `Start ${name}` }))
-      expect(engine.startPreset).toHaveBeenLastCalledWith(name)
-    }
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }))
+    expect(engine.startPreset).toHaveBeenLastCalledWith(Object.keys(BUILTIN_PRESETS)[0])
+
+    const last = Object.keys(BUILTIN_PRESETS).at(-1)!
+    pickPreset(last)
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }))
+    expect(engine.startPreset).toHaveBeenLastCalledWith(last)
   })
 
-  it('shows a saved Preset as a card too, and only a saved Preset has Delete', () => {
+  it('lists a saved Preset under "My Presets", and only a saved Preset has Delete', () => {
     const engine = renderScreen({ presets: { 'My Preset': DEFAULT_OPTIONS } })
-    expect(screen.getByRole('heading', { name: 'My Preset' })).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Delete Core Fundamentals' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /^Delete/ })).not.toBeInTheDocument()
 
+    pickPreset('My Preset')
     fireEvent.click(screen.getByRole('button', { name: 'Delete My Preset' }))
     expect(engine.removePreset).toHaveBeenCalledWith('My Preset')
   })
 
-  it('Edit loads the Preset into the Custom options', () => {
-    const engine = renderScreen({ presets: { 'My Preset': DEFAULT_OPTIONS } })
-    fireEvent.click(screen.getByRole('button', { name: 'Edit My Preset' }))
-    expect(engine.applyPreset).toHaveBeenCalledWith('My Preset')
-    expect(screen.getByLabelText('Preset name')).toHaveValue('My Preset')
-  })
-
-  it('Edit on a built-in Preset leaves the name empty, because a built-in Preset cannot be overwritten', () => {
-    renderScreen()
-    fireEvent.click(screen.getByRole('button', { name: 'Edit Core Fundamentals' }))
-    expect(screen.getByLabelText('Preset name')).toHaveValue('')
+  it('has no Edit button and no how-to section any more', () => {
+    renderScreen({ presets: { 'My Preset': DEFAULT_OPTIONS } })
+    expect(screen.queryByRole('button', { name: /^Edit/ })).not.toBeInTheDocument()
+    expect(screen.queryByText(/How to use this drill/)).not.toBeInTheDocument()
   })
 
   it('shows the start error outside the Custom options, because a Preset can fail to start too', () => {
@@ -95,7 +95,7 @@ describe('OptionsScreen — Custom options', () => {
     renderScreen()
     expect(screen.queryByLabelText('Number of Questions')).not.toBeInTheDocument()
     openCustom()
-    expect(screen.getByRole('button', { name: /^Custom/ })).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('button', { name: 'Custom options' })).toHaveAttribute('aria-expanded', 'true')
     for (const name of ['Forms', 'Word filters', 'Display']) expect(screen.getByRole('button', { name })).toBeInTheDocument()
   })
 
@@ -196,13 +196,5 @@ describe('OptionsScreen — Custom options', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Save Preset' }))
     expect(engine.saveAsNewPreset).not.toHaveBeenCalled()
     expect(screen.getByRole('alert')).toHaveTextContent(/built-in/)
-  })
-})
-
-describe('OptionsScreen — how-to', () => {
-  it('explains each Form', () => {
-    renderScreen()
-    expect(screen.getByText('How to use this drill & what each form means')).toBeInTheDocument()
-    expect(screen.getByText(/The ~て form, used to link actions/)).toBeInTheDocument()
   })
 })

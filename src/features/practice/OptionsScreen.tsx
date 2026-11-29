@@ -3,11 +3,10 @@ import { useState } from 'react'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { Switch } from '@/components/ui/switch'
 import { BUILTIN_PRESETS, DISPLAY_MODE_OPTIONS, FORM_OPTION_KEYS, GROUP_OPTION_KEYS, LEVEL_OPTION_KEYS, type QuizOptions } from '@/engine'
@@ -26,23 +25,6 @@ const LABELS: Record<string, string> = {
   nolevel: 'No level (words from JMdict)',
 }
 
-const FORM_GLOSSARY: Record<string, string> = {
-  plain: 'The casual dictionary-style form, used with friends and family.',
-  polite: 'The ~ます style form, used in formal or polite speech.',
-  negative: '"not doing/being" — plain ない or polite ません.',
-  past: 'A completed action — plain た or polite ました.',
-  'te-form': 'The ~て form, used to link actions, make requests, or build other forms.',
-  progressive: 'An ongoing action — "~ている" ("is doing").',
-  desire: '"want to" — the ~たい form.',
-  volitional: '"let\'s / shall we" — ~よう or ~ましょう.',
-  potential: '"can do" — the ability form.',
-  conditional: '"if/when" — the ~たら form.',
-  provisional: '"if" — the ~ば form.',
-  imperative: 'A direct command form.',
-  passive: '"is done to" — the passive voice.',
-  causative: '"make/let someone do" — the causative form.',
-}
-
 const ADJECTIVE_KEYS = ['i-adjective', 'na-adjective', 'ii']
 const VERB_KEYS = GROUP_OPTION_KEYS.filter((k) => !ADJECTIVE_KEYS.includes(k))
 
@@ -52,78 +34,85 @@ function formSummary(options: QuizOptions) {
   return FORM_OPTION_KEYS.filter((k) => options.flags[k]).map((k) => LABELS[k]).join(', ')
 }
 
-/** The start of /practice, on one page: the mode, the Presets, and the Custom options. */
+const BUILTIN_NAMES = Object.keys(BUILTIN_PRESETS)
+
+/** The start of /practice, on one page: the mode, a Preset to start, and the Custom options. */
 export function OptionsScreen(engine: Engine) {
   const { presets, startError } = engine
   const [customOpen, setCustomOpen] = useState(false)
-  const [presetName, setPresetName] = useState('')
+  const [selected, setSelected] = useState(BUILTIN_NAMES[0])
   const isMobile = useMediaQuery('(max-width: 767px)')
 
   const savedNames = Object.keys(presets).sort()
-  const cards = [...Object.entries(BUILTIN_PRESETS).map(([name, opts]) => ({ name, opts, saved: false })), ...savedNames.map((name) => ({ name, opts: presets[name], saved: true }))]
+  // After a Delete, the selected name no longer exists: fall back to the first built-in Preset.
+  const currentName = BUILTIN_PRESETS[selected] || presets[selected] ? selected : BUILTIN_NAMES[0]
+  const current = BUILTIN_PRESETS[currentName] ?? presets[currentName]
+  const isSaved = !BUILTIN_PRESETS[currentName]
 
-  function edit(name: string, saved: boolean) {
-    engine.applyPreset(name)
-    // A built-in Preset cannot be overwritten, so only a saved Preset fills in its name.
-    setPresetName(saved ? name : '')
-    setCustomOpen(true)
-  }
-
-  const custom = <CustomOptions engine={engine} presetName={presetName} setPresetName={setPresetName} />
+  const custom = <CustomOptions engine={engine} />
 
   return (
     <main className="mx-auto max-w-4xl space-y-6 p-4 sm:p-6">
       <div className="space-y-3">
         <h1 className="text-2xl font-semibold sm:text-3xl">Practice</h1>
         <ModePicker />
-        <p className="text-muted-foreground text-sm">Start a Preset, or choose your own options.</p>
       </div>
 
       {startError && (
-        <p role="alert" className="text-destructive text-center text-sm">
+        <p role="alert" className="text-destructive text-sm">
           {startError}
         </p>
       )}
 
-      <section aria-label="Presets" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {cards.map(({ name, opts, saved }) => (
-          <Card key={(saved ? 'saved:' : '') + name} className="gap-3">
-            <CardHeader>
-              <CardTitle>{name}</CardTitle>
-              <CardDescription>
-                {opts.numQuestions} questions · {formSummary(opts)}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="mt-auto flex gap-2">
-              <Button className="flex-1" aria-label={`Start ${name}`} onClick={() => engine.startPreset(name)}>
-                Start
-              </Button>
-              <Button variant="outline" aria-label={`Edit ${name}`} onClick={() => edit(name, saved)}>
-                Edit
-              </Button>
-              {saved && (
-                <Button variant="outline" aria-label={`Delete ${name}`} onClick={() => engine.removePreset(name)}>
-                  Delete
-                </Button>
+      <section aria-label="Presets" className="space-y-2">
+        <Label htmlFor="preset">Preset</Label>
+        <div className="flex flex-wrap gap-2">
+          <Select value={currentName} onValueChange={setSelected}>
+            <SelectTrigger id="preset" className="min-w-0 flex-1">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectLabel>Built-in</SelectLabel>
+                {BUILTIN_NAMES.map((name) => (
+                  <SelectItem key={name} value={name}>
+                    {name}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+              {savedNames.length > 0 && (
+                <SelectGroup>
+                  <SelectLabel>My Presets</SelectLabel>
+                  {savedNames.map((name) => (
+                    <SelectItem key={name} value={name}>
+                      {name}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
               )}
-            </CardContent>
-          </Card>
-        ))}
+            </SelectContent>
+          </Select>
+          <Button onClick={() => engine.startPreset(currentName)}>Start</Button>
+          {isSaved && (
+            <Button variant="outline" aria-label={`Delete ${currentName}`} onClick={() => engine.removePreset(currentName)}>
+              Delete
+            </Button>
+          )}
+        </div>
+        <p className="text-muted-foreground text-sm">
+          {current.numQuestions} questions · {formSummary(current)}
+        </p>
       </section>
 
       <Button
         variant="outline"
-        size="lg"
-        className="h-auto w-full justify-start gap-3 py-4"
+        className="w-full justify-start"
         aria-expanded={customOpen}
         aria-controls={isMobile ? undefined : 'custom-options'}
         onClick={() => setCustomOpen((open) => !open)}
       >
         <SlidersHorizontal />
-        <span className="text-left">
-          <span className="block font-semibold">Custom</span>
-          <span className="text-muted-foreground block text-xs font-normal">Choose the Forms, Word filters and Display yourself.</span>
-        </span>
+        Custom options
       </Button>
 
       {isMobile ? (
@@ -142,30 +131,13 @@ export function OptionsScreen(engine: Engine) {
           </section>
         )
       )}
-
-      <details className="space-y-3 rounded-lg border p-4 text-sm">
-        <summary className="cursor-pointer font-medium">How to use this drill &amp; what each form means</summary>
-        <p className="text-muted-foreground mt-3">
-          Start a Preset, or open Custom to pick the conjugation forms, verb groups, and estimated JLPT levels (no official JLPT word list exists), set how many
-          questions you want, then hit <strong>Go</strong>. Each question shows a word in one form and asks you to convert it to another — type your answer in kanji
-          or hiragana (typing romaji auto-converts to kana as you go). You can request a hint before answering, and every answer shows an explanation once
-          submitted.
-        </p>
-        <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2">
-          {FORM_OPTION_KEYS.map((key) => (
-            <div key={key}>
-              <dt className="inline font-medium">{LABELS[key]}: </dt>
-              <dd className="text-muted-foreground inline">{FORM_GLOSSARY[key]}</dd>
-            </div>
-          ))}
-        </dl>
-      </details>
     </main>
   )
 }
 
-function CustomOptions({ engine, presetName, setPresetName }: { engine: Engine; presetName: string; setPresetName: (name: string) => void }) {
+function CustomOptions({ engine }: { engine: Engine }) {
   const { options, poolSize, sentencesLoading, wordsLoading } = engine
+  const [presetName, setPresetName] = useState('')
   const [saveError, setSaveError] = useState('')
 
   function save(e: React.FormEvent) {
