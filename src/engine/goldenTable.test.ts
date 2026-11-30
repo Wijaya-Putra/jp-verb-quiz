@@ -94,6 +94,24 @@ desire polite past = 書きたかったです
 desire polite past negative = 書きたくなかったです
 volitional = 書こう
 polite volitional = 書きましょう
+tari = 書いたり
+tari negative = 書かなかったり
+zu = 書かず
+nagara = 書きながら
+sou = 書きそう
+polite sou = 書きそうです
+obligation = 書かなければならない, 書かなければいけない, 書かなくてはならない, 書かなくてはいけない
+polite obligation = 書かなければなりません, 書かなければいけません, 書かなくてはなりません, 書かなくてはいけません
+prohibition = 書いてはいけない, 書いてはならない
+polite prohibition = 書いてはいけません, 書いてはなりません
+polite causative = 書かせます
+polite causative negative = 書かせません
+polite causative past = 書かせました
+polite causative past negative = 書かせませんでした
+polite causative passive = 書かせられます, 書かされます
+polite causative passive negative = 書かせられません, 書かされません
+polite causative passive past = 書かせられました, 書かされました
+polite causative passive past negative = 書かせられませんでした, 書かされませんでした
 `),
   },
   食べる: {
@@ -156,6 +174,24 @@ desire polite past = 食べたかったです
 desire polite past negative = 食べたくなかったです
 volitional = 食べよう
 polite volitional = 食べましょう
+tari = 食べたり
+tari negative = 食べなかったり
+zu = 食べず
+nagara = 食べながら
+sou = 食べそう
+polite sou = 食べそうです
+obligation = 食べなければならない, 食べなければいけない, 食べなくてはならない, 食べなくてはいけない
+polite obligation = 食べなければなりません, 食べなければいけません, 食べなくてはなりません, 食べなくてはいけません
+prohibition = 食べてはいけない, 食べてはならない
+polite prohibition = 食べてはいけません, 食べてはなりません
+polite causative = 食べさせます
+polite causative negative = 食べさせません
+polite causative past = 食べさせました
+polite causative past negative = 食べさせませんでした
+polite causative passive = 食べさせられます
+polite causative passive negative = 食べさせられません
+polite causative passive past = 食べさせられました
+polite causative passive past negative = 食べさせられませんでした
 `),
   },
   勉強: {
@@ -218,6 +254,24 @@ desire polite past = 勉強したかったです
 desire polite past negative = 勉強したくなかったです
 volitional = 勉強しよう
 polite volitional = 勉強しましょう
+tari = 勉強したり
+tari negative = 勉強しなかったり
+zu = 勉強せず
+nagara = 勉強しながら
+sou = 勉強しそう
+polite sou = 勉強しそうです
+obligation = 勉強しなければならない, 勉強しなければいけない, 勉強しなくてはならない, 勉強しなくてはいけない
+polite obligation = 勉強しなければなりません, 勉強しなければいけません, 勉強しなくてはなりません, 勉強しなくてはいけません
+prohibition = 勉強してはいけない, 勉強してはならない
+polite prohibition = 勉強してはいけません, 勉強してはなりません
+polite causative = 勉強させます
+polite causative negative = 勉強させません
+polite causative past = 勉強させました
+polite causative past negative = 勉強させませんでした
+polite causative passive = 勉強させられます
+polite causative passive negative = 勉強させられません
+polite causative passive past = 勉強させられました
+polite causative passive past negative = 勉強させられませんでした
 `),
   },
   来る: {
@@ -280,6 +334,24 @@ desire polite past = 来たかったです
 desire polite past negative = 来たくなかったです
 volitional = 来よう
 polite volitional = 来ましょう
+tari = 来たり
+tari negative = 来なかったり
+zu = 来ず
+nagara = 来ながら
+sou = 来そう
+polite sou = 来そうです
+obligation = 来なければならない, 来なければいけない, 来なくてはならない, 来なくてはいけない
+polite obligation = 来なければなりません, 来なければいけません, 来なくてはなりません, 来なくてはいけません
+prohibition = 来てはいけない, 来てはならない
+polite prohibition = 来てはいけません, 来てはなりません
+polite causative = 来させます
+polite causative negative = 来させません
+polite causative past = 来させました
+polite causative past negative = 来させませんでした
+polite causative passive = 来させられます
+polite causative passive negative = 来させられません
+polite causative passive past = 来させられました
+polite causative passive past negative = 来させられませんでした
 `),
   },
   行く: {
@@ -342,6 +414,24 @@ desire polite past = 行きたかったです
 desire polite past negative = 行きたくなかったです
 volitional = 行こう
 polite volitional = 行きましょう
+tari = 行ったり
+tari negative = 行かなかったり
+zu = 行かず
+nagara = 行きながら
+sou = 行きそう
+polite sou = 行きそうです
+obligation = 行かなければならない, 行かなければいけない, 行かなくてはならない, 行かなくてはいけない
+polite obligation = 行かなければなりません, 行かなければいけません, 行かなくてはなりません, 行かなくてはいけません
+prohibition = 行ってはいけない, 行ってはならない
+polite prohibition = 行ってはいけません, 行ってはなりません
+polite causative = 行かせます
+polite causative negative = 行かせません
+polite causative past = 行かせました
+polite causative past negative = 行かせませんでした
+polite causative passive = 行かせられます, 行かされます
+polite causative passive negative = 行かせられません, 行かされません
+polite causative passive past = 行かせられました, 行かされました
+polite causative passive past negative = 行かせられませんでした, 行かされませんでした
 `),
   },
   ある: {
@@ -365,6 +455,14 @@ imperative = あれ
 imperative negative = あるな
 volitional = あろう
 polite volitional = ありましょう
+tari = あったり
+tari negative = なかったり
+zu = あらず
+nagara = ありながら
+sou = ありそう
+polite sou = ありそうです
+prohibition = あってはいけない, あってはならない
+polite prohibition = あってはいけません, あってはなりません
 `),
   },
   いる: {
@@ -409,6 +507,24 @@ causative passive past = いさせられた
 causative passive past negative = いさせられなかった
 volitional = いよう
 polite volitional = いましょう
+tari = いたり
+tari negative = いなかったり
+zu = いず
+nagara = いながら
+sou = いそう
+polite sou = いそうです
+obligation = いなければならない, いなければいけない, いなくてはならない, いなくてはいけない
+polite obligation = いなければなりません, いなければいけません, いなくてはなりません, いなくてはいけません
+prohibition = いてはいけない, いてはならない
+polite prohibition = いてはいけません, いてはなりません
+polite causative = いさせます
+polite causative negative = いさせません
+polite causative past = いさせました
+polite causative past negative = いさせませんでした
+polite causative passive = いさせられます
+polite causative passive negative = いさせられません
+polite causative passive past = いさせられました
+polite causative passive past negative = いさせられませんでした
 `),
   },
   高い: {
@@ -424,6 +540,10 @@ polite past = 高かったです
 polite past negative = 高くなかったです, 高くありませんでした
 provisional = 高ければ
 provisional negative = 高くなければ
+tari = 高かったり
+tari negative = 高くなかったり
+sou = 高そう
+polite sou = 高そうです
 `),
   },
   いい: {
@@ -439,6 +559,10 @@ polite past = 良かったです
 polite past negative = 良くなかったです, 良くありませんでした
 provisional = 良ければ
 provisional negative = 良くなければ
+tari = 良かったり
+tari negative = 良くなかったり
+sou = 良さそう
+polite sou = 良さそうです
 `),
   },
   静かだ: {
@@ -454,6 +578,10 @@ polite past = 静かでした
 polite past negative = 静かではなかったです, 静かじゃなかったです, 静かではありませんでした, 静かじゃありませんでした
 provisional = 静かなら, 静かならば, 静かであれば
 provisional negative = 静かでなければ, 静かじゃなければ
+tari = 静かだったり
+tari negative = 静かではなかったり, 静かじゃなかったり
+sou = 静かそう
+polite sou = 静かそうです
 `),
   },
   学生だ: {
@@ -473,6 +601,8 @@ conditional = 学生だったら, 学生なら
 conditional negative = 学生ではなかったら, 学生じゃなかったら
 provisional = 学生であれば
 provisional negative = 学生でなければ, 学生ではなければ, 学生じゃなければ
+tari = 学生だったり
+tari negative = 学生ではなかったり, 学生じゃなかったり
 `),
   },
   信ずる: {
@@ -535,6 +665,24 @@ desire polite past = 信じたかったです
 desire polite past negative = 信じたくなかったです
 volitional = 信じよう
 polite volitional = 信じましょう
+tari = 信じたり
+tari negative = 信じなかったり
+zu = 信じず, 信ぜず
+nagara = 信じながら
+sou = 信じそう
+polite sou = 信じそうです
+obligation = 信じなければならない, 信じなければいけない, 信じなくてはならない, 信じなくてはいけない
+polite obligation = 信じなければなりません, 信じなければいけません, 信じなくてはなりません, 信じなくてはいけません
+prohibition = 信じてはいけない, 信じてはならない
+polite prohibition = 信じてはいけません, 信じてはなりません
+polite causative = 信じさせます
+polite causative negative = 信じさせません
+polite causative past = 信じさせました
+polite causative past negative = 信じさせませんでした
+polite causative passive = 信じさせられます
+polite causative passive negative = 信じさせられません
+polite causative passive past = 信じさせられました
+polite causative passive past negative = 信じさせられませんでした
 `),
   },
   いらっしゃる: {
@@ -597,6 +745,24 @@ desire polite past = いらっしゃりたかったです
 desire polite past negative = いらっしゃりたくなかったです
 volitional = いらっしゃろう
 polite volitional = いらっしゃいましょう
+tari = いらっしゃったり
+tari negative = いらっしゃらなかったり
+zu = いらっしゃらず
+nagara = いらっしゃいながら
+sou = いらっしゃいそう
+polite sou = いらっしゃいそうです
+obligation = いらっしゃらなければならない, いらっしゃらなければいけない, いらっしゃらなくてはならない, いらっしゃらなくてはいけない
+polite obligation = いらっしゃらなければなりません, いらっしゃらなければいけません, いらっしゃらなくてはなりません, いらっしゃらなくてはいけません
+prohibition = いらっしゃってはいけない, いらっしゃってはならない
+polite prohibition = いらっしゃってはいけません, いらっしゃってはなりません
+polite causative = いらっしゃらせます
+polite causative negative = いらっしゃらせません
+polite causative past = いらっしゃらせました
+polite causative past negative = いらっしゃらせませんでした
+polite causative passive = いらっしゃらせられます, いらっしゃらされます
+polite causative passive negative = いらっしゃらせられません, いらっしゃらされません
+polite causative passive past = いらっしゃらせられました, いらっしゃらされました
+polite causative passive past negative = いらっしゃらせられませんでした, いらっしゃらされませんでした
 `),
   },
   問う: {
@@ -659,6 +825,24 @@ desire polite past = 問いたかったです
 desire polite past negative = 問いたくなかったです
 volitional = 問おう
 polite volitional = 問いましょう
+tari = 問うたり
+tari negative = 問わなかったり
+zu = 問わず
+nagara = 問いながら
+sou = 問いそう
+polite sou = 問いそうです
+obligation = 問わなければならない, 問わなければいけない, 問わなくてはならない, 問わなくてはいけない
+polite obligation = 問わなければなりません, 問わなければいけません, 問わなくてはなりません, 問わなくてはいけません
+prohibition = 問うてはいけない, 問うてはならない
+polite prohibition = 問うてはいけません, 問うてはなりません
+polite causative = 問わせます
+polite causative negative = 問わせません
+polite causative past = 問わせました
+polite causative past negative = 問わせませんでした
+polite causative passive = 問わせられます, 問わされます
+polite causative passive negative = 問わせられません, 問わされません
+polite causative passive past = 問わせられました, 問わされました
+polite causative passive past negative = 問わせられませんでした, 問わされませんでした
 `),
   },
 }
@@ -680,6 +864,13 @@ causative passive = こさせられる
 desire past = きたかった
 volitional = こよう
 polite volitional = きましょう
+tari = きたり
+zu = こず
+nagara = きながら
+sou = きそう
+obligation = こなければならない, こなければいけない, こなくてはならない, こなくてはいけない
+prohibition = きてはいけない, きてはならない
+polite causative = こさせます
 `)
 
 /** Each godan ending in the Forms whose sound changes differ by ending. */
@@ -729,18 +920,28 @@ describe('Golden Table', () => {
     }
   })
 
-  it('never asks the copula a Form that does not apply to it', () => {
-    const key = '学生だ'
-    const conjugations = calculateAllConjugations({ [key]: words[key] }, rules)[key]
-    const flags = Object.fromEntries([...FORM_OPTION_KEYS, ...GROUP_OPTION_KEYS, 'trick'].map((k) => [k, true]))
-    const options = { ...DEFAULT_OPTIONS, flags }
-    const asked = calculateTransformations(calculateAllConjugations(words, rules))
-      .filter((t) => validQuestion(words[key], formsOf(key), conjugations, t, options))
-      .flatMap((t) => t.tags)
-    expect(asked).toContain('te-form')
-    for (const form of ['potential', 'passive', 'causative', 'imperative', 'progressive', 'desire', 'volitional']) {
-      expect(asked, form).not.toContain(form)
-    }
+  const APPLIES: Record<string, { asks: string[]; never: string[] }> = {
+    学生だ: { asks: ['te-form', 'tari'], never: ['potential', 'passive', 'causative', 'imperative', 'progressive', 'desire', 'volitional', 'zu', 'nagara', 'sou', 'obligation', 'prohibition'] },
+    高い: { asks: ['tari', 'sou'], never: ['te-form', 'imperative', 'potential', 'causative', 'volitional', 'zu', 'nagara', 'obligation', 'prohibition'] },
+    静かだ: { asks: ['tari', 'sou'], never: ['te-form', 'imperative', 'potential', 'causative', 'volitional', 'zu', 'nagara', 'obligation', 'prohibition'] },
+    ある: { asks: ['zu', 'nagara', 'sou', 'prohibition', 'tari'], never: ['potential', 'passive', 'causative', 'obligation'] },
+    書く: { asks: ['tari', 'zu', 'nagara', 'sou', 'obligation', 'prohibition', 'causative'], never: [] },
+  }
+  for (const [key, { asks, never }] of Object.entries(APPLIES)) {
+    it(`asks ${key} only the Forms that apply to its Verb Group`, () => {
+      const conjugations = calculateAllConjugations({ [key]: words[key] }, rules)[key]
+      const flags = Object.fromEntries([...FORM_OPTION_KEYS, ...GROUP_OPTION_KEYS, 'trick'].map((k) => [k, true]))
+      const asked = calculateTransformations(calculateAllConjugations(words, rules))
+        .filter((t) => validQuestion(words[key], formsOf(key), conjugations, t, { ...DEFAULT_OPTIONS, flags }))
+        .flatMap((t) => t.tags)
+      for (const form of asks) expect(asked, form).toContain(form)
+      for (const form of never) expect(asked, form).not.toContain(form)
+    })
+  }
+
+  it('offers every Form tag in the rules as a quiz option', () => {
+    const tags = new Set(Object.values(rules).flatMap((group) => Object.keys(group).flatMap((form) => form.split(' '))))
+    expect(sorted(['plain', ...tags])).toEqual(sorted([...FORM_OPTION_KEYS]))
   })
 
   for (const [key, expected] of Object.entries(GODAN_ENDINGS)) {

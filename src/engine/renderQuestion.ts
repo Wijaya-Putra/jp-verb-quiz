@@ -43,6 +43,18 @@ const QUESTION_PHRASES: Record<string, [string, string, string]> = {
   "'non-desire'": ['convert the following to the', "'non-desire' form", ''],
   volitional: ['make the following', 'volitional', ''],
   'non-volitional': ['make the following', 'non-volitional', ''],
+  たり: ['convert the following to the', 'たり form', ''],
+  'non-たり': ['remove the', 'たり pattern', 'from the following'],
+  ず: ['convert the following to the', 'ず form', ''],
+  'non-ず': ['remove the', 'ず pattern', 'from the following'],
+  ながら: ['add the', 'ながら (while) pattern', 'to the following'],
+  'non-ながら': ['remove the', 'ながら (while) pattern', 'from the following'],
+  そう: ['add the', 'そう (looks like) pattern', 'to the following'],
+  'non-そう': ['remove the', 'そう (looks like) pattern', 'from the following'],
+  obligation: ['convert the following to the', 'obligation (must) form', ''],
+  'non-obligation': ['remove the', 'obligation (must) pattern', 'from the following'],
+  prohibition: ['convert the following to the', 'prohibition (must not) form', ''],
+  'non-prohibition': ['remove the', 'prohibition (must not) pattern', 'from the following'],
 }
 
 function joinPhrase(parts: [string, string, string]): string {

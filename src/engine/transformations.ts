@@ -32,6 +32,12 @@ const FROM_PHRASE: Record<string, string> = {
   progressive: 'non-progressive',
   desire: "'non-desire'",
   volitional: 'non-volitional',
+  tari: 'non-たり',
+  zu: 'non-ず',
+  nagara: 'non-ながら',
+  sou: 'non-そう',
+  obligation: 'non-obligation',
+  prohibition: 'non-prohibition',
 }
 
 const TO_PHRASE: Record<string, string> = {
@@ -48,6 +54,12 @@ const TO_PHRASE: Record<string, string> = {
   progressive: 'progressive',
   desire: "'desire'",
   volitional: 'volitional',
+  tari: 'たり',
+  zu: 'ず',
+  nagara: 'ながら',
+  sou: 'そう',
+  obligation: 'obligation',
+  prohibition: 'prohibition',
 }
 
 export const FILL_IN_BLANK = 'fill-in-blank'

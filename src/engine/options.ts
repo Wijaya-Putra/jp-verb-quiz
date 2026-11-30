@@ -3,6 +3,7 @@ import type { DisplayMode, QuizOptions, Word, WordsMap } from './types'
 export const FORM_OPTION_KEYS = [
   'plain', 'polite', 'negative', 'past', 'te-form', 'progressive', 'desire',
   'volitional', 'potential', 'conditional', 'provisional', 'imperative', 'passive', 'causative',
+  'tari', 'zu', 'nagara', 'sou', 'obligation', 'prohibition',
 ] as const
 
 export const GROUP_OPTION_KEYS = [
@@ -33,6 +34,12 @@ export const DEFAULT_OPTIONS: QuizOptions = {
     imperative: false,
     passive: false,
     causative: false,
+    tari: false,
+    zu: false,
+    nagara: false,
+    sou: false,
+    obligation: false,
+    prohibition: false,
     godan: true,
     ichidan: true,
     iku: true,
