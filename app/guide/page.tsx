@@ -1,7 +1,42 @@
-import { ComingSoon } from '@/components/layout/ComingSoon'
+import Link from 'next/link'
+import { FormLink } from '@/features/guide/FormPage'
+import { GUIDE_FORMS, OVERVIEWS } from '@/features/guide/guideData'
 
-export const metadata = { title: 'Guide · JP-Verb-Quiz' }
+export const metadata = { title: 'Guide · JP-Verb-Quiz', description: 'Every Form explained: what it means, when to use it, and the rule for each Verb Group.' }
 
 export default function GuidePage() {
-  return <ComingSoon title="Guide" text="Every Form explained: what it means, when to use it, and the rule for each Verb Group." />
+  return (
+    <main className="mx-auto max-w-3xl space-y-8 p-4 sm:p-6">
+      <header className="space-y-2">
+        <h1 className="text-4xl font-semibold">Guide</h1>
+        <p className="text-muted-foreground">Every Form explained: what it means, when to use it, and the rule for each Verb Group.</p>
+      </header>
+      <section aria-labelledby="start" className="space-y-2">
+        <h2 id="start" className="text-xl font-semibold">
+          Start here
+        </h2>
+        <ul className="list-disc space-y-1 pl-6">
+          {OVERVIEWS.map(({ slug, title }) => (
+            <li key={slug}>
+              <Link href={`/guide/${slug}`} className="underline underline-offset-4">
+                {title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section aria-labelledby="forms" className="space-y-2">
+        <h2 id="forms" className="text-xl font-semibold">
+          Forms
+        </h2>
+        <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
+          {GUIDE_FORMS.map((form) => (
+            <li key={form}>
+              <FormLink form={form} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+  )
 }

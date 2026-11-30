@@ -23,7 +23,8 @@
     "noFallthroughCasesInSwitch": true,
     "erasableSyntaxOnly": true,
     "types": [
-      "node"
+      "node",
+      "mdx"
     ],
     "plugins": [
       {
