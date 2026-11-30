@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { convertRomajiAtCursor } from './romaji'
+import { convertRomajiAtCursor, romajiToKana } from './romaji'
 
 describe('convertRomajiAtCursor', () => {
   it('converts a single vowel', () => {
@@ -78,5 +78,17 @@ describe('convertRomajiAtCursor', () => {
     it('defaults to hiragana when the flag is omitted (existing behavior unchanged)', () => {
       expect(convertRomajiAtCursor('ka', 2)).toEqual({ value: 'か', cursorPos: 1 })
     })
+  })
+})
+
+describe('romajiToKana', () => {
+  it('turns a whole romaji word into hiragana, as if typed one letter at a time', () => {
+    expect(romajiToKana('taberu')).toBe('たべる')
+    expect(romajiToKana('benkyou')).toBe('べんきょう')
+  })
+
+  it('turns a final "n" into ん, and keeps text that is not romaji', () => {
+    expect(romajiToKana('hon')).toBe('ほん')
+    expect(romajiToKana('食べる')).toBe('食べる')
   })
 })

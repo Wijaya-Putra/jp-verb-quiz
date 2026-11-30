@@ -61,7 +61,7 @@ function describeCarriedTags(basePhrase: string, transformation: Transformation)
   return `${basePhrase}, keeping it ${commaList(carried)}`
 }
 
-const GROUP_LABELS: Record<string, string> = {
+export const GROUP_LABELS: Record<string, string> = {
   godan: 'godan verb',
   ichidan: 'ichidan verb',
   iku: 'godan verb',

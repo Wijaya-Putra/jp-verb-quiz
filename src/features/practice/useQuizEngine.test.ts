@@ -1,5 +1,5 @@
 import { act, renderHook, waitFor } from '@testing-library/react'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import wordsData from '@/data/words.json'
 import { BUILTIN_PRESETS, DEFAULT_OPTIONS, GROUP_OPTION_KEYS, toBackup, transformationPassesFilters, wordPassesFilters, type WordsMap } from '@/engine'
 import { useQuizEngine } from './useQuizEngine'
@@ -330,6 +330,33 @@ describe('useQuizEngine', () => {
       act(() => hook.result.current.startQuiz())
 
       expect(hook.result.current.startError).toBe('Not enough available questions for the current filters.')
+      expect(hook.result.current.screen).toBe('options')
+    })
+  })
+
+  describe('Practise this Word (issue #23)', () => {
+    afterEach(() => window.history.replaceState(null, '', '/'))
+
+    it('/practice?word=<key> starts a quiz with only that Word, then drops the key from the URL', () => {
+      window.history.replaceState(null, '', '/practice?word=' + encodeURIComponent('食べる'))
+      const hook = renderHook(() => useQuizEngine())
+      expect(hook.result.current.screen).toBe('quiz')
+      expect(hook.result.current.session!.queue.every((spec) => spec.entry === '食べる')).toBe(true)
+      expect(hook.result.current.session!.queue.length).toBe(Number(DEFAULT_OPTIONS.numQuestions))
+      expect(window.location.search).toBe('')
+    })
+
+    it('loads the JMdict Words first for a Word that is not curated', async () => {
+      window.history.replaceState(null, '', '/practice?word=' + encodeURIComponent('明白だ'))
+      const hook = renderHook(() => useQuizEngine())
+      await waitFor(() => expect(hook.result.current.screen).toBe('quiz'), { timeout: 15000 })
+      expect(hook.result.current.session!.queue.every((spec) => spec.entry === '明白だ')).toBe(true)
+    })
+
+    it('says so when the Word does not exist', async () => {
+      window.history.replaceState(null, '', '/practice?word=__no_such_word__')
+      const hook = renderHook(() => useQuizEngine())
+      await waitFor(() => expect(hook.result.current.startError).toMatch(/no Word/), { timeout: 15000 })
       expect(hook.result.current.screen).toBe('options')
     })
   })

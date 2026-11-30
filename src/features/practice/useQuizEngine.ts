@@ -115,6 +115,14 @@ function loadSavedSession(conjugations: Record<string, WordConjugations>): Sessi
   }
 }
 
+/** Fisher-Yates, in place. */
+function shuffle<T>(items: T[]): void {
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[items[i], items[j]] = [items[j], items[i]]
+  }
+}
+
 export type Screen = 'options' | 'quiz' | 'score'
 
 export interface Feedback {
@@ -129,6 +137,26 @@ export function useQuizEngine() {
   const wantCommon = options.flags.nolevel === true
   const wantUncommon = wantCommon && options.flags.uncommon === true
   const [jmdict, setJmdict] = useState<{ common?: WordsMap; uncommon?: WordsMap }>({})
+
+  // "Practise this Word" on a Dictionary page links to /practice?word=<Word key>.
+  const [drillWord, setDrillWord] = useState(() => new URLSearchParams(window.location.search).get('word'))
+  // Only the one drill Word joins the quiz Words: conjugating a whole JMdict file takes seconds. null: still looking for it.
+  const [drillWords, setDrillWords] = useState<WordsMap | null>(() => (drillWord && !curatedWords[drillWord] ? null : {}))
+  useEffect(() => {
+    if (!drillWord || drillWords) return
+    let cancelled = false
+    const find = async () => {
+      for (const load of [() => import('@/data/jmdict-common.json'), () => import('@/data/jmdict-uncommon.json')]) {
+        const word = ((await load()).default as unknown as WordsMap)[drillWord]
+        if (word) return { [drillWord]: word }
+      }
+      return {}
+    }
+    find().then((found) => !cancelled && setDrillWords(found))
+    return () => {
+      cancelled = true
+    }
+  }, [drillWord, drillWords])
   useEffect(() => {
     let cancelled = false
     const store = (part: 'common' | 'uncommon') => (module: { default: unknown }) => {
@@ -143,7 +171,7 @@ export function useQuizEngine() {
   const wordsLoading = (wantCommon && !jmdict.common) || (wantUncommon && !jmdict.uncommon)
   // shortcut: with the uncommon Words (~34k Words) the conjugation takes seconds and each filter change recounts the pool for seconds; cache the count per Word when the learner notices.
   // shortcut: a saved quiz with a JMdict Word is dropped on reload, because the JMdict Words are not loaded yet at start; restore it after the load when that matters.
-  const words = useMemo<WordsMap>(() => ({ ...curatedWords, ...jmdict.common, ...jmdict.uncommon }), [jmdict])
+  const words = useMemo<WordsMap>(() => ({ ...curatedWords, ...jmdict.common, ...jmdict.uncommon, ...drillWords }), [jmdict, drillWords])
 
   const conjugations = useMemo(() => calculateAllConjugations(words, rules), [words])
   const readingConjugations = useMemo(() => calculateAllReadingConjugations(words, rules), [words])
@@ -287,10 +315,7 @@ export function useQuizEngine() {
       return
     }
     const specs = fillInBlankSpecs(words, sentences, questionPool, formsByWord, options)
-    for (let i = specs.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1))
-      ;[specs[i], specs[j]] = [specs[j], specs[i]]
-    }
+    shuffle(specs)
     const numQuestions = Math.max(1, parseInt(options.numQuestions, 10) || 0)
     beginSession(specs.slice(0, numQuestions), options, 'No Fill-in-the-Blank Questions for the current filters.')
   }
@@ -321,6 +346,29 @@ export function useQuizEngine() {
     })
     beginSession(specs, options, 'No Weak Pairs yet: a Weak Pair needs at least 3 attempts and at least one wrong answer.')
   }
+
+  /** A quiz with only one Word: random Forms of that Word, whatever the filters say. */
+  function startWordDrill(entry: string) {
+    const forms = formsByWord[entry]
+    if (!forms || words[entry]?.unverified) {
+      setStartError(`The Dictionary has no Word "${entry}".`)
+      return
+    }
+    const candidates = transformations.filter((t) => !t.tags.includes('trick') && forms.furigana[t.from]?.length && forms.furigana[t.to]?.length)
+    shuffle(candidates)
+    const numQuestions = Math.max(1, parseInt(options.numQuestions, 10) || 0)
+    const specs = candidates.slice(0, numQuestions).map((transformation) => ({ entry, transformation, id: entry + '::' + transformation.from + '::' + transformation.to }))
+    beginSession(specs, options, `No questions for "${entry}".`)
+  }
+
+  // Starts the drill once its Word is found. The key leaves the URL, so that a reload does not start it again.
+  useEffect(() => {
+    if (!drillWord || !drillWords) return
+    setDrillWord(null)
+    window.history.replaceState(null, '', window.location.pathname)
+    startWordDrill(drillWord)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- startWordDrill reads the current render's Words
+  }, [drillWord, drillWords])
 
   function startQuizWith(opts: QuizOptions, pool: string[], size: number) {
     // A pool smaller than the requested length gives a shorter quiz, never a repeated question.

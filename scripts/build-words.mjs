@@ -4,6 +4,7 @@
 // - data/words.json is the hand-curated data. It wins: a JMdict entry that a curated Word matches gives no new Word.
 //   The script only sets `common` on each curated Word.
 // - New Words go to data/jmdict-common.json (Common Words) and data/jmdict-uncommon.json. Never edit them by hand.
+// - data/jmdict-meanings.json holds every meaning of each Word (one string per JMdict sense), for the Dictionary only.
 // Writes those files and scripts/word-build-report.md. The same input gives the same output.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -14,6 +15,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const wordsPath = join(root, 'data', 'words.json')
 const commonPath = join(root, 'data', 'jmdict-common.json')
 const uncommonPath = join(root, 'data', 'jmdict-uncommon.json')
+const meaningsPath = join(root, 'data', 'jmdict-meanings.json')
 const reportPath = join(root, 'scripts', 'word-build-report.md')
 const suruMeaningsPath = join(root, 'scripts', 'suru-meanings.json')
 
@@ -27,6 +29,8 @@ const OLD = ['arch', 'obs', 'rare']
 const BAD_SPELLING = ['iK', 'oK', 'rK', 'sK', 'ik', 'ok', 'rk', 'sk']
 
 const isVerbOrAdjective = (tag) => /^v(?![it]$)/.test(tag) || /^adj-(i|ix|na|ku|shiku|nari|kari)$/.test(tag)
+/** One meaning for each sense: its glosses, joined. */
+const meaningsOf = (senses) => [...new Set(senses.map((s) => s.gloss.map((g) => g.text).join('; ')))]
 const isCommon = (entry) => [...entry.kanji, ...entry.kana].some((s) => s.common)
 const goodSpelling = (s) => !s.tags.some((tag) => BAD_SPELLING.includes(tag))
 /** vs-i marks a whole verb (…する); without する in the spelling the suru rules cannot apply. */
@@ -57,8 +61,11 @@ export function buildWords({ entries, curated, previous, suruMeanings }) {
   const byText = indexEntries(entries)
   const covered = new Set()
   const curatedCommon = {}
+  const meanings = {}
   for (const [key, word] of Object.entries(curated)) {
     const matches = candidatesFor(word, byText)
+    const senses = matches.flatMap((e) => e.sense).filter((s) => s.partOfSpeech.some((tag) => ACCEPT[word.group]?.includes(tag)) && !s.misc.some((m) => OLD.includes(m)))
+    if (senses.length > 0) meanings[key] = meaningsOf(senses)
     // No match (the copula, an unverified Word): JMdict says nothing, so the Word stays in the default Quiz Pool.
     if (matches.length > 0) curatedCommon[key] = matches.some(isCommon)
     for (const entry of matches) for (const tag of ACCEPT[word.group] ?? []) if (GROUP_OF_TAG[tag]) covered.add(`${entry.id}:${GROUP_OF_TAG[tag]}`)
@@ -91,7 +98,7 @@ export function buildWords({ entries, curated, previous, suruMeanings }) {
     for (const group of groups) {
       if (covered.has(`${entry.id}:${group}`)) continue
       const groupSenses = senses.filter((s) => s.partOfSpeech.some((tag) => groupOf(tag, spelling.text) === group))
-      candidates.push({ id: `${entry.id}:${group}`, kana: kana.text, word: makeWord(entry, group, spelling, kana, groupSenses, suruMeanings) })
+      candidates.push({ id: `${entry.id}:${group}`, kana: kana.text, word: makeWord(entry, group, spelling, kana, groupSenses, suruMeanings), meanings: meaningsOf(groupSenses) })
     }
   }
 
@@ -117,9 +124,13 @@ export function buildWords({ entries, curated, previous, suruMeanings }) {
   }
 
   const words = {}
-  for (const c of candidates) if (c.key) words[c.key] = c.word
+  for (const c of candidates) {
+    if (!c.key) continue
+    words[c.key] = c.word
+    meanings[c.key] = c.meanings
+  }
   const collisions = candidates.filter((c) => c.key && c.key !== c.word.word).map((c) => ({ key: c.word.word, newKey: c.key }))
-  return { words, curatedCommon, skipped, collisions }
+  return { words, meanings, curatedCommon, skipped, collisions }
 }
 
 const readJson = (path) => (existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : {})
@@ -131,7 +142,7 @@ function main() {
   const raw = readFileSync(wordsPath, 'utf8')
   const curated = JSON.parse(raw)
   const previous = { ...readJson(commonPath), ...readJson(uncommonPath) }
-  const { words, curatedCommon, skipped, collisions } = buildWords({ entries: jmdict.words, curated, previous, suruMeanings: readJson(suruMeaningsPath) })
+  const { words, meanings, curatedCommon, skipped, collisions } = buildWords({ entries: jmdict.words, curated, previous, suruMeanings: readJson(suruMeaningsPath) })
 
   for (const [key, word] of Object.entries(curated)) {
     if (key in curatedCommon) word.common = curatedCommon[key]
@@ -143,6 +154,7 @@ function main() {
   const entries = Object.entries(words)
   writeWords(commonPath, Object.fromEntries(entries.filter(([, w]) => w.common)))
   writeWords(uncommonPath, Object.fromEntries(entries.filter(([, w]) => !w.common)))
+  writeWords(meaningsPath, meanings)
 
   const added = Object.keys(words).filter((key) => !previous[key])
   const removed = Object.keys(previous).filter((key) => !words[key])
