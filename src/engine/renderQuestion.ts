@@ -3,6 +3,7 @@ import { getVerbForms } from './conjugate'
 import { splitSentence } from './fillInBlank'
 import { kanaForm, kanjiForm, wordWithParenReading } from './furigana'
 import { getLevelLabels } from './options'
+import { explainRule, GROUP_LABELS, type RuleExplanation } from './ruleExplanation'
 import { commaList } from './transformations'
 import type { DisplayMode, QuestionSpec, QuizOptions, Rules, Transformation, Word, WordConjugations, WordsMap } from './types'
 
@@ -73,23 +74,6 @@ function describeCarriedTags(basePhrase: string, transformation: Transformation)
   return `${basePhrase}, keeping it ${commaList(carried)}`
 }
 
-export const GROUP_LABELS: Record<string, string> = {
-  godan: 'godan verb',
-  ichidan: 'ichidan verb',
-  iku: 'godan verb',
-  tou: 'godan verb',
-  honorific: 'honorific godan verb',
-  zuru: '〜ずる verb',
-  suru: 'suru verb',
-  kuru: 'special verb',
-  aru: 'aru verb',
-  iru: 'iru verb',
-  'i-adjective': 'い-adjective',
-  ii: 'い-adjective',
-  'na-adjective': 'な-adjective',
-  copula: 'copula (だ)',
-}
-
 export interface QuestionData {
   spec: QuestionSpec
   questionPhrase: string
@@ -124,6 +108,8 @@ export interface QuestionData {
     transformPhrase: string
     /** Explains the suffix rule for reaching the answer's form, without revealing the answer itself. */
     conversionHint: string
+    /** The rule that makes the Accepted Answer, shown after the answer; null when no rules were given. */
+    rule: RuleExplanation | null
     /** The kana reading of the dictionary form, for the browser to speak. */
     reading: string
   }
@@ -198,6 +184,7 @@ export function buildQuestionData(
       answerTags: transformation.to_tags,
       transformPhrase: transformation.phrase,
       conversionHint: rules ? getConversionHint(word.group, transformation.to, dictionaryFormRaw, rules) : '',
+      rule: rules ? explainRule(word.group, transformation.to, dictionaryFormRaw, rules) : null,
       reading: word.reading,
     },
   }

@@ -1,13 +1,11 @@
 // Server only: words.json is large. A client component must never import this module.
 import rulesData from '@/data/rules.json'
 import curated from '@/data/words.json'
-import { formTable, GROUP_LABELS, kanjiForm, type FormRow, type Rules, type Word, type WordsMap } from '@/engine'
+import { formSlug, formTable, GROUP_LABELS, kanjiForm, REGULAR_GROUPS, type FormRow, type Rules, type Word, type WordsMap } from '@/engine'
 
 const RULES = rulesData as unknown as Rules
 const WORDS = curated as unknown as WordsMap
 
-/** The Verb Groups that follow a suffix rule. The other groups are the exceptions; する is irregular (content/guide/verb-groups.mdx). */
-const REGULAR_GROUPS = ['godan', 'ichidan', 'i-adjective', 'na-adjective']
 const LEVEL_ORDER = ['N5', 'N4', 'N3', 'N2', 'N1']
 
 /** Every Form that the engine supports, in the order of the rules, each once. */
@@ -20,7 +18,7 @@ export const OVERVIEWS = [
   { slug: 'form-map', title: 'Form map' },
 ]
 
-export const formSlug = (form: string) => form.replaceAll(' ', '-')
+export { formSlug }
 export const formLabel = (form: string) => form.charAt(0).toUpperCase() + form.slice(1)
 export const formFromSlug = (slug: string) => GUIDE_FORMS.find((form) => formSlug(form) === slug) ?? null
 
