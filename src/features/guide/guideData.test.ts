@@ -26,11 +26,33 @@ describe('Guide data', () => {
 
   it('builds each Form on a simpler Form', () => {
     expect(parentForm('negative')).toBe('dictionary')
-    expect(parentForm('past negative')).toBe('past')
-    expect(parentForm('polite past negative')).toBe('past negative')
+    expect(parentForm('polite')).toBe('dictionary')
+    expect(parentForm('past negative')).toBe('negative') // 食べなかった ← 食べない
+    expect(parentForm('polite past negative')).toBe('past negative') // 食べませんでした ← 食べなかった
+    expect(parentForm('desire polite past')).toBe('desire past') // 食べたかったです ← 食べたかった
     expect(parentForm('polite sou')).toBe('sou')
-    expect(parentForm('causative passive past negative')).toBe('causative passive past')
-    expect(parentForm('te-form negative')).toBe('te-form')
+    expect(parentForm('causative passive past negative')).toBe('causative passive negative')
+    expect(parentForm('causative passive past')).toBe('causative passive')
+    expect(parentForm('te-form negative')).toBe('negative') // 食べないで ← 食べない
+    expect(parentForm('desire te-form negative')).toBe('desire negative')
+    expect(parentForm('conditional')).toBe('past') // 食べたら ← 食べた
+    expect(parentForm('progressive')).toBe('te-form') // 食べている ← 食べて
+    expect(parentForm('obligation')).toBe('provisional negative') // 食べなければならない ← 食べなければ
+    expect(parentForm('imperative negative')).toBe('dictionary') // 食べるな ← 食べる
+  })
+
+  it('shows the exact spelling that each rule makes, also when two rules end the same way', () => {
+    const ichidan = formGuide('potential')!.rules.find((g) => g.group === 'ichidan')!
+    const short = ichidan.rows.find((row) => row.rule === '〜る → 〜れる')!
+    const long = ichidan.rows.find((row) => row.rule === '〜る → 〜られる')!
+    expect(short.example!.result).toMatch(/[^ら]れる$/)
+    expect(long.example!.result).toMatch(/られる$/)
+  })
+
+  it('puts する with the exceptions, as the Verb Groups page says', () => {
+    const { rules, exceptions } = formGuide('negative')!
+    expect(rules.map((g) => g.group)).not.toContain('suru')
+    expect(exceptions.map((g) => g.group)).toContain('suru')
   })
 
   it('gives the rule for each regular Verb Group, with an example Word', () => {

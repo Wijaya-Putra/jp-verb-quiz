@@ -9,19 +9,25 @@ export const dynamicParams = false
 
 type Params = Promise<{ slug: string }>
 
+/** The overview page or the Form that a slug names. */
+function lookUp(slug: string) {
+  const overview = OVERVIEWS.find((o) => o.slug === slug)
+  const form = formFromSlug(slug)
+  return { overview, guide: form ? formGuide(form) : null }
+}
+
 export function generateStaticParams() {
   return [...OVERVIEWS.map(({ slug }) => ({ slug })), ...GUIDE_FORMS.map((form) => ({ slug: formSlug(form) }))]
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const { slug } = await params
-  const title = OVERVIEWS.find((o) => o.slug === slug)?.title ?? formGuide(formFromSlug(slug) ?? '')?.label
-  return { title: `${title ?? 'Not found'} · Guide · JP-Verb-Quiz` }
+  const { overview, guide } = lookUp((await params).slug)
+  return { title: `${overview?.title ?? guide?.label ?? 'Not found'} · Guide · JP-Verb-Quiz` }
 }
 
 export default async function GuideSlugPage({ params }: { params: Params }) {
   const { slug } = await params
-  const overview = OVERVIEWS.find((o) => o.slug === slug)
+  const { overview, guide } = lookUp(slug)
   if (overview) {
     const { default: Prose } = await import(`../../../content/guide/${slug}.mdx`)
     return (
@@ -30,7 +36,6 @@ export default async function GuideSlugPage({ params }: { params: Params }) {
       </OverviewPage>
     )
   }
-  const guide = formGuide(formFromSlug(slug) ?? '')
   if (!guide) notFound()
   const { default: Prose } = await import(`../../../content/guide/forms/${slug}.mdx`)
   return (

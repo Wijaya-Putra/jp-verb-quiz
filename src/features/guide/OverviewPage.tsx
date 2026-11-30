@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { childForms, formLabel, formSlug } from './guideData'
+import { FormLink } from './FormPage'
+import { childForms } from './guideData'
 
 /** The Forms that build on `form`, as nested lists. */
 export function FormTree({ form = 'dictionary' }: { form?: string }) {
@@ -10,9 +11,7 @@ export function FormTree({ form = 'dictionary' }: { form?: string }) {
     <ul className="border-muted space-y-1 border-l pl-4">
       {children.map((child) => (
         <li key={child}>
-          <Link href={`/guide/${formSlug(child)}`} className="underline underline-offset-4">
-            {formLabel(child)}
-          </Link>
+          <FormLink form={child} />
           <FormTree form={child} />
         </li>
       ))}

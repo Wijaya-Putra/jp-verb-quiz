@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { formLabel, formSlug, type FormGuide, type GuideGroup } from './guideData'
 
-function FormLink({ form }: { form: string }) {
+export function FormLink({ form }: { form: string }) {
   if (form === 'dictionary') return <span>Dictionary form</span>
   return (
     <Link href={`/guide/${formSlug(form)}`} className="underline underline-offset-4">
@@ -76,8 +76,8 @@ export function FormPage({ guide, children }: { guide: FormGuide; children: Reac
       <div className="space-y-4">{children}</div>
       <RuleTable id="rules" title="Rules" groups={guide.rules} />
       <RuleTable id="exceptions" title="Exceptions" groups={guide.exceptions} />
-      <section aria-labelledby="form-map" className="space-y-2">
-        <h2 id="form-map" className="text-xl font-semibold">
+      <section aria-labelledby="related" className="space-y-2">
+        <h2 id="related" className="text-xl font-semibold">
           Related Forms
         </h2>
         <p>

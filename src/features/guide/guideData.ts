@@ -6,8 +6,8 @@ import { formTable, GROUP_LABELS, kanjiForm, type FormRow, type Rules, type Word
 const RULES = rulesData as unknown as Rules
 const WORDS = curated as unknown as WordsMap
 
-/** The Verb Groups that follow a suffix rule. The other groups are the exceptions. */
-const REGULAR_GROUPS = ['godan', 'ichidan', 'suru', 'i-adjective', 'na-adjective']
+/** The Verb Groups that follow a suffix rule. The other groups are the exceptions; する is irregular (content/guide/verb-groups.mdx). */
+const REGULAR_GROUPS = ['godan', 'ichidan', 'i-adjective', 'na-adjective']
 const LEVEL_ORDER = ['N5', 'N4', 'N3', 'N2', 'N1']
 
 /** Every Form that the engine supports, in the order of the rules, each once. */
@@ -24,11 +24,30 @@ export const formSlug = (form: string) => form.replaceAll(' ', '-')
 export const formLabel = (form: string) => form.charAt(0).toUpperCase() + form.slice(1)
 export const formFromSlug = (slug: string) => GUIDE_FORMS.find((form) => formSlug(form) === slug) ?? null
 
-/** The simpler Form that a Form builds on: "polite X" builds on X, otherwise the Form without its last part. */
+/** The Forms whose parent the name does not show: 食べたら builds on 食べた, 食べている on 食べて. */
+const PARENT_OVERRIDES: Record<string, string> = {
+  conditional: 'past',
+  'conditional negative': 'past negative',
+  tari: 'past',
+  'tari negative': 'past negative',
+  'provisional negative': 'negative',
+  'imperative negative': 'dictionary',
+  progressive: 'te-form',
+  prohibition: 'te-form',
+  obligation: 'provisional negative',
+}
+
+/** The simpler Form that a Form builds on, or "dictionary" for a Form that builds on the dictionary form. */
 export function parentForm(form: string): string {
-  if (form.startsWith('polite ') && GUIDE_FORMS.includes(form.slice(7))) return form.slice(7)
-  const shorter = form.split(' ').slice(0, -1).join(' ')
-  return GUIDE_FORMS.includes(shorter) ? shorter : 'dictionary'
+  const candidates = [
+    PARENT_OVERRIDES[form],
+    // A polite Form builds on the plain Form with the same meaning: 食べたかったです on 食べたかった.
+    form.split(' ').filter((part) => part !== 'polite').join(' '),
+    // A past negative builds on the negative (なかった on ない), and a negative te-form too (ないで on ない).
+    form.replace(/(past|te-form) negative$/, 'negative'),
+    form.split(' ').slice(0, -1).join(' '),
+  ]
+  return candidates.find((c) => c && c !== form && (c === 'dictionary' || GUIDE_FORMS.includes(c))) ?? 'dictionary'
 }
 
 /** The Forms that build directly on a Form. */
@@ -66,7 +85,8 @@ const tableOf = (key: string) => tables.get(key) ?? tables.set(key, formTable(WO
 
 /** The curated Words of a group, the lowest JLPT Level first. */
 function wordsOf(group: string): Array<[string, Word]> {
-  const rank = (word: Word) => (LEVEL_ORDER.indexOf(word.level ?? '') + 6) % 6
+  // A Word with no JLPT Level sorts last.
+  const rank = (word: Word) => (word.level ? LEVEL_ORDER.indexOf(word.level) : LEVEL_ORDER.length)
   return Object.entries(WORDS)
     .filter(([, word]) => word.group === group && !word.unverified)
     .sort(([, a], [, b]) => rank(a) - rank(b))
@@ -78,7 +98,9 @@ function exampleFor(group: string, form: string, before: string | undefined, tar
     if (before && !dictionary.endsWith(before)) continue
     const row = tableOf(key).find((r) => r.form === form)
     if (!row) continue
-    const i = Math.max(0, row.kanji.findIndex((k) => k.endsWith(target)))
+    // The exact spelling this rule makes: 〜れる must not pick 開けられる, which the 〜られる rule makes.
+    const expected = before ? dictionary.slice(0, -before.length) + target : target
+    const i = Math.max(0, row.kanji.indexOf(expected))
     return { key, dictionary, result: row.kanji[i], reading: row.kana[i] }
   }
   return null

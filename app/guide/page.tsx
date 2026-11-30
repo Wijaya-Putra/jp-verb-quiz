@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { formLabel, formSlug, GUIDE_FORMS, OVERVIEWS } from '@/features/guide/guideData'
+import { FormLink } from '@/features/guide/FormPage'
+import { GUIDE_FORMS, OVERVIEWS } from '@/features/guide/guideData'
 
 export const metadata = { title: 'Guide · JP-Verb-Quiz', description: 'Every Form explained: what it means, when to use it, and the rule for each Verb Group.' }
 
@@ -31,9 +32,7 @@ export default function GuidePage() {
         <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
           {GUIDE_FORMS.map((form) => (
             <li key={form}>
-              <Link href={`/guide/${formSlug(form)}`} className="underline underline-offset-4">
-                {formLabel(form)}
-              </Link>
+              <FormLink form={form} />
             </li>
           ))}
         </ul>
