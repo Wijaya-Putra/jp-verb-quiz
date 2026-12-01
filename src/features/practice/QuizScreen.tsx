@@ -1,4 +1,5 @@
 import { Check, Volume2, X } from 'lucide-react'
+import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { AnswerList } from '@/features/practice/AnswerList'
 import { Badge } from '@/components/ui/badge'
@@ -267,6 +268,16 @@ function Explanation({ questionData }: { questionData: NonNullable<Engine['quest
         <p>
           <AnswerList answers={questionData.answerReadingHtml} />
         </p>
+        {explanation.rule && (
+          <p className="mt-2 text-sm">
+            <span className="text-muted-foreground">Rule: </span>
+            {explanation.rule.exception && <Badge variant="secondary" className="mr-1.5">Exception</Badge>}
+            <span className="jp-text">{explanation.rule.text}</span>{' '}
+            <Link href={explanation.rule.guideHref} className="underline underline-offset-4">
+              See the Guide
+            </Link>
+          </p>
+        )}
         {questionData.isTrick && <p className="text-muted-foreground text-sm italic">This was a trick question — the form was already correct.</p>}
       </div>
     </div>
