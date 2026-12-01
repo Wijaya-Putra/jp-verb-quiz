@@ -28,6 +28,8 @@ function makeEngine(overrides: Partial<Engine> = {}): Engine {
     removePreset: vi.fn(),
     startQuiz: vi.fn(),
     startPreset: vi.fn(),
+    reviews: { due: [], next: null },
+    startReview: vi.fn(),
     ...overrides,
   } as unknown as Engine
 }

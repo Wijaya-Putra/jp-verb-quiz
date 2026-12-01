@@ -22,6 +22,7 @@ import {
   recordReview,
   recordSession,
   parseBackup,
+  reviewSchedule,
   saveNewPreset,
   saveProgress,
   startSession,
@@ -331,20 +332,30 @@ export function useQuizEngine() {
   }
 
   // A Word removed from words.json, or marked unverified, never comes back in a drill.
-  const weak = useMemo(
-    () => weakPairs(progress, (entry) => !!words[entry] && !words[entry].unverified).map((pair) => ({ ...pair, dictionary: words[pair.entry].dictionary })),
-    [progress, words],
-  )
+  const isKnown = (entry: string) => !!words[entry] && !words[entry].unverified
+  const weak = useMemo(() => weakPairs(progress, isKnown).map((pair) => ({ ...pair, dictionary: words[pair.entry].dictionary })), [progress, words])
+  // shortcut: the Reviews of JMdict Words count only while the JMdict Words are loaded; load them for the Review mode if learners review many JMdict Words.
+  // The screen dependency refreshes "now" each time the learner comes back to the options.
+  const reviews = useMemo(() => reviewSchedule(progress, new Date(), isKnown), [progress, words, screen])
 
-  /** "Drill my weak words": one question for each Weak Pair, asking for the Form that the Learner gets wrong. */
-  function startWeakDrill() {
-    const specs = weak.flatMap(({ entry, form }) => {
+  /** One question for each Word × Form pair, asking for that Form. */
+  function specsFor(pairs: Array<{ entry: string; form: string }>): QuestionSpec[] {
+    return pairs.flatMap(({ entry, form }) => {
       const forms = formsByWord[entry]
       const candidates = transformations.filter((t) => t.to === form && !t.tags.includes('trick') && forms.furigana[t.from]?.length && forms.furigana[t.to]?.length)
       const transformation = candidates[Math.floor(Math.random() * candidates.length)]
       return transformation ? [{ entry, transformation, id: entry + '::' + transformation.from + '::' + transformation.to }] : []
     })
-    beginSession(specs, options, 'No Weak Pairs yet: a Weak Pair needs at least 3 attempts and at least one wrong answer.')
+  }
+
+  /** "Drill my weak words": one question for each Weak Pair, asking for the Form that the Learner gets wrong. */
+  function startWeakDrill() {
+    beginSession(specsFor(weak), options, 'No Weak Pairs yet: a Weak Pair needs at least 3 attempts and at least one wrong answer.')
+  }
+
+  /** The Review mode: one question for each due Review, most overdue first. */
+  function startReview() {
+    beginSession(specsFor(reviews.due), options, 'No Reviews are due.')
   }
 
   /** A quiz with only one Word: random Forms of that Word, whatever the filters say. */
@@ -491,6 +502,7 @@ export function useQuizEngine() {
     history,
     progress,
     weakPairs: weak,
+    reviews,
     setFlag,
     setFlags,
     setQuestionFocus,
@@ -510,5 +522,6 @@ export function useQuizEngine() {
     backToStart,
     importProgress,
     startWeakDrill,
+    startReview,
   }
 }

@@ -56,7 +56,7 @@ export function OptionsScreen(engine: Engine) {
     <main className="mx-auto max-w-4xl space-y-6 p-4 sm:p-6">
       <div className="space-y-3">
         <h1 className="text-2xl font-semibold sm:text-3xl">Practice</h1>
-        <ModePicker />
+        <ModePicker dueCount={engine.reviews.due.length} nextDue={engine.reviews.next} onReview={engine.startReview} />
       </div>
 
       {startError && (

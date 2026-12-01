@@ -424,7 +424,7 @@ describe('useQuizEngine', () => {
 
       const reloaded = renderHook(() => useQuizEngine())
       const { reviews, sessions } = reloaded.result.current.progress
-      expect(reviews[spec.entry + '::' + spec.transformation.to]).toEqual({ correct: 1, wrong: 1 })
+      expect(reviews[spec.entry + '::' + spec.transformation.to]).toMatchObject({ correct: 1, wrong: 1, interval: 1 })
       expect(sessions).toHaveLength(1)
       expect(sessions[0]).toMatchObject({ correct: 1, totalQuestions: 1, attempts: 2 })
     })
@@ -493,6 +493,26 @@ describe('useQuizEngine', () => {
       expect(hook.result.current.weakPairs.map((w) => w.entry)).toEqual([spec.entry])
       expect(hook.result.current.screen).toBe('quiz')
       expect(hook.result.current.session!.queue.map((q) => [q.entry, q.transformation.to])).toEqual([[spec.entry, spec.transformation.to]])
+    })
+
+    it('the Review mode asks only the due Reviews (issue #27)', () => {
+      const hook = startQuiz('2')
+      const wrongSpec = hook.result.current.questionData!.spec
+      answerWrong(hook) // due now
+      act(() => hook.result.current.endSession())
+      act(() => hook.result.current.backToStart())
+      expect(hook.result.current.reviews.due).toEqual([{ entry: wrongSpec.entry, form: wrongSpec.transformation.to }])
+
+      act(() => hook.result.current.startReview())
+      expect(hook.result.current.session!.queue.map((q) => [q.entry, q.transformation.to])).toEqual([[wrongSpec.entry, wrongSpec.transformation.to]])
+      answerRight(hook) // due in 1 day
+      next(hook)
+      act(() => hook.result.current.backToStart())
+      expect(hook.result.current.reviews.due).toEqual([])
+      expect(hook.result.current.reviews.next).not.toBeNull()
+
+      act(() => hook.result.current.startReview())
+      expect(hook.result.current.startError).toMatch(/No Reviews are due/)
     })
 
     it('"Drill my weak words" shows an error when there are no Weak Pairs yet', () => {
