@@ -1,10 +1,14 @@
 // Learner progress, kept in the browser (issue #5). Word keys are permanent IDs, so progress
 // stays valid across data fixes. No login, no server.
 
-/** Correct and wrong counts for one Word × Form. */
+/** One Review: the counts and the spaced-repetition schedule of one Word × Form. */
 export interface ReviewRecord {
   correct: number
   wrong: number
+  /** The current delay in days; 0 after a wrong answer. */
+  interval: number
+  /** ISO date-time when the Review is due. */
+  due: string
 }
 
 /** One finished quiz in the Session History. */
@@ -36,7 +40,8 @@ export const EMPTY_PROGRESS: Progress = { reviews: {}, sessions: [] }
 
 /** Marks a JSON file as a Progress Backup of this app, so a foreign JSON file is rejected. */
 const BACKUP_APP = 'jp-verb-quiz-progress'
-const BACKUP_VERSION = 1
+// Version 2 adds the Review schedule. No migration: a version 1 backup is rejected (issue #27).
+const BACKUP_VERSION = 2
 const SEPARATOR = '::'
 export const WEAK_PAIR_MIN_ATTEMPTS = 3
 
@@ -49,22 +54,50 @@ function splitKey(key: string): [string, string] {
   return [key.slice(0, at), key.slice(at + SEPARATOR.length)]
 }
 
-export function recordReview(progress: Progress, entry: string, form: string, correct: boolean): Progress {
+const DAY_MS = 24 * 60 * 60 * 1000
+
+/** Counts the answer and moves the schedule: a correct answer doubles the delay (the first one: 1 day); a wrong answer makes the Review due now. */
+export function recordReview(progress: Progress, entry: string, form: string, correct: boolean, now = new Date()): Progress {
   const key = reviewKey(entry, form)
-  const old = progress.reviews[key] ?? { correct: 0, wrong: 0 }
-  const next = correct ? { ...old, correct: old.correct + 1 } : { ...old, wrong: old.wrong + 1 }
-  return { ...progress, reviews: { ...progress.reviews, [key]: next } }
+  const old = progress.reviews[key]
+  const counts = { correct: (old?.correct ?? 0) + (correct ? 1 : 0), wrong: (old?.wrong ?? 0) + (correct ? 0 : 1) }
+  // A correct answer before the due date (e.g. the same pair again in a Conjugation quiz) keeps the schedule.
+  const early = correct && old && now.getTime() < Date.parse(old.due)
+  const interval = early ? old.interval : correct ? (old?.interval ? old.interval * 2 : 1) : 0
+  const due = early ? old.due : new Date(now.getTime() + interval * DAY_MS).toISOString()
+  return { ...progress, reviews: { ...progress.reviews, [key]: { ...counts, interval, due } } }
+}
+
+/** The due Reviews (most overdue first), and the due date of the next Review that is not due yet. */
+export function reviewSchedule(
+  progress: Progress,
+  now = new Date(),
+  isKnown: (entry: string) => boolean = () => true,
+): { due: Array<{ entry: string; form: string }>; next: string | null } {
+  const all = Object.entries(progress.reviews)
+    .map(([key, r]) => ({ key, time: Date.parse(r.due), due: r.due }))
+    .filter(({ key }) => isKnown(splitKey(key)[0]))
+    .sort((a, b) => a.time - b.time)
+  const isDue = (r: { time: number }) => r.time <= now.getTime()
+  return {
+    due: all.filter(isDue).map(({ key }) => {
+      const [entry, form] = splitKey(key)
+      return { entry, form }
+    }),
+    next: all.find((r) => !isDue(r))?.due ?? null,
+  }
 }
 
 export function recordSession(progress: Progress, session: SessionRecord): Progress {
   return { ...progress, sessions: [...progress.sessions, session] }
 }
 
-const accuracyOf = ({ correct, wrong }: ReviewRecord) => correct / (correct + wrong)
+type Counts = { correct: number; wrong: number }
+const accuracyOf = ({ correct, wrong }: Counts) => correct / (correct + wrong)
 
 /** Accuracy per Form over all Words, most attempted Form first. */
 export function formAccuracy(progress: Progress): Array<{ form: string; correct: number; wrong: number; accuracy: number }> {
-  const byForm: Record<string, ReviewRecord> = {}
+  const byForm: Record<string, Counts> = {}
   for (const [key, record] of Object.entries(progress.reviews)) {
     const form = splitKey(key)[1]
     const total = (byForm[form] ??= { correct: 0, wrong: 0 })
@@ -82,7 +115,7 @@ export function weakPairs(progress: Progress, isKnown: (entry: string) => boolea
     .filter(([, r]) => r.correct + r.wrong >= WEAK_PAIR_MIN_ATTEMPTS && r.wrong > 0)
     .map(([key, r]) => {
       const [entry, form] = splitKey(key)
-      return { entry, form, ...r, accuracy: accuracyOf(r) }
+      return { entry, form, correct: r.correct, wrong: r.wrong, accuracy: accuracyOf(r) }
     })
     .filter((pair) => isKnown(pair.entry))
     .sort((a, b) => a.accuracy - b.accuracy || b.correct + b.wrong - (a.correct + a.wrong))
@@ -110,8 +143,10 @@ export function parseBackup(text: string): Progress {
 
   const reviews: Record<string, ReviewRecord> = {}
   for (const [key, r] of Object.entries(data.reviews)) {
-    if (!key.includes(SEPARATOR) || !isObject(r) || !isCount(r.correct) || !isCount(r.wrong)) throw new Error(`Bad review record: ${key}.`)
-    reviews[key] = { correct: r.correct as number, wrong: r.wrong as number }
+    if (!key.includes(SEPARATOR) || !isObject(r) || !isCount(r.correct) || !isCount(r.wrong) || !isCount(r.interval) || typeof r.due !== 'string' || Number.isNaN(Date.parse(r.due))) {
+      throw new Error(`Bad review record: ${key}.`)
+    }
+    reviews[key] = { correct: r.correct as number, wrong: r.wrong as number, interval: r.interval as number, due: r.due }
   }
 
   const sessions: SessionRecord[] = data.sessions.map((s, i) => {
