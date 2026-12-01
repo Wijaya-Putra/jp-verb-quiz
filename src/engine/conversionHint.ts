@@ -1,3 +1,4 @@
+import { keigoIrregular } from './keigo'
 import type { Rules } from './types'
 
 /**
@@ -24,6 +25,10 @@ export function getConversionHint(group: string, toForm: string, dictionaryFormR
   const groupRules = rules[group]?.[toForm]
   if (!groupRules) return "This form doesn't follow a simple suffix rule for this word type."
 
+  if (keigoIrregular(dictionaryFormRaw, toForm)) {
+    return 'This Word has its own keigo verb (like 食べる → 召し上がる) instead of the お〜 pattern, so it needs to be memorized.'
+  }
+
   const matches = groupRules.forms.filter((rule) => rule.before && rule.after && dictionaryFormRaw.endsWith(rule.before))
   if (matches.length === 0) {
     return "This is an irregular form — it doesn't follow a suffix rule, so it needs to be memorized rather than derived."
@@ -34,6 +39,8 @@ export function getConversionHint(group: string, toForm: string, dictionaryFormR
     return `This combines multiple forms — ${tags.join(', ')} — stacked on top of each other. Build them up one at a time rather than guessing the whole ending at once.`
   }
 
-  const rulesText = matches.map((rule) => `drop 「${rule.before}」 and add 「${rule.after}」`).join(', or ')
+  const rulesText = matches
+    .map((rule) => `drop 「${rule.before}」 and add 「${rule.after}」${rule.prefix ? `, then put 「${rule.prefix}」 in front` : ''}`)
+    .join(', or ')
   return `From the plain dictionary form, ${rulesText}.`
 }

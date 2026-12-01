@@ -23,6 +23,8 @@ export type WordsMap = Record<string, Word>
 export interface RuleForm {
   before?: string
   after?: string
+  /** Put in front of the Word, for example the お of お書きになる. */
+  prefix?: string
   result?: string
 }
 

@@ -44,4 +44,9 @@ describe('formTable: every Form that the engine supports, for one Word of each V
   it('labels each Form in words', () => {
     expect(formTable(words['食べる'], rules).find((r) => r.form === 'te-form negative')?.label).toBe('Te-form negative')
   })
+
+  it('uses the irregular keigo Words and the humble allow-list (issue #30)', () => {
+    expect(formTable(words['食べる'], rules, '食べる').find((r) => r.form === 'sonkeigo')?.kanji).toEqual(['召し上がる'])
+    expect(formTable(words['分かる'], rules, '分かる').some((r) => r.form === 'kenjougo')).toBe(false)
+  })
 })

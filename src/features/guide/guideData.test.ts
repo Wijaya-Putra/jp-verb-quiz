@@ -39,6 +39,14 @@ describe('Guide data', () => {
     expect(parentForm('progressive')).toBe('te-form') // 食べている ← 食べて
     expect(parentForm('obligation')).toBe('provisional negative') // 食べなければならない ← 食べなければ
     expect(parentForm('imperative negative')).toBe('dictionary') // 食べるな ← 食べる
+    expect(parentForm('sonkeigo')).toBe('polite') // お書きになる ← 書き(ます)
+    expect(parentForm('polite kenjougo')).toBe('kenjougo')
+  })
+
+  it('shows the お prefix of a keigo rule, with a regular Word as its example (issue #30)', () => {
+    const godan = formGuide('kenjougo')!.rules.find((g) => g.group === 'godan')!
+    const row = godan.rows.find((r) => r.rule === '〜く → お〜きする')!
+    expect(row.example!.result).toMatch(/^お.きする$/)
   })
 
   it('shows the exact spelling that each rule makes, also when two rules end the same way', () => {

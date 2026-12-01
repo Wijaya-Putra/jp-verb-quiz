@@ -38,6 +38,8 @@ const FROM_PHRASE: Record<string, string> = {
   sou: 'non-そう',
   obligation: 'non-obligation',
   prohibition: 'non-prohibition',
+  sonkeigo: 'non-sonkeigo',
+  kenjougo: 'non-kenjougo',
 }
 
 const TO_PHRASE: Record<string, string> = {
@@ -60,6 +62,8 @@ const TO_PHRASE: Record<string, string> = {
   sou: 'そう',
   obligation: 'obligation',
   prohibition: 'prohibition',
+  sonkeigo: 'sonkeigo',
+  kenjougo: 'kenjougo',
 }
 
 export const FILL_IN_BLANK = 'fill-in-blank'

@@ -20,7 +20,7 @@ export function wordPageProps(segment: string): WordPageProps | null {
   // A curated Word can repeat one of its Tatoeba sentences, so keep each sentence once.
   const handSentence = word.sentences[0] ? [{ jp: word.sentences[0], en: word.sentences[1] }] : []
   const sentences = [...handSentence, ...(SENTENCES[wordKey] ?? [])].filter((s, i, all) => all.findIndex((t) => t.jp === s.jp) === i)
-  return { wordKey, word, meanings: MEANINGS[wordKey] ?? [word.meaning], sentences, forms: formTable(word, RULES) }
+  return { wordKey, word, meanings: MEANINGS[wordKey] ?? [word.meaning], sentences, forms: formTable(word, RULES, wordKey) }
 }
 
 const DESCRIPTION_MEANINGS_LENGTH = 120

@@ -3550,6 +3550,202 @@
                     "after": "まされませんでした"
                 }
             ]
+        },
+        "sonkeigo": {
+            "forms": [
+                {
+                    "before": "る",
+                    "prefix": "お",
+                    "after": "りになる"
+                },
+                {
+                    "before": "つ",
+                    "prefix": "お",
+                    "after": "ちになる"
+                },
+                {
+                    "before": "う",
+                    "prefix": "お",
+                    "after": "いになる"
+                },
+                {
+                    "before": "く",
+                    "prefix": "お",
+                    "after": "きになる"
+                },
+                {
+                    "before": "ぐ",
+                    "prefix": "お",
+                    "after": "ぎになる"
+                },
+                {
+                    "before": "す",
+                    "prefix": "お",
+                    "after": "しになる"
+                },
+                {
+                    "before": "ぬ",
+                    "prefix": "お",
+                    "after": "にになる"
+                },
+                {
+                    "before": "ぶ",
+                    "prefix": "お",
+                    "after": "びになる"
+                },
+                {
+                    "before": "む",
+                    "prefix": "お",
+                    "after": "みになる"
+                }
+            ]
+        },
+        "polite sonkeigo": {
+            "forms": [
+                {
+                    "before": "る",
+                    "prefix": "お",
+                    "after": "りになります"
+                },
+                {
+                    "before": "つ",
+                    "prefix": "お",
+                    "after": "ちになります"
+                },
+                {
+                    "before": "う",
+                    "prefix": "お",
+                    "after": "いになります"
+                },
+                {
+                    "before": "く",
+                    "prefix": "お",
+                    "after": "きになります"
+                },
+                {
+                    "before": "ぐ",
+                    "prefix": "お",
+                    "after": "ぎになります"
+                },
+                {
+                    "before": "す",
+                    "prefix": "お",
+                    "after": "しになります"
+                },
+                {
+                    "before": "ぬ",
+                    "prefix": "お",
+                    "after": "にになります"
+                },
+                {
+                    "before": "ぶ",
+                    "prefix": "お",
+                    "after": "びになります"
+                },
+                {
+                    "before": "む",
+                    "prefix": "お",
+                    "after": "みになります"
+                }
+            ]
+        },
+        "kenjougo": {
+            "forms": [
+                {
+                    "before": "る",
+                    "prefix": "お",
+                    "after": "りする"
+                },
+                {
+                    "before": "つ",
+                    "prefix": "お",
+                    "after": "ちする"
+                },
+                {
+                    "before": "う",
+                    "prefix": "お",
+                    "after": "いする"
+                },
+                {
+                    "before": "く",
+                    "prefix": "お",
+                    "after": "きする"
+                },
+                {
+                    "before": "ぐ",
+                    "prefix": "お",
+                    "after": "ぎする"
+                },
+                {
+                    "before": "す",
+                    "prefix": "お",
+                    "after": "しする"
+                },
+                {
+                    "before": "ぬ",
+                    "prefix": "お",
+                    "after": "にする"
+                },
+                {
+                    "before": "ぶ",
+                    "prefix": "お",
+                    "after": "びする"
+                },
+                {
+                    "before": "む",
+                    "prefix": "お",
+                    "after": "みする"
+                }
+            ]
+        },
+        "polite kenjougo": {
+            "forms": [
+                {
+                    "before": "る",
+                    "prefix": "お",
+                    "after": "りします"
+                },
+                {
+                    "before": "つ",
+                    "prefix": "お",
+                    "after": "ちします"
+                },
+                {
+                    "before": "う",
+                    "prefix": "お",
+                    "after": "いします"
+                },
+                {
+                    "before": "く",
+                    "prefix": "お",
+                    "after": "きします"
+                },
+                {
+                    "before": "ぐ",
+                    "prefix": "お",
+                    "after": "ぎします"
+                },
+                {
+                    "before": "す",
+                    "prefix": "お",
+                    "after": "しします"
+                },
+                {
+                    "before": "ぬ",
+                    "prefix": "お",
+                    "after": "にします"
+                },
+                {
+                    "before": "ぶ",
+                    "prefix": "お",
+                    "after": "びします"
+                },
+                {
+                    "before": "む",
+                    "prefix": "お",
+                    "after": "みします"
+                }
+            ]
         }
     },
     "ichidan": {
@@ -4184,6 +4380,42 @@
                     "after": "させられませんでした"
                 }
             ]
+        },
+        "sonkeigo": {
+            "forms": [
+                {
+                    "before": "る",
+                    "prefix": "お",
+                    "after": "になる"
+                }
+            ]
+        },
+        "polite sonkeigo": {
+            "forms": [
+                {
+                    "before": "る",
+                    "prefix": "お",
+                    "after": "になります"
+                }
+            ]
+        },
+        "kenjougo": {
+            "forms": [
+                {
+                    "before": "る",
+                    "prefix": "お",
+                    "after": "する"
+                }
+            ]
+        },
+        "polite kenjougo": {
+            "forms": [
+                {
+                    "before": "る",
+                    "prefix": "お",
+                    "after": "します"
+                }
+            ]
         }
     },
     "iku": {
@@ -4755,6 +4987,46 @@
                     "result": "行[い]かされませんでした"
                 }
             ]
+        },
+        "sonkeigo": {
+            "forms": [
+                {
+                    "result": "いらっしゃる"
+                },
+                {
+                    "result": "おいでになる"
+                }
+            ]
+        },
+        "polite sonkeigo": {
+            "forms": [
+                {
+                    "result": "いらっしゃいます"
+                },
+                {
+                    "result": "おいでになります"
+                }
+            ]
+        },
+        "kenjougo": {
+            "forms": [
+                {
+                    "result": "参[まい]る"
+                },
+                {
+                    "result": "伺[うかが]う"
+                }
+            ]
+        },
+        "polite kenjougo": {
+            "forms": [
+                {
+                    "result": "参[まい]ります"
+                },
+                {
+                    "result": "伺[うかが]います"
+                }
+            ]
         }
     },
     "kuru": {
@@ -5300,6 +5572,40 @@
             "forms": [
                 {
                     "result": "来[こ]させられませんでした"
+                }
+            ]
+        },
+        "sonkeigo": {
+            "forms": [
+                {
+                    "result": "いらっしゃる"
+                },
+                {
+                    "result": "おいでになる"
+                }
+            ]
+        },
+        "polite sonkeigo": {
+            "forms": [
+                {
+                    "result": "いらっしゃいます"
+                },
+                {
+                    "result": "おいでになります"
+                }
+            ]
+        },
+        "kenjougo": {
+            "forms": [
+                {
+                    "result": "参[まい]る"
+                }
+            ]
+        },
+        "polite kenjougo": {
+            "forms": [
+                {
+                    "result": "参[まい]ります"
                 }
             ]
         }
@@ -5932,6 +6238,38 @@
                     "after": "させられませんでした"
                 }
             ]
+        },
+        "sonkeigo": {
+            "forms": [
+                {
+                    "before": "する",
+                    "after": "なさる"
+                }
+            ]
+        },
+        "polite sonkeigo": {
+            "forms": [
+                {
+                    "before": "する",
+                    "after": "なさいます"
+                }
+            ]
+        },
+        "kenjougo": {
+            "forms": [
+                {
+                    "before": "する",
+                    "after": "いたす"
+                }
+            ]
+        },
+        "polite kenjougo": {
+            "forms": [
+                {
+                    "before": "する",
+                    "after": "いたします"
+                }
+            ]
         }
     },
     "aru": {
@@ -6540,6 +6878,34 @@
             "forms": [
                 {
                     "result": "いさせられませんでした"
+                }
+            ]
+        },
+        "sonkeigo": {
+            "forms": [
+                {
+                    "result": "いらっしゃる"
+                }
+            ]
+        },
+        "polite sonkeigo": {
+            "forms": [
+                {
+                    "result": "いらっしゃいます"
+                }
+            ]
+        },
+        "kenjougo": {
+            "forms": [
+                {
+                    "result": "おる"
+                }
+            ]
+        },
+        "polite kenjougo": {
+            "forms": [
+                {
+                    "result": "おります"
                 }
             ]
         }
