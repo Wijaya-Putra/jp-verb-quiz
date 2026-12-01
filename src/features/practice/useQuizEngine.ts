@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import rulesData from '@/data/rules.json'
 import wordsData from '@/data/words.json'
 import {
@@ -209,6 +209,7 @@ export function useQuizEngine() {
   // (setNumQuestions/setQuestionFocus don't touch it), so depending on it
   // directly - rather than the whole `options` object - skips recomputing
   // the pool and its size while the user is just typing a question count.
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- options.flags on purpose, see above
   const questionPool = useMemo(() => buildQuestionPool(words, options), [words, options.flags])
 
   // Forms only depend on conjugations (computed once, independent of
@@ -249,6 +250,7 @@ export function useQuizEngine() {
             ? fillInBlankSpecs(words, sentences, questionPool, formsByWord, options).length
             : 0
           : countQuestions(words, options, questionPool, transformations, formsByWord, conjugations),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- options.flags and questionFocus on purpose: typing a question count must not recount the pool
     [words, meaningMode, fillMode, sentences, questionPool, transformations, formsByWord, conjugations, options.flags, options.questionFocus],
   )
 
@@ -348,11 +350,11 @@ export function useQuizEngine() {
   }
 
   // A Word removed from words.json, or marked unverified, never comes back in a drill.
-  const isKnown = (entry: string) => !!words[entry] && !words[entry].unverified
-  const weak = useMemo(() => weakPairs(progress, isKnown).map((pair) => ({ ...pair, dictionary: words[pair.entry].dictionary })), [progress, words])
+  const isKnown = useCallback((entry: string) => !!words[entry] && !words[entry].unverified, [words])
+  const weak = useMemo(() => weakPairs(progress, isKnown).map((pair) => ({ ...pair, dictionary: words[pair.entry].dictionary })), [progress, words, isKnown])
   // shortcut: the Reviews of JMdict Words count only while the JMdict Words are loaded; load them for the Review mode if learners review many JMdict Words.
-  // The screen dependency refreshes "now" each time the learner comes back to the options.
-  const reviews = useMemo(() => reviewSchedule(progress, new Date(), isKnown), [progress, words, screen])
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- screen on purpose: it refreshes "now" each time the learner comes back to the options
+  const reviews = useMemo(() => reviewSchedule(progress, new Date(), isKnown), [progress, isKnown, screen])
 
   /** One question for each Word × Form pair, asking for that Form. */
   function specsFor(pairs: Array<{ entry: string; form: string }>): QuestionSpec[] {

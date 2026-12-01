@@ -20,7 +20,7 @@ function renderWord(kanjiRaw: string, kanjiPlain: string, kana: string, mode: Di
 
 // [prefix, highlight, suffix] - `highlight` is the part of the sentence the UI bolds, kept as a
 // single source of truth alongside the surrounding words so the two can never drift apart.
-const QUESTION_PHRASES: Record<string, [string, string, string]> = {
+export const QUESTION_PHRASES: Record<string, [string, string, string]> = {
   affirmative: ['make the following', 'affirmative', ''],
   negative: ['make the following', 'negative', ''],
   present: ['convert the following to the', 'present tense', ''],

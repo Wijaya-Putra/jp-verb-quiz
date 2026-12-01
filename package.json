@@ -6,8 +6,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "lint": "oxlint",
+    "lint": "oxlint --deny-warnings",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "check": "npm run typecheck && npm run lint && npm test",
+    "forms": "node scripts/forms.mjs",
     "test:coverage": "vitest run --coverage",
     "check-words": "node scripts/check-words.mjs",
     "build-sentences": "node scripts/build-sentences.mjs",
