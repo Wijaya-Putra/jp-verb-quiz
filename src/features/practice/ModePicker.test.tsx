@@ -4,15 +4,22 @@ import { ModePicker } from './ModePicker'
 
 afterEach(cleanup)
 
-const props = { meaning: false, onMeaning: () => {}, dueCount: 0, nextDue: null, onReview: () => {} }
+const props = { meaning: false, onMeaning: () => {}, onScenes: () => {}, dueCount: 0, nextDue: null, onReview: () => {} }
 
 describe('ModePicker', () => {
-  it('shows every mode; Conjugation is selected, and a mode that does not exist yet shows "Coming soon"', () => {
+  it('shows every mode; Conjugation is selected', () => {
     render(<ModePicker {...props} />)
     expect(screen.getByRole('button', { name: 'Conjugation' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByRole('button', { name: 'Meaning Quiz' })).toHaveAttribute('aria-pressed', 'false')
-    expect(screen.getByRole('button', { name: 'Scenes Coming soon' })).toBeDisabled()
     expect(screen.getByRole('button', { name: 'Review No Reviews yet' })).toBeDisabled()
+    expect(screen.queryByText('Coming soon')).toBeNull()
+  })
+
+  it('opens the Scenes', () => {
+    const onScenes = vi.fn()
+    render(<ModePicker {...props} onScenes={onScenes} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Scenes' }))
+    expect(onScenes).toHaveBeenCalledOnce()
   })
 
   it('selects the Meaning Quiz, and Conjugation again', () => {

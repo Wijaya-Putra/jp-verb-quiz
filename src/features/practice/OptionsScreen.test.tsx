@@ -30,6 +30,7 @@ function makeEngine(overrides: Partial<Engine> = {}): Engine {
     startPreset: vi.fn(),
     reviews: { due: [], next: null },
     startReview: vi.fn(),
+    openScenes: vi.fn(),
     ...overrides,
   } as unknown as Engine
 }

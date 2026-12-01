@@ -1,0 +1,27 @@
+{
+  "title": "A friend visits",
+  "level": "N4",
+  "turns": [
+    {
+      "prompt": "何か手伝いましょうか。",
+      "en": "Shall I help with something?",
+      "word": "手伝う",
+      "form": "te-form",
+      "model": "はい、手伝ってください。"
+    },
+    {
+      "prompt": "この窓を開けましょうか。",
+      "en": "Shall I open this window?",
+      "word": "開ける",
+      "form": "te-form",
+      "model": "はい、開けてください。"
+    },
+    {
+      "prompt": "ここに座ってもいいですか。",
+      "en": "May I sit here?",
+      "word": "座る",
+      "form": "te-form",
+      "model": "どうぞ、座ってください。"
+    }
+  ]
+}

@@ -126,7 +126,7 @@ function shuffle<T>(items: T[]): void {
   }
 }
 
-export type Screen = 'options' | 'quiz' | 'score'
+export type Screen = 'options' | 'quiz' | 'score' | 'scenes'
 
 export interface Feedback {
   correct: boolean
@@ -485,6 +485,11 @@ export function useQuizEngine() {
     setShowHint((prev) => !prev)
   }
 
+  function openScenes() {
+    setStartError(null)
+    setScreen('scenes')
+  }
+
   function backToStart() {
     setSession(null)
     setQuestionData(null)
@@ -540,5 +545,6 @@ export function useQuizEngine() {
     importProgress,
     startWeakDrill,
     startReview,
+    openScenes,
   }
 }

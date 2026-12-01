@@ -1,0 +1,27 @@
+{
+  "title": "Shopping for a bag",
+  "level": "N5",
+  "turns": [
+    {
+      "prompt": "いらっしゃいませ。何をお探しですか。",
+      "en": "Welcome. What are you looking for?",
+      "word": "買う",
+      "form": "desire polite",
+      "model": "かばんを買いたいです。"
+    },
+    {
+      "prompt": "この赤いかばんはいかがですか。",
+      "en": "How about this red bag?",
+      "word": "高い",
+      "form": "polite",
+      "model": "ちょっと高いです。"
+    },
+    {
+      "prompt": "では、あちらの青いかばんはいかがですか。",
+      "en": "Then how about the blue bag over there?",
+      "word": "見せる",
+      "form": "te-form",
+      "model": "あれを見せてください。"
+    }
+  ]
+}
