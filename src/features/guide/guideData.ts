@@ -33,6 +33,9 @@ const PARENT_OVERRIDES: Record<string, string> = {
   progressive: 'te-form',
   prohibition: 'te-form',
   obligation: 'provisional negative',
+  // お書きになる and お書きする build on the ます stem: 書き(ます).
+  sonkeigo: 'polite',
+  kenjougo: 'polite',
 }
 
 /** The simpler Form that a Form builds on, or "dictionary" for a Form that builds on the dictionary form. */
@@ -79,7 +82,7 @@ export interface FormGuide {
 }
 
 const tables = new Map<string, FormRow[]>()
-const tableOf = (key: string) => tables.get(key) ?? tables.set(key, formTable(WORDS[key], RULES)).get(key)!
+const tableOf = (key: string) => tables.get(key) ?? tables.set(key, formTable(WORDS[key], RULES, key)).get(key)!
 
 /** The curated Words of a group, the lowest JLPT Level first. */
 function wordsOf(group: string): Array<[string, Word]> {
@@ -90,14 +93,16 @@ function wordsOf(group: string): Array<[string, Word]> {
     .sort(([, a], [, b]) => rank(a) - rank(b))
 }
 
-function exampleFor(group: string, form: string, before: string | undefined, target: string): GuideExample | null {
+function exampleFor(group: string, form: string, before: string | undefined, target: string, prefix = ''): GuideExample | null {
   for (const [key, word] of wordsOf(group)) {
     const dictionary = kanjiForm(word.dictionary)
     if (before && !dictionary.endsWith(before)) continue
     const row = tableOf(key).find((r) => r.form === form)
     if (!row) continue
     // The exact spelling this rule makes: 〜れる must not pick 開けられる, which the 〜られる rule makes.
-    const expected = before ? dictionary.slice(0, -before.length) + target : target
+    const expected = before ? prefix + dictionary.slice(0, -before.length) + target : target
+    // An irregular keigo Word (聞く → 伺う) is no example of the regular rule (お聞きする).
+    if (prefix && !row.kanji.includes(expected)) continue
     const i = Math.max(0, row.kanji.indexOf(expected))
     return { key, dictionary, result: row.kanji[i], reading: row.kana[i] }
   }
@@ -114,8 +119,8 @@ export function formGuide(form: string): FormGuide | null {
       label: GROUP_LABELS[group] ?? group,
       rows: rules[form].forms.map((rule) => {
         const target = kanjiForm(rule.after ?? rule.result ?? '')
-        const example = exampleFor(group, form, rule.before, target)
-        const text = rule.result ? `${example?.dictionary ?? group} → ${target}` : `〜${kanjiForm(rule.before ?? '')} → 〜${target}`
+        const example = exampleFor(group, form, rule.before, target, rule.prefix)
+        const text = rule.result ? `${example?.dictionary ?? group} → ${target}` : `〜${kanjiForm(rule.before ?? '')} → ${rule.prefix ?? ''}〜${target}`
         return { rule: text, example }
       }),
     }))

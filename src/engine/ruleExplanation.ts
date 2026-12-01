@@ -1,5 +1,6 @@
 import { calculateConjugation } from './conjugate'
 import { kanaForm, kanjiForm, wordWithParenReading } from './furigana'
+import { keigoIrregular } from './keigo'
 import type { Rules } from './types'
 
 export const GROUP_LABELS: Record<string, string> = {
@@ -49,15 +50,24 @@ const readings = (raw: string, group: string, form: string, rules: Rules) =>
 
 /** The rule that makes the Accepted Answer of a Form, shown after the answer. Unlike the hint, it can show the answer. */
 export function explainRule(group: string, form: string, dictionaryFormRaw: string, rules: Rules): RuleExplanation {
+  const label = GROUP_LABELS[group] ?? group
+  const guideHref = `/guide/${formSlug(form)}`
+  const irregular = keigoIrregular(dictionaryFormRaw, form)
+  if (irregular) {
+    return { text: `${label}: ${withReading(dictionaryFormRaw)} → ${irregular.map(withReading).join(', or ')}`, exception: true, guideHref }
+  }
+
   const forms = rules[group]?.[form]?.forms ?? []
   const steps = forms
     .filter((r) => r.result || (r.before && dictionaryFormRaw.endsWith(r.before)))
-    .map((r) => (r.result ? `${withReading(dictionaryFormRaw)} → ${withReading(r.result)}` : `〜${kanjiForm(r.before ?? '')} → 〜${kanjiForm(r.after ?? '')}`))
+    .map((r) =>
+      r.result ? `${withReading(dictionaryFormRaw)} → ${withReading(r.result)}` : `〜${kanjiForm(r.before ?? '')} → ${r.prefix ?? ''}〜${kanjiForm(r.after ?? '')}`,
+    )
   const parent = REGULAR_PARENT[group]
   return {
-    text: `${GROUP_LABELS[group] ?? group}: ${steps.join(', or ') || 'no suffix rule, learn this form by heart'}`,
+    text: `${label}: ${steps.join(', or ') || 'no suffix rule, learn this form by heart'}`,
     exception:
       !REGULAR_GROUPS.includes(group) && (!parent || readings(dictionaryFormRaw, group, form, rules) !== readings(dictionaryFormRaw, parent, form, rules)),
-    guideHref: `/guide/${formSlug(form)}`,
+    guideHref,
   }
 }

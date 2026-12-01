@@ -16,6 +16,22 @@ describe('explainRule', () => {
     })
   })
 
+  it('shows the お prefix of a regular keigo rule (issue #30)', () => {
+    expect(explainRule('godan', 'sonkeigo', '書く', rules)).toEqual({ text: 'godan verb: 〜く → お〜きになる', exception: false, guideHref: '/guide/sonkeigo' })
+    expect(explainRule('ichidan', 'polite kenjougo', '教える', rules).text).toBe('ichidan verb: 〜る → お〜します')
+  })
+
+  it('marks an irregular keigo Word as an exception and shows its answers (issue #30)', () => {
+    expect(explainRule('ichidan', 'sonkeigo', '食べる', rules)).toEqual({
+      text: 'ichidan verb: 食べる → 召(め)し上(あ)がる',
+      exception: true,
+      guideHref: '/guide/sonkeigo',
+    })
+    expect(explainRule('godan', 'kenjougo', '聞く', rules).text).toBe('godan verb: 聞く → 伺(うかが)う, or お聞(き)きする')
+    // 聞く follows the regular rule for sonkeigo.
+    expect(explainRule('godan', 'sonkeigo', '聞く', rules).exception).toBe(false)
+  })
+
   it('marks 行く as an exception and shows its fixed result', () => {
     expect(explainRule('iku', 'te-form', '行[い]く', rules)).toEqual({
       text: 'godan verb: 行(い)く → 行(い)って',

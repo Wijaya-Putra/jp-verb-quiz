@@ -38,6 +38,10 @@ const GOLDEN: Record<string, { group: string; answers: Record<string, string[]> 
     group: 'godan',
     answers: table(`
 dictionary = 書く
+sonkeigo = お書きになる
+polite sonkeigo = お書きになります
+kenjougo = お書きする
+polite kenjougo = お書きします
 negative = 書かない
 polite = 書きます
 polite negative = 書きません
@@ -118,6 +122,10 @@ polite causative passive past negative = 書かせられませんでした, 書�
     group: 'ichidan',
     answers: table(`
 dictionary = 食べる
+sonkeigo = 召し上がる
+polite sonkeigo = 召し上がります
+kenjougo = いただく
+polite kenjougo = いただきます
 negative = 食べない
 polite = 食べます
 polite negative = 食べません
@@ -198,6 +206,10 @@ polite causative passive past negative = 食べさせられませんでした
     group: 'suru',
     answers: table(`
 dictionary = 勉強する
+sonkeigo = 勉強なさる
+polite sonkeigo = 勉強なさいます
+kenjougo = 勉強いたす
+polite kenjougo = 勉強いたします
 negative = 勉強しない
 polite = 勉強します
 polite negative = 勉強しません
@@ -278,6 +290,10 @@ polite causative passive past negative = 勉強させられませんでした
     group: 'kuru',
     answers: table(`
 dictionary = 来る
+sonkeigo = いらっしゃる, おいでになる
+polite sonkeigo = いらっしゃいます, おいでになります
+kenjougo = 参る
+polite kenjougo = 参ります
 negative = 来ない
 polite = 来ます
 polite negative = 来ません
@@ -358,6 +374,10 @@ polite causative passive past negative = 来させられませんでした
     group: 'iku',
     answers: table(`
 dictionary = 行く
+sonkeigo = いらっしゃる, おいでになる
+polite sonkeigo = いらっしゃいます, おいでになります
+kenjougo = 参る, 伺う
+polite kenjougo = 参ります, 伺います
 negative = 行かない
 polite = 行きます
 polite negative = 行きません
@@ -469,6 +489,10 @@ polite prohibition = あってはいけません, あってはなりません
     group: 'iru',
     answers: table(`
 dictionary = いる
+sonkeigo = いらっしゃる
+polite sonkeigo = いらっしゃいます
+kenjougo = おる
+polite kenjougo = おります
 negative = いない
 polite = います
 polite negative = いません
@@ -954,6 +978,64 @@ describe('Golden Table', () => {
       })
     })
   }
+})
+
+/** Keigo (issue #30): the irregular keigo Words, and regular Words of each rule. Cells: sonkeigo | polite sonkeigo | kenjougo | polite kenjougo; "-" means no such Form. */
+const KEIGO: Record<string, string> = Object.fromEntries(
+  `
+待つ = お待ちになる | お待ちになります | お待ちする | お待ちします
+教える = お教えになる | お教えになります | お教えする | お教えします
+飲む = 召し上がる | 召し上がります | いただく | いただきます
+言う = おっしゃる | おっしゃいます | 申す, 申し上げる | 申します, 申し上げます
+見る = ご覧になる | ご覧になります | 拝見する | 拝見します
+もらう = お貰いになる | お貰いになります | いただく | いただきます
+会う = お会いになる | お会いになります | お目にかかる, お会いする | お目にかかります, お会いします
+聞く = お聞きになる | お聞きになります | 伺う, お聞きする | 伺います, お聞きします
+寝る = お休みになる | お休みになります | - | -
+着る = お召しになる | お召しになります | - | -
+思う = お思いになる | お思いになります | 存じる | 存じます
+訪ねる = お訪ねになる | お訪ねになります | 伺う, お訪ねする | 伺います, お訪ねします
+知る = ご存じだ | ご存じです | 存じる, 存じ上げる | 存じます, 存じ上げます
+居る = いらっしゃる | いらっしゃいます | おる | おります
+死ぬ = お亡くなりになる | お亡くなりになります | - | -
+得る = - | - | - | -
+似る = - | - | - | -
+分かる = お分かりになる | お分かりになります | - | -
+座る = お座りになる | お座りになります | - | -
+願う = お願いになる | お願いになります | お願いする | お願いします
+届ける = お届けになる | お届けになります | お届けする | お届けします
+`
+    .trim()
+    .split('\n')
+    .map((line) => line.split('=').map((part) => part.trim())),
+)
+const KEIGO_FORMS = ['sonkeigo', 'polite sonkeigo', 'kenjougo', 'polite kenjougo']
+
+describe('Keigo Golden Table (issue #30)', () => {
+  for (const [key, cells] of Object.entries(KEIGO)) {
+    it(`${key}: ${cells}`, () => {
+      const forms = formsOf(key)
+      cells.split('|').forEach((cell, i) => {
+        const expected = cell.trim() === '-' ? undefined : sorted(cell.split(',').map((answer) => answer.trim()))
+        const actual = forms.kanji[KEIGO_FORMS[i]]
+        expect(actual && sorted(actual), `${key} ${KEIGO_FORMS[i]}`).toEqual(expected)
+      })
+    })
+  }
+
+  it('gives the kana answer of a keigo Form', () => {
+    expect(formsOf('書く').hiragana.sonkeigo).toEqual(['おかきになる'])
+    expect(formsOf('食べる').hiragana['polite sonkeigo']).toEqual(['めしあがります'])
+    expect(sorted(formsOf('来る').hiragana.sonkeigo)).toEqual(['いらっしゃる', 'おいでになる'])
+    expect(formsOf('来る').hiragana.kenjougo).toEqual(['まいる'])
+    expect(formsOf('見る').hiragana.kenjougo).toEqual(['はいけんする'])
+  })
+
+  it('gives no keigo Form to adjectives, the copula, ある or the honorific verbs', () => {
+    for (const key of ['高い', 'いい', '静かだ', '学生だ', 'ある', 'いらっしゃる']) {
+      expect(Object.keys(formsOf(key).kanji).filter((form) => /sonkeigo|kenjougo/.test(form)), key).toEqual([])
+    }
+  })
 })
 
 describe('Verb Group data', () => {

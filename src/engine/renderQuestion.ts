@@ -60,6 +60,10 @@ const QUESTION_PHRASES: Record<string, [string, string, string]> = {
   'non-obligation': ['remove the', 'obligation (must) pattern', 'from the following'],
   prohibition: ['convert the following to the', 'prohibition (must not) form', ''],
   'non-prohibition': ['remove the', 'prohibition (must not) pattern', 'from the following'],
+  sonkeigo: ['convert the following to', 'honorific keigo (尊敬語)', ''],
+  'non-sonkeigo': ['convert the following from', 'honorific keigo (尊敬語)', 'to the regular form'],
+  kenjougo: ['convert the following to', 'humble keigo (謙譲語)', ''],
+  'non-kenjougo': ['convert the following from', 'humble keigo (謙譲語)', 'to the regular form'],
 }
 
 function joinPhrase(parts: [string, string, string]): string {

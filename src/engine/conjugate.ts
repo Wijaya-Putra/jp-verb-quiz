@@ -1,4 +1,5 @@
 import { kanaForms, kanjiForm, kanjiForms } from './furigana'
+import { HUMBLE_WORDS, KEIGO_IRREGULARS } from './keigo'
 import type { ConjugationForms, Rules, VerbFormSet, WordConjugations, WordsMap } from './types'
 
 export function calculateConjugation(base: string, group: string, conjugation: string, rules: Rules): ConjugationForms | undefined {
@@ -16,7 +17,7 @@ export function calculateConjugation(base: string, group: string, conjugation: s
 
   groupRules.forms.forEach((rule) => {
     if (rule.before && rule.after && base.endsWith(rule.before)) {
-      result.forms.push(base.slice(0, base.length - rule.before.length) + rule.after)
+      result.forms.push((rule.prefix ?? '') + base.slice(0, base.length - rule.before.length) + rule.after)
     }
     if (rule.result) {
       result.forms.push(rule.result)
@@ -26,13 +27,26 @@ export function calculateConjugation(base: string, group: string, conjugation: s
   return result
 }
 
-function calculateConjugationsFor(base: string, group: string, rules: Rules): WordConjugations {
+function calculateConjugationsFor(base: string, group: string, rules: Rules, key: string): WordConjugations {
   const conjugations: WordConjugations = { dictionary: { forms: [base] } }
 
   Object.keys(rules[group] ?? {}).forEach((conjugation) => {
     const result = calculateConjugation(base, group, conjugation, rules)
     if (result) conjugations[conjugation] = result
   })
+
+  const irregular = KEIGO_IRREGULARS[key] ?? {}
+  // The humble お〜する is only for an action that you do for a respected person (お待ちする, not お分かりする).
+  if ((group === 'godan' || group === 'ichidan') && !HUMBLE_WORDS.has(key)) {
+    for (const form of ['kenjougo', 'polite kenjougo'] as const) if (!irregular[form]) delete conjugations[form]
+  }
+
+  // An irregular keigo Word replaces the regular keigo Forms of its group (食べる → 召し上がる).
+  for (const [form, answers] of Object.entries(irregular)) {
+    if (!conjugations[form]) continue
+    if (answers.length) conjugations[form] = { forms: answers }
+    else delete conjugations[form]
+  }
 
   return conjugations
 }
@@ -43,7 +57,7 @@ export function calculateAllConjugations(words: WordsMap, rules: Rules): Record<
 
   Object.keys(words).forEach((word) => {
     const { dictionary, group } = words[word]
-    allConjugations[word] = calculateConjugationsFor(dictionary, group, rules)
+    allConjugations[word] = calculateConjugationsFor(dictionary, group, rules, word)
   })
 
   return allConjugations
@@ -60,7 +74,7 @@ export function calculateAllReadingConjugations(words: WordsMap, rules: Rules): 
 
   Object.keys(words).forEach((word) => {
     const { reading, group } = words[word]
-    if (reading) allConjugations[word] = calculateConjugationsFor(reading, group, rules)
+    if (reading) allConjugations[word] = calculateConjugationsFor(reading, group, rules, word)
   })
 
   return allConjugations
