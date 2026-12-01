@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Progress } from '@/components/ui/progress'
 import type { useQuizEngine } from '@/features/practice/useQuizEngine'
-import { convertRomajiAtCursor } from '@/engine'
+import { convertRomajiAtCursor, MEANING } from '@/engine'
 import { speak, useJapaneseVoice } from '@/features/practice/useJapaneseVoice'
 import { playCorrectSfx, playTypingSfx, playWrongSfx } from '@/lib/sfx'
 
@@ -254,6 +254,25 @@ function Explanation({ questionData }: { questionData: NonNullable<Engine['quest
         )}
         {explanation.notes && <p className="mt-2 text-sm">{explanation.notes}</p>}
       </div>
+      {questionData.spec.transformation.type === MEANING ? (
+        <div>
+          <h3 className="font-semibold">Accepted Answers</h3>
+          <p>
+            <AnswerList answers={questionData.answerReadingHtml} />
+          </p>
+        </div>
+      ) : (
+        <FormSteps questionData={questionData} />
+      )}
+    </div>
+  )
+}
+
+/** Steps 1 and 2 of the explanation: from the given Form to the asked Form. */
+function FormSteps({ questionData }: { questionData: NonNullable<Engine['questionData']> }) {
+  const { explanation } = questionData
+  return (
+    <>
       <div>
         <h3 className="font-semibold">1. Recognise the given form</h3>
         <p>
@@ -280,6 +299,6 @@ function Explanation({ questionData }: { questionData: NonNullable<Engine['quest
         )}
         {questionData.isTrick && <p className="text-muted-foreground text-sm italic">This was a trick question — the form was already correct.</p>}
       </div>
-    </div>
+    </>
   )
 }
