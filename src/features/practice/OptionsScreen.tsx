@@ -56,7 +56,10 @@ export function OptionsScreen(engine: Engine) {
     <main className="mx-auto max-w-4xl space-y-6 p-4 sm:p-6">
       <div className="space-y-3">
         <h1 className="text-2xl font-semibold sm:text-3xl">Practice</h1>
-        <ModePicker dueCount={engine.reviews.due.length} nextDue={engine.reviews.next} onReview={engine.startReview} />
+        <ModePicker
+          meaning={engine.options.flags.meaning_quiz === true}
+          onMeaning={(on) => engine.setFlag('meaning_quiz', on)}
+          dueCount={engine.reviews.due.length} nextDue={engine.reviews.next} onReview={engine.startReview} />
       </div>
 
       {startError && (
@@ -187,7 +190,7 @@ function CustomOptions({ engine }: { engine: Engine }) {
         </div>
       </div>
       <Badge variant="secondary" className="text-sm" aria-live="polite">
-        {wordsLoading ? 'Loading Words…' : sentencesLoading ? 'Loading example sentences…' : `${options.flags.fill_in_blank ? 'Fill-in-the-Blank Questions' : 'Quiz Pool size'}: ${poolSize}`}
+        {wordsLoading ? 'Loading Words…' : sentencesLoading ? 'Loading example sentences…' : `${options.flags.meaning_quiz ? 'Words' : options.flags.fill_in_blank ? 'Fill-in-the-Blank Questions' : 'Quiz Pool size'}: ${poolSize}`}
       </Badge>
 
       {!options.flags.plain && !options.flags.polite && <p className="text-destructive text-sm">You must select at least one of 'Plain' and 'Polite'.</p>}

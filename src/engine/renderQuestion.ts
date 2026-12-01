@@ -2,12 +2,15 @@ import { getConversionHint } from './conversionHint'
 import { getVerbForms } from './conjugate'
 import { splitSentence } from './fillInBlank'
 import { kanaForm, kanjiForm, wordWithParenReading } from './furigana'
+import { MEANING, meaningAnswers } from './meaningQuiz'
 import { getLevelLabels } from './options'
 import { explainRule, GROUP_LABELS, type RuleExplanation } from './ruleExplanation'
 import { commaList } from './transformations'
 import type { DisplayMode, QuestionSpec, QuizOptions, Rules, Transformation, Word, WordConjugations, WordsMap } from './types'
 
 const KATAKANA_PATTERN = /[゠-ヿ]/
+
+const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 function renderWord(kanjiRaw: string, kanjiPlain: string, kana: string, mode: DisplayMode): string {
   if (mode === 'kana') return kana
@@ -27,6 +30,7 @@ const QUESTION_PHRASES: Record<string, [string, string, string]> = {
   て: ['add the', 'て pattern', 'to the following'],
   'non-て': ['remove the', 'て pattern', 'from the following'],
   potential: ['make the following', 'potential', ''],
+  meaning: ['type the', 'Japanese Word', 'for this meaning'],
   'non-potential': ['make the following', 'non-potential', ''],
   conditional: ['make the following', 'conditional', ''],
   'non-conditional': ['make the following', 'non-conditional', ''],
@@ -160,22 +164,26 @@ export function buildQuestionData(
     ? ['fill in the blank with the', formLabel, 'of the following']
     : (QUESTION_PHRASES[transformation.phrase] ?? ['', transformation.phrase, ''])
 
+  // A Meaning Quiz question shows the English meaning and accepts every Word with that meaning.
+  const meaningAnswerSet = transformation.type === MEANING ? meaningAnswers(entry, words, conjugations, readingConjugations) : null
+
   return {
     spec,
-    questionPhrase: spec.sentence ? joinPhrase(phraseParts) : describeCarriedTags(joinPhrase(phraseParts), transformation),
+    questionPhrase: spec.sentence || meaningAnswerSet ? joinPhrase(phraseParts) : describeCarriedTags(joinPhrase(phraseParts), transformation),
     questionHighlight: phraseParts[1],
-    givenWordHtml,
-    answerKanji,
-    answerKana,
-    answerPlain,
-    answerReadingHtml,
+    givenWordHtml: meaningAnswerSet ? escapeHtml(word.meaning) : givenWordHtml,
+    answerKanji: meaningAnswerSet?.kanji ?? answerKanji,
+    answerKana: meaningAnswerSet?.kana ?? answerKana,
+    answerPlain: meaningAnswerSet ? (mode === 'kana' ? meaningAnswerSet.kana : meaningAnswerSet.kanji) : answerPlain,
+    answerReadingHtml: meaningAnswerSet?.readingHtml ?? answerReadingHtml,
     isKatakana: KATAKANA_PATTERN.test(word.reading),
     isTrick: transformation.tags.includes('trick'),
     levelLabels: getLevelLabels(word),
     sentence: spec.sentence ? { ...splitSentence(spec.sentence.jp, spec.sentence.blank), blank: spec.sentence.blank, en: spec.sentence.en, formLabel } : null,
     explanation: {
       dictionaryHtml,
-      meaning: word.meaning,
+      // In a Meaning Quiz the meaning is the question, so the card does not repeat it.
+      meaning: meaningAnswerSet ? '' : word.meaning,
       sentenceJp: word.sentences[0],
       sentenceEn: word.sentences[1],
       notes: word.notes[0] ?? '',

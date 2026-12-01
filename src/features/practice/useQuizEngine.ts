@@ -17,6 +17,8 @@ import {
   groupLogByQuestion,
   isSessionComplete,
   loadProgress,
+  MEANING,
+  meaningQuizSpecs,
   pickQuestionSpec,
   recordAnswer,
   recordReview,
@@ -222,7 +224,9 @@ export function useQuizEngine() {
   }, [words, conjugations, readingConjugations])
 
   // The Example Sentences are large (~700 KB gzipped), so they load only when the Learner turns Fill-in-the-Blank on.
-  const fillMode = options.flags.fill_in_blank === true
+  // The Meaning Quiz mode wins over Fill-in-the-Blank: it asks no Form.
+  const meaningMode = options.flags.meaning_quiz === true
+  const fillMode = !meaningMode && options.flags.fill_in_blank === true
   const [sentences, setSentences] = useState<SentencesMap | null>(null)
   useEffect(() => {
     if (!fillMode || sentences) return
@@ -238,12 +242,14 @@ export function useQuizEngine() {
 
   const poolSize = useMemo(
     () =>
-      fillMode
-        ? sentences
-          ? fillInBlankSpecs(words, sentences, questionPool, formsByWord, options).length
-          : 0
-        : countQuestions(words, options, questionPool, transformations, formsByWord, conjugations),
-    [words, fillMode, sentences, questionPool, transformations, formsByWord, conjugations, options.flags, options.questionFocus],
+      meaningMode
+        ? meaningQuizSpecs(words, questionPool, options).length
+        : fillMode
+          ? sentences
+            ? fillInBlankSpecs(words, sentences, questionPool, formsByWord, options).length
+            : 0
+          : countQuestions(words, options, questionPool, transformations, formsByWord, conjugations),
+    [words, meaningMode, fillMode, sentences, questionPool, transformations, formsByWord, conjugations, options.flags, options.questionFocus],
   )
 
   function setFlag(key: string, value: boolean) {
@@ -305,8 +311,21 @@ export function useQuizEngine() {
 
   function startQuiz() {
     if (wordsLoading) setStartError('The Words are still loading. Try again in a moment.')
+    else if (meaningMode) startMeaningQuiz()
     else if (fillMode) startFillInBlank()
     else startQuizWith(options, questionPool, poolSize)
+  }
+
+  /** A Meaning Quiz: random Words of the Quiz Pool, each asked by its English meaning. */
+  function startMeaningQuiz() {
+    beginRandomSession(meaningQuizSpecs(words, questionPool, options), 'No Words for the current filters.')
+  }
+
+  /** A quiz of the requested length, picked at random from the specs. */
+  function beginRandomSession(specs: QuestionSpec[], emptyError: string) {
+    shuffle(specs)
+    const numQuestions = Math.max(1, parseInt(options.numQuestions, 10) || 0)
+    beginSession(specs.slice(0, numQuestions), options, emptyError)
   }
 
   /** A quiz of Fill-in-the-Blank Questions: random Word × Form pairs that have an Example Sentence, each with a fresh random sentence. */
@@ -315,10 +334,7 @@ export function useQuizEngine() {
       setStartError('The example sentences are still loading. Try again in a moment.')
       return
     }
-    const specs = fillInBlankSpecs(words, sentences, questionPool, formsByWord, options)
-    shuffle(specs)
-    const numQuestions = Math.max(1, parseInt(options.numQuestions, 10) || 0)
-    beginSession(specs.slice(0, numQuestions), options, 'No Fill-in-the-Blank Questions for the current filters.')
+    beginRandomSession(fillInBlankSpecs(words, sentences, questionPool, formsByWord, options), 'No Fill-in-the-Blank Questions for the current filters.')
   }
 
   /** Quick start: applies a built-in preset and starts its quiz in one step (state updates are not visible until the next render). */
@@ -430,7 +446,8 @@ export function useQuizEngine() {
 
     setSession(nextSession)
     setFeedback({ correct, response: trimmed })
-    setProgress((prev) => recordReview(prev, spec.entry, spec.transformation.to, correct))
+    // A Review is one Word in one Form; a Meaning Quiz question asks no Form.
+    if (spec.transformation.type !== MEANING) setProgress((prev) => recordReview(prev, spec.entry, spec.transformation.to, correct))
 
     if (correct && options.flags.go_to_next_question) {
       proceedFrom(nextSession)

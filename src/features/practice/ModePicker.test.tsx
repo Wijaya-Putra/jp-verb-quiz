@@ -4,25 +4,39 @@ import { ModePicker } from './ModePicker'
 
 afterEach(cleanup)
 
+const props = { meaning: false, onMeaning: () => {}, dueCount: 0, nextDue: null, onReview: () => {} }
+
 describe('ModePicker', () => {
   it('shows every mode; Conjugation is selected, and a mode that does not exist yet shows "Coming soon"', () => {
-    render(<ModePicker dueCount={0} nextDue={null} onReview={() => {}} />)
+    render(<ModePicker {...props} />)
     expect(screen.getByRole('button', { name: 'Conjugation' })).toHaveAttribute('aria-pressed', 'true')
-    for (const mode of ['Meaning Quiz', 'Scenes']) {
-      expect(screen.getByRole('button', { name: `${mode} Coming soon` })).toBeDisabled()
-    }
+    expect(screen.getByRole('button', { name: 'Meaning Quiz' })).toHaveAttribute('aria-pressed', 'false')
+    expect(screen.getByRole('button', { name: 'Scenes Coming soon' })).toBeDisabled()
     expect(screen.getByRole('button', { name: 'Review No Reviews yet' })).toBeDisabled()
+  })
+
+  it('selects the Meaning Quiz, and Conjugation again', () => {
+    const onMeaning = vi.fn()
+    const { rerender } = render(<ModePicker {...props} onMeaning={onMeaning} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Meaning Quiz' }))
+    expect(onMeaning).toHaveBeenLastCalledWith(true)
+
+    rerender(<ModePicker {...props} meaning onMeaning={onMeaning} />)
+    expect(screen.getByRole('button', { name: 'Meaning Quiz' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: 'Conjugation' })).toHaveAttribute('aria-pressed', 'false')
+    fireEvent.click(screen.getByRole('button', { name: 'Conjugation' }))
+    expect(onMeaning).toHaveBeenLastCalledWith(false)
   })
 
   it('shows the number of due Reviews and starts the Review mode', () => {
     const onReview = vi.fn()
-    render(<ModePicker dueCount={3} nextDue={null} onReview={onReview} />)
+    render(<ModePicker {...props} dueCount={3} onReview={onReview} />)
     fireEvent.click(screen.getByRole('button', { name: 'Review 3 due' }))
     expect(onReview).toHaveBeenCalledOnce()
   })
 
   it('with no due Reviews, says when the next Review is due', () => {
-    render(<ModePicker dueCount={0} nextDue="2026-12-02T09:00:00.000Z" onReview={() => {}} />)
+    render(<ModePicker {...props} nextDue="2026-12-02T09:00:00.000Z" />)
     const button = screen.getByRole('button', { name: /^Review Next: / })
     expect(button).toBeDisabled()
     expect(button).toHaveTextContent('2026')

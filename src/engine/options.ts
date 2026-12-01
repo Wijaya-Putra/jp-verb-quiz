@@ -59,6 +59,7 @@ export const DEFAULT_OPTIONS: QuizOptions = {
     trick: true,
     go_to_next_question: false,
     fill_in_blank: false,
+    meaning_quiz: false,
     n5: true,
     n4: true,
     n3: true,

@@ -399,6 +399,29 @@ describe('useQuizEngine', () => {
     })
   })
 
+  describe('Meaning Quiz (issue #28)', () => {
+    it('asks the Words of the Quiz Pool by meaning and accepts the kana reading', () => {
+      const hook = renderHook(() => useQuizEngine())
+      const conjugationPool = hook.result.current.poolSize
+      act(() => hook.result.current.setFlag('meaning_quiz', true))
+      const pool = Object.values(words).filter((w) => !w.unverified && wordPassesFilters(w, DEFAULT_OPTIONS) && DEFAULT_OPTIONS.flags[w.group])
+      expect(hook.result.current.poolSize).toBe(pool.length)
+      expect(hook.result.current.poolSize).not.toBe(conjugationPool)
+
+      act(() => hook.result.current.setNumQuestions('3'))
+      act(() => hook.result.current.startQuiz())
+      const q = hook.result.current.questionData!
+      expect(q.spec.transformation.type).toBe('meaning')
+      expect(q.givenWordHtml).toBe(words[q.spec.entry].meaning)
+      expect(hook.result.current.session!.totalQuestions).toBe(3)
+
+      act(() => hook.result.current.submitAnswer(q.answerKana[0]))
+      expect(hook.result.current.feedback!.correct).toBe(true)
+      // A Review is one Word in one Form; the Meaning Quiz asks no Form.
+      expect(hook.result.current.progress.reviews).toEqual({})
+    })
+  })
+
   describe('progress (issue #5)', () => {
     type Hook = { result: { current: ReturnType<typeof useQuizEngine> } }
     const answerRight = (hook: Hook) => act(() => hook.result.current.submitAnswer(hook.result.current.questionData!.answerKanji[0]))
