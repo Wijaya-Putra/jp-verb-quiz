@@ -1,0 +1,27 @@
+{
+  "title": "Last weekend",
+  "level": "N5",
+  "turns": [
+    {
+      "prompt": "週末は何をしましたか。",
+      "en": "What did you do on the weekend?",
+      "word": "見る",
+      "form": "polite past",
+      "model": "映画を見ました。"
+    },
+    {
+      "prompt": "だれと行きましたか。",
+      "en": "Who did you go with?",
+      "word": "行く",
+      "form": "polite past",
+      "model": "友達と行きました。"
+    },
+    {
+      "prompt": "映画の後で、何を食べましたか。",
+      "en": "What did you eat after the movie?",
+      "word": "食べる",
+      "form": "polite past",
+      "model": "ラーメンを食べました。"
+    }
+  ]
+}

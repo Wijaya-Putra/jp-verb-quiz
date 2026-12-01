@@ -1,0 +1,27 @@
+{
+  "title": "At the station",
+  "level": "N5",
+  "turns": [
+    {
+      "prompt": "どこへ行きますか。",
+      "en": "Where are you going?",
+      "word": "行く",
+      "form": "polite",
+      "model": "東京へ行きます。"
+    },
+    {
+      "prompt": "何に乗りますか。",
+      "en": "What will you take?",
+      "word": "乗る",
+      "form": "polite",
+      "model": "電車に乗ります。"
+    },
+    {
+      "prompt": "何時に帰りますか。",
+      "en": "What time will you go home?",
+      "word": "帰る",
+      "form": "polite",
+      "model": "七時に帰ります。"
+    }
+  ]
+}

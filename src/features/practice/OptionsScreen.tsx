@@ -59,6 +59,7 @@ export function OptionsScreen(engine: Engine) {
         <ModePicker
           meaning={engine.options.flags.meaning_quiz === true}
           onMeaning={(on) => engine.setFlag('meaning_quiz', on)}
+          onScenes={engine.openScenes}
           dueCount={engine.reviews.due.length} nextDue={engine.reviews.next} onReview={engine.startReview} />
       </div>
 
