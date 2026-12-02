@@ -2,6 +2,7 @@ import { cleanup, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import DictionaryWordPage, { generateMetadata, generateStaticParams } from '../../../app/dictionary/[word]/page'
 import { ALL_WORDS, PRERENDERED_KEYS } from './data'
+import { wordPageProps } from './wordPageData'
 
 afterEach(cleanup)
 
@@ -17,11 +18,32 @@ describe('/dictionary/[word]', () => {
     expect(meanings.length).toBeGreaterThan(1)
     expect(screen.getByText('ichidan verb')).toBeInTheDocument()
     expect(screen.getByText('JLPT N5 (est.)')).toBeInTheDocument()
-    const plain = within(screen.getByRole('region', { name: 'Plain and polite' }))
-    expect(plain.getByRole('rowheader', { name: 'Polite past' }).closest('tr')).toHaveTextContent('食べませんでした')
-    expect(plain.getByRole('link', { name: 'Past negative: did not ~' })).toHaveAttribute('href', '/guide/past-negative')
-    expect(screen.getByRole('region', { name: 'Connective and other' })).toHaveTextContent('食べて')
     expect(screen.getByRole('heading', { name: 'Example Sentences' })).toBeInTheDocument()
+  })
+
+  it('shows a summary, then every Form in one table with Positive and Negative columns (issue #75)', async () => {
+    render(await DictionaryWordPage(params('食べる')))
+    const summary = within(screen.getByRole('region', { name: 'Summary' }))
+    expect(summary.getByText('ichidan verb')).toBeInTheDocument()
+    expect(summary.getByText('Stem').nextElementSibling).toHaveTextContent('食べ')
+    expect(summary.getByText('Te-form').nextElementSibling).toHaveTextContent('食べて')
+
+    const table = within(screen.getByRole('table', { name: 'Every Form' }))
+    expect(table.getAllByRole('columnheader').map((th) => th.textContent)).toEqual(['Positive', 'Negative'])
+    expect(table.getByRole('heading', { level: 3, name: /^Progressive/ })).toBeInTheDocument()
+    expect(table.getByRole('link', { name: 'Progressive (〜ている) in the Guide' })).toHaveAttribute('href', '/guide/progressive')
+    const politePast = table.getAllByRole('rowheader', { name: /^Polite past/ })[0].closest('tr')!
+    expect(politePast).toHaveTextContent('食べました')
+    expect(politePast).toHaveTextContent('食べませんでした')
+    expect(politePast).toHaveTextContent('did ~')
+    expect(table.getAllByRole('rowheader', { name: /^Te-form/ })[0].closest('tr')).toHaveTextContent('食べて')
+  })
+
+  it('still shows every Form of the Word (issue #75)', async () => {
+    const props = wordPageProps('来る')!
+    render(await DictionaryWordPage(params('来る')))
+    const table = screen.getByRole('table', { name: 'Every Form' })
+    for (const row of props.forms) for (const kanji of row.kanji) expect(table).toHaveTextContent(kanji)
   })
 
   it('says "No level" for a Word with no JLPT Level, and links "Practise this Word" to a quiz with only this Word', async () => {
