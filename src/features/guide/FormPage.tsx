@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import type { GrammarPattern } from '@/features/grammar/grammarData'
 import { formLabel, formSlug, type FormGuide, type GuideGroup } from './guideData'
 
 export function FormLink({ form }: { form: string }) {
@@ -64,7 +65,7 @@ function RuleTable({ id, title, groups }: { id: string; title: string; groups: G
 }
 
 /** One Guide page: the prose from MDX, then the rule tables and the Form map links that the engine generates. */
-export function FormPage({ guide, children }: { guide: FormGuide; children: ReactNode }) {
+export function FormPage({ guide, patterns = [], children }: { guide: FormGuide; patterns?: GrammarPattern[]; children: ReactNode }) {
   return (
     <main className="mx-auto max-w-3xl space-y-8 p-4 sm:p-6">
       <nav aria-label="Breadcrumb" className="text-muted-foreground text-sm">
@@ -95,6 +96,23 @@ export function FormPage({ guide, children }: { guide: FormGuide; children: Reac
           </p>
         )}
       </section>
+      {patterns.length > 0 && (
+        <section aria-labelledby="grammar" className="space-y-2">
+          <h2 id="grammar" className="text-xl font-semibold">
+            Grammar Patterns that use it
+          </h2>
+          <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
+            {patterns.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/grammar/${p.slug}`} className="jp-text underline underline-offset-4" lang="ja">
+                  {p.pattern}
+                </Link>{' '}
+                <span className="text-muted-foreground text-sm">JLPT {p.level}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </main>
   )
 }
