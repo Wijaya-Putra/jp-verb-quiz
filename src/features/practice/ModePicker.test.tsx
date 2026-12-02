@@ -15,6 +15,12 @@ describe('ModePicker', () => {
     expect(screen.queryByText('Coming soon')).toBeNull()
   })
 
+  it('explains each of the four modes in one line (issue #73)', () => {
+    render(<ModePicker {...props} />)
+    for (const name of ['Conjugation', 'Meaning Quiz', 'Scenes']) expect(screen.getByRole('button', { name })).toHaveAccessibleDescription(/\w/)
+    expect(screen.getByRole('button', { name: /^Review/ })).toHaveAccessibleDescription(/\w/)
+  })
+
   it('opens the Scenes', () => {
     const onScenes = vi.fn()
     render(<ModePicker {...props} onScenes={onScenes} />)

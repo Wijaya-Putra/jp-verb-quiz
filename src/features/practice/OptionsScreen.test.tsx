@@ -43,7 +43,7 @@ function renderScreen(overrides: Partial<Engine> = {}) {
 
 /** Opens the Custom options; on desktop they show inline as an accordion. */
 function openCustom() {
-  fireEvent.click(screen.getByRole('button', { name: 'Custom options' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Customise' }))
 }
 
 function openSection(name: string) {
@@ -51,13 +51,17 @@ function openSection(name: string) {
 }
 
 function pickPreset(name: string) {
-  fireEvent.click(screen.getByLabelText('Preset'))
-  fireEvent.click(screen.getByRole('option', { name }))
+  fireEvent.click(screen.getByRole('radio', { name }))
 }
 
 describe('OptionsScreen — Presets', () => {
-  it('lists every built-in Preset in a dropdown, and Start starts the selected one', () => {
+  it('lists every built-in Preset as a visible choice with a summary, and Start starts the selected one (issue #73)', () => {
     const engine = renderScreen()
+    const list = within(screen.getByRole('radiogroup', { name: 'Preset' }))
+    expect(list.getAllByRole('radio')).toHaveLength(Object.keys(BUILTIN_PRESETS).length)
+    expect(list.getAllByRole('radio')[0]).toBeChecked()
+    expect(list.getAllByRole('radio')[0]).toHaveAccessibleDescription(/^\d+ questions: /)
+    expect(screen.queryByText(/ · /)).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Start' }))
     expect(engine.startPreset).toHaveBeenLastCalledWith(Object.keys(BUILTIN_PRESETS)[0])
 
@@ -67,11 +71,12 @@ describe('OptionsScreen — Presets', () => {
     expect(engine.startPreset).toHaveBeenLastCalledWith(last)
   })
 
-  it('lists a saved Preset under "My Presets", and only a saved Preset has Delete', () => {
+  it('lists a saved Preset in the same list, marked as mine, and only a saved Preset has Delete (issue #73)', () => {
     const engine = renderScreen({ presets: { 'My Preset': DEFAULT_OPTIONS } })
-    expect(screen.queryByRole('button', { name: /^Delete/ })).not.toBeInTheDocument()
+    const mine = screen.getByRole('radio', { name: 'My Preset' })
+    expect(mine.closest('li')).toHaveTextContent('Mine')
+    expect(screen.getAllByRole('button', { name: /^Delete/ })).toHaveLength(1)
 
-    pickPreset('My Preset')
     fireEvent.click(screen.getByRole('button', { name: 'Delete My Preset' }))
     expect(engine.removePreset).toHaveBeenCalledWith('My Preset')
   })
@@ -91,6 +96,15 @@ describe('OptionsScreen — Presets', () => {
     renderScreen()
     expect(screen.getByRole('group', { name: 'Mode' })).toBeInTheDocument()
   })
+
+  it('shows the start error under the step that caused it (issue #73)', () => {
+    const engine = makeEngine({ reviews: { due: [{} as never], next: null } })
+    const { rerender } = render(<OptionsScreen {...engine} />)
+    fireEvent.click(screen.getByRole('button', { name: /^Review/ }))
+    rerender(<OptionsScreen {...engine} startError="No Reviews are due." />)
+    expect(within(screen.getByRole('region', { name: 'Mode' })).getByRole('alert')).toHaveTextContent('No Reviews are due.')
+    expect(within(screen.getByRole('region', { name: 'Preset' })).queryByRole('alert')).not.toBeInTheDocument()
+  })
 })
 
 describe('OptionsScreen — Custom options', () => {
@@ -98,7 +112,7 @@ describe('OptionsScreen — Custom options', () => {
     renderScreen()
     expect(screen.queryByLabelText('Number of Questions')).not.toBeInTheDocument()
     openCustom()
-    expect(screen.getByRole('button', { name: 'Custom options' })).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('button', { name: 'Customise' })).toHaveAttribute('aria-expanded', 'true')
     for (const name of ['Forms', 'Word filters', 'Display']) expect(screen.getByRole('button', { name })).toBeInTheDocument()
   })
 
