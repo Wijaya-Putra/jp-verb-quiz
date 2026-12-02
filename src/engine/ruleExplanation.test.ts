@@ -69,7 +69,7 @@ describe('explainRule', () => {
 })
 
 describe('GROUP_HIGHLIGHTS', () => {
-  it('gives every Verb Group one highlighter color, and all irregular groups the same one', () => {
+  it('gives every Verb Group one highlighter color, and all irregular groups the same one (issue #70)', () => {
     expect(Object.keys(GROUP_HIGHLIGHTS).sort()).toEqual(Object.keys(GROUP_LABELS).sort())
     const irregular = Object.keys(GROUP_LABELS).filter((g) => !REGULAR_GROUPS.includes(g))
     expect(new Set(irregular.map((g) => GROUP_HIGHLIGHTS[g])).size).toBe(1)

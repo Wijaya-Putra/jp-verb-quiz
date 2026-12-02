@@ -20,25 +20,17 @@ export const GROUP_LABELS: Record<string, string> = {
   copula: 'copula (だ)',
 }
 
-const IRREGULAR_HIGHLIGHT = '#F2D4D7'
-
-/** The highlighter color for each Verb Group. Every group outside REGULAR_GROUPS shares the irregular color. Red-pen text must not sit on these. */
-export const GROUP_HIGHLIGHTS: Record<string, string> = {
+const REGULAR_HIGHLIGHTS: Record<string, string> = {
   godan: '#CFE3F2',
   ichidan: '#D6E8D3',
-  iku: IRREGULAR_HIGHLIGHT,
-  tou: IRREGULAR_HIGHLIGHT,
-  honorific: IRREGULAR_HIGHLIGHT,
-  zuru: IRREGULAR_HIGHLIGHT,
-  suru: IRREGULAR_HIGHLIGHT,
-  kuru: IRREGULAR_HIGHLIGHT,
-  aru: IRREGULAR_HIGHLIGHT,
-  iru: IRREGULAR_HIGHLIGHT,
   'i-adjective': '#F6EBC4',
-  ii: IRREGULAR_HIGHLIGHT,
   'na-adjective': '#E2DCF0',
-  copula: IRREGULAR_HIGHLIGHT,
 }
+
+/** The highlighter color for each Verb Group, so that every page colors a Word the same way. Red-pen text must not sit on these (contrast under 4.5:1). */
+export const GROUP_HIGHLIGHTS: Record<string, string> = Object.fromEntries(
+  Object.keys(GROUP_LABELS).map((group) => [group, REGULAR_HIGHLIGHTS[group] ?? '#F2D4D7']),
+)
 
 /** The Verb Groups that follow a suffix rule. The other groups are the exceptions; する is irregular (content/guide/verb-groups.mdx). */
 export const REGULAR_GROUPS = ['godan', 'ichidan', 'i-adjective', 'na-adjective']
