@@ -1,4 +1,5 @@
 {
+ "ageku": [],
  "ageru-kureru-morau": [
   {
    "ja": "猫に餌をあげた？",
@@ -48,6 +49,23 @@
    "ja": "あまり話さないよ。",
    "en": "We don't talk much.",
    "id": 10336897
+  }
+ ],
+ "amari-ni": [
+  {
+   "ja": "彼は怒りのあまり、言葉が出なかった。",
+   "en": "He was too angry to speak.",
+   "id": 9756358
+  },
+  {
+   "ja": "トムは怒りのあまり、口もきけなかった。",
+   "en": "Tom was too angry to speak.",
+   "id": 3597445
+  },
+  {
+   "ja": "トムは疲れのあまり、口もきけなかった。",
+   "en": "Tom was too tired to speak.",
+   "id": 3597447
   }
  ],
  "ato-de": [
@@ -186,6 +204,13 @@
    "id": 10076168
   }
  ],
+ "bakari-da": [
+  {
+   "ja": "物価は安くなるどころか、高くなるばかりだった。",
+   "en": "Far from falling, the prices of commodities went on rising.",
+   "id": 83789
+  }
+ ],
  "bakari-de-naku": [
   {
    "ja": "ナンシーはパリばかりでなくロンドンへも行った。",
@@ -198,6 +223,8 @@
    "id": 86252
   }
  ],
+ "bakari-ka": [],
+ "bakari-ni": [],
  "beki-da-beki-de-wa-nai": [
   {
    "ja": "見ておくべきだ。",
@@ -647,6 +674,23 @@
    "id": 8699707
   }
  ],
+ "gatai": [
+  {
+   "ja": "今日は耐えがたい暑さだな。",
+   "en": "It's unbearably hot today.",
+   "id": 10106871
+  },
+  {
+   "ja": "忘れがたい一日となりました。",
+   "en": "This was a memorable day for me.",
+   "id": 11254026
+  },
+  {
+   "ja": "みんなから近寄りがたいってよく言われます。",
+   "en": "I'm often told that I'm hard to approach.",
+   "id": 2759787
+  }
+ ],
  "gimi": [
   {
    "ja": "今日は風邪気味だ。",
@@ -713,6 +757,13 @@
    "ja": "彼は走り始めた。",
    "en": "He began running.",
    "id": 102797
+  }
+ ],
+ "hanmen": [
+  {
+   "ja": "その仕事は十分にお金になるが、その反面１日に12時間働かなくてはならない。",
+   "en": "The job pays well, but on the other hand I have to work twelve hours a day.",
+   "id": 210359
   }
  ],
  "hazu-da": [
@@ -817,6 +868,13 @@
    "id": 214854
   }
  ],
+ "ijou-wa": [
+  {
+   "ja": "安全だと判断できない以上、危険を冒すべきじゃないんだ。",
+   "en": "As long as we cannot deem it safe, we shouldn't take the risk.",
+   "id": 988068
+  }
+ ],
  "ippou-da": [
   {
    "ja": "謎は深まる一方だわ。",
@@ -875,6 +933,7 @@
    "id": 11588808
   }
  ],
+ "ka-no-you-da": [],
  "ka-question": [
   {
    "ja": "家に来ませんか。",
@@ -943,6 +1002,49 @@
    "id": 99152
   }
  ],
+ "kanenai": [
+  {
+   "ja": "これは、大事になりかねない。",
+   "en": "This could become a serious problem.",
+   "id": 11623841
+  }
+ ],
+ "kaneru": [
+  {
+   "ja": "「お前料理できるの？」「一応できるよ。味は保証しかねるけど」",
+   "en": "\"Can you cook?\" \"More or less. I can't guarantee it'll taste good though.\"",
+   "id": 3424661
+  }
+ ],
+ "kara-koso": [
+  {
+   "ja": "彼女のことを愛していたからこそ、結婚しなかったんだ。",
+   "en": "It's because I loved her that I didn't marry her.",
+   "id": 9451659
+  },
+  {
+   "ja": "精肉店と飲食店を兼ねたお店だからこそできるこの低価格。ぜひ一度ご賞味ください。",
+   "en": "Because we're both a butcher's shop and a restaurant, we can offer such low prices. Please have a taste!",
+   "id": 11029774
+  }
+ ],
+ "kara-miru-to-kara-mireba": [
+  {
+   "ja": "宇宙から見ると、地球は小さい。",
+   "en": "From space, the earth looks small.",
+   "id": 11038417
+  },
+  {
+   "ja": "空から見ると家も車もごく小さく見えた。",
+   "en": "The houses and cars looked tiny from the sky.",
+   "id": 179489
+  },
+  {
+   "ja": "空から見ると川は巨大な蛇のように見えた。",
+   "en": "Seen from the sky, the river looked like a huge snake.",
+   "id": 179488
+  }
+ ],
  "kara-ni-kakete": [
   {
    "ja": "彼は腰からひざにかけてびしょ濡れになった。",
@@ -960,6 +1062,13 @@
    "id": 10079807
   }
  ],
+ "kara-ni-wa": [
+  {
+   "ja": "やるからには最善を尽くしなさい。",
+   "en": "If you try at all, you should try your best.",
+   "id": 193022
+  }
+ ],
  "kara-reason": [
   {
    "ja": "何でもするから。",
@@ -975,6 +1084,30 @@
    "ja": "警察を呼んだから。",
    "en": "I called the police.",
    "id": 8974454
+  }
+ ],
+ "kara-shite": [
+  {
+   "ja": "名前からして適当すぎる。",
+   "en": "Even the name itself is too careless.",
+   "id": 11023139
+  }
+ ],
+ "kara-suru-to-kara-sureba": [
+  {
+   "ja": "この空模様からすると、雨になりそうだ。",
+   "en": "Judging from the look of the sky, it is likely to rain.",
+   "id": 222272
+  },
+  {
+   "ja": "みんなの話からすると、それは真実だろう。",
+   "en": "By all accounts, it's the truth.",
+   "id": 194956
+  },
+  {
+   "ja": "空模様からすると、今夜あたり雪になるかもしれない。",
+   "en": "From the look of the sky, it may begin to snow tonight.",
+   "id": 179295
   }
  ],
  "kara-to-itte": [
@@ -1181,6 +1314,13 @@
    "id": 205777
   }
  ],
+ "koto-dakara": [
+  {
+   "ja": "トムのことだから感謝祭にはボストンに来るんじゃないかな。",
+   "en": "I think Tom may come to Boston for Thanksgiving.",
+   "id": 9679009
+  }
+ ],
  "koto-ga-aru": [
   {
    "ja": "時々寂しくなることがあるんだ。",
@@ -1213,6 +1353,35 @@
    "ja": "彼はギターを弾くことができる。",
    "en": "He is able to play the guitar.",
    "id": 114053
+  }
+ ],
+ "koto-ka": [
+  {
+   "ja": "これをどれだけ待っていたことか。",
+   "en": "I can't tell you how long I've been waiting for this.",
+   "id": 2150297
+  },
+  {
+   "ja": "いろいろと助けてもらって、どれほど感謝していることかと伝えたくて。",
+   "en": "I just want to say how thankful I am for all your help.",
+   "id": 4900184
+  }
+ ],
+ "koto-naku": [
+  {
+   "ja": "彼女は臆することなく王の面前に出た。",
+   "en": "She boldly went up to the king.",
+   "id": 90983
+  },
+  {
+   "ja": "彼は彼女に気づくことなく走り過ぎた。",
+   "en": "He ran past without noticing her.",
+   "id": 101042
+  },
+  {
+   "ja": "一日中、雨は止むことなく降り続いた。",
+   "en": "It rained continuously all day.",
+   "id": 190250
   }
  ],
  "koto-ni-naru": [
@@ -1281,6 +1450,23 @@
    "ja": "ここに座ってトムを待つことにするよ。",
    "en": "I'll sit and wait here for Tom.",
    "id": 9165367
+  }
+ ],
+ "koto-ni-wa": [
+  {
+   "ja": "ラッキーなことに、優勝した。",
+   "en": "Luckily, I won first prize.",
+   "id": 11369088
+  },
+  {
+   "ja": "残念なことに、周りには誰もいなかった。",
+   "en": "Unfortunately, there was no one around.",
+   "id": 11609708
+  },
+  {
+   "ja": "不思議なことに、ドアはひとりでに開いた。",
+   "en": "Strange to say, the door opened of itself.",
+   "id": 85090
   }
  ],
  "koto-wa-nai": [
@@ -1383,6 +1569,23 @@
    "ja": "ヨットに乗れるくらいの風はある？",
    "en": "Is it windy enough to go sailing?",
    "id": 8799146
+  }
+ ],
+ "kurai-nara-gurai-nara": [
+  {
+   "ja": "騙すくらいなら騙された方がましだよ。",
+   "en": "I would rather be deceived than to deceive.",
+   "id": 11317063
+  },
+  {
+   "ja": "バスを待つくらいなら、歩いた方がいいよ。",
+   "en": "I'd rather walk than wait for a bus.",
+   "id": 9962575
+  },
+  {
+   "ja": "盗むくらいなら飢え死にする方がましだよ。",
+   "en": "I'd rather starve than steal.",
+   "id": 10726937
   }
  ],
  "kuse-ni": [
@@ -1742,6 +1945,23 @@
    "id": 150823
   }
  ],
+ "mono-ka": [
+  {
+   "ja": "嘘などつくもんか。",
+   "en": "I won't lie.",
+   "id": 3507342
+  },
+  {
+   "ja": "絶対に泣くもんか！",
+   "en": "I certainly will not cry!",
+   "id": 11099270
+  },
+  {
+   "ja": "あの女が美人なものか。",
+   "en": "In no way could that woman pass as beautiful.",
+   "id": 230894
+  }
+ ],
  "mono-mon": [
   {
    "ja": "弱虫じゃないもん。",
@@ -1757,6 +1977,30 @@
    "ja": "私、嘘つきじゃないもん。",
    "en": "I'm no liar.",
    "id": 3507378
+  }
+ ],
+ "mono-nara": [
+  {
+   "ja": "その問題が解けるものなら解いてみろ。",
+   "en": "I defy you to solve the problem.",
+   "id": 206521
+  }
+ ],
+ "mono-no": [
+  {
+   "ja": "ベッドには入ったものの、寝れなかった。",
+   "en": "I went to bed, but I couldn't fall asleep.",
+   "id": 11992680
+  },
+  {
+   "ja": "トムは話そうとしたものの、できなかった。",
+   "en": "Tom tried to speak, but couldn't.",
+   "id": 3597435
+  },
+  {
+   "ja": "パーティーに行くことにしたものの、気が進まない。",
+   "en": "Though I have decided to go to the party, I'm not looking forward to it.",
+   "id": 198491
   }
  ],
  "mou-ta": [
@@ -1878,6 +2122,18 @@
    "id": 82874
   }
  ],
+ "nagara-mo": [
+  {
+   "ja": "小さいながらも素晴らしいレストランなんです。",
+   "en": "Even though it's small, it's a great restaurant.",
+   "id": 11911125
+  },
+  {
+   "ja": "怒りながらも、辛抱強く私の話を聞いてくれた。",
+   "en": "He was angry, but he listened to me patiently.",
+   "id": 13201667
+  }
+ ],
  "nai": [
   {
    "ja": "風邪が抜けない。",
@@ -1893,6 +2149,23 @@
    "ja": "宗教は信じない。",
    "en": "I don't believe in religion.",
    "id": 148250
+  }
+ ],
+ "nai-koto-ni-wa": [
+  {
+   "ja": "まずは語彙を増やさないことにはね。",
+   "en": "First you have to build up your vocabulary.",
+   "id": 10655727
+  },
+  {
+   "ja": "やってみないことには勝てもしないよ。",
+   "en": "You can't win if you don't try.",
+   "id": 9938029
+  },
+  {
+   "ja": "うちのお姉ちゃんさぁ、星占いを見ないことには一日が始まらないのよ。",
+   "en": "My sister can't start the day without reading her horoscope.",
+   "id": 10899477
   }
  ],
  "nai-koto-wa-nai": [],
@@ -2151,6 +2424,18 @@
    "id": 11994172
   }
  ],
+ "ni-hanshite": [
+  {
+   "ja": "これは、私の意に反して行われました。",
+   "en": "This was done against my will.",
+   "id": 10302061
+  },
+  {
+   "ja": "予想に反してテストの点数は良かった。",
+   "en": "Contrary to all expectations, I scored well on the test.",
+   "id": 11013904
+  }
+ ],
  "ni-iku": [
   {
    "ja": "泳ぎに行きたい？",
@@ -2226,6 +2511,13 @@
    "id": 81064
   }
  ],
+ "ni-kuwaete": [
+  {
+   "ja": "トムは英語に加えてドイツ語もできる。",
+   "en": "Tom can speak German as well as English.",
+   "id": 2244826
+  }
+ ],
  "ni-location": [
   {
    "ja": "どこにいますか？",
@@ -2243,6 +2535,41 @@
    "id": 104262
   }
  ],
+ "ni-motozuite": [
+  {
+   "ja": "実話に基づいています。",
+   "en": "It's based on a true story.",
+   "id": 11741371
+  },
+  {
+   "ja": "これは事実に基づいている。",
+   "en": "This is based on fact.",
+   "id": 218288
+  },
+  {
+   "ja": "その劇は実話に基づいていた。",
+   "en": "The play was based on a true story.",
+   "id": 211159
+  }
+ ],
+ "ni-oujite": [
+  {
+   "ja": "課税は所得に応じて行われます。",
+   "en": "Taxation is based on income.",
+   "id": 10650555
+  },
+  {
+   "ja": "必要に応じて変更してください。",
+   "en": "Change it however you need to.",
+   "id": 11387061
+  },
+  {
+   "ja": "仕事量に応じて報酬が支払われます。",
+   "en": "You'll be paid according to the amount of work you do.",
+   "id": 10136262
+  }
+ ],
+ "ni-saishite": [],
  "ni-shitagatte": [
   {
    "ja": "ご忠告に従って行動します。",
@@ -2275,6 +2602,23 @@
    "ja": "この時期にしては暖かい。",
    "en": "It's warm for this time of year.",
    "id": 12035424
+  }
+ ],
+ "ni-sotte": [
+  {
+   "ja": "彼は川に沿って歩いた。",
+   "en": "He walked along the river.",
+   "id": 103020
+  },
+  {
+   "ja": "私は川に沿って歩いた。",
+   "en": "I walked along the river.",
+   "id": 155435
+  },
+  {
+   "ja": "私たちは川に沿って歩いた。",
+   "en": "We walked along the river.",
+   "id": 165530
   }
  ],
  "ni-suru": [
@@ -2328,6 +2672,7 @@
    "id": 234935
   }
  ],
+ "ni-tomonatte": [],
  "ni-totte": [
   {
    "ja": "水は人間にとって大切だ。",
@@ -2377,6 +2722,23 @@
    "ja": "大人になるにつれて綺麗になった。",
    "en": "As she grew up, she became prettier.",
    "id": 12378708
+  }
+ ],
+ "ni-watatte": [
+  {
+   "ja": "トムとは長年にわたって親しくしている。",
+   "en": "I've been friends with Tom for many years.",
+   "id": 2107027
+  },
+  {
+   "ja": "インドは長年にわたって英国に支配されていた。",
+   "en": "India was governed by Great Britain for many years.",
+   "id": 228366
+  },
+  {
+   "ja": "その谷は幅２０マイルにわたって広がっていた。",
+   "en": "The valley was twenty miles wide.",
+   "id": 1037853
   }
  ],
  "ni-yoru-to-ni-yoreba": [
@@ -2532,6 +2894,23 @@
    "id": 8571599
   }
  ],
+ "nuku": [
+  {
+   "ja": "彼は約束を守り抜いた。",
+   "en": "He stuck to his promise.",
+   "id": 99387
+  },
+  {
+   "ja": "その日その日を生き抜くのがやっとだ。",
+   "en": "I'm just living from day to day.",
+   "id": 207356
+  },
+  {
+   "ja": "この不確実な時代を生き抜くには、従来の価値観に囚われない柔軟な発想が必要だ。",
+   "en": "In living through these uncertain times, it is necessary to be flexible and not be a captive to traditional values.",
+   "id": 2929326
+  }
+ ],
  "o": [
   {
    "ja": "野菜を食べたら？",
@@ -2566,6 +2945,7 @@
    "id": 83327
   }
  ],
+ "o-megutte": [],
  "o-ni-naru": [
   {
    "ja": "お乗りになりませんか。",
@@ -2583,6 +2963,23 @@
    "id": 227367
   }
  ],
+ "o-nozoite": [
+  {
+   "ja": "トムを除いて全員賛成した。",
+   "en": "Everyone but Tom agreed.",
+   "id": 12849046
+  },
+  {
+   "ja": "トムを除いて全員出席でした。",
+   "en": "Everyone except Tom was present.",
+   "id": 9832904
+  },
+  {
+   "ja": "月曜日を除いて毎日開いています。",
+   "en": "We're open every day except Monday.",
+   "id": 12849043
+  }
+ ],
  "o-suru": [
   {
    "ja": "明日お話します。",
@@ -2598,6 +2995,23 @@
    "ja": "ご一緒しますよ。",
    "en": "I will come with you.",
    "id": 10688640
+  }
+ ],
+ "o-tsuujite-o-tooshite": [
+  {
+   "ja": "彼女とは友人を通じて知り合った。",
+   "en": "I got to know her through one of my friends.",
+   "id": 2192757
+  },
+  {
+   "ja": "トムとは友達を通じて知り合ったのよ。",
+   "en": "I got to know Tom through one of my friends.",
+   "id": 10156052
+  },
+  {
+   "ja": "トムとマイクはお互いの友人を通じて知り合った。",
+   "en": "Tom and Mike became acquainted through their mutual friends.",
+   "id": 200176
   }
  ],
  "okage-de": [
@@ -2649,6 +3063,23 @@
    "ja": "電話をかけよう。",
    "en": "I'll make a phone call.",
    "id": 124669
+  }
+ ],
+ "ppanashi": [
+  {
+   "ja": "くしゃみしっぱなし。",
+   "en": "I'm always sneezing.",
+   "id": 11058328
+  },
+  {
+   "ja": "電気つけっぱなしだよ。",
+   "en": "You left the lights on.",
+   "id": 13885259
+  },
+  {
+   "ja": "窓が開けっぱなしだった。",
+   "en": "The window was left open.",
+   "id": 11178524
   }
  ],
  "ppoi": [
@@ -2770,6 +3201,23 @@
    "id": 10516148
   }
  ],
+ "sai-ni": [
+  {
+   "ja": "退室の際は消灯してください。",
+   "en": "Please turn off the light before leaving the room.",
+   "id": 2800312
+  },
+  {
+   "ja": "お帰りの際は傘をお忘れなく。",
+   "en": "Don't forget to take your umbrella when you leave.",
+   "id": 10148371
+  },
+  {
+   "ja": "お着きの際は、ご連絡ください。",
+   "en": "Let us know when you'll arrive.",
+   "id": 9279733
+  }
+ ],
  "saichuu-ni": [
   {
    "ja": "話してる最中に割り込んでこないでよ。",
@@ -2870,6 +3318,40 @@
    "ja": "それは作りやすいし、しかも安い。",
    "en": "It's easy to make and it's cheap.",
    "id": 205185
+  }
+ ],
+ "shidai": [
+  {
+   "ja": "駅に着き次第、電話します。",
+   "en": "On my arrival at the station, I will call you.",
+   "id": 188919
+  },
+  {
+   "ja": "空港に着き次第、電話します。",
+   "en": "I'll phone you as soon as I get to the airport.",
+   "id": 179349
+  },
+  {
+   "ja": "あっちが終わり次第、手伝うよ。",
+   "en": "As soon as I've finished doing that, I'll help you.",
+   "id": 10830347
+  }
+ ],
+ "shidai-da-shidai-de": [
+  {
+   "ja": "日にち次第ですね。",
+   "en": "It really depends on when.",
+   "id": 122923
+  },
+  {
+   "ja": "全ては金次第だよ。",
+   "en": "Everything depends on money.",
+   "id": 10206910
+  },
+  {
+   "ja": "君の将来は君次第だ。",
+   "en": "My future is in your hands.",
+   "id": 4793189
   }
  ],
  "shika-nai": [
@@ -2974,6 +3456,13 @@
    "id": 10746469
   }
  ],
+ "sue-ni": [
+  {
+   "ja": "ジョージは、最近３時間の格闘の末に釣った、重さ３０ポンドのバスの話をしていた。",
+   "en": "George was describing a 30 pound bass he'd caught recently after fighting it for three hours.",
+   "id": 215666
+  }
+ ],
  "sugiru": [
   {
    "ja": "値段が高すぎる！",
@@ -3040,6 +3529,35 @@
    "ja": "迷子になったことがある？",
    "en": "Have you ever gotten lost?",
    "id": 9938113
+  }
+ ],
+ "ta-tokoro": [
+  {
+   "ja": "今テストしてみたところ、若干動作が鈍いが、正常に動く。",
+   "en": "I just did a test and it's a bit slow but working fine.",
+   "id": 3367130
+  },
+  {
+   "ja": "政策について聞かれたところ、その候補者はあいまいな返答しかできなかった。",
+   "en": "Questioned about his policies, the candidate gave only vague answers.",
+   "id": 143211
+  }
+ ],
+ "ta-tokoro-de": [
+  {
+   "ja": "それをやったところで、何の得にもならないよ。",
+   "en": "You'll gain nothing from doing that.",
+   "id": 10888782
+  },
+  {
+   "ja": "何をやってみたところで、私は禁煙できそうにない。",
+   "en": "No matter what I try, I can't seem to give up smoking.",
+   "id": 1889593
+  },
+  {
+   "ja": "好き嫌い言ったところで、今すぐやらなきゃ駄目だろ。",
+   "en": "Like it or not, you have to do that right away.",
+   "id": 10068230
   }
  ],
  "ta-totan-ta-totan-ni": [
@@ -3637,6 +4155,18 @@
    "id": 79448
   }
  ],
+ "te-wa-irarenai": [
+  {
+   "ja": "急いで。ぐずぐずしてはいられない。",
+   "en": "Hurry up. We've little time to waste.",
+   "id": 182602
+  },
+  {
+   "ja": "いちいち細かいことを気にしてはいられない。",
+   "en": "I can't be bothered with every little detail.",
+   "id": 6849949
+  }
+ ],
  "teki": [
   {
    "ja": "彼女は魅力的だ。",
@@ -4007,6 +4537,35 @@
    "id": 100084
   }
  ],
+ "tsutsu-aru": [
+  {
+   "ja": "冬が近づきつつある。",
+   "en": "Winter is drawing on.",
+   "id": 124388
+  },
+  {
+   "ja": "人口は増加しつつある。",
+   "en": "The population is increasing.",
+   "id": 144216
+  },
+  {
+   "ja": "緊張が高まりつつある。",
+   "en": "Tensions are rising.",
+   "id": 10172751
+  }
+ ],
+ "tsutsu-tsutsu-mo": [
+  {
+   "ja": "汽車に揺られつつ、２時間ほどいい気持ちでうとうと眠った。",
+   "en": "I slept drowsily with a good feeling for about 2 hours, while rocked by the train.",
+   "id": 76250
+  },
+  {
+   "ja": "彼女は、どこか別のところにいたいと願いつつ、彼の隣に座った。",
+   "en": "She sat next to him wishing she were somewhere else.",
+   "id": 3402192
+  }
+ ],
  "tte": [
   {
    "ja": "恋って何ですか。",
@@ -4041,6 +4600,52 @@
    "id": 9032501
   }
  ],
+ "ue-de": [
+  {
+   "ja": "僕のことよく知った上で、僕のことどう思う？",
+   "en": "What do you think of me now that you know me better?",
+   "id": 11011474
+  },
+  {
+   "ja": "私のことよく分かった上で、私のことどう思う？",
+   "en": "What do you think of me now that you know me better?",
+   "id": 11021505
+  }
+ ],
+ "ue-ni": [
+  {
+   "ja": "トムは背が高い上に力も強い。",
+   "en": "Tom is tall and likewise strong.",
+   "id": 199841
+  },
+  {
+   "ja": "道に迷った上に、雨にまで降られた。",
+   "en": "We lost our way, and what was worse, we were caught in a shower.",
+   "id": 123606
+  },
+  {
+   "ja": "ヘレン・ケラーは耳が聞こえない上に目も見えなかった。",
+   "en": "Helen Keller was deaf and blind.",
+   "id": 196677
+  }
+ ],
+ "uru-enai": [
+  {
+   "ja": "それもあり得る。",
+   "en": "It's possible.",
+   "id": 3496789
+  },
+  {
+   "ja": "歯が、あり得ないほど痛い。",
+   "en": "My tooth is giving me unbelievable pain.",
+   "id": 11195048
+  },
+  {
+   "ja": "あり得ないことがあったのよ。",
+   "en": "You won't believe what happened.",
+   "id": 9696080
+  }
+ ],
  "wa": [
   {
    "ja": "彼は時々変です。",
@@ -4056,6 +4661,42 @@
    "ja": "人ごみは大嫌い。",
    "en": "I hate it when there are a lot of people.",
    "id": 4813
+  }
+ ],
+ "wa-mochiron-wa-motoyori": [
+  {
+   "ja": "ケンは、ギターはもちろんバイオリンも弾ける。",
+   "en": "Ken can play the violin, not to mention the guitar.",
+   "id": 225181
+  },
+  {
+   "ja": "トムは英語はもちろん、フランス語も話せるんだ。",
+   "en": "Tom can speak French as well as English.",
+   "id": 8892020
+  },
+  {
+   "ja": "彼は英語はもちろん、フランス語も話せるんです。",
+   "en": "He speaks French as well as English.",
+   "id": 9645001
+  }
+ ],
+ "wa-sateoki": [
+  {
+   "ja": "冗談はさておき、頭痛は医者に診てもらった方がいい。",
+   "en": "Joking aside, you ought to see a doctor about your headache.",
+   "id": 12574118
+  }
+ ],
+ "wa-tomokaku": [
+  {
+   "ja": "顔はともかく、気立てはとてもいい子だよ。",
+   "en": "Looks aside, she is very good-natured.",
+   "id": 183637
+  },
+  {
+   "ja": "冗談はともかく、頭痛は医者に診てもらうべきだ。",
+   "en": "Joking aside, you ought to see a doctor about your headache.",
+   "id": 12574119
   }
  ],
  "wake-da": [],
@@ -4229,6 +4870,23 @@
    "id": 100545
   }
  ],
+ "you-ga-nai": [
+  {
+   "ja": "何とも言いようがないなあ。",
+   "en": "I just don't know what to say.",
+   "id": 187759
+  },
+  {
+   "ja": "手の施しようがないんだよ。",
+   "en": "There's nothing to be done about it.",
+   "id": 9203467
+  },
+  {
+   "ja": "すごいとしか言いようがない。",
+   "en": "All I can say is, amazing.",
+   "id": 10901653
+  }
+ ],
  "you-na-you-ni-like": [
   {
    "ja": "君は天使のような人だ！",
@@ -4348,6 +5006,23 @@
    "id": 190326
   }
  ],
+ "zaru-o-enai": [
+  {
+   "ja": "私たちは行かざるを得ない。",
+   "en": "We have no choice but to go.",
+   "id": 165817
+  },
+  {
+   "ja": "自分のせいだと認めざるを得ない。",
+   "en": "I must admit it was my fault.",
+   "id": 11390681
+  },
+  {
+   "ja": "上司から釘をさすようなことを言われ自重せざるを得ない。",
+   "en": "I got a warning from the boss, so I'll have to tread carefully.",
+   "id": 11001629
+  }
+ ],
  "zenzen-nai": [
   {
    "ja": "全然痛くないよ。",
@@ -4380,6 +5055,23 @@
    "ja": "靴は脱がずにどうぞ。",
    "en": "Please don't take off your shoes.",
    "id": 10840506
+  }
+ ],
+ "zu-ni-wa-irarenai": [
+  {
+   "ja": "泣かずにはいられないよ。",
+   "en": "I can't help crying.",
+   "id": 10946675
+  },
+  {
+   "ja": "将来の事を考えずにはいられない。",
+   "en": "I can't help thinking of the future.",
+   "id": 147071
+  },
+  {
+   "ja": "彼女の冗談には笑わずにはいられない。",
+   "en": "I cannot help laughing at her jokes.",
+   "id": 94281
   }
  ],
  "zurai": [
