@@ -35,11 +35,6 @@
  ],
  "amari-nai": [
   {
-   "ja": "あまり見えない。",
-   "en": "I see it rarely.",
-   "id": 5157
-  },
-  {
    "ja": "あまり希望がない。",
    "en": "There is not much hope.",
    "id": 230333
@@ -48,23 +43,28 @@
    "ja": "あまり旅行しない。",
    "en": "I don't travel very much.",
    "id": 7930650
+  },
+  {
+   "ja": "あまり話さないよ。",
+   "en": "We don't talk much.",
+   "id": 10336897
   }
  ],
  "ato-de": [
   {
-   "ja": "また後で来ます。",
-   "en": "I'll come later.",
-   "id": 10914867
+   "ja": "仕事の後で、一杯どう？",
+   "en": "How about going out for a drink after work?",
+   "id": 169135
   },
   {
-   "ja": "また後でかけます。",
-   "en": "I'll call again later.",
-   "id": 195442
+   "ja": "テレビを見た後で宿題するよ。",
+   "en": "I'll do my homework after I watch television.",
+   "id": 201964
   },
   {
-   "ja": "じゃあ、また後で。",
-   "en": "Well, see you later.",
-   "id": 9699354
+   "ja": "私が出かけたあとで彼がついた。",
+   "en": "He arrived after I had left.",
+   "id": 167685
   }
  ],
  "ba": [
@@ -79,9 +79,9 @@
    "id": 185209
   },
   {
-   "ja": "何かしなければ。",
-   "en": "Something must be done!",
-   "id": 188099
+   "ja": "車があればなあ。",
+   "en": "I wish I had a car.",
+   "id": 1202184
   }
  ],
  "ba-yokatta": [
@@ -108,14 +108,14 @@
    "id": 99658
   },
   {
-   "ja": "彼の肩ばかり持つなよ。",
-   "en": "Don't always take sides with him.",
-   "id": 117656
-  },
-  {
    "ja": "言い訳ばかりするなよ。",
    "en": "Don't just keep making excuses.",
    "id": 174794
+  },
+  {
+   "ja": "今日は驚くことばかり。",
+   "en": "Today has been full of surprises.",
+   "id": 10076168
   }
  ],
  "chuu-juu": [
@@ -137,11 +137,6 @@
  ],
  "da": [
   {
-   "ja": "余計なお節介だ。",
-   "en": "Go about your business.",
-   "id": 78945
-  },
-  {
    "ja": "面白そうな話だ。",
    "en": "That's an interesting piece of information.",
    "id": 80188
@@ -150,6 +145,11 @@
    "ja": "僕はいい気分だ。",
    "en": "I feel fine.",
    "id": 82128
+  },
+  {
+   "ja": "彼等は授業中だ。",
+   "en": "They are in class.",
+   "id": 86004
   }
  ],
  "dake": [
@@ -759,9 +759,9 @@
    "id": 208984
   },
   {
-   "ja": "そう！その通り。",
-   "en": "You said it!",
-   "id": 213971
+   "ja": "この本でいいよ。",
+   "en": "This book will do.",
+   "id": 219784
   }
  ],
  "kore-sore-are-dore": [
@@ -917,23 +917,6 @@
    "id": 9961025
   }
  ],
- "kute-de": [
-  {
-   "ja": "暑くて仕方ない。",
-   "en": "It's too hot.",
-   "id": 147454
-  },
-  {
-   "ja": "頭悪くてごめん。",
-   "en": "I'm sorry I'm so stupid.",
-   "id": 3680697
-  },
-  {
-   "ja": "最近、忙しくて。",
-   "en": "I have been busy lately.",
-   "id": 11639999
-  }
- ],
  "mada-te-inai": [
   {
    "ja": "彼がまだ来ていない。",
@@ -953,19 +936,19 @@
  ],
  "made": [
   {
-   "ja": "今日はこれまで。",
-   "en": "That's enough for today.",
-   "id": 171785
-  },
-  {
    "ja": "空港まで送るよ。",
    "en": "I'll drive you to the airport.",
    "id": 179328
   },
   {
-   "ja": "はい、そこまで。",
-   "en": "Time is up.",
-   "id": 3491507
+   "ja": "町までは遠いよ。",
+   "en": "It's a long way to town.",
+   "id": 10466997
+  },
+  {
+   "ja": "日曜まで雨です。",
+   "en": "It'll rain until Sunday.",
+   "id": 11858053
   }
  ],
  "made-ni": [
@@ -992,14 +975,14 @@
    "id": 193032
   },
   {
-   "ja": "彼は私の前に座った。",
-   "en": "He sat in front of me.",
-   "id": 105757
+   "ja": "１時間前に出たよ。",
+   "en": "He left an hour ago.",
+   "id": 235771
   },
   {
-   "ja": "私の前に立たないで。",
-   "en": "Don't stand in front of me!",
-   "id": 8571240
+   "ja": "口にする前に考えろ。",
+   "en": "Think before you speak.",
+   "id": 9458095
   }
  ],
  "masen": [
@@ -1111,14 +1094,14 @@
    "id": 4709
   },
   {
-   "ja": "目やにが出ます。",
-   "en": "I have mucus coming out of my eyes.",
-   "id": 79951
-  },
-  {
    "ja": "明日は休みます。",
    "en": "I'll be absent tomorrow.",
    "id": 80439
+  },
+  {
+   "ja": "夢はかないます。",
+   "en": "Dreams come true.",
+   "id": 80958
   }
  ],
  "me": [
@@ -1157,11 +1140,6 @@
  ],
  "mo-emphasis": [
   {
-   "ja": "2回も叩かれた。",
-   "en": "I was also hit twice.",
-   "id": 12287069
-  },
-  {
    "ja": "２時間も待たされた。",
    "en": "I was kept waiting for as long as two hours.",
    "id": 235489
@@ -1170,6 +1148,11 @@
    "ja": "２時間も待てないよ。",
    "en": "Two hours is too long to wait.",
    "id": 235490
+  },
+  {
+   "ja": "試験は３時間もある。",
+   "en": "The exam is 3 hours long.",
+   "id": 11038570
   }
  ],
  "mou-ta": [
@@ -1242,19 +1225,19 @@
  ],
  "nado": [
   {
-   "ja": "嘘などつくもんか。",
-   "en": "I won't lie.",
-   "id": 3507342
+   "ja": "家にお米や缶詰などストックしてる？",
+   "en": "Do you stock things like rice and canned foods at home?",
+   "id": 10661517
   },
   {
-   "ja": "彼は嘘など言わない。",
-   "en": "He doesn't tell lies.",
-   "id": 109811
+   "ja": "私たちはサンドイッチやケーキなどを食べた。",
+   "en": "We ate sandwiches, cakes, and so on.",
+   "id": 166510
   },
   {
-   "ja": "完璧なものなどない。",
-   "en": "Nothing's perfect.",
-   "id": 12957183
+   "ja": "彼はライオンやゾウなどたくさんの動物を銃で撃った。",
+   "en": "He shot many lions, elephants, and other animals.",
+   "id": 2064061
   }
  ],
  "nagara": [
@@ -1276,19 +1259,19 @@
  ],
  "nai": [
   {
-   "ja": "あまり見えない。",
-   "en": "I see it rarely.",
-   "id": 5157
-  },
-  {
    "ja": "風邪が抜けない。",
    "en": "I can't get rid of my cold.",
    "id": 83967
   },
   {
-   "ja": "彼女は泳げない。",
-   "en": "She can't swim.",
-   "id": 91072
+   "ja": "彼はまだ来ない。",
+   "en": "He hasn't come yet.",
+   "id": 110803
+  },
+  {
+   "ja": "宗教は信じない。",
+   "en": "I don't believe in religion.",
+   "id": 148250
   }
  ],
  "nai-to-ikenai-nakucha": [
@@ -1315,14 +1298,14 @@
    "id": 97557
   },
   {
-   "ja": "５分とはかからないで戻ってきます。",
-   "en": "I will be back in less than five minutes.",
-   "id": 235099
-  },
-  {
    "ja": "彼はテニスをしないで魚釣りに行った。",
    "en": "He went fishing instead of playing tennis.",
    "id": 111805
+  },
+  {
+   "ja": "私は仕事に行かないで一日中家にいた。",
+   "en": "I stayed home all day instead of going to work.",
+   "id": 156631
   }
  ],
  "naide-kudasai": [
@@ -1361,19 +1344,19 @@
  ],
  "nakereba-naranai-nakute-wa-ikenai": [
   {
-   "ja": "出発しなくてはいけない。",
-   "en": "I should head out.",
-   "id": 1431784
-  },
-  {
-   "ja": "出かけなくてはいけない。",
-   "en": "I should head out.",
-   "id": 1431786
-  },
-  {
    "ja": "君は行かなければならない。",
    "en": "It is necessary for you to go.",
    "id": 177310
+  },
+  {
+   "ja": "落ち着かなくてはいけない。",
+   "en": "You must remain calm.",
+   "id": 1989818
+  },
+  {
+   "ja": "薬を飲まなければなりません。",
+   "en": "I have to take medicine.",
+   "id": 6001
   }
  ],
  "nakute-mo-ii": [
@@ -1565,19 +1548,19 @@
  ],
  "no": [
   {
-   "ja": "練習は熟達の道。",
-   "en": "Practice makes perfect.",
-   "id": 77422
-  },
-  {
    "ja": "夕方の五時です。",
    "en": "It's five in the evening.",
    "id": 79043
   },
   {
-   "ja": "本当の筈がない。",
-   "en": "It cannot be true.",
-   "id": 81483
+   "ja": "彼女の髪は短い。",
+   "en": "She has short hair.",
+   "id": 94068
+  },
+  {
+   "ja": "彼は僕の親友だ。",
+   "en": "He is my close friend.",
+   "id": 99939
   }
  ],
  "no-hou-ga-yori": [
@@ -1660,9 +1643,9 @@
    "id": 11015497
   },
   {
-   "ja": "荷物を送るのに、郵便局に行ってた。",
-   "en": "I went to the post office to send a package.",
-   "id": 12018810
+   "ja": "行くつもりだったのに、忘れてたんだ。",
+   "en": "I had intended to go, but I forgot to.",
+   "id": 10938285
   }
  ],
  "noni-purpose": [
@@ -1978,14 +1961,14 @@
    "id": 5121
   },
   {
-   "ja": "彼女は弱すぎる。",
-   "en": "She is no match for me.",
-   "id": 95355
-  },
-  {
    "ja": "これは高すぎる。",
    "en": "This is too expensive.",
    "id": 218416
+  },
+  {
+   "ja": "多分おそすぎる。",
+   "en": "Perhaps it is too late.",
+   "id": 8037364
   }
  ],
  "ta": [
@@ -2097,14 +2080,14 @@
    "id": 9511530
   },
   {
-   "ja": "私だったら、歩くよ。",
-   "en": "If I were you, I would walk.",
-   "id": 10230333
+   "ja": "できたら、明日来るね。",
+   "en": "If possible, I'll come tomorrow.",
+   "id": 10615141
   },
   {
-   "ja": "僕だったら、断るな。",
-   "en": "I'd say no if I were you.",
-   "id": 10230338
+   "ja": "終わったら、電話して。",
+   "en": "Call me when you're done.",
+   "id": 11284358
   }
  ],
  "tara-dou": [
@@ -2143,19 +2126,19 @@
  ],
  "te": [
   {
-   "ja": "聞いて、聞いて！",
-   "en": "Listen to this!",
-   "id": 83641
+   "ja": "夜になって、家へ帰った。",
+   "en": "When night came on, we returned home.",
+   "id": 79747
   },
   {
-   "ja": "戻って、戻って！",
-   "en": "Get back, get back!",
-   "id": 9737796
+   "ja": "水が凍って、氷になった。",
+   "en": "The water froze and turned to ice.",
+   "id": 11195163
   },
   {
-   "ja": "見て、北極星よ。",
-   "en": "Look, it's the North Star.",
-   "id": 9954472
+   "ja": "冬が終わって、春が来ました。",
+   "en": "Winter is over and spring has come.",
+   "id": 124385
   }
  ],
  "te-ageru": [
@@ -2352,14 +2335,14 @@
    "id": 3366887
   },
   {
-   "ja": "トライしてみる。",
-   "en": "I try.",
-   "id": 5955879
-  },
-  {
    "ja": "修理してみるよ。",
    "en": "I'll try to fix it.",
    "id": 9752026
+  },
+  {
+   "ja": "考え直してみるわ。",
+   "en": "I'll think it over.",
+   "id": 173444
   }
  ],
  "te-mo-de-mo": [
@@ -2381,11 +2364,6 @@
  ],
  "te-mo-ii": [
   {
-   "ja": "賭けてもいいよ。",
-   "en": "I'd bet my life on it.",
-   "id": 124589
-  },
-  {
    "ja": "話変えてもいい？",
    "en": "Is it OK if we change the subject?",
    "id": 3558978
@@ -2394,6 +2372,11 @@
    "ja": "また来てもいい？",
    "en": "May I come again?",
    "id": 3559172
+  },
+  {
+   "ja": "泣いてもいいよ。",
+   "en": "It's okay to cry.",
+   "id": 8579814
   }
  ],
  "te-mo-kamawanai": [
@@ -2425,9 +2408,9 @@
    "id": 190902
   },
   {
-   "ja": "じゃあ、言わせてもらうけど。",
-   "en": "Let me tell you something.",
-   "id": 215911
+   "ja": "明日このラジオ直してもらうよ。",
+   "en": "I'll have this radio fixed tomorrow.",
+   "id": 9178394
   }
  ],
  "te-oku": [
@@ -2476,9 +2459,9 @@
    "id": 3753221
   },
   {
-   "ja": "死んじゃったの？",
-   "en": "Are you dead?",
-   "id": 8322766
+   "ja": "傷ついちゃった？",
+   "en": "Are you hurt?",
+   "id": 8688698
   }
  ],
  "te-wa-ikenai": [
@@ -2493,9 +2476,9 @@
    "id": 4260748
   },
   {
-   "ja": "諦めてはいけないか？",
-   "en": "Can't you quit it?",
-   "id": 4865383
+   "ja": "油断してはいけません。",
+   "en": "You'd better stay on your guard.",
+   "id": 79448
   }
  ],
  "to": [
@@ -2726,14 +2709,14 @@
    "id": 5052
   },
   {
-   "ja": "冗談じゃねえよ。",
-   "en": "Are you freaking kidding me?!",
-   "id": 75497
-  },
-  {
    "ja": "夕食ができたよ。",
    "en": "Dinner is ready.",
    "id": 79116
+  },
+  {
+   "ja": "無駄足だったよ。",
+   "en": "It was a wild goose chase.",
+   "id": 80903
   }
  ],
  "yori": [
@@ -2743,14 +2726,14 @@
    "id": 108038
   },
   {
-   "ja": "色気より食い気。",
-   "en": "Fair words fill not the belly.",
-   "id": 145954
+   "ja": "金は鉄より重い。",
+   "en": "Gold is heavier than iron.",
+   "id": 179719
   },
   {
-   "ja": "習うより慣れろ。",
-   "en": "Practice makes perfect.",
-   "id": 148159
+   "ja": "弟は俺より強い。",
+   "en": "My brother is stronger than me.",
+   "id": 8584535
   }
  ],
  "yotei": [
@@ -2789,19 +2772,19 @@
  ],
  "you-ni": [
   {
-   "ja": "太らないように。",
-   "en": "Stay thin.",
-   "id": 138220
+   "ja": "バスに間に合うように、急ごうよ。",
+   "en": "Let's hurry so that we can catch the bus.",
+   "id": 198182
   },
   {
-   "ja": "転ばないようにね。",
-   "en": "Be careful not to fall.",
-   "id": 3241561
+   "ja": "風邪が早く治るように、早く寝ます。",
+   "en": "I will sleep early so my cold goes away sooner.",
+   "id": 8869442
   },
   {
-   "ja": "太らないようにね。",
-   "en": "Don't put on weight.",
-   "id": 10125579
+   "ja": "電車に遅れないように、駅まで走った。",
+   "en": "I ran to the station so I wouldn't miss my train.",
+   "id": 12725719
   }
  ],
  "you-ni-naru": [

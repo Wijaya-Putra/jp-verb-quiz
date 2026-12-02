@@ -4,7 +4,11 @@ romaji: nai
 level: N5
 meaning: do not; will not (plain negative of verbs)
 formation: Verb-nai stem + ない
-match: (?<![くがはも])ない[。よね]
+match: (?<![くがはも])ない(?:よ|ね)?。
+exclude:
+  - 5157
+  - 91072
+  - 147454
 related:
   - masen
 examples:
