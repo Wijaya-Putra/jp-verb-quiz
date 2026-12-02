@@ -12,12 +12,14 @@ export interface SearchEntry {
   m: string
   /** A Common Word (or a curated Word with no JMdict match). */
   c: boolean
+  /** The Verb Group key, for its label and highlighter color. */
+  g: string
 }
 
 export function buildSearchIndex(words: WordsMap): SearchEntry[] {
   return Object.entries(words)
     .filter(([, word]) => !word.unverified)
-    .map(([k, word]) => ({ k, w: kanjiForm(word.dictionary), r: word.reading, m: word.meaning, c: word.common !== false }))
+    .map(([k, word]) => ({ k, w: kanjiForm(word.dictionary), r: word.reading, m: word.meaning, c: word.common !== false, g: word.group }))
 }
 
 export const MAX_RESULTS = 50
