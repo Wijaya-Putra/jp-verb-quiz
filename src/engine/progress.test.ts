@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { EMPTY_PROGRESS, formAccuracy, parseBackup, recordReview, recordSession, reviewSchedule, toBackup, weakPairs, type Progress } from './progress'
+import { EMPTY_PROGRESS, formAccuracy, parseBackup, practiceDays, recordReview, recordSession, reviewSchedule, toBackup, weakPairs, type Progress } from './progress'
 
 function answer(progress: Progress, entry: string, form: string, results: boolean[]): Progress {
   return results.reduce((p, correct) => recordReview(p, entry, form, correct), progress)
@@ -101,5 +101,22 @@ describe('progress', () => {
     ['a bad session date', JSON.stringify({ app: 'jp-verb-quiz-progress', version: 2, reviews: {}, sessions: [{ date: 'yesterday', correct: 1, totalQuestions: 1, attempts: 1 }] }), 'Bad session record'],
   ])('rejects %s', (_name, text, message) => {
     expect(() => parseBackup(text)).toThrow(message)
+  })
+})
+
+describe('practiceDays (issue #79)', () => {
+  const session = (date: Date) => ({ date: date.toISOString(), correct: 1, totalQuestions: 1, attempts: 1 })
+  const withSessions = (...dates: Date[]) => dates.reduce((p, d) => recordSession(p, session(d)), EMPTY_PROGRESS)
+
+  it('gives no days for no sessions', () => {
+    expect(practiceDays(EMPTY_PROGRESS)).toEqual([])
+  })
+
+  it('gives one day for two sessions on one local day', () => {
+    expect(practiceDays(withSessions(new Date(2026, 10, 29, 0, 5), new Date(2026, 10, 29, 23, 55)))).toEqual(['2026-11-29'])
+  })
+
+  it('gives two days for sessions on two days, the earliest first', () => {
+    expect(practiceDays(withSessions(new Date(2026, 11, 1, 9), new Date(2026, 10, 30, 9)))).toEqual(['2026-11-30', '2026-12-01'])
   })
 })
