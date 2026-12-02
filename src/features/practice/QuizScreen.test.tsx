@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { useQuizEngine } from '@/features/practice/useQuizEngine'
 import type { QuestionData } from '@/engine'
@@ -41,6 +41,7 @@ function makeQuestionData(overrides: Partial<QuestionData> = {}): QuestionData {
       sentenceEn: '',
       notes: '',
       groupLabel: 'godan verb',
+      group: 'godan',
       givenTags: [],
       answerTags: ['negative'],
       transformPhrase: 'negative',
@@ -189,7 +190,7 @@ describe('QuizScreen — before answering', () => {
 })
 
 describe('QuizScreen — after answering', () => {
-  it('on a correct answer, shows what the question was and compares your answer against the correct one', () => {
+  it('on a correct answer, keeps the question and marks your answer with a red hanamaru (issue #72)', () => {
     const engine = makeEngine({ feedback: { correct: true, response: '成らない' } })
     const { container } = render(<QuizScreen {...engine} />)
 
@@ -197,19 +198,18 @@ describe('QuizScreen — after answering', () => {
     expect(container.textContent).toContain('make the following negative')
     expect(screen.getByText('Your answer:')).toBeInTheDocument()
     expect(screen.getByText('成らない')).toBeInTheDocument()
-    expect(screen.getByText('Correct answer:')).toBeInTheDocument()
-    // reading-annotated per item 5; appears in both the comparison card and the explanation below it
-    expect(screen.getAllByText('成(な)らない').length).toBeGreaterThan(0)
+    expect(screen.getByRole('img', { name: 'Correct' })).toBeInTheDocument()
+    expect(screen.queryByText('Correct answer:')).not.toBeInTheDocument()
   })
 
-  it('on an incorrect answer, shows what you typed next to the correct one for comparison', () => {
+  it('on an incorrect answer, marks your answer with a red check and writes the correct answer beside it (issue #72)', () => {
     const engine = makeEngine({ feedback: { correct: false, response: 'ならなかった' } })
     render(<QuizScreen {...engine} />)
 
     expect(screen.getByText('Your answer:')).toBeInTheDocument()
     expect(screen.getByText('ならなかった')).toBeInTheDocument()
-    expect(screen.getByText('Correct answer:')).toBeInTheDocument()
-    expect(screen.getAllByText('成(な)らない').length).toBeGreaterThan(0)
+    expect(screen.getByRole('img', { name: 'Not quite' })).toBeInTheDocument()
+    expect(within(screen.getByRole('status')).getByText('成(な)らない')).toBeInTheDocument()
   })
 
   it('shows the explanation by default, for both correct and incorrect answers, with no separate Explain step', () => {
@@ -273,7 +273,7 @@ describe('QuizScreen — after answering', () => {
 
   it('shows multiple accepted answers as separate chips, not one run-on "X or Y" line', () => {
     const engine = makeEngine({
-      feedback: { correct: true, response: '成らない' },
+      feedback: { correct: false, response: 'なる' },
       questionData: makeQuestionData({ answerReadingHtml: ['成(な)らない', 'なりません'] }),
     })
     const { container } = render(<QuizScreen {...engine} />)
@@ -281,7 +281,7 @@ describe('QuizScreen — after answering', () => {
     expect(screen.getAllByText('成(な)らない').length).toBeGreaterThan(0)
     expect(screen.getAllByText('なりません').length).toBeGreaterThan(0)
     expect(screen.queryByText('成(な)らない or なりません')).not.toBeInTheDocument()
-    // one chip per answer in the comparison card and again in the explanation
+    // after a wrong answer: one chip per answer beside the mark and again in the explanation
     expect(container.querySelectorAll('[data-slot="badge"]').length).toBeGreaterThanOrEqual(4)
   })
 

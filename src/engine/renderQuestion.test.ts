@@ -193,6 +193,11 @@ describe('buildQuestionData', () => {
     expect(data.explanation.reading).toBe(words['なる'].reading)
   })
 
+  it("carries the Word's Verb Group, so that the quiz can color the Word with its highlighter (issue #72)", () => {
+    const spec: QuestionSpec = { entry: 'なる', transformation: negativeTransformation(), id: 'x' }
+    expect(buildQuestionData(spec, words, conjugations, DEFAULT_OPTIONS, () => 0).explanation.group).toBe(words['なる'].group)
+  })
+
   it("strips the trailing だ from a na-adjective's dictionary form, matching dictionaryDisplay's behavior", () => {
     const spec: QuestionSpec = { entry: '静かだ', transformation: negativeTransformation(), id: 'x' }
     const data = buildQuestionData(spec, words, conjugations, DEFAULT_OPTIONS, () => 0)

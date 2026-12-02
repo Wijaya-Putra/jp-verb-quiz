@@ -111,6 +111,8 @@ export interface QuestionData {
     sentenceEn: string
     notes: string
     groupLabel: string
+    /** The Word's Verb Group key, for its highlighter color (GROUP_HIGHLIGHTS). */
+    group: string
     givenTags: string[]
     answerTags: string[]
     transformPhrase: string
@@ -192,6 +194,7 @@ export function buildQuestionData(
       sentenceEn: word.sentences[1],
       notes: word.notes[0] ?? '',
       groupLabel: GROUP_LABELS[word.group] ?? word.group,
+      group: word.group,
       givenTags: transformation.from_tags,
       answerTags: transformation.to_tags,
       transformPhrase: transformation.phrase,
