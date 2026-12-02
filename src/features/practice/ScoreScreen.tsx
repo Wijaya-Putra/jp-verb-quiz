@@ -22,7 +22,7 @@ export function ScoreScreen(engine: Engine) {
 
   // A returned test paper: the score in red pen at the top, each answer marked below.
   return (
-    <div className="mx-auto max-w-2xl space-y-8 p-4 sm:p-6">
+    <main className="mx-auto max-w-2xl space-y-8 p-4 sm:p-6">
       <div className="space-y-2 text-center">
         <h1 className="text-2xl font-semibold">{title}</h1>
         {attemptedCount > 0 && (
@@ -48,7 +48,7 @@ export function ScoreScreen(engine: Engine) {
       <div className="text-center">
         <Button onClick={engine.backToStart}>Back to Start</Button>
       </div>
-    </div>
+    </main>
   )
 }
 

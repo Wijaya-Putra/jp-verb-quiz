@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { ClientOnly } from '@/components/layout/ClientOnly'
 import { Button } from '@/components/ui/button'
 import rulesData from '@/data/rules.json'
 import wordsData from '@/data/words.json'
@@ -9,7 +8,6 @@ import { ALL_WORDS } from '@/features/dictionary/data'
 import { GRAMMAR_PATTERNS, LEVELS } from '@/features/grammar/grammarData'
 import { GUIDE_FORMS } from '@/features/guide/guideData'
 import { SCENES } from '@/features/scenes/data'
-import { DueReviews } from './DueReviews'
 import { buildSampleQuestions } from './sampleQuestions'
 import { SampleQuestion } from './SampleQuestion'
 
@@ -52,9 +50,6 @@ const MODES = [
 export function LandingPage() {
   return (
     <main className="mx-auto max-w-3xl space-y-12 px-4 py-8 sm:px-6 sm:py-12">
-      <ClientOnly>
-        <DueReviews />
-      </ClientOnly>
 
       <h1 className="text-3xl font-semibold sm:text-4xl">Practise the Forms of Japanese verbs and adjectives, and learn the rule behind each one.</h1>
 

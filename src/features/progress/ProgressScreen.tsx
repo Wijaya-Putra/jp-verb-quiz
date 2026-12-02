@@ -72,7 +72,7 @@ export function ProgressScreen(engine: Engine) {
   }
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 p-6">
+    <main className="mx-auto max-w-2xl space-y-6 p-6">
       <h1 className="text-center text-2xl font-semibold">Your progress</h1>
       <StampCard progress={progress} />
 
@@ -171,7 +171,7 @@ export function ProgressScreen(engine: Engine) {
         </div>
         {importMessage && <p className={'text-sm ' + (importMessage.ok ? 'text-blue-ink' : 'text-destructive')}>{importMessage.text}</p>}
       </section>
-    </div>
+    </main>
   )
 }
 
