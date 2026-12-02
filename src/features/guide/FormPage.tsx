@@ -1,7 +1,9 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { GROUP_HIGHLIGHTS } from '@/engine'
 import type { GrammarPattern } from '@/features/grammar/grammarData'
 import { formLabel, formSlug, type FormGuide, type GuideGroup } from './guideData'
+import { MarginNote, TextWithNote } from './MarginNote'
 
 export function FormLink({ form }: { form: string }) {
   if (form === 'dictionary') return <span>Dictionary form</span>
@@ -12,16 +14,31 @@ export function FormLink({ form }: { form: string }) {
   )
 }
 
-function RuleTable({ id, title, groups }: { id: string; title: string; groups: GuideGroup[] }) {
+/** The example Word and its conjugation; the conjugated Word carries the Verb Group highlighter. */
+function Example({ row, group }: { row: GuideGroup['rows'][number]; group: string }) {
+  if (!row.example) return null
+  return (
+    <>
+      <Link href={`/dictionary/${encodeURIComponent(row.example.key)}`} className="underline underline-offset-4">
+        {row.example.dictionary}
+      </Link>{' '}
+      → <mark className="text-foreground rounded-sm px-0.5" style={{ backgroundColor: GROUP_HIGHLIGHTS[group] }}>{row.example.result}</mark>{' '}
+      <span className="text-muted-foreground">({row.example.reading})</span>
+    </>
+  )
+}
+
+/** The rule of each Verb Group, in its highlighter color; the Verb Group name stays as text, so color is never the only signal. */
+function RuleTable({ groups }: { groups: GuideGroup[] }) {
   if (!groups.length) return null
   return (
     <section className="space-y-2">
-      <h2 id={id} className="text-xl font-semibold">
-        {title}
+      <h2 id="rules" className="text-xl font-semibold">
+        Rules
       </h2>
-      <div className="overflow-x-auto rounded-lg border">
-        <table aria-labelledby={id} className="w-full text-sm">
-          <thead className="bg-muted text-left">
+      <div className="overflow-x-auto">
+        <table aria-labelledby="rules" className="w-full text-sm">
+          <thead className="text-muted-foreground border-b text-left">
             <tr>
               <th scope="col" className="p-2 font-medium">
                 Verb Group
@@ -37,22 +54,21 @@ function RuleTable({ id, title, groups }: { id: string; title: string; groups: G
           <tbody>
             {groups.flatMap(({ group, label, rows }) =>
               rows.map((row, i) => (
-                <tr key={`${group}-${i}`} className="border-t">
-                  <th scope="row" className="p-2 text-left font-normal">
-                    {i === 0 ? label : ''}
+                <tr key={`${group}-${i}`} className={i === 0 ? 'border-t' : ''}>
+                  <th scope="row" className="p-2 text-left align-top font-normal">
+                    {i === 0 && (
+                      <span className="rounded-sm px-1.5 py-0.5" style={{ backgroundColor: GROUP_HIGHLIGHTS[group] }}>
+                        {label}
+                      </span>
+                    )}
                   </th>
                   <td className="jp-text p-2" lang="ja">
-                    {row.rule}
+                    <span className="rounded-sm px-1" style={{ backgroundColor: GROUP_HIGHLIGHTS[group] }}>
+                      {row.rule}
+                    </span>
                   </td>
                   <td className="jp-text p-2" lang="ja">
-                    {row.example && (
-                      <>
-                        <Link href={`/dictionary/${encodeURIComponent(row.example.key)}`} className="underline underline-offset-4">
-                          {row.example.dictionary}
-                        </Link>{' '}
-                        → {row.example.result} <span className="text-muted-foreground">({row.example.reading})</span>
-                      </>
-                    )}
+                    <Example row={row} group={group} />
                   </td>
                 </tr>
               )),
@@ -64,19 +80,51 @@ function RuleTable({ id, title, groups }: { id: string; title: string; groups: G
   )
 }
 
+/** The exceptions as a margin note: each exception group, then its rules and examples. */
+function ExceptionsNote({ groups }: { groups: GuideGroup[] }) {
+  return (
+    <MarginNote title="Exceptions">
+      <table aria-label="Exceptions" className="w-full">
+        {groups.map(({ group, label, rows }) => (
+          <tbody key={group}>
+            <tr>
+              <th scope="colgroup" colSpan={2} className="pt-2 text-left font-normal">
+                <span className="rounded-sm px-1.5 py-0.5" style={{ backgroundColor: GROUP_HIGHLIGHTS[group] }}>
+                  {label}
+                </span>
+              </th>
+            </tr>
+            {rows.map((row, i) => (
+              <tr key={i}>
+                <td className="jp-text py-1 pr-2 align-top" lang="ja">
+                  {row.rule}
+                </td>
+                <td className="jp-text py-1" lang="ja">
+                  <Example row={row} group={group} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        ))}
+      </table>
+    </MarginNote>
+  )
+}
+
 /** One Guide page: the prose from MDX, then the rule tables and the Form map links that the engine generates. */
 export function FormPage({ guide, patterns = [], children }: { guide: FormGuide; patterns?: GrammarPattern[]; children: ReactNode }) {
   return (
-    <main className="mx-auto max-w-3xl space-y-8 p-4 sm:p-6">
+    <main className="mx-auto max-w-3xl space-y-8 p-4 sm:p-6 lg:max-w-5xl">
       <nav aria-label="Breadcrumb" className="text-muted-foreground text-sm">
         <Link href="/guide" className="hover:text-foreground underline underline-offset-4">
           Guide
         </Link>
       </nav>
       <h1 className="text-4xl font-semibold">{guide.label}</h1>
-      <div className="space-y-4">{children}</div>
-      <RuleTable id="rules" title="Rules" groups={guide.rules} />
-      <RuleTable id="exceptions" title="Exceptions" groups={guide.exceptions} />
+      <TextWithNote note={guide.exceptions.length > 0 && <ExceptionsNote groups={guide.exceptions} />}>
+        <div className="space-y-4">{children}</div>
+        <RuleTable groups={guide.rules} />
+      </TextWithNote>
       <section aria-labelledby="related" className="space-y-2">
         <h2 id="related" className="text-xl font-semibold">
           Related Forms
