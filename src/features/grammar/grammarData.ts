@@ -1,0 +1,148 @@
+// Server only: reads content/grammar/ with node:fs. A client component must never import this module.
+import { readdirSync, readFileSync } from 'node:fs'
+import path from 'node:path'
+import { parse } from 'yaml'
+import tatoeba from '@/data/grammar-sentences.json'
+
+export const GRAMMAR_DIR = path.join(process.cwd(), 'content', 'grammar')
+export const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'] as const
+export type Level = (typeof LEVELS)[number]
+
+export interface GrammarSentence {
+  ja: string
+  en: string
+  /** Where the sentence comes from: Tatoeba (with its id), OpenJLPT, or written for this site. */
+  source: 'tatoeba' | 'openjlpt' | 'site'
+  id?: number
+}
+
+export type WordType = 'verb' | 'i-adjective' | 'na-adjective' | 'noun' | 'other'
+
+export interface GrammarPattern {
+  slug: string
+  pattern: string
+  romaji: string
+  level: Level
+  meaning: string
+  /** The OpenJLPT formation, such as "Verb-te + もいい": alternatives joined with " / ". */
+  formation: string
+  /** The alternatives of the formation for each word type. */
+  connections: Partial<Record<WordType, string[]>>
+  /** The Forms that the formation uses. */
+  forms: string[]
+  related: string[]
+  /** A regular expression that finds the pattern in a Tatoeba sentence; empty for no search. */
+  match: string
+  examples: GrammarSentence[]
+  /** The notes and common mistakes: the MDX body. */
+  body: string
+  /** Formation tokens with no known meaning; the library test reports them. */
+  unknownTokens: string[]
+}
+
+/** The Form that each verb token of a formation needs. Verb-plain is any plain Form; the dictionary form stands for it. */
+const VERB_TOKEN_FORMS: Record<string, string> = {
+  'Verb-dict': 'dictionary',
+  'Verb-plain': 'dictionary',
+  'Verb-te': 'te-form',
+  'Verb-ta': 'past',
+  'Verb-nai': 'negative',
+  'Verb-nai stem': 'negative',
+  // The masu stem: 食べ(ます).
+  'Verb-stem': 'polite',
+  'Verb-ba': 'provisional',
+  'Verb-volitional': 'volitional',
+}
+const TOKEN = /\b(Verb-[a-z]+(?: stem)?|i-Adj(?: stem|-ku)?|na-Adj|Noun|Sentence|Question)\b/g
+const TYPE_OF: Array<[RegExp, WordType]> = [
+  [/^Verb-/, 'verb'],
+  [/^i-Adj/, 'i-adjective'],
+  [/^na-Adj/, 'na-adjective'],
+  [/^Noun/, 'noun'],
+]
+
+/** The connections, Forms and unknown tokens of a formation. */
+export function readFormation(formation: string) {
+  const connections: Partial<Record<WordType, string[]>> = {}
+  const forms = new Set<string>()
+  const unknownTokens = new Set<string>()
+  for (const alternative of formation.split(' / ')) {
+    const type = TYPE_OF.find(([re]) => re.test(alternative))?.[1] ?? 'other'
+    ;(connections[type] ??= []).push(alternative)
+    for (const [token] of alternative.matchAll(TOKEN)) {
+      if (!token.startsWith('Verb-')) continue
+      if (VERB_TOKEN_FORMS[token]) forms.add(VERB_TOKEN_FORMS[token])
+      else unknownTokens.add(token)
+    }
+  }
+  return { connections, forms: [...forms], unknownTokens: [...unknownTokens] }
+}
+
+/** One Grammar Pattern file: YAML frontmatter, then the MDX body. */
+export function parseGrammarFile(slug: string, text: string, tatoebaSentences: GrammarSentence[] = []): GrammarPattern {
+  const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(text)
+  const data = (match ? parse(match[1]) : {}) ?? {}
+  const formation = String(data.formation ?? '')
+  return {
+    slug,
+    pattern: String(data.pattern ?? ''),
+    romaji: String(data.romaji ?? ''),
+    level: data.level,
+    meaning: String(data.meaning ?? ''),
+    formation,
+    ...readFormation(formation),
+    related: data.related ?? [],
+    match: String(data.match ?? ''),
+    examples: [...(data.examples ?? []), ...tatoebaSentences],
+    body: (match?.[2] ?? '').trim(),
+  }
+}
+
+const TATOEBA = tatoeba as Record<string, Array<{ ja: string; en: string; id: number }>>
+
+/** Every Grammar Pattern, N5 first, in file order within a level. */
+export const GRAMMAR_PATTERNS: GrammarPattern[] = readdirSync(GRAMMAR_DIR)
+  .filter((file) => file.endsWith('.mdx'))
+  .map((file) => {
+    const slug = file.replace(/\.mdx$/, '')
+    const sentences = (TATOEBA[slug] ?? []).map((s) => ({ ...s, source: 'tatoeba' as const }))
+    return parseGrammarFile(slug, readFileSync(path.join(GRAMMAR_DIR, file), 'utf8'), sentences)
+  })
+  .sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level))
+
+export const grammarPattern = (slug: string) => GRAMMAR_PATTERNS.find((p) => p.slug === slug) ?? null
+export const patternsOfLevel = (level: Level) => GRAMMAR_PATTERNS.filter((p) => p.level === level)
+export const patternsUsingForm = (form: string) => GRAMMAR_PATTERNS.filter((p) => p.forms.includes(form))
+
+export const MIN_SENTENCES = 3
+const SOURCES = ['tatoeba', 'openjlpt', 'site']
+
+/** Everything wrong with a library of Grammar Patterns, one line for each problem. */
+export function libraryProblems(patterns: GrammarPattern[], knownForms: string[]): string[] {
+  const problems: string[] = []
+  const slugs = new Set<string>()
+  for (const p of patterns) {
+    const say = (problem: string) => problems.push(`${p.slug}: ${problem}`)
+    if (slugs.has(p.slug)) say('duplicate slug')
+    slugs.add(p.slug)
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug)) say('the slug is not romaji with hyphens')
+    for (const field of ['pattern', 'romaji', 'meaning', 'formation', 'body'] as const) if (!p[field]) say(`no ${field}`)
+    if (!LEVELS.includes(p.level)) say(`invalid JLPT Level "${p.level}"`)
+    for (const token of p.unknownTokens) say(`unknown formation token "${token}"`)
+    for (const form of p.forms) if (form !== 'dictionary' && !knownForms.includes(form)) say(`unknown Form "${form}"`)
+    if (p.examples.length < MIN_SENTENCES) say(`${p.examples.length} Example Sentences, fewer than ${MIN_SENTENCES}`)
+    for (const s of p.examples) {
+      if (!s.ja || !s.en) say(`an Example Sentence with no Japanese or no English: "${s.ja}"`)
+      if (!SOURCES.includes(s.source) || (s.source === 'tatoeba' && !s.id)) say(`an Example Sentence with no source: "${s.ja}"`)
+    }
+    if (p.match) {
+      try {
+        new RegExp(p.match)
+      } catch {
+        say(`the match "${p.match}" is not a valid regular expression`)
+      }
+    }
+  }
+  for (const p of patterns) for (const slug of p.related) if (!slugs.has(slug)) problems.push(`${p.slug}: the related pattern "${slug}" does not exist`)
+  return problems
+}

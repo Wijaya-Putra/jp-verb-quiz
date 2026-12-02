@@ -1,0 +1,53 @@
+{
+ "desu": [
+  {
+   "ja": "彼は時々変です。",
+   "en": "Sometimes he can be a strange guy.",
+   "id": 4730
+  },
+  {
+   "ja": "おいくつですか？",
+   "en": "How old are you?",
+   "id": 5078
+  },
+  {
+   "ja": "夕方の五時です。",
+   "en": "It's five in the evening.",
+   "id": 79043
+  }
+ ],
+ "te-mo-ii": [
+  {
+   "ja": "賭けてもいいよ。",
+   "en": "I'd bet my life on it.",
+   "id": 124589
+  },
+  {
+   "ja": "話変えてもいい？",
+   "en": "Is it OK if we change the subject?",
+   "id": 3558978
+  },
+  {
+   "ja": "また来てもいい？",
+   "en": "May I come again?",
+   "id": 3559172
+  }
+ ],
+ "te-wa-ikenai": [
+  {
+   "ja": "食べてはいけません。",
+   "en": "Do not eat.",
+   "id": 741581
+  },
+  {
+   "ja": "諦めてはいけません。",
+   "en": "Don't give up!",
+   "id": 4260748
+  },
+  {
+   "ja": "諦めてはいけないか？",
+   "en": "Can't you quit it?",
+   "id": 4865383
+  }
+ ]
+}

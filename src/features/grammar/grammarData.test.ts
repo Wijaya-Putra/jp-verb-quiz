@@ -1,0 +1,91 @@
+import { describe, expect, it } from 'vitest'
+import { GUIDE_FORMS } from '@/features/guide/guideData'
+import { defaultMatch, grammarFile } from '../../../scripts/import-grammar.mjs'
+import { GRAMMAR_PATTERNS, grammarPattern, libraryProblems, parseGrammarFile, patternsUsingForm, readFormation, type GrammarPattern } from './grammarData'
+
+const good = (): GrammarPattern =>
+  parseGrammarFile(
+    'te-mo-ii',
+    `---
+pattern: 〜てもいい
+romaji: te mo ii
+level: N5
+meaning: may
+formation: Verb-te + もいい
+related: []
+examples:
+  - { ja: 使ってもいい。, en: You may use it., source: openjlpt }
+  - { ja: 来てもいい。, en: You may come., source: site }
+  - { ja: 見てもいい。, en: You may look., source: tatoeba, id: 1 }
+---
+
+A note.
+`,
+  )
+
+describe('the Grammar Pattern library', () => {
+  it('has no problems', () => {
+    expect(GRAMMAR_PATTERNS.length).toBeGreaterThan(0)
+    expect(libraryProblems(GRAMMAR_PATTERNS, GUIDE_FORMS)).toEqual([])
+  })
+
+  it('adds the Tatoeba sentences to the OpenJLPT ones, and finds the patterns that use a Form', () => {
+    const teMoIi = grammarPattern('te-mo-ii')!
+    expect(teMoIi.examples.some((s) => s.source === 'openjlpt')).toBe(true)
+    expect(teMoIi.examples.some((s) => s.source === 'tatoeba' && s.id)).toBe(true)
+    expect(patternsUsingForm('te-form').map((p) => p.slug)).toContain('te-mo-ii')
+  })
+})
+
+describe('libraryProblems', () => {
+  it('accepts a complete pattern', () => {
+    expect(libraryProblems([good()], GUIDE_FORMS)).toEqual([])
+  })
+
+  it.each<[string, (p: GrammarPattern) => void, string]>([
+    ['a missing field', (p) => (p.meaning = ''), 'no meaning'],
+    ['an unknown Form', (p) => (p.forms = ['flying form']), 'unknown Form "flying form"'],
+    ['an unknown formation token', (p) => (p.unknownTokens = ['Verb-zzz']), 'unknown formation token "Verb-zzz"'],
+    ['a missing related pattern', (p) => (p.related = ['nope']), 'the related pattern "nope" does not exist'],
+    ['an invalid slug', (p) => (p.slug = 'Te Mo Ii'), 'not romaji with hyphens'],
+    ['an invalid JLPT Level', (p) => (p.level = 'N6' as never), 'invalid JLPT Level "N6"'],
+    ['too few Example Sentences', (p) => (p.examples = p.examples.slice(0, 2)), '2 Example Sentences, fewer than 3'],
+    ['a sentence with no source', (p) => (p.examples[0].source = undefined as never), 'with no source'],
+    ['a Tatoeba sentence with no id', (p) => delete p.examples[2].id, 'with no source'],
+    ['an invalid match', (p) => (p.match = '(('), 'not a valid regular expression'],
+  ])('reports %s', (_, breakIt, problem) => {
+    const p = good()
+    breakIt(p)
+    expect(libraryProblems([p], GUIDE_FORMS).join('\n')).toContain(problem)
+  })
+
+  it('reports a duplicate slug', () => {
+    expect(libraryProblems([good(), good()], GUIDE_FORMS)).toContain('te-mo-ii: duplicate slug')
+  })
+})
+
+describe('readFormation', () => {
+  it('splits the alternatives by word type and finds the Forms', () => {
+    expect(readFormation('Noun + です / na-Adj + です / i-Adj + です')).toEqual({
+      connections: { noun: ['Noun + です'], 'na-adjective': ['na-Adj + です'], 'i-adjective': ['i-Adj + です'] },
+      forms: [],
+      unknownTokens: [],
+    })
+    expect(readFormation('Verb-nai stem + なければならない / Verb-ta + ら').forms).toEqual(['negative', 'past'])
+    expect(readFormation('Verb-zzz + よ').unknownTokens).toEqual(['Verb-zzz'])
+  })
+})
+
+describe('the import script', () => {
+  it('makes a file that reads back as the OpenJLPT entry', () => {
+    const entry = { id: 'te-mo-ii', pattern: '〜てもいい', romaji: 'te mo ii', level: 'N5', meaning: 'may', formation: 'Verb-te + もいい', examples: [{ ja: 'a', en: 'b' }], notes: 'A note.' }
+    const p = parseGrammarFile('te-mo-ii', grammarFile(entry))
+    expect(p).toMatchObject({ pattern: '〜てもいい', level: 'N5', match: 'てもいい', forms: ['te-form'], body: 'A note.', examples: [{ ja: 'a', en: 'b', source: 'openjlpt' }] })
+  })
+
+  it('searches Tatoeba for the plain text of a pattern only', () => {
+    expect(defaultMatch('〜そうだ（hearsay）')).toBe('そうだ')
+    expect(defaultMatch('〜てしまう / 〜ちゃう')).toBe('てしまう')
+    expect(defaultMatch('Noun + の')).toBe('')
+  })
+})

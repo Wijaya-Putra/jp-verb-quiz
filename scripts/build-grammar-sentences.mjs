@@ -1,0 +1,88 @@
+// Adds Tatoeba Example Sentences to the Grammar Patterns (issue #47).
+//   node scripts/build-grammar-sentences.mjs            (uses the cached Tatoeba export)
+//   node scripts/build-grammar-sentences.mjs --refresh  (downloads the latest Tatoeba export first)
+// For each Grammar Pattern with a `match`, keeps up to PER_PATTERN Tatoeba sentences that
+//   1. a native-level Japanese speaker owns,
+//   2. have MIN_LENGTH to MAX_LENGTH characters and an English translation,
+//   3. contain the match, and are not in the pattern's `exclude` list of Tatoeba IDs.
+// The shortest sentences win (a learner reads them more easily), then the lowest Tatoeba IDs, so the same export gives the same output. Writes data/grammar-sentences.json.
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { parse } from 'yaml'
+import { download, lines } from './build-sentences.mjs'
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const grammarDir = join(root, 'content', 'grammar')
+const outPath = join(root, 'data', 'grammar-sentences.json')
+const MIN_LENGTH = 8
+const MAX_LENGTH = 40
+const PER_PATTERN = 3
+const NATIVE_LEVEL = '5'
+
+/** slug → { re, exclude }: the RegExp of its match and the Tatoeba IDs to skip, for each Grammar Pattern file with a match. */
+export function readMatches(files) {
+  const matches = {}
+  for (const [slug, text] of Object.entries(files)) {
+    const front = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)
+    const data = front && parse(front[1])
+    if (data?.match) matches[slug] = { re: new RegExp(data.match), exclude: data.exclude ?? [] }
+  }
+  return matches
+}
+
+/** Picks, for each pattern, the first `limit` sentences (in the given order) that contain its match. */
+export function pickSentences(sentences, matches, limit = PER_PATTERN) {
+  const picked = {}
+  for (const sentence of sentences) {
+    for (const [slug, { re, exclude }] of Object.entries(matches)) {
+      const list = (picked[slug] ??= [])
+      if (list.length < limit && !exclude.includes(sentence.id) && re.test(sentence.ja)) list.push(sentence)
+    }
+  }
+  return picked
+}
+
+async function main() {
+  download(process.argv.includes('--refresh'))
+  const files = Object.fromEntries(
+    readdirSync(grammarDir)
+      .filter((f) => f.endsWith('.mdx'))
+      .map((f) => [f.replace(/\.mdx$/, ''), readFileSync(join(grammarDir, f), 'utf8')]),
+  )
+  const matches = readMatches(files)
+
+  const natives = new Set()
+  for await (const line of lines('users')) {
+    const [lang, level, user] = line.split('\t')
+    if (lang === 'jpn' && level === NATIVE_LEVEL) natives.add(user)
+  }
+  const candidates = new Map()
+  for await (const line of lines('jpn')) {
+    const [id, , text, user] = line.split('\t')
+    if (natives.has(user) && [...text].length >= MIN_LENGTH && [...text].length <= MAX_LENGTH) candidates.set(Number(id), text)
+  }
+  const englishOf = new Map()
+  for await (const line of lines('links')) {
+    const [jpn, eng] = line.split('\t').map(Number)
+    if (candidates.has(jpn) && (!englishOf.has(jpn) || eng < englishOf.get(jpn))) englishOf.set(jpn, eng)
+  }
+  const wanted = new Set(englishOf.values())
+  const englishText = new Map()
+  for await (const line of lines('eng')) {
+    const [id, , text] = line.split('\t')
+    if (wanted.has(Number(id))) englishText.set(Number(id), text)
+  }
+
+  const sentences = [...candidates]
+    .sort((a, b) => a[1].length - b[1].length || a[0] - b[0])
+    .filter(([id]) => englishText.has(englishOf.get(id)))
+    .map(([id, ja]) => ({ ja, en: englishText.get(englishOf.get(id)), id }))
+  const picked = pickSentences(sentences, matches)
+  const sorted = Object.fromEntries(Object.keys(picked).sort().map((slug) => [slug, picked[slug]]))
+  writeFileSync(outPath, JSON.stringify(sorted, null, 1) + '\n')
+  const short = Object.keys(matches).filter((slug) => (picked[slug]?.length ?? 0) < PER_PATTERN)
+  console.log(`Tatoeba sentences for ${Object.keys(matches).length} Grammar Patterns. Fewer than ${PER_PATTERN}: ${short.join(', ') || 'none'}.`)
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) await main()
