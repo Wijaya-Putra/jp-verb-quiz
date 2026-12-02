@@ -10,13 +10,13 @@ export const metadata: Metadata = {
   icons: '/favicon.svg',
 }
 
-// resizes-content: the phone keyboard shrinks the layout, so a sticky-bottom bar (the quiz answer bar) stays above the keyboard.
+// resizes-content: the phone keyboard shrinks the layout, so the bottom tab bar and the quiz answer bar above it stay above the keyboard.
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, interactiveWidget: 'resizes-content' }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body className="flex min-h-svh flex-col">
+      <body className="flex min-h-svh flex-col pb-14 md:pb-0">
         <Navbar />
         <div className="flex-1">{children}</div>
         <Footer />
