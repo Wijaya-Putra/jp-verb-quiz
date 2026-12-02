@@ -134,7 +134,12 @@ export interface Feedback {
 }
 
 export function useQuizEngine() {
-  const [options, setOptions] = useState<QuizOptions>(loadStoredOptions)
+  // The home page links to /practice?mode=meaning and /practice?mode=scenes.
+  const [startMode] = useState(() => new URLSearchParams(window.location.search).get('mode'))
+  const [options, setOptions] = useState<QuizOptions>(() => {
+    const stored = loadStoredOptions()
+    return startMode === 'meaning' ? { ...stored, flags: { ...stored.flags, meaning_quiz: true } } : stored
+  })
 
   // The JMdict Words have no JLPT Level, so they load only when the Learner turns "No level" on; the uncommon ones only when the Learner also widens the Quiz Pool.
   const wantCommon = options.flags.nolevel === true
@@ -182,7 +187,7 @@ export function useQuizEngine() {
 
   const [presets, setPresets] = useState<PresetMap>(getPresets)
   const [restored] = useState(() => loadSavedSession(conjugations))
-  const [screen, setScreen] = useState<Screen>(restored ? 'quiz' : 'options')
+  const [screen, setScreen] = useState<Screen>(restored ? 'quiz' : startMode === 'scenes' ? 'scenes' : 'options')
   const [session, setSession] = useState<SessionState | null>(restored)
   const [questionData, setQuestionData] = useState<QuestionData | null>(() =>
     restored ? buildQuestionData(currentSpec(restored)!, words, conjugations, options, Math.random, readingConjugations, rules) : null,

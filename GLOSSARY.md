@@ -18,6 +18,14 @@ _Avoid_: Verb type, class
 One conjugation of a Word, such as te-form, negative past or causative-passive.
 _Avoid_: Tense, conjugation (as a noun for the target)
 
+**Form Family**:
+A set of Forms that share one base meaning, such as the passive family (passive, passive negative, passive past, and so on).
+_Avoid_: Form group, category
+
+**Form Gloss**:
+A short English pattern that tells what a Form means for any Word, such as "did not ~" for the past negative.
+_Avoid_: Form meaning, translation
+
 **JLPT Level**:
 The one estimated JLPT level (N5–N1) of a Word.
 
@@ -40,7 +48,7 @@ A spelling of a Word in a Form that counts as correct.
 _Avoid_: Correct answer, solution
 
 **Example Sentence**:
-A real Japanese sentence that contains one Word in one Form, with its English translation.
+A Japanese sentence with its English translation that shows one Word in one Form, or one Grammar Pattern. It is a real sentence from a corpus, unless it is marked as written for this site.
 _Avoid_: Sample sentence, example
 
 **Fill-in-the-Blank Question**:
@@ -67,3 +75,7 @@ _Avoid_: Wiki, docs, grammar pages
 **Dictionary**:
 The pages where a learner looks up any Word and sees all of its Forms.
 _Avoid_: Verb dictionary, word list
+
+**Grammar Pattern**:
+One Japanese sentence structure, such as "Noun は Noun です" or "Verb te-form + もいい", with its meaning, its JLPT Level, the Forms that it uses, and Example Sentences.
+_Avoid_: Structure, grammar point, rule

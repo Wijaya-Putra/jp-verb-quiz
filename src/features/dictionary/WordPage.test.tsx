@@ -17,7 +17,10 @@ describe('/dictionary/[word]', () => {
     expect(meanings.length).toBeGreaterThan(1)
     expect(screen.getByText('ichidan verb')).toBeInTheDocument()
     expect(screen.getByText('JLPT N5 (est.)')).toBeInTheDocument()
-    expect(screen.getByRole('rowheader', { name: 'Polite past negative' }).closest('tr')).toHaveTextContent('食べませんでした')
+    const plain = within(screen.getByRole('region', { name: 'Plain and polite' }))
+    expect(plain.getByRole('rowheader', { name: 'Polite past' }).closest('tr')).toHaveTextContent('食べませんでした')
+    expect(plain.getByRole('link', { name: 'Past negative: did not ~' })).toHaveAttribute('href', '/guide/past-negative')
+    expect(screen.getByRole('region', { name: 'Connective and other' })).toHaveTextContent('食べて')
     expect(screen.getByRole('heading', { name: 'Example Sentences' })).toBeInTheDocument()
   })
 
