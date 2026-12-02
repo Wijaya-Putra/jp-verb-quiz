@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { FormLink } from '@/features/guide/FormPage'
+import { formGloss, groupByFamily } from '@/features/guide/formFamilies'
 import { GUIDE_FORMS, OVERVIEWS } from '@/features/guide/guideData'
 
 export const metadata = { title: 'Guide · JP-Verb-Quiz', description: 'Every Form explained: what it means, when to use it, and the rule for each Verb Group.' }
@@ -29,13 +30,20 @@ export default function GuidePage() {
         <h2 id="forms" className="text-xl font-semibold">
           Forms
         </h2>
-        <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
-          {GUIDE_FORMS.map((form) => (
-            <li key={form}>
-              <FormLink form={form} />
-            </li>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {groupByFamily(GUIDE_FORMS, (form) => form).map(({ family, items }) => (
+            <section key={family.key} aria-label={family.label} className="space-y-2 rounded-lg border p-3">
+              <h3 className="font-semibold">{family.label}</h3>
+              <ul className="space-y-1 text-sm">
+                {items.map((form) => (
+                  <li key={form}>
+                    <FormLink form={form} /> <span className="text-muted-foreground">{formGloss(form)}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </ul>
+        </div>
       </section>
     </main>
   )

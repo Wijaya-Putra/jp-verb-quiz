@@ -1,9 +1,8 @@
 import { BookOpen, Library, ListChecks, MessagesSquare, Repeat, Type } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import rulesData from '@/data/rules.json'
 import wordsData from '@/data/words.json'
 import type { Rules, WordsMap } from '@/engine'
@@ -17,14 +16,14 @@ interface Feature {
   icon: ReactNode
   title: string
   text: string
-  href?: string
+  href: string
 }
 
 const MODES: Feature[] = [
   { icon: <ListChecks />, title: 'Conjugation', text: 'Get a Word and a Form, then type the conjugation. A missed question comes back until you get it right.', href: '/practice' },
-  { icon: <Type />, title: 'Meaning Quiz', text: 'See an English meaning and type the Japanese Word.' },
-  { icon: <MessagesSquare />, title: 'Scenes', text: 'Short dialogues where you reply in Japanese with the right Form.' },
-  { icon: <Repeat />, title: 'Review', text: 'Spaced repetition brings back each Word and Form just before you forget it.' },
+  { icon: <Type />, title: 'Meaning Quiz', text: 'See an English meaning and type the Japanese Word.', href: '/practice?mode=meaning' },
+  { icon: <MessagesSquare />, title: 'Scenes', text: 'Short dialogues where you reply in Japanese with the right Form.', href: '/practice?mode=scenes' },
+  { icon: <Repeat />, title: 'Review', text: 'Spaced repetition brings back each Word and Form just before you forget it.', href: '/practice' },
 ]
 
 const REFERENCE: Feature[] = [
@@ -32,29 +31,16 @@ const REFERENCE: Feature[] = [
   { icon: <Library />, title: 'Dictionary', text: 'Look up any verb or adjective and see all of its Forms.', href: '/dictionary' },
 ]
 
-const STEPS = [
-  'Choose a Preset, or pick the Forms and Words to practise.',
-  'Type each answer in romaji or kana. Romaji turns into kana as you type.',
-  'See what you missed, and track your progress over time.',
-]
-
-function FeatureCard({ icon, title, text, href, comingSoon }: Feature & { comingSoon: boolean }) {
-  const card = (
-    <Card className="hover:border-primary/50 h-full transition-colors">
-      <CardHeader>
-        <div className="text-primary flex items-center justify-between [&_svg]:size-6">
-          {icon}
-          {comingSoon && <Badge variant="secondary">Coming soon</Badge>}
-        </div>
-        <CardTitle className="pt-2">{title}</CardTitle>
-        <CardDescription>{text}</CardDescription>
-      </CardHeader>
-    </Card>
-  )
-  if (!href) return card
+function FeatureCard({ icon, title, text, href }: Feature) {
   return (
     <Link href={href} className="focus-visible:ring-ring rounded-xl focus-visible:ring-2 focus-visible:outline-none">
-      {card}
+      <Card className="hover:border-primary/50 h-full transition-colors">
+        <CardHeader>
+          <div className="text-primary [&_svg]:size-6">{icon}</div>
+          <CardTitle className="pt-2">{title}</CardTitle>
+          <CardDescription>{text}</CardDescription>
+        </CardHeader>
+      </Card>
     </Link>
   )
 }
@@ -87,7 +73,7 @@ export function LandingPage() {
       <Section title="Ways to practise">
         <div className="grid gap-4 sm:grid-cols-2">
           {MODES.map((mode) => (
-            <FeatureCard key={mode.title} {...mode} comingSoon={!mode.href} />
+            <FeatureCard key={mode.title} {...mode} />
           ))}
         </div>
       </Section>
@@ -95,24 +81,9 @@ export function LandingPage() {
       <Section title="Look it up">
         <div className="grid gap-4 sm:grid-cols-2">
           {REFERENCE.map((item) => (
-            <FeatureCard key={item.title} {...item} comingSoon />
+            <FeatureCard key={item.title} {...item} />
           ))}
         </div>
-      </Section>
-
-      <Section title="How it works">
-        <ol className="grid gap-4 sm:grid-cols-3">
-          {STEPS.map((step, i) => (
-            <li key={step}>
-              <Card className="h-full">
-                <CardContent className="space-y-3">
-                  <span className="bg-primary text-primary-foreground flex size-8 items-center justify-center rounded-full font-semibold">{i + 1}</span>
-                  <p>{step}</p>
-                </CardContent>
-              </Card>
-            </li>
-          ))}
-        </ol>
       </Section>
     </main>
   )

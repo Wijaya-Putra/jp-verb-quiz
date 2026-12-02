@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { GROUP_LABELS, kanjiForm, type ExampleSentence, type FormRow, type Word } from '@/engine'
+import { formSlug, GROUP_LABELS, kanjiForm, type ExampleSentence, type FormRow, type Word } from '@/engine'
+import { formGloss, formPlace, groupByFamily } from '@/features/guide/formFamilies'
 
 // shortcut: a Word can have 85 Example Sentences; the page shows the first ones. Add paging when a learner asks for more.
 const MAX_SENTENCES = 10
@@ -75,43 +76,118 @@ export function WordPage({ wordKey, word, meanings, sentences, forms }: WordPage
         </section>
       )}
 
-      <section aria-labelledby="forms" className="space-y-2">
+      <section aria-labelledby="forms" className="space-y-4">
         <h2 id="forms" className="text-xl font-semibold">
           Every Form
         </h2>
-        <div className="overflow-x-auto rounded-lg border">
+        {groupByFamily(forms, (row) => row.form).map(({ family, items }) => (
+          <FamilyCard key={family.key} label={family.label} id={`family-${family.key || 'plain'}`} rows={items} />
+        ))}
+      </section>
+    </main>
+  )
+}
+
+const ROWS = [
+  { label: 'Plain non-past', polite: false, past: false },
+  { label: 'Plain past', polite: false, past: true },
+  { label: 'Polite non-past', polite: true, past: false },
+  { label: 'Polite past', polite: true, past: true },
+]
+
+/** Each spelling on its own line, with its kana under it when the kana differs. */
+function Spellings({ row }: { row: FormRow }) {
+  return (
+    <ul className="space-y-1">
+      {row.kanji.map((kanji, i) => (
+        <li key={kanji} lang="ja" className="jp-text">
+          <span className={i === 0 ? 'font-medium' : ''}>{kanji}</span>
+          {row.kana[i] && row.kana[i] !== kanji && <span className="text-muted-foreground block text-xs">{row.kana[i]}</span>}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** The Form Gloss, linked to the Form's Guide page. The dictionary form has no Guide page. */
+function Gloss({ row }: { row: FormRow }) {
+  const gloss = formGloss(row.form)
+  if (row.form === 'dictionary') return <p className="text-muted-foreground text-xs">{gloss}</p>
+  return (
+    <Link href={`/guide/${formSlug(row.form)}`} aria-label={`${row.label}: ${gloss}`} className="text-muted-foreground hover:text-foreground block text-xs underline-offset-4 hover:underline">
+      {gloss}
+    </Link>
+  )
+}
+
+/** One Form Family: a grid of affirmative/negative × plain/polite × non-past/past, then a list of the Forms outside the grid. */
+function FamilyCard({ label, id, rows }: { label: string; id: string; rows: FormRow[] }) {
+  const cellOf = (polite: boolean, past: boolean, negative: boolean) =>
+    rows.find((row) => {
+      const cell = formPlace(row.form).cell
+      return cell && cell.polite === polite && cell.past === past && cell.negative === negative
+    })
+  const gridRows = ROWS.filter((r) => cellOf(r.polite, r.past, false) || cellOf(r.polite, r.past, true))
+  const listRows = rows.filter((row) => !formPlace(row.form).cell)
+  return (
+    <section aria-labelledby={id} className="space-y-2 rounded-lg border p-3">
+      <h3 id={id} className="font-semibold">
+        {label}
+      </h3>
+      {gridRows.length > 0 && (
+        <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-muted text-left">
+            <thead className="text-muted-foreground text-left">
               <tr>
+                <td />
                 <th scope="col" className="p-2 font-medium">
-                  Form
+                  Affirmative
                 </th>
                 <th scope="col" className="p-2 font-medium">
-                  Kanji
-                </th>
-                <th scope="col" className="p-2 font-medium">
-                  Kana
+                  Negative
                 </th>
               </tr>
             </thead>
             <tbody>
-              {forms.map((row) => (
-                <tr key={row.form} className="border-t">
-                  <th scope="row" className="p-2 text-left font-normal">
-                    {row.label}
+              {gridRows.map((r) => (
+                <tr key={r.label} className="border-t align-top">
+                  <th scope="row" className="text-muted-foreground p-2 text-left font-normal">
+                    {r.label}
                   </th>
-                  <td className="jp-text p-2" lang="ja">
-                    {row.kanji.join(' / ')}
-                  </td>
-                  <td className="jp-text text-muted-foreground p-2" lang="ja">
-                    {row.kana.join(' / ')}
-                  </td>
+                  {[false, true].map((negative) => {
+                    const row = cellOf(r.polite, r.past, negative)
+                    return (
+                      <td key={String(negative)} className="space-y-1 p-2">
+                        {row && (
+                          <>
+                            <Spellings row={row} />
+                            <Gloss row={row} />
+                          </>
+                        )}
+                      </td>
+                    )
+                  })}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      </section>
-    </main>
+      )}
+      {listRows.length > 0 && (
+        <dl className="divide-y text-sm">
+          {listRows.map((row) => (
+            <div key={row.form} className="grid gap-1 p-2 sm:grid-cols-[12rem_1fr]">
+              <dt>
+                {row.label}
+                <Gloss row={row} />
+              </dt>
+              <dd>
+                <Spellings row={row} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </section>
   )
 }
