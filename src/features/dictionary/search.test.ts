@@ -35,7 +35,7 @@ describe('searchWords', () => {
   })
 
   it('finds a whole English word inside a longer meaning', () => {
-    const entries = [{ k: 'x', w: 'x', r: 'x', m: 'to eat greedily; to devour', c: true }]
+    const entries = [{ k: 'x', w: 'x', r: 'x', m: 'to eat greedily; to devour', c: true, g: 'godan' }]
     expect(searchWords(entries, 'devour').map((entry) => entry.k)).toEqual(['x'])
     expect(searchWords(entries, 'vour')).toEqual([])
   })

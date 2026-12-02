@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import { Input } from '@/components/ui/input'
+import { GROUP_HIGHLIGHTS, GROUP_LABELS } from '@/engine'
 import { MAX_RESULTS, searchWords, type SearchEntry } from './search'
 
 const INDEX_URL = '/dictionary/search-index.json'
@@ -55,17 +56,22 @@ export function DictionarySearch() {
         )}
         {index && query.trim() && `${results.length === MAX_RESULTS ? `${MAX_RESULTS}+` : results.length} results`}
       </div>
-      <ul aria-label="Search results" className="divide-y rounded-lg border empty:hidden">
+      {/* Like the index of a paper dictionary: one line per Word. */}
+      <ul aria-label="Search results" className="divide-y border-y empty:hidden">
         {results.map((entry) => (
           <li key={entry.k}>
-            <Link href={`/dictionary/${encodeURIComponent(entry.k)}`} className="hover:bg-muted focus-visible:bg-muted flex flex-wrap items-baseline gap-x-3 p-3 outline-none">
-              <span className="jp-text text-lg" lang="ja">
+            <Link href={`/dictionary/${encodeURIComponent(entry.k)}`} className="hover:bg-accent focus-visible:ring-ring flex items-baseline gap-3 overflow-hidden px-2 py-2 outline-none focus-visible:ring-2 focus-visible:ring-inset">
+              <span className="jp-text shrink-0 text-lg font-semibold" lang="ja">
                 {entry.w}
               </span>
-              <span className="jp-text text-muted-foreground" lang="ja">
+              <span className="jp-text text-muted-foreground min-w-0 shrink truncate" lang="ja">
                 {entry.r}
               </span>
-              <span className="text-sm">{entry.m}</span>
+              <span className="min-w-0 flex-1 truncate text-sm">{entry.m}</span>
+              {/* The label is visible text too, so that the color is never the only signal. */}
+              <span className="shrink-0 rounded-sm px-1.5 text-xs" style={{ backgroundColor: GROUP_HIGHLIGHTS[entry.g] }}>
+                {GROUP_LABELS[entry.g] ?? entry.g}
+              </span>
             </Link>
           </li>
         ))}
