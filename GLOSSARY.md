@@ -48,7 +48,7 @@ A spelling of a Word in a Form that counts as correct.
 _Avoid_: Correct answer, solution
 
 **Example Sentence**:
-A Japanese sentence with its English translation that shows one Word in one Form, or one Grammar Pattern. It is a real sentence from a corpus, unless it is marked as written for this site.
+A Japanese sentence with its English translation that shows one Word in one Form, or one Grammar Pattern. It is a real sentence from a corpus, unless it is marked as written by hand.
 _Avoid_: Sample sentence, example
 
 **Fill-in-the-Blank Question**:
