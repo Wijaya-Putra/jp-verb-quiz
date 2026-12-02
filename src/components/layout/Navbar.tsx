@@ -8,7 +8,6 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/co
 import { cn } from '@/lib/utils'
 import { ClientOnly } from './ClientOnly'
 import { SfxToggle } from './SfxToggle'
-import { ThemeToggle } from './ThemeToggle'
 
 const NAV_LINKS = [
   { href: '/guide', label: 'Guide' },
@@ -67,7 +66,6 @@ export function Navbar() {
         <div className="ml-auto flex items-center gap-2">
           <ClientOnly>
             <SfxToggle />
-            <ThemeToggle />
           </ClientOnly>
           <Button size="sm" asChild>
             <Link href="/practice">Practice</Link>

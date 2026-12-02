@@ -1,51 +1,32 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Klee+One:wght@400%3B600&family=Noto+Sans+JP:wght@100..900&display=swap');
 @import "tailwindcss";
 
-@custom-variant dark (&:is(.dark *));
-
+/* Notebook palette (#69): Paper, Grid, Ink, Red pen. One light theme; no dark mode. */
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  /* Tailwind indigo-600 / indigo-50 / indigo-700 / indigo-500 */
-  --primary: oklch(0.511 0.262 276.966);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.962 0.018 272.314);
-  --accent-foreground: oklch(0.457 0.24 277.023);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.585 0.233 277.117);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  /* Tailwind indigo-500 / indigo-900 / indigo-200 / indigo-400 */
-  --primary: oklch(0.585 0.233 277.117);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.359 0.144 278.697);
-  --accent-foreground: oklch(0.87 0.065 274.039);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.673 0.182 276.935);
+  --paper: #fafbf9;
+  --grid: #dce6ee;
+  --background: var(--paper);
+  --foreground: #24365c;
+  --card: var(--paper);
+  --card-foreground: #24365c;
+  --popover: var(--paper);
+  --popover-foreground: #24365c;
+  --primary: #24365c;
+  --primary-foreground: var(--paper);
+  --secondary: #eef2f5;
+  --secondary-foreground: #24365c;
+  --muted: #eef2f5;
+  /* 5.7:1 on Paper */
+  --muted-foreground: #55657f;
+  --accent: #e8eff5;
+  --accent-foreground: #24365c;
+  /* Red pen: 5.2:1 on Paper, under 4.5:1 on every highlighter, so red text goes on Paper only. */
+  --destructive: #c0392b;
+  --border: var(--grid);
+  /* 3.3:1 on Paper, the minimum for a form control boundary */
+  --input: #7d8da6;
+  --ring: #24365c;
 }
 
 @theme inline {
@@ -79,9 +60,17 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: "Noto Sans JP", system-ui, sans-serif;
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 }
 
-.jp-text {
-  font-family: 'Noto Sans JP', system-ui, sans-serif;
+/* Japanese text: Klee One. In a layer, so a text-size utility still sets its own line height. */
+@layer components {
+  .jp-text,
+  :lang(ja) {
+    font-family: "Klee One", "Noto Sans JP", system-ui, sans-serif;
+    line-height: 1.8;
+  }
 }
