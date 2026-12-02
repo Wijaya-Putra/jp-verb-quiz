@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { patternsUsingForm } from '@/features/grammar/grammarData'
 import { FormPage } from '@/features/guide/FormPage'
 import { formFromSlug, formGuide, formSlug, GUIDE_FORMS, OVERVIEWS } from '@/features/guide/guideData'
 import { OverviewPage } from '@/features/guide/OverviewPage'
@@ -39,7 +40,7 @@ export default async function GuideSlugPage({ params }: { params: Params }) {
   if (!guide) notFound()
   const { default: Prose } = await import(`../../../content/guide/forms/${slug}.mdx`)
   return (
-    <FormPage guide={guide}>
+    <FormPage guide={guide} patterns={patternsUsingForm(guide.form)}>
       <Prose />
     </FormPage>
   )

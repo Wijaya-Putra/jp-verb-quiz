@@ -1,5 +1,6 @@
 import { cleanup, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
+import { patternsUsingForm } from '@/features/grammar/grammarData'
 import { FormPage } from './FormPage'
 import { formGuide } from './guideData'
 
@@ -16,6 +17,16 @@ describe('Guide page of one Form', () => {
     const exceptions = screen.getByRole('table', { name: 'Exceptions' })
     const iku = within(exceptions).getByText('行く → 行って').closest('tr')!
     expect(within(iku).getByRole('link', { name: /行く/ })).toHaveAttribute('href', '/dictionary/' + encodeURIComponent('行く'))
+  })
+
+  it('lists the Grammar Patterns that use the Form, and shows no list when none do', () => {
+    render(<FormPage guide={formGuide('te-form')!} patterns={patternsUsingForm('te-form')}>{null}</FormPage>)
+    const list = within(screen.getByRole('heading', { name: 'Grammar Patterns that use it' }).parentElement!)
+    expect(list.getByRole('link', { name: '〜てもいい' })).toHaveAttribute('href', '/grammar/te-mo-ii')
+    expect(list.getByRole('link', { name: '〜てください' })).toHaveAttribute('href', '/grammar/te-kudasai')
+    cleanup()
+    render(<FormPage guide={formGuide('te-form')!}>{null}</FormPage>)
+    expect(screen.queryByRole('heading', { name: 'Grammar Patterns that use it' })).toBeNull()
   })
 
   it('links to the Form that it builds on and the Forms that build on it', () => {
