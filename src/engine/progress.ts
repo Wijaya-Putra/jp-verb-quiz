@@ -96,6 +96,15 @@ type Counts = { correct: number; wrong: number }
 const accuracyOf = ({ correct, wrong }: Counts) => correct / (correct + wrong)
 
 /** Accuracy per Form over all Words, most attempted Form first. */
+/** The distinct local calendar days (YYYY-MM-DD) with a finished quiz, the earliest first. */
+export function practiceDays(progress: Progress): string[] {
+  const day = (iso: string) => {
+    const d = new Date(iso)
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+  }
+  return [...new Set(progress.sessions.map((s) => day(s.date)))].sort()
+}
+
 export function formAccuracy(progress: Progress): Array<{ form: string; correct: number; wrong: number; accuracy: number }> {
   const byForm: Record<string, Counts> = {}
   for (const [key, record] of Object.entries(progress.reviews)) {
