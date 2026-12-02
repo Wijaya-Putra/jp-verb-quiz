@@ -20,6 +20,18 @@ export const GROUP_LABELS: Record<string, string> = {
   copula: 'copula (だ)',
 }
 
+const REGULAR_HIGHLIGHTS: Record<string, string> = {
+  godan: '#CFE3F2',
+  ichidan: '#D6E8D3',
+  'i-adjective': '#F6EBC4',
+  'na-adjective': '#E2DCF0',
+}
+
+/** The highlighter color for each Verb Group, so that every page colors a Word the same way. Red-pen text must not sit on these (contrast under 4.5:1). */
+export const GROUP_HIGHLIGHTS: Record<string, string> = Object.fromEntries(
+  Object.keys(GROUP_LABELS).map((group) => [group, REGULAR_HIGHLIGHTS[group] ?? '#F2D4D7']),
+)
+
 /** The Verb Groups that follow a suffix rule. The other groups are the exceptions; する is irregular (content/guide/verb-groups.mdx). */
 export const REGULAR_GROUPS = ['godan', 'ichidan', 'i-adjective', 'na-adjective']
 

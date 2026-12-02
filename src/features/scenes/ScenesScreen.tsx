@@ -90,7 +90,7 @@ function ScenePlayer({ index, onExit }: { index: number; onExit: () => void }) {
           {turnIndex + 1} of {scene.turns.length}
         </span>
       </div>
-      <div className="rounded-lg bg-indigo-600 p-4 text-white sm:p-6">
+      <div className="rounded-lg bg-primary text-primary-foreground p-4 sm:p-6">
         <p className="jp-text text-xl" lang="ja">
           {turn.prompt}
         </p>
@@ -101,7 +101,7 @@ function ScenePlayer({ index, onExit }: { index: number; onExit: () => void }) {
       </p>
       {answered && (
         <div role="status" className="space-y-1 rounded-lg border p-4">
-          <p className={'flex items-center gap-1.5 font-semibold ' + (passed ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400')}>
+          <p className={'flex items-center gap-1.5 font-semibold ' + (passed ? 'text-emerald-700' : 'text-destructive')}>
             {passed ? <Check className="size-4" aria-hidden /> : <X className="size-4" aria-hidden />}
             {passed ? 'Passed' : 'Not quite'}
           </p>

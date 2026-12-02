@@ -29,7 +29,7 @@ export function ScoreScreen(engine: Engine) {
       {attemptedCount > 0 && (
         <div className="grid grid-cols-3 gap-3">
           <StatCard value={completedGroups.length} label="Correct" tone="text-emerald-600" />
-          <StatCard value={incompleteGroups.length} label="Not completed" tone="text-red-700" />
+          <StatCard value={incompleteGroups.length} label="Not completed" tone="text-destructive" />
           <StatCard value={totalAttempts} label="Total attempts" tone="text-foreground" />
         </div>
       )}
@@ -39,7 +39,7 @@ export function ScoreScreen(engine: Engine) {
       ) : (
         <div className="space-y-4">
           <GroupSection title="Completed" tone="text-emerald-600" groups={completedGroups} showAnswer={false} />
-          <GroupSection title="Not completed" tone="text-red-700" groups={incompleteGroups} showAnswer />
+          <GroupSection title="Not completed" tone="text-destructive" groups={incompleteGroups} showAnswer />
         </div>
       )}
 

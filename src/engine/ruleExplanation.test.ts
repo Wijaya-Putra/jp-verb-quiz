@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import rulesData from '@/data/rules.json'
 import wordsData from '@/data/words.json'
 import type { Rules, WordsMap } from './types'
-import { explainRule } from './ruleExplanation'
+import { explainRule, GROUP_HIGHLIGHTS, GROUP_LABELS, REGULAR_GROUPS } from './ruleExplanation'
 
 const rules = rulesData as unknown as Rules
 const words = wordsData as unknown as WordsMap
@@ -65,5 +65,14 @@ describe('explainRule', () => {
       }
     }
     expect(missing).toEqual([])
+  })
+})
+
+describe('GROUP_HIGHLIGHTS', () => {
+  it('gives every Verb Group one highlighter color, and all irregular groups the same one (issue #70)', () => {
+    expect(Object.keys(GROUP_HIGHLIGHTS).sort()).toEqual(Object.keys(GROUP_LABELS).sort())
+    const irregular = Object.keys(GROUP_LABELS).filter((g) => !REGULAR_GROUPS.includes(g))
+    expect(new Set(irregular.map((g) => GROUP_HIGHLIGHTS[g])).size).toBe(1)
+    expect(new Set(Object.values(GROUP_HIGHLIGHTS)).size).toBe(REGULAR_GROUPS.length + 1)
   })
 })

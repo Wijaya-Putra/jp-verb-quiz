@@ -106,7 +106,7 @@ export function QuizScreen(engine: Engine) {
       )}
 
       <div
-        className={'rounded-lg p-4 text-center text-white sm:p-6 ' + (feedback ? (feedback.correct ? 'bg-emerald-600' : 'bg-red-700') : 'bg-indigo-600')}
+        className={'rounded-lg p-4 text-center text-white sm:p-6 ' + (feedback ? (feedback.correct ? 'bg-emerald-600' : 'bg-destructive') : 'bg-primary')}
       >
         <p className="sm:text-lg">
           <HighlightedPhrase phrase={questionData.questionPhrase} highlight={questionData.questionHighlight} />
@@ -150,7 +150,7 @@ export function QuizScreen(engine: Engine) {
             className="jp-text h-14 text-center text-2xl md:text-2xl"
           />
           {inputError && (
-            <p id="answer-error" role="alert" className="text-sm text-red-700 dark:text-red-400">
+            <p id="answer-error" role="alert" className="text-sm text-destructive">
               Type your answer in Japanese (kana or kanji). Romaji turns into kana as you type.
             </p>
           )}
@@ -208,7 +208,7 @@ function AnswerComparison({
 }) {
   return (
     <div role="status" className="space-y-1 text-center">
-      <p className={'flex items-center justify-center gap-1.5 font-semibold ' + (feedback.correct ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400')}>
+      <p className={'flex items-center justify-center gap-1.5 font-semibold ' + (feedback.correct ? 'text-emerald-700' : 'text-destructive')}>
         {feedback.correct ? <Check className="size-4" aria-hidden /> : <X className="size-4" aria-hidden />}
         {feedback.correct ? 'Correct' : 'Not quite'}
       </p>
