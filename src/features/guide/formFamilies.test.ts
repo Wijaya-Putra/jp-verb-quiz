@@ -25,4 +25,10 @@ describe('Form Families', () => {
     expect(formPlace('dictionary')).toEqual({ family: '', cell: { polite: false, negative: false, past: false } })
     expect(formGloss('past negative')).toBe('did not ~')
   })
+
+  it('glosses an adjective as a state', () => {
+    expect(formGloss('dictionary', 'i-adjective')).toBe('is ~')
+    expect(formGloss('polite past negative', 'na-adjective')).toBe('was not ~')
+    expect(formGloss('provisional', 'i-adjective')).toBe('if ~ (〜ば)')
+  })
 })

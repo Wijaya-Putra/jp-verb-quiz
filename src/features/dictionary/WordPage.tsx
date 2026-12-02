@@ -81,7 +81,7 @@ export function WordPage({ wordKey, word, meanings, sentences, forms }: WordPage
           Every Form
         </h2>
         {groupByFamily(forms, (row) => row.form).map(({ family, items }) => (
-          <FamilyCard key={family.key} label={family.label} id={`family-${family.key || 'plain'}`} rows={items} />
+          <FamilyCard key={family.key} label={family.label} id={`family-${family.key || 'plain'}`} rows={items} group={word.group} />
         ))}
       </section>
     </main>
@@ -110,8 +110,8 @@ function Spellings({ row }: { row: FormRow }) {
 }
 
 /** The Form Gloss, linked to the Form's Guide page. The dictionary form has no Guide page. */
-function Gloss({ row }: { row: FormRow }) {
-  const gloss = formGloss(row.form)
+function Gloss({ row, group }: { row: FormRow; group: string }) {
+  const gloss = formGloss(row.form, group)
   if (row.form === 'dictionary') return <p className="text-muted-foreground text-xs">{gloss}</p>
   return (
     <Link href={`/guide/${formSlug(row.form)}`} aria-label={`${row.label}: ${gloss}`} className="text-muted-foreground hover:text-foreground block text-xs underline-offset-4 hover:underline">
@@ -121,7 +121,7 @@ function Gloss({ row }: { row: FormRow }) {
 }
 
 /** One Form Family: a grid of affirmative/negative × plain/polite × non-past/past, then a list of the Forms outside the grid. */
-function FamilyCard({ label, id, rows }: { label: string; id: string; rows: FormRow[] }) {
+function FamilyCard({ label, id, rows, group }: { label: string; id: string; rows: FormRow[]; group: string }) {
   const cellOf = (polite: boolean, past: boolean, negative: boolean) =>
     rows.find((row) => {
       const cell = formPlace(row.form).cell
@@ -161,7 +161,7 @@ function FamilyCard({ label, id, rows }: { label: string; id: string; rows: Form
                         {row && (
                           <>
                             <Spellings row={row} />
-                            <Gloss row={row} />
+                            <Gloss row={row} group={group} />
                           </>
                         )}
                       </td>
@@ -179,7 +179,7 @@ function FamilyCard({ label, id, rows }: { label: string; id: string; rows: Form
             <div key={row.form} className="grid gap-1 p-2 sm:grid-cols-[12rem_1fr]">
               <dt>
                 {row.label}
-                <Gloss row={row} />
+                <Gloss row={row} group={group} />
               </dt>
               <dd>
                 <Spellings row={row} />

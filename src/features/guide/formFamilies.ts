@@ -71,8 +71,23 @@ export function formPlace(form: string): FormPlace {
   return { family: 'other', cell: null }
 }
 
-/** The Form Gloss: what a Form means for any Word. */
-export function formGloss(form: string): string {
+/** An adjective describes a state, so its plain grid and te-form read "is ~", not "do ~". */
+const ADJECTIVE_GLOSSES: Record<string, string> = {
+  dictionary: 'is ~',
+  past: 'was ~',
+  negative: 'is not ~',
+  'past negative': 'was not ~',
+  'te-form': 'is ~ and…',
+  'te-form negative': 'is not ~ and…',
+}
+const ADJECTIVE_GROUPS = ['i-adjective', 'ii', 'na-adjective', 'copula']
+
+/** The Form Gloss: what a Form means for any Word of a Verb Group (for a verb when the group is not given). */
+export function formGloss(form: string, group?: string): string {
+  if (group && ADJECTIVE_GROUPS.includes(group)) {
+    const plain = form.split(' ').filter((w) => w !== 'polite').join(' ') || 'dictionary'
+    if (ADJECTIVE_GLOSSES[plain]) return ADJECTIVE_GLOSSES[plain]
+  }
   if (LIST_GLOSSES[form]) return LIST_GLOSSES[form]
   const { family, cell } = formPlace(form)
   const grid = FORM_FAMILIES.find((f) => f.key === family)?.grid
