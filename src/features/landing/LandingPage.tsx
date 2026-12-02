@@ -1,90 +1,112 @@
-import { BookOpen, Library, ListChecks, MessagesSquare, Repeat, Type } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { ClientOnly } from '@/components/layout/ClientOnly'
 import { Button } from '@/components/ui/button'
-import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import rulesData from '@/data/rules.json'
 import wordsData from '@/data/words.json'
 import type { Rules, WordsMap } from '@/engine'
+import { ALL_WORDS } from '@/features/dictionary/data'
+import { GRAMMAR_PATTERNS, LEVELS } from '@/features/grammar/grammarData'
+import { GUIDE_FORMS } from '@/features/guide/guideData'
+import { SCENES } from '@/features/scenes/data'
+import { DueReviews } from './DueReviews'
 import { buildSampleQuestions } from './sampleQuestions'
 import { SampleQuestion } from './SampleQuestion'
 
-// A server component: the Word data stays at build time, and only the samples reach the browser.
+// A server component: the data stays at build time, and only the samples and the counts reach the browser.
 const samples = buildSampleQuestions(wordsData as unknown as WordsMap, rulesData as unknown as Rules)
 
-interface Feature {
-  icon: ReactNode
-  title: string
-  text: string
-  href: string
-}
-
-const MODES: Feature[] = [
-  { icon: <ListChecks />, title: 'Conjugation', text: 'Get a Word and a Form, then type the conjugation. A missed question comes back until you get it right.', href: '/practice' },
-  { icon: <Type />, title: 'Meaning Quiz', text: 'See an English meaning and type the Japanese Word.', href: '/practice?mode=meaning' },
-  { icon: <MessagesSquare />, title: 'Scenes', text: 'Short dialogues where you reply in Japanese with the right Form.', href: '/practice?mode=scenes' },
-  { icon: <Repeat />, title: 'Review', text: 'Spaced repetition brings back each Word and Form just before you forget it.', href: '/practice' },
+const COUNTS: Array<[value: string, term: string]> = [
+  [Object.keys(ALL_WORDS).length.toLocaleString('en'), 'Words'],
+  [String(GUIDE_FORMS.length), 'Forms'],
+  [String(GRAMMAR_PATTERNS.length), 'Grammar Patterns'],
+  [String(SCENES.length), 'Scenes'],
+  [`${LEVELS[0]}–${LEVELS.at(-1)}`, 'JLPT Levels'],
 ]
 
-const REFERENCE: Feature[] = [
-  { icon: <BookOpen />, title: 'Guide', text: 'Every Form explained: what it means, when to use it, and the rule for each Verb Group.', href: '/guide' },
-  { icon: <Library />, title: 'Dictionary', text: 'Look up any verb or adjective and see all of its Forms.', href: '/dictionary' },
-]
-
-function FeatureCard({ icon, title, text, href }: Feature) {
-  return (
-    <Link href={href} className="focus-visible:ring-ring rounded-xl focus-visible:ring-2 focus-visible:outline-none">
-      <Card className="hover:border-primary/50 h-full transition-colors">
-        <CardHeader>
-          <div className="text-primary [&_svg]:size-6">{icon}</div>
-          <CardTitle className="pt-2">{title}</CardTitle>
-          <CardDescription>{text}</CardDescription>
-        </CardHeader>
-      </Card>
+const STEPS: ReactNode[] = [
+  <>
+    <Link href="/study" className="font-semibold underline underline-offset-4">
+      Study a Form
     </Link>
-  )
-}
+    : read what it means and the rule for each Verb Group.
+  </>,
+  <>
+    <Link href="/practice" className="font-semibold underline underline-offset-4">
+      Practise it
+    </Link>
+    : type the Form for real Words until you get it right.
+  </>,
+  <>
+    <span className="font-semibold">Review it when it is due</span>: each Word and Form comes back just before you forget it.
+  </>,
+]
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="space-y-6">
-      <h2 className="text-center text-2xl font-semibold">{title}</h2>
-      {children}
-    </section>
-  )
-}
+const MODES = [
+  { title: 'Conjugation', text: 'Get a Word and a Form, then type the conjugation.', href: '/practice' },
+  { title: 'Meaning Quiz', text: 'Read an English meaning and type the Japanese Word.', href: '/practice?mode=meaning' },
+  { title: 'Scenes', text: 'Reply in Japanese to the turns of a short dialogue.', href: '/practice?mode=scenes' },
+  { title: 'Review', text: 'Practise the Words and Forms that are due again.', href: '/practice?mode=review' },
+]
 
 export function LandingPage() {
   return (
-    <main className="mx-auto max-w-5xl space-y-20 px-4 py-12 sm:px-6 sm:py-16">
-      <section className="flex flex-col items-center gap-8 text-center">
-        <div className="space-y-4">
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Master Japanese conjugation</h1>
-          <p className="text-muted-foreground mx-auto max-w-xl text-lg">
-            Drill thousands of verbs and adjectives in every common Form, from the te-form to the causative.
-          </p>
-        </div>
-        <Button size="lg" asChild>
-          <Link href="/practice">Start practising</Link>
-        </Button>
+    <main className="mx-auto max-w-3xl space-y-12 px-4 py-8 sm:px-6 sm:py-12">
+      <ClientOnly>
+        <DueReviews />
+      </ClientOnly>
+
+      <h1 className="text-3xl font-semibold sm:text-4xl">Practise the Forms of Japanese verbs and adjectives, and learn the rule behind each one.</h1>
+
+      <section aria-label="Try a question" className="space-y-6">
         <SampleQuestion samples={samples} />
+        <div className="text-center">
+          <Button size="lg" asChild>
+            <Link href="/practice">Start practising</Link>
+          </Button>
+        </div>
       </section>
 
-      <Section title="Ways to practise">
-        <div className="grid gap-4 sm:grid-cols-2">
-          {MODES.map((mode) => (
-            <FeatureCard key={mode.title} {...mode} />
+      <section aria-labelledby="how" className="space-y-3">
+        <h2 id="how" className="text-xl font-semibold">
+          How to learn
+        </h2>
+        <ol className="list-decimal space-y-2 pl-6">
+          {STEPS.map((step, i) => (
+            <li key={i}>{step}</li>
           ))}
-        </div>
-      </Section>
+        </ol>
+      </section>
 
-      <Section title="Look it up">
-        <div className="grid gap-4 sm:grid-cols-2">
-          {REFERENCE.map((item) => (
-            <FeatureCard key={item.title} {...item} />
+      <section aria-labelledby="contains" className="space-y-3">
+        <h2 id="contains" className="text-xl font-semibold">
+          What the site contains
+        </h2>
+        <dl className="grid grid-cols-2 gap-4 sm:grid-cols-5">
+          {COUNTS.map(([value, term]) => (
+            <div key={term} className="flex flex-col-reverse">
+              <dt className="text-muted-foreground text-sm">{term}</dt>
+              <dd className="text-2xl font-semibold tabular-nums">{value}</dd>
+            </div>
           ))}
-        </div>
-      </Section>
+        </dl>
+      </section>
+
+      <section aria-labelledby="modes" className="space-y-3">
+        <h2 id="modes" className="text-xl font-semibold">
+          Ways to practise
+        </h2>
+        <ul className="space-y-2">
+          {MODES.map(({ title, text, href }) => (
+            <li key={title}>
+              <Link href={href} className="font-semibold underline underline-offset-4">
+                {title}
+              </Link>
+              <span className="text-muted-foreground">: {text}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   )
 }

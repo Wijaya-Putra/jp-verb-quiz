@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import rulesData from '@/data/rules.json'
 import wordsData from '@/data/words.json'
 import {
@@ -133,9 +133,10 @@ export interface Feedback {
   response: string
 }
 
-export function useQuizEngine() {
-  // The home page links to /practice?mode=meaning and /practice?mode=scenes.
-  const [startMode] = useState(() => new URLSearchParams(window.location.search).get('mode'))
+/** search: the URL query. During a client-side navigation window.location still holds the old URL, so /practice passes useSearchParams(). */
+export function useQuizEngine(search: string = window.location.search) {
+  // The home page links to /practice?mode=meaning, ?mode=scenes and ?mode=review.
+  const [startMode] = useState(() => new URLSearchParams(search).get('mode'))
   const [options, setOptions] = useState<QuizOptions>(() => {
     const stored = loadStoredOptions()
     return startMode === 'meaning' ? { ...stored, flags: { ...stored.flags, meaning_quiz: true } } : stored
@@ -147,7 +148,7 @@ export function useQuizEngine() {
   const [jmdict, setJmdict] = useState<{ common?: WordsMap; uncommon?: WordsMap }>({})
 
   // "Practise this Word" on a Dictionary page links to /practice?word=<Word key>.
-  const [drillWord, setDrillWord] = useState(() => new URLSearchParams(window.location.search).get('word'))
+  const [drillWord, setDrillWord] = useState(() => new URLSearchParams(search).get('word'))
   // Only the one drill Word joins the quiz Words: conjugating a whole JMdict file takes seconds. null: still looking for it.
   const [drillWords, setDrillWords] = useState<WordsMap | null>(() => (drillWord && !curatedWords[drillWord] ? null : {}))
   useEffect(() => {
@@ -403,6 +404,16 @@ export function useQuizEngine() {
     startWordDrill(drillWord)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- startWordDrill reads the current render's Words
   }, [drillWord, drillWords])
+
+  // The home page's "Continue" links to /practice?mode=review. A quiz in progress wins; the mode leaves the URL, so that a reload does not start it again.
+  const reviewStarted = useRef(false)
+  useEffect(() => {
+    if (startMode !== 'review' || restored || reviewStarted.current) return
+    reviewStarted.current = true
+    window.history.replaceState(null, '', window.location.pathname)
+    startReview()
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on the first render
+  }, [])
 
   function startQuizWith(opts: QuizOptions, pool: string[], size: number) {
     // A pool smaller than the requested length gives a shorter quiz, never a repeated question.

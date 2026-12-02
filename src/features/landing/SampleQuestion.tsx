@@ -1,9 +1,9 @@
 'use client'
 import { useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { convertRomajiAtCursor } from '@/engine'
+import { RedPenMark } from '@/features/practice/RedPenMark'
 import type { SampleQuestion as Sample } from './sampleQuestions'
 
 export function SampleQuestion({ samples }: { samples: Sample[] }) {
@@ -25,36 +25,47 @@ export function SampleQuestion({ samples }: { samples: Sample[] }) {
   }
 
   return (
-    <Card className="w-full max-w-md text-left">
-      <CardContent className="space-y-4">
-        <p className="text-muted-foreground text-sm">
-          Make the <span className="text-foreground font-semibold">{sample.form}</span> form of
-        </p>
-        <p className="text-3xl font-semibold">
-          {sample.word} <span className="text-muted-foreground text-lg font-normal">({sample.reading})</span>
-        </p>
-        <p className="text-muted-foreground text-sm">{sample.meaning}</p>
-        <form onSubmit={submit} className="flex gap-2">
-          <Input
-            aria-label="Your answer"
-            placeholder="Type in romaji or kana"
-            value={answer}
-            readOnly={result !== null}
-            autoComplete="off"
-            autoCapitalize="off"
-            onChange={(e) => {
-              const pos = e.target.selectionStart ?? e.target.value.length
-              const converted = convertRomajiAtCursor(e.target.value, pos)
-              setAnswer(converted ? converted.value : e.target.value)
-            }}
-          />
-          <Button type="submit">{result === null ? 'Check' : 'Next'}</Button>
-        </form>
-        <p aria-live="polite" className="min-h-5 text-sm">
-          {result === true && <span className="text-emerald-600">Correct!</span>}
-          {result === false && <span className="text-destructive">Not quite. The answer is {sample.answers[0]}.</span>}
-        </p>
-      </CardContent>
-    </Card>
+    <div className="mx-auto w-full max-w-md space-y-4 text-center">
+      <p className="text-muted-foreground text-sm">
+        Make the <span className="text-foreground font-semibold">{sample.form}</span> form of
+      </p>
+      <p className="text-3xl font-semibold">
+        <span className="jp-text" lang="ja">
+          {sample.word}
+        </span>{' '}
+        <span className="jp-text text-muted-foreground text-lg font-normal" lang="ja">
+          ({sample.reading})
+        </span>
+      </p>
+      <p className="text-muted-foreground text-sm">{sample.meaning}</p>
+      <form onSubmit={submit} className="flex gap-2">
+        <Input
+          aria-label="Your answer"
+          placeholder="Type in romaji or kana"
+          value={answer}
+          readOnly={result !== null}
+          autoComplete="off"
+          autoCapitalize="off"
+          className="jp-text text-blue-ink"
+          onChange={(e) => {
+            const pos = e.target.selectionStart ?? e.target.value.length
+            const converted = convertRomajiAtCursor(e.target.value, pos)
+            setAnswer(converted ? converted.value : e.target.value)
+          }}
+        />
+        <Button type="submit">{result === null ? 'Check' : 'Next'}</Button>
+      </form>
+      <div aria-live="polite" className="flex min-h-10 items-center justify-center gap-2">
+        {result !== null && <RedPenMark correct={result} />}
+        {result === false && (
+          <span className="text-destructive">
+            <span className="sr-only">The answer is </span>
+            <span className="jp-text text-xl" lang="ja">
+              {sample.answers[0]}
+            </span>
+          </span>
+        )}
+      </div>
+    </div>
   )
 }

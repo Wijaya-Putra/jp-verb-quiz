@@ -538,6 +538,21 @@ describe('useQuizEngine', () => {
       expect(hook.result.current.startError).toMatch(/No Reviews are due/)
     })
 
+    it('/practice?mode=review starts the due Reviews at once, and the mode leaves the URL (issue #77)', () => {
+      const first = startQuiz('2')
+      const wrongSpec = first.result.current.questionData!.spec
+      answerWrong(first) // due now
+      act(() => first.result.current.endSession())
+      act(() => first.result.current.backToStart())
+      first.unmount()
+
+      window.history.pushState(null, '', '/practice?mode=review')
+      const hook = renderHook(() => useQuizEngine())
+      expect(hook.result.current.screen).toBe('quiz')
+      expect(hook.result.current.session!.queue.map((q) => [q.entry, q.transformation.to])).toEqual([[wrongSpec.entry, wrongSpec.transformation.to]])
+      expect(window.location.search).toBe('')
+    })
+
     it('"Drill my weak words" shows an error when there are no Weak Pairs yet', () => {
       const hook = renderHook(() => useQuizEngine())
       act(() => hook.result.current.startWeakDrill())

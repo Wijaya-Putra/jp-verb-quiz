@@ -20,14 +20,15 @@ describe('SampleQuestion', () => {
   it('accepts romaji that converts to a kana answer, then moves to the next sample', () => {
     render(<SampleQuestion samples={samples} />)
     answer('tabeta')
-    expect(screen.getByText('Correct!')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Correct' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Next' }))
     expect(screen.getByText('飲む')).toBeInTheDocument()
   })
 
-  it('shows the answer after a wrong reply', () => {
+  it('marks a wrong reply with the red-pen mark and writes the answer beside it (issue #77)', () => {
     render(<SampleQuestion samples={samples} />)
     answer('たべる')
-    expect(screen.getByText(/The answer is 食べた/)).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Not quite' })).toBeInTheDocument()
+    expect(screen.getByText('食べた')).toBeInTheDocument()
   })
 })
