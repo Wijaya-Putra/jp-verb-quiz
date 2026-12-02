@@ -33,9 +33,17 @@ describe('/grammar/[slug]', () => {
     expect(screen.getByRole('link', { name: '〜ても構わない' })).toHaveAttribute('href', '/grammar/te-mo-kamawanai')
   })
 
+  it('marks the pattern in each Example Sentence, and shows the notes as a margin note (issue #78)', async () => {
+    render(await GrammarSlugPage(params('te-mo-ii')))
+    const examples = within(screen.getByRole('heading', { name: 'Example Sentences' }).parentElement!)
+    const marks = examples.getAllByText('てもいい', { selector: 'mark' })
+    expect(marks.length).toBeGreaterThanOrEqual(3)
+    expect(screen.getByRole('complementary', { name: 'Notes' })).toBeInTheDocument()
+  })
+
   it('marks a sentence written for the site', async () => {
     render(await GrammarSlugPage(params('katawara')))
-    const written = screen.getByText('兄は高校で数学を教えるかたわら、小説を書いている。').closest('li')!
+    const written = screen.getByText((_, el) => el?.tagName === 'P' && el.textContent === '兄は高校で数学を教えるかたわら、小説を書いている。').closest('li')!
     expect(within(written).getByText('Written for this site')).toBeInTheDocument()
   })
 

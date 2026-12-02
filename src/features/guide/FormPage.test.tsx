@@ -19,6 +19,15 @@ describe('Guide page of one Form', () => {
     expect(within(iku).getByRole('link', { name: /行く/ })).toHaveAttribute('href', '/dictionary/' + encodeURIComponent('行く'))
   })
 
+  it('shows each rule with its Verb Group name, marks the conjugated Word, and puts the exceptions in a margin note (issue #78)', () => {
+    render(<FormPage guide={formGuide('te-form')!}>{null}</FormPage>)
+    const rules = within(screen.getByRole('table', { name: 'Rules' }))
+    expect(rules.getByRole('rowheader', { name: 'godan verb' })).toBeInTheDocument()
+    expect(rules.getAllByText(/て$/, { selector: 'mark' }).length).toBeGreaterThan(0)
+    const note = within(screen.getByRole('complementary', { name: 'Exceptions' }))
+    expect(note.getByRole('table', { name: 'Exceptions' })).toBeInTheDocument()
+  })
+
   it('lists the Grammar Patterns that use the Form, and shows no list when none do', () => {
     render(<FormPage guide={formGuide('te-form')!} patterns={patternsUsingForm('te-form')}>{null}</FormPage>)
     const list = within(screen.getByRole('heading', { name: 'Grammar Patterns that use it' }).parentElement!)
