@@ -102,7 +102,7 @@ describe('ScoreScreen', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Session ended early')
   })
 
-  it('shows total attempts (including retries) in the stat card, not just the distinct question count', () => {
+  it('shows total attempts (including retries), not just the distinct question count', () => {
     let session = startSession([spec('a'), spec('b')])
     session = answer(session, 'a', false) // retry
     session = answer(session, 'a', true)
@@ -110,7 +110,7 @@ describe('ScoreScreen', () => {
     // 3 total attempts across 2 distinct questions
 
     renderScore(session)
-    expect(screen.getByText('Total attempts').previousElementSibling).toHaveTextContent('3')
+    expect(screen.getByText('3 attempts in total')).toBeInTheDocument()
   })
 
   it('no longer shows a redundant "N attempts across M questions" subtitle under the title', () => {
@@ -141,5 +141,16 @@ describe('ScoreScreen', () => {
     expect(screen.getByText('正しい')).toBeInTheDocument()
     expect(screen.getByText('ただしい')).toBeInTheDocument()
     expect(screen.queryByText('正しい or ただしい')).not.toBeInTheDocument()
+  })
+
+  it('writes the score in red pen at the top, and marks each answer with the red-pen mark (issue #74)', () => {
+    let session = startSession([spec('a'), spec('b')])
+    session = answer(session, 'a', true)
+    session = answer(session, 'b', false)
+
+    renderScore(session)
+    expect(screen.getByText((_, el) => el?.tagName === 'P' && el.textContent === 'Score: 1/2')).toBeInTheDocument()
+    expect(screen.getAllByRole('img', { name: 'Correct' })).toHaveLength(1)
+    expect(screen.getAllByRole('img', { name: 'Not quite' })).toHaveLength(1)
   })
 })
