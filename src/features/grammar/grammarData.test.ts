@@ -53,6 +53,7 @@ describe('libraryProblems', () => {
     ['a sentence with no source', (p) => (p.examples[0].source = undefined as never), 'with no source'],
     ['a Tatoeba sentence with no id', (p) => delete p.examples[2].id, 'with no source'],
     ['an invalid match', (p) => (p.match = '(('), 'not a valid regular expression'],
+    ['a duplicate Example Sentence', (p) => (p.examples[1].ja = p.examples[0].ja), 'a duplicate Example Sentence: "使ってもいい。"'],
   ])('reports %s', (_, breakIt, problem) => {
     const p = good()
     breakIt(p)
@@ -73,6 +74,15 @@ describe('readFormation', () => {
     })
     expect(readFormation('Verb-nai stem + なければならない / Verb-ta + ら').forms).toEqual(['negative', 'past'])
     expect(readFormation('Verb-zzz + よ').unknownTokens).toEqual(['Verb-zzz'])
+  })
+
+  it('gives the shared ending to each word type, without the の or な that only a Noun or na-Adj needs', () => {
+    expect(readFormation('Verb-plain / i-Adj / Noun + でしょう').connections).toEqual({ verb: ['Verb-plain + でしょう'], 'i-adjective': ['i-Adj + でしょう'], noun: ['Noun + でしょう'] })
+    expect(readFormation('Verb-dict / Noun + の + 間（に）').connections.verb).toEqual(['Verb-dict + 間（に）'])
+    expect(readFormation('まるで + Verb-plain / Noun + の + ようだ').connections.verb).toEqual(['まるで + Verb-plain + ようだ'])
+    // Complete alternatives keep their own end: the Noun that the pattern modifies, and 〜さえ〜ば.
+    expect(readFormation('Noun + に基づく + Noun / Noun + に基づいた + Noun').connections.noun).toEqual(['Noun + に基づく + Noun', 'Noun + に基づいた + Noun'])
+    expect(readFormation('Noun + さえ + Verb-ba / Verb-stem + さえ + すれば').connections.noun).toEqual(['Noun + さえ + Verb-ba'])
   })
 
   it('takes the word type from the first token, and keeps a part with no token in the alternative before it', () => {

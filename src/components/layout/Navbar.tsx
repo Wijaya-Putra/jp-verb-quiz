@@ -12,6 +12,7 @@ import { ThemeToggle } from './ThemeToggle'
 
 const NAV_LINKS = [
   { href: '/guide', label: 'Guide' },
+  { href: '/grammar', label: 'Grammar' },
   { href: '/dictionary', label: 'Dictionary' },
   { href: '/progress', label: 'Progress' },
 ]

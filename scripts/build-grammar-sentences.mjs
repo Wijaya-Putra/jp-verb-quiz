@@ -4,7 +4,7 @@
 // For each Grammar Pattern with a `match`, keeps up to PER_PATTERN Tatoeba sentences that
 //   1. a native-level Japanese speaker owns,
 //   2. have MIN_LENGTH to MAX_LENGTH characters and an English translation,
-//   3. contain the match, and are not in the pattern's `exclude` list of Tatoeba IDs.
+//   3. contain the match, are not in the pattern's `exclude` list of Tatoeba IDs, and are not already one of its own examples.
 // The shortest sentences win (a learner reads them more easily), then the lowest Tatoeba IDs, so the same export gives the same output. Writes data/grammar-sentences.json.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -20,13 +20,13 @@ const MAX_LENGTH = 40
 const PER_PATTERN = 3
 const NATIVE_LEVEL = '5'
 
-/** slug → { re, exclude }: the RegExp of its match and the Tatoeba IDs to skip, for each Grammar Pattern file with a match. */
+/** slug → { re, exclude, known }: the RegExp of its match, the Tatoeba IDs to skip and the Japanese of its own examples, for each Grammar Pattern file with a match. */
 export function readMatches(files) {
   const matches = {}
   for (const [slug, text] of Object.entries(files)) {
     const front = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)
     const data = front && parse(front[1])
-    if (data?.match) matches[slug] = { re: new RegExp(data.match), exclude: data.exclude ?? [] }
+    if (data?.match) matches[slug] = { re: new RegExp(data.match), exclude: data.exclude ?? [], known: (data.examples ?? []).map((e) => e.ja) }
   }
   return matches
 }
@@ -35,9 +35,9 @@ export function readMatches(files) {
 export function pickSentences(sentences, matches, limit = PER_PATTERN) {
   const picked = {}
   for (const sentence of sentences) {
-    for (const [slug, { re, exclude }] of Object.entries(matches)) {
+    for (const [slug, { re, exclude, known = [] }] of Object.entries(matches)) {
       const list = (picked[slug] ??= [])
-      if (list.length < limit && !exclude.includes(sentence.id) && re.test(sentence.ja)) list.push(sentence)
+      if (list.length < limit && !exclude.includes(sentence.id) && !known.includes(sentence.ja) && re.test(sentence.ja)) list.push(sentence)
     }
   }
   return picked
