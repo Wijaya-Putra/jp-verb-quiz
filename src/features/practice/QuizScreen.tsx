@@ -130,8 +130,8 @@ export function QuizScreen(engine: Engine) {
 
       {feedback ? <Explanation questionData={questionData} /> : showHint && <Hint questionData={questionData} />}
 
-      {/* Sticky at the bottom: with interactive-widget=resizes-content (app/layout.tsx), the bottom is right above the phone keyboard. */}
-      <div className="bg-background sticky bottom-0 mt-auto space-y-3 border-t py-3">
+      {/* Sticky above the phone tab bar (h-14); with interactive-widget=resizes-content (app/layout.tsx), both sit above the phone keyboard. */}
+      <div className="bg-background sticky bottom-14 mt-auto md:bottom-0 space-y-3 border-t py-3">
         {feedback && <AnswerComparison questionData={questionData} feedback={feedback} />}
         <form onSubmit={handleSubmit} className="space-y-3">
           <Input

@@ -68,6 +68,10 @@ _Avoid_: Card, flashcard, item
 
 ### Reference
 
+**Study**:
+The part of the site where a learner reads how Japanese works: the Guide and the Grammar Patterns together. The Dictionary is not part of Study.
+_Avoid_: Learn, reference, lessons
+
 **Guide**:
 The reference pages that explain each Form: its use, its rule for each Verb Group, and its exceptions.
 _Avoid_: Wiki, docs, grammar pages
