@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { formSlug, GROUP_LABELS, kanjiForm, type ExampleSentence, type FormRow, type Word } from '@/engine'
-import { formGloss, formPlace, groupByFamily } from '@/features/guide/formFamilies'
+import { formSlug, GROUP_HIGHLIGHTS, GROUP_LABELS, kanjiForm, type ExampleSentence, type FormRow, type Word } from '@/engine'
+import { formGloss, formPlace, groupByFamily, type FormFamily } from '@/features/guide/formFamilies'
 
 // shortcut: a Word can have 85 Example Sentences; the page shows the first ones. Add paging when a learner asks for more.
 const MAX_SENTENCES = 10
@@ -38,7 +38,6 @@ export function WordPage({ wordKey, word, meanings, sentences, forms }: WordPage
           {word.reading}
         </p>
         <div className="flex flex-wrap gap-2">
-          <Badge variant="secondary">{GROUP_LABELS[word.group] ?? word.group}</Badge>
           <Badge variant="secondary">{word.level ? `JLPT ${word.level} (est.)` : 'No level'}</Badge>
           {word.common !== false && <Badge variant="secondary">Common Word</Badge>}
         </div>
@@ -46,6 +45,8 @@ export function WordPage({ wordKey, word, meanings, sentences, forms }: WordPage
           <Link href={`/practice?word=${encodeURIComponent(wordKey)}`}>Practise this Word</Link>
         </Button>
       </header>
+
+      <Summary word={word} forms={forms} />
 
       <section aria-labelledby="meanings" className="space-y-2">
         <h2 id="meanings" className="text-xl font-semibold">
@@ -80,11 +81,51 @@ export function WordPage({ wordKey, word, meanings, sentences, forms }: WordPage
         <h2 id="forms" className="text-xl font-semibold">
           Every Form
         </h2>
-        {groupByFamily(forms, (row) => row.form).map(({ family, items }) => (
-          <FamilyCard key={family.key} label={family.label} id={`family-${family.key || 'plain'}`} rows={items} group={word.group} />
-        ))}
+        <FormTable forms={forms} group={word.group} />
       </section>
     </main>
+  )
+}
+
+/** The part of a Form before a fixed ending: the verb stem from 〜ながら, the adjective stem from 〜そう. */
+function stemOf(forms: FormRow[], group: string): FormRow | undefined {
+  const [form, ending] = forms.some((r) => r.form === 'nagara') ? ['nagara', 'ながら'] : group === 'i-adjective' || group === 'na-adjective' ? ['sou', 'そう'] : []
+  const row = forms.find((r) => r.form === form)
+  if (!row || !ending || !row.kanji[0].endsWith(ending)) return undefined
+  return { ...row, kanji: [row.kanji[0].slice(0, -ending.length)], kana: [row.kana[0].slice(0, -ending.length)] }
+}
+
+/** The key facts first: the Verb Group in its highlighter color, the stem and the te-form. */
+function Summary({ word, forms }: { word: Word; forms: FormRow[] }) {
+  const stem = stemOf(forms, word.group)
+  const te = forms.find((r) => r.form === 'te-form')
+  return (
+    <section aria-label="Summary">
+      <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-2 border-y py-3">
+        <dt className="text-muted-foreground text-sm">Verb Group</dt>
+        <dd>
+          <span className="rounded-sm px-1.5 py-0.5" style={{ backgroundColor: GROUP_HIGHLIGHTS[word.group] }}>
+            {GROUP_LABELS[word.group] ?? word.group}
+          </span>
+        </dd>
+        {stem && (
+          <>
+            <dt className="text-muted-foreground text-sm">Stem</dt>
+            <dd>
+              <Spellings row={stem} />
+            </dd>
+          </>
+        )}
+        {te && (
+          <>
+            <dt className="text-muted-foreground text-sm">Te-form</dt>
+            <dd>
+              <Spellings row={te} />
+            </dd>
+          </>
+        )}
+      </dl>
+    </section>
   )
 }
 
@@ -109,19 +150,42 @@ function Spellings({ row }: { row: FormRow }) {
   )
 }
 
-/** The Form Gloss, linked to the Form's Guide page. The dictionary form has no Guide page. */
-function Gloss({ row, group }: { row: FormRow; group: string }) {
-  const gloss = formGloss(row.form, group)
-  if (row.form === 'dictionary') return <p className="text-muted-foreground text-xs">{gloss}</p>
+/** The Guide page that a Form Family's "?" opens. The plain dictionary form has no page, and "other" has no one Form. */
+function familyGuideHref(family: FormFamily): string {
+  if (family.key === '') return '/guide/polite'
+  if (family.key === 'keigo') return '/guide/' + formSlug('sonkeigo')
+  if (family.key === 'other') return '/guide/form-map'
+  return '/guide/' + formSlug(family.key)
+}
+
+/** Every Form in one table: a heading row per Form Family, Positive and Negative columns, one gloss per row. */
+function FormTable({ forms, group }: { forms: FormRow[]; group: string }) {
   return (
-    <Link href={`/guide/${formSlug(row.form)}`} aria-label={`${row.label}: ${gloss}`} className="text-muted-foreground hover:text-foreground block text-xs underline-offset-4 hover:underline">
-      {gloss}
-    </Link>
+    <table aria-label="Every Form" className="w-full table-fixed border-collapse text-sm">
+      <colgroup>
+        <col className="w-[34%]" />
+        <col />
+        <col />
+      </colgroup>
+      <thead className="text-muted-foreground text-left">
+        <tr>
+          <td />
+          <th scope="col" className="p-2 font-medium">
+            Positive
+          </th>
+          <th scope="col" className="p-2 font-medium">
+            Negative
+          </th>
+        </tr>
+      </thead>
+      {groupByFamily(forms, (row) => row.form).map(({ family, items }) => (
+        <FamilyRows key={family.key} family={family} rows={items} group={group} />
+      ))}
+    </table>
   )
 }
 
-/** One Form Family: a grid of affirmative/negative × plain/polite × non-past/past, then a list of the Forms outside the grid. */
-function FamilyCard({ label, id, rows, group }: { label: string; id: string; rows: FormRow[]; group: string }) {
+function FamilyRows({ family, rows, group }: { family: FormFamily; rows: FormRow[]; group: string }) {
   const cellOf = (polite: boolean, past: boolean, negative: boolean) =>
     rows.find((row) => {
       const cell = formPlace(row.form).cell
@@ -130,64 +194,49 @@ function FamilyCard({ label, id, rows, group }: { label: string; id: string; row
   const gridRows = ROWS.filter((r) => cellOf(r.polite, r.past, false) || cellOf(r.polite, r.past, true))
   const listRows = rows.filter((row) => !formPlace(row.form).cell)
   return (
-    <section aria-labelledby={id} className="space-y-2 rounded-lg border p-3">
-      <h3 id={id} className="font-semibold">
-        {label}
-      </h3>
-      {gridRows.length > 0 && (
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead className="text-muted-foreground text-left">
-              <tr>
-                <td />
-                <th scope="col" className="p-2 font-medium">
-                  Affirmative
-                </th>
-                <th scope="col" className="p-2 font-medium">
-                  Negative
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {gridRows.map((r) => (
-                <tr key={r.label} className="border-t align-top">
-                  <th scope="row" className="text-muted-foreground p-2 text-left font-normal">
-                    {r.label}
-                  </th>
-                  {[false, true].map((negative) => {
-                    const row = cellOf(r.polite, r.past, negative)
-                    return (
-                      <td key={String(negative)} className="space-y-1 p-2">
-                        {row && (
-                          <>
-                            <Spellings row={row} />
-                            <Gloss row={row} group={group} />
-                          </>
-                        )}
-                      </td>
-                    )
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-      {listRows.length > 0 && (
-        <dl className="divide-y text-sm">
-          {listRows.map((row) => (
-            <div key={row.form} className="grid gap-1 p-2 sm:grid-cols-[12rem_1fr]">
-              <dt>
-                {row.label}
-                <Gloss row={row} group={group} />
-              </dt>
-              <dd>
-                <Spellings row={row} />
-              </dd>
-            </div>
-          ))}
-        </dl>
-      )}
-    </section>
+    <tbody>
+      <tr className="border-foreground border-b">
+        <td colSpan={3} className="px-2 pt-6 pb-1">
+          <h3 className="flex items-center gap-2 font-semibold">
+            {family.label}
+            <Link
+              href={familyGuideHref(family)}
+              aria-label={`${family.label} in the Guide`}
+              className="text-muted-foreground hover:text-foreground focus-visible:ring-ring inline-flex size-5 items-center justify-center rounded-full border text-xs outline-none focus-visible:ring-2"
+            >
+              ?
+            </Link>
+          </h3>
+        </td>
+      </tr>
+      {gridRows.map((r) => {
+        const positive = cellOf(r.polite, r.past, false)
+        const negative = cellOf(r.polite, r.past, true)
+        return (
+          <tr key={r.label} className="border-b align-top">
+            <th scope="row" className="p-2 text-left font-normal">
+              {r.label}
+              <span className="text-muted-foreground block text-xs">{formGloss((positive ?? negative)!.form, group)}</span>
+            </th>
+            {[positive, negative].map((row, i) => (
+              <td key={i} className="p-2">
+                {row && <Spellings row={row} />}
+              </td>
+            ))}
+          </tr>
+        )
+      })}
+      {listRows.map((row) => (
+        <tr key={row.form} className="border-b align-top">
+          <th scope="row" className="p-2 text-left font-normal">
+            {row.label}
+            <span className="text-muted-foreground block text-xs">{formGloss(row.form, group)}</span>
+          </th>
+          <td colSpan={2} className="p-2">
+            <Spellings row={row} />
+          </td>
+        </tr>
+      ))}
+    </tbody>
   )
 }
