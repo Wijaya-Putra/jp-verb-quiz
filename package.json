@@ -14,7 +14,9 @@
     "test:coverage": "vitest run --coverage",
     "check-words": "node scripts/check-words.mjs",
     "build-sentences": "node scripts/build-sentences.mjs",
-    "build-words": "node scripts/build-words.mjs"
+    "build-words": "node scripts/build-words.mjs",
+    "import-grammar": "node scripts/import-grammar.mjs",
+    "build-grammar-sentences": "node scripts/build-grammar-sentences.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
@@ -28,8 +30,10 @@
     "radix-ui": "^1.6.7",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
+    "remark-frontmatter": "^5.0.0",
     "tailwind-merge": "^3.6.0",
-    "tailwindcss": "^4.3.3"
+    "tailwindcss": "^4.3.3",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^7.0.1",

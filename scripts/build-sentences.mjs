@@ -108,7 +108,7 @@ export function judge(matches, text) {
 
 // ---- Data loading ----
 
-function download(refresh) {
+export function download(refresh) {
   mkdirSync(cacheDir, { recursive: true })
   for (const path of Object.values(FILES)) {
     const file = join(cacheDir, path.split('/').pop())
@@ -117,7 +117,7 @@ function download(refresh) {
 }
 
 /** Streams the lines of a .bz2 file (or of the single file inside a .tar.bz2). bzip2 ships with Git for Windows, macOS and Linux. */
-async function* lines(name) {
+export async function* lines(name) {
   // A relative name in cwd: GNU tar reads "C:\..." as a remote host.
   const file = FILES[name].split('/').pop()
   const options = { cwd: cacheDir, stdio: ['ignore', 'pipe', 'inherit'] }
