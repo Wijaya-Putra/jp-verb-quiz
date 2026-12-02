@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { Switch } from '@/components/ui/switch'
 import { BUILTIN_PRESETS, DISPLAY_MODE_OPTIONS, FORM_OPTION_KEYS, GROUP_OPTION_KEYS, LEVEL_OPTION_KEYS, type QuizOptions } from '@/engine'
@@ -20,93 +20,123 @@ const VERB_KEYS = GROUP_OPTION_KEYS.filter((k) => !ADJECTIVE_KEYS.includes(k))
 
 type Engine = ReturnType<typeof useQuizEngine>
 
-function formSummary(options: QuizOptions) {
-  return FORM_OPTION_KEYS.filter((k) => options.flags[k]).map((k) => LABELS[k]).join(', ')
+const AND_LIST = new Intl.ListFormat('en', { type: 'conjunction' })
+
+function presetSummary(options: QuizOptions) {
+  return `${options.numQuestions} questions: ${AND_LIST.format(FORM_OPTION_KEYS.filter((k) => options.flags[k]).map((k) => LABELS[k]))}`
 }
+
+/** Where the learner pressed start, so that a start error shows under that step. */
+type Step = 'mode' | 'preset' | 'custom'
 
 const BUILTIN_NAMES = Object.keys(BUILTIN_PRESETS)
 
-/** The start of /practice, on one page: the mode, a Preset to start, and the Custom options. */
+/** The start of /practice in two steps: choose a mode, then a Preset and Start. The Custom options sit behind Customise. */
 export function OptionsScreen(engine: Engine) {
   const { presets, startError } = engine
   const [customOpen, setCustomOpen] = useState(false)
   const [selected, setSelected] = useState(BUILTIN_NAMES[0])
+  const [errorStep, setErrorStep] = useState<Step>('preset')
   const isMobile = useMediaQuery('(max-width: 767px)')
 
   const savedNames = Object.keys(presets).sort()
   // After a Delete, the selected name no longer exists: fall back to the first built-in Preset.
   const currentName = BUILTIN_PRESETS[selected] || presets[selected] ? selected : BUILTIN_NAMES[0]
-  const current = BUILTIN_PRESETS[currentName] ?? presets[currentName]
-  const isSaved = !BUILTIN_PRESETS[currentName]
 
-  const custom = <CustomOptions engine={engine} />
+  function errorFor(step: Step) {
+    if (!startError || errorStep !== step) return null
+    return (
+      <p role="alert" className="text-destructive text-sm">
+        {startError}
+      </p>
+    )
+  }
+
+  const custom = (
+    <CustomOptions
+      engine={engine}
+      error={errorFor('custom')}
+      onGo={() => {
+        setErrorStep('custom')
+        engine.startQuiz()
+      }}
+    />
+  )
 
   return (
-    <main className="mx-auto max-w-4xl space-y-6 p-4 sm:p-6">
-      <div className="space-y-3">
-        <h1 className="text-2xl font-semibold sm:text-3xl">Practice</h1>
+    <main className="mx-auto max-w-3xl space-y-8 p-4 sm:p-6">
+      <h1 className="text-2xl font-semibold sm:text-3xl">Practice</h1>
+
+      <section aria-label="Mode" className="space-y-3">
+        <h2 className="text-lg font-semibold">1. Choose a mode</h2>
         <ModePicker
           meaning={engine.options.flags.meaning_quiz === true}
           onMeaning={(on) => engine.setFlag('meaning_quiz', on)}
           onScenes={engine.openScenes}
-          dueCount={engine.reviews.due.length} nextDue={engine.reviews.next} onReview={engine.startReview} />
-      </div>
-
-      {startError && (
-        <p role="alert" className="text-destructive text-sm">
-          {startError}
-        </p>
-      )}
-
-      <section aria-label="Presets" className="space-y-2">
-        <Label htmlFor="preset">Preset</Label>
-        <div className="flex flex-wrap gap-2">
-          <Select value={currentName} onValueChange={setSelected}>
-            <SelectTrigger id="preset" className="min-w-0 flex-1">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                <SelectLabel>Built-in</SelectLabel>
-                {BUILTIN_NAMES.map((name) => (
-                  <SelectItem key={name} value={name}>
-                    {name}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-              {savedNames.length > 0 && (
-                <SelectGroup>
-                  <SelectLabel>My Presets</SelectLabel>
-                  {savedNames.map((name) => (
-                    <SelectItem key={name} value={name}>
-                      {name}
-                    </SelectItem>
-                  ))}
-                </SelectGroup>
-              )}
-            </SelectContent>
-          </Select>
-          <Button onClick={() => engine.startPreset(currentName)}>Start</Button>
-          {isSaved && (
-            <Button variant="outline" aria-label={`Delete ${currentName}`} onClick={() => engine.removePreset(currentName)}>
-              Delete
-            </Button>
-          )}
-        </div>
-        <p className="text-muted-foreground text-sm">
-          {current.numQuestions} questions · {formSummary(current)}
-        </p>
+          dueCount={engine.reviews.due.length}
+          nextDue={engine.reviews.next}
+          onReview={() => {
+            setErrorStep('mode')
+            engine.startReview()
+          }}
+        />
+        {errorFor('mode')}
       </section>
 
-      <Button
-        variant="outline"
-        className="w-full justify-start"
-        aria-expanded={customOpen}
-        aria-controls={isMobile ? undefined : 'custom-options'}
-        onClick={() => setCustomOpen((open) => !open)}
-      >
+      <section aria-label="Preset" className="space-y-3">
+        <h2 className="text-lg font-semibold">2. Choose a Preset</h2>
+        <ul role="radiogroup" aria-label="Preset" className="space-y-2">
+          {[...BUILTIN_NAMES, ...savedNames].map((name, i) => {
+            const mine = !BUILTIN_PRESETS[name]
+            return (
+              <li key={name} className="has-[:checked]:border-foreground has-[:checked]:ring-foreground bg-background flex items-center gap-2 rounded-md border has-[:checked]:ring-1">
+                <label className="flex flex-1 cursor-pointer items-start gap-3 px-3 py-2">
+                  <input
+                    type="radio"
+                    name="preset"
+                    value={name}
+                    checked={name === currentName}
+                    onChange={() => setSelected(name)}
+                    aria-describedby={(mine ? `preset-mine-${i} ` : '') + `preset-summary-${i}`}
+                    className="accent-primary mt-1.5 size-4"
+                  />
+                  <span>
+                    <span className="font-medium">{name}</span>
+                    {mine && (
+                      <Badge id={`preset-mine-${i}`} aria-hidden variant="secondary" className="ml-2">
+                        Mine
+                      </Badge>
+                    )}
+                    <span id={`preset-summary-${i}`} aria-hidden className="text-muted-foreground block text-sm">
+                      {presetSummary(BUILTIN_PRESETS[name] ?? presets[name])}
+                    </span>
+                  </span>
+                </label>
+                {mine && (
+                  <Button variant="ghost" size="sm" className="mr-2" aria-label={`Delete ${name}`} onClick={() => engine.removePreset(name)}>
+                    Delete
+                  </Button>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+        <Button
+          size="lg"
+          className="w-full sm:w-auto"
+          onClick={() => {
+            setErrorStep('preset')
+            engine.startPreset(currentName)
+          }}
+        >
+          Start
+        </Button>
+        {errorFor('preset')}
+      </section>
+
+      <Button variant="outline" aria-expanded={customOpen} aria-controls={isMobile ? undefined : 'custom-options'} onClick={() => setCustomOpen((open) => !open)}>
         <SlidersHorizontal />
-        Custom options
+        Customise
       </Button>
 
       {isMobile ? (
@@ -129,7 +159,7 @@ export function OptionsScreen(engine: Engine) {
   )
 }
 
-function CustomOptions({ engine }: { engine: Engine }) {
+function CustomOptions({ engine, error, onGo }: { engine: Engine; error: React.ReactNode; onGo: () => void }) {
   const { options, poolSize, sentencesLoading, wordsLoading } = engine
   const [presetName, setPresetName] = useState('')
   const [saveError, setSaveError] = useState('')
@@ -171,7 +201,7 @@ function CustomOptions({ engine }: { engine: Engine }) {
           </Select>
         </div>
         <div className="flex gap-2">
-          <Button size="lg" onClick={engine.startQuiz}>
+          <Button size="lg" onClick={onGo}>
             Go
           </Button>
           <Button size="lg" variant="secondary" onClick={engine.resetToDefaults}>
@@ -179,6 +209,7 @@ function CustomOptions({ engine }: { engine: Engine }) {
           </Button>
         </div>
       </div>
+      {error}
       <Badge variant="secondary" className="text-sm" aria-live="polite">
         {wordsLoading ? 'Loading Words…' : sentencesLoading ? 'Loading example sentences…' : `${options.flags.meaning_quiz ? 'Words' : options.flags.fill_in_blank ? 'Fill-in-the-Blank Questions' : 'Quiz Pool size'}: ${poolSize}`}
       </Badge>

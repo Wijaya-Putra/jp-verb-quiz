@@ -1,4 +1,5 @@
-import { Button } from '@/components/ui/button'
+import type { ReactNode } from 'react'
+import { cn } from '@/lib/utils'
 
 interface Props {
   /** True when the Meaning Quiz is the selected mode; false for Conjugation. */
@@ -18,22 +19,44 @@ function reviewNote(dueCount: number, nextDue: string | null): string {
   return 'No Reviews yet'
 }
 
-/** The mode row at the top of /practice. Conjugation or the Meaning Quiz is the selected mode; Scenes opens the Scene list; Review starts a quiz of the due Reviews. */
+/** Step 1 of /practice. Conjugation or the Meaning Quiz is the selected mode; Scenes opens the Scene list; Review starts a quiz of the due Reviews. */
 export function ModePicker({ meaning, onMeaning, onScenes, dueCount, nextDue, onReview }: Props) {
   return (
-    <div role="group" aria-label="Mode" className="flex gap-2 overflow-x-auto pb-1">
-      <Button variant={meaning ? 'outline' : 'default'} size="sm" className="shrink-0" aria-pressed={!meaning} onClick={() => onMeaning(false)}>
+    <div role="group" aria-label="Mode" className="grid gap-2 sm:grid-cols-2">
+      <ModeItem id="conjugation" pressed={!meaning} onClick={() => onMeaning(false)} description="Change a Word into the Form that the question asks for.">
         Conjugation
-      </Button>
-      <Button variant={meaning ? 'default' : 'outline'} size="sm" className="shrink-0" aria-pressed={meaning} onClick={() => onMeaning(true)}>
+      </ModeItem>
+      <ModeItem id="meaning" pressed={meaning} onClick={() => onMeaning(true)} description="Read an English meaning and type the Japanese Word.">
         Meaning Quiz
-      </Button>
-      <Button variant="outline" size="sm" className="shrink-0" aria-pressed={false} onClick={onScenes}>
+      </ModeItem>
+      <ModeItem id="scenes" pressed={false} onClick={onScenes} description="Answer the turns of a short everyday dialogue.">
         Scenes
-      </Button>
-      <Button variant="outline" size="sm" className="shrink-0" aria-pressed={false} disabled={dueCount === 0} onClick={onReview}>
-        Review <span className="text-muted-foreground text-xs font-normal">{reviewNote(dueCount, nextDue)}</span>
-      </Button>
+      </ModeItem>
+      <ModeItem id="review" pressed={false} disabled={dueCount === 0} onClick={onReview} description="Practise the Words and Forms that are due again.">
+        Review <span className="text-muted-foreground text-sm font-normal">{reviewNote(dueCount, nextDue)}</span>
+      </ModeItem>
     </div>
+  )
+}
+
+function ModeItem({ id, pressed, disabled, onClick, description, children }: { id: string; pressed: boolean; disabled?: boolean; onClick: () => void; description: string; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={pressed}
+      aria-describedby={`mode-${id}`}
+      disabled={disabled}
+      onClick={onClick}
+      className={cn(
+        'focus-visible:ring-ring rounded-md border px-4 py-3 text-left outline-none focus-visible:ring-2 disabled:opacity-50',
+        pressed ? 'border-foreground ring-foreground bg-background ring-1' : 'hover:bg-accent border-input bg-background',
+      )}
+    >
+      <span className="block font-semibold">{children}</span>
+      {/* Kept out of the button's name; read as its description. */}
+      <span id={`mode-${id}`} aria-hidden className="text-muted-foreground block text-sm">
+        {description}
+      </span>
+    </button>
   )
 }
