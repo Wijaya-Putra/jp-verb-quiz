@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Klee+One:wght@400%3B600&family=Noto+Sans+JP:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Klee+One:wght@400%3B600&family=Noto+Sans+JP:wght@100..900&family=Source+Sans+3:wght@200..900&display=swap');
 @import "tailwindcss";
 
 /* Notebook palette (#69): Paper, Grid, Ink, Red pen. One light theme; no dark mode. */
@@ -9,14 +9,16 @@
   --ink: #24365c;
   /* The learner's own writing: 7.0:1 on Paper */
   --blue-ink: #1e56a0;
-  --background: var(--paper);
+  /* Every surface that holds text is solid Sheet white; the grid shows only around it. */
+  --sheet: #ffffff;
+  --background: var(--sheet);
   --foreground: var(--ink);
-  --card: var(--paper);
+  --card: var(--sheet);
   --card-foreground: var(--ink);
-  --popover: var(--paper);
+  --popover: var(--sheet);
   --popover-foreground: var(--ink);
   --primary: var(--ink);
-  --primary-foreground: var(--paper);
+  --primary-foreground: var(--sheet);
   --secondary: #eef2f5;
   --secondary-foreground: var(--ink);
   --muted: #eef2f5;
@@ -63,18 +65,26 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
+    background-color: var(--paper);
     font-family: "Noto Sans JP", system-ui, sans-serif;
     background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
     background-size: 24px 24px;
   }
 }
 
-/* Japanese text: Klee One. In a layer, so a text-size utility still sets its own line height. */
+/* The sheet: the content of each page sits on solid white, never on the grid lines. */
+@layer base {
+  main {
+    @apply bg-background md:my-6 md:rounded-lg md:border md:shadow-sm;
+  }
+}
+
+/* Japanese text: Klee One for kana and kanji only. Source Sans 3 (the Latin of Noto Sans JP) comes first and has no kana or kanji, so Latin letters, digits and placeholders keep the body look. In a layer, so a text-size utility still sets its own line height. */
 @layer components {
   .jp-text,
   :lang(ja) {
-    font-family: "Klee One", "Noto Sans JP", system-ui, sans-serif;
+    font-family: "Source Sans 3", "Klee One", "Noto Sans JP", system-ui, sans-serif;
     line-height: 1.8;
   }
 }

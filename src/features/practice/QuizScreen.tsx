@@ -85,7 +85,7 @@ export function QuizScreen(engine: Engine) {
   }
 
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-4 px-4 pt-4 sm:px-6 sm:pt-6">
+    <main className="mx-auto flex max-w-2xl flex-col gap-4 px-4 pt-4 sm:px-6 sm:pt-6">
       <div className="flex items-center gap-3">
         <Button variant="ghost" size="icon-sm" className="text-muted-foreground shrink-0" onClick={engine.endSession} aria-label="End session" title="End session">
           <X />
@@ -176,7 +176,7 @@ export function QuizScreen(engine: Engine) {
           )}
         </form>
       </div>
-    </div>
+    </main>
   )
 }
 

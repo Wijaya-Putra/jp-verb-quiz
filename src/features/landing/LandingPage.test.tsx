@@ -30,15 +30,11 @@ describe('LandingPage (issue #77)', () => {
     expect(modes.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/practice', '/practice?mode=meaning', '/practice?mode=scenes', '/practice?mode=review'])
   })
 
-  it('shows the due Reviews with Continue only when Reviews are due', async () => {
+  it('shows no due-Reviews box, even when Reviews are due', () => {
+    const due = { correct: 0, wrong: 1, interval: 0, due: '2020-01-01T00:00:00.000Z' }
+    localStorage.setItem('conjugationDrillProgress', toBackup({ reviews: { [reviewKey('食べる', 'past')]: due }, sessions: [] }))
     render(<LandingPage />)
     expect(screen.queryByRole('link', { name: 'Continue' })).not.toBeInTheDocument()
-    cleanup()
-
-    const due = { correct: 0, wrong: 1, interval: 0, due: '2020-01-01T00:00:00.000Z' }
-    localStorage.setItem('conjugationDrillProgress', toBackup({ reviews: { [reviewKey('食べる', 'past')]: due, [reviewKey('飲む', 'negative')]: due }, sessions: [] }))
-    render(<LandingPage />)
-    expect(await screen.findByRole('link', { name: 'Continue' })).toHaveAttribute('href', '/practice?mode=review')
-    expect(screen.getByText('2 Reviews are due.')).toBeInTheDocument()
+    expect(screen.queryByText(/^\d+ Reviews? (is|are) due\.$/)).not.toBeInTheDocument()
   })
 })
