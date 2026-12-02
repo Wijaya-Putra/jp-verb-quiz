@@ -82,12 +82,30 @@ function alternativesOf(formation: string): string[] {
   return parts
 }
 
+/**
+ * OpenJLPT writes a shared ending once: "Verb-plain / i-Adj / Noun + でしょう". An alternative that ends in a token takes
+ * the ending of the next alternative, without the の, な, だ or である that only a Noun or na-Adj needs:
+ * "Verb-dict / Noun + の + 間" → "Verb-dict + 間".
+ */
+function withSharedEndings(alternatives: string[]): string[] {
+  const out = [...alternatives]
+  for (let i = out.length - 2; i >= 0; i--) {
+    // A longer alternative takes the ending only after a plain Verb or an i-Adj ("まるで + Verb-plain"): "… + Noun" is the
+    // Noun that the pattern modifies (〜に基づく + Noun), and "… + Verb-ba" is complete (〜さえ〜ば).
+    const bare = new RegExp(`^${TOKEN.source}$`).test(out[i])
+    if (!bare && !/ \+ (Verb-plain|i-Adj)$/.test(out[i])) continue
+    const ending = out[i + 1].replace(new RegExp(`^${TOKEN.source}`), '').replace(/^ \+ (?:の|な|だ|である)(?= \+ )/, '')
+    if (ending.startsWith(' + ')) out[i] += ending
+  }
+  return out
+}
+
 /** The connections, Forms and unknown tokens of a formation. */
 export function readFormation(formation: string) {
   const connections: Partial<Record<WordType, string[]>> = {}
   const forms = new Set<string>()
   const unknownTokens = new Set<string>()
-  for (const alternative of alternativesOf(formation)) {
+  for (const alternative of withSharedEndings(alternativesOf(formation))) {
     // The first token decides the word type: "あまり + Verb-nai" connects to a verb.
     const first = alternative.match(TOKEN)?.[0] ?? ''
     const type = TYPE_OF.find(([re]) => re.test(first))?.[1] ?? 'other'
@@ -157,7 +175,8 @@ export function libraryProblems(patterns: GrammarPattern[], knownForms: string[]
     for (const token of p.unknownTokens) say(`unknown formation token "${token}"`)
     for (const form of p.forms) if (form !== 'dictionary' && !knownForms.includes(form)) say(`unknown Form "${form}"`)
     if (p.examples.length < MIN_SENTENCES) say(`${p.examples.length} Example Sentences, fewer than ${MIN_SENTENCES}`)
-    for (const s of p.examples) {
+    for (const [i, s] of p.examples.entries()) {
+      if (p.examples.findIndex((other) => other.ja === s.ja) < i) say(`a duplicate Example Sentence: "${s.ja}"`)
       if (!s.ja || !s.en) say(`an Example Sentence with no Japanese or no English: "${s.ja}"`)
       if (!SOURCES.includes(s.source) || (s.source === 'tatoeba' && !s.id)) say(`an Example Sentence with no source: "${s.ja}"`)
     }
