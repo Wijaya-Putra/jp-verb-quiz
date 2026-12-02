@@ -74,6 +74,21 @@ describe('readFormation', () => {
     expect(readFormation('Verb-nai stem + なければならない / Verb-ta + ら').forms).toEqual(['negative', 'past'])
     expect(readFormation('Verb-zzz + よ').unknownTokens).toEqual(['Verb-zzz'])
   })
+
+  it('takes the word type from the first token, and keeps a part with no token in the alternative before it', () => {
+    expect(readFormation('あまり + Verb-nai / あまり + i-Adj-ku + ない').connections).toEqual({ verb: ['あまり + Verb-nai'], 'i-adjective': ['あまり + i-Adj-ku + ない'] })
+    expect(readFormation('Noun + に + 行く / 来る / 帰る').connections).toEqual({ noun: ['Noun + に + 行く / 来る / 帰る'] })
+    expect(readFormation('これ / それ / あれ').connections).toEqual({ other: ['これ / それ / あれ'] })
+    expect(readFormation('この / その / あの / どの + Noun').connections).toEqual({ noun: ['この / その / あの / どの + Noun'] })
+  })
+})
+
+describe('the forms field', () => {
+  it('replaces the Forms from the formation when a pattern is itself a Form', () => {
+    const p = parseGrammarFile('passive', '---\nformation: Verb-nai stem + れる\nforms: [passive]\n---\n')
+    expect(p.forms).toEqual(['passive'])
+    expect(parseGrammarFile('nai', '---\nformation: Verb-nai stem + ない\n---\n').forms).toEqual(['negative'])
+  })
 })
 
 describe('the import script', () => {

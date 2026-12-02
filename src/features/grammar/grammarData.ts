@@ -61,13 +61,36 @@ const TYPE_OF: Array<[RegExp, WordType]> = [
   [/^Noun/, 'noun'],
 ]
 
+/**
+ * The alternatives of a formation. A part with no token belongs to the next part with a token ("この / その + Noun"),
+ * or to the last one when none follows ("Noun + に + 行く / 来る / 帰る").
+ */
+function alternativesOf(formation: string): string[] {
+  const parts: string[] = []
+  let pending: string[] = []
+  for (const part of formation.split(' / ')) {
+    if (!part.match(TOKEN)) pending.push(part)
+    else {
+      parts.push([...pending, part].join(' / '))
+      pending = []
+    }
+  }
+  if (pending.length) {
+    if (parts.length) parts[parts.length - 1] += ` / ${pending.join(' / ')}`
+    else parts.push(pending.join(' / '))
+  }
+  return parts
+}
+
 /** The connections, Forms and unknown tokens of a formation. */
 export function readFormation(formation: string) {
   const connections: Partial<Record<WordType, string[]>> = {}
   const forms = new Set<string>()
   const unknownTokens = new Set<string>()
-  for (const alternative of formation.split(' / ')) {
-    const type = TYPE_OF.find(([re]) => re.test(alternative))?.[1] ?? 'other'
+  for (const alternative of alternativesOf(formation)) {
+    // The first token decides the word type: "あまり + Verb-nai" connects to a verb.
+    const first = alternative.match(TOKEN)?.[0] ?? ''
+    const type = TYPE_OF.find(([re]) => re.test(first))?.[1] ?? 'other'
     ;(connections[type] ??= []).push(alternative)
     for (const [token] of alternative.matchAll(TOKEN)) {
       if (!token.startsWith('Verb-')) continue
@@ -83,6 +106,7 @@ export function parseGrammarFile(slug: string, text: string, tatoebaSentences: G
   const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(text)
   const data = (match ? parse(match[1]) : {}) ?? {}
   const formation = String(data.formation ?? '')
+  const read = readFormation(formation)
   return {
     slug,
     pattern: String(data.pattern ?? ''),
@@ -90,7 +114,9 @@ export function parseGrammarFile(slug: string, text: string, tatoebaSentences: G
     level: data.level,
     meaning: String(data.meaning ?? ''),
     formation,
-    ...readFormation(formation),
+    ...read,
+    // A pattern that is itself a Form (the passive, 〜ます) names it; the formation tokens cannot.
+    forms: data.forms ?? read.forms,
     related: data.related ?? [],
     match: String(data.match ?? ''),
     examples: [...(data.examples ?? []), ...tatoebaSentences],
