@@ -1,4 +1,4 @@
-import { Check, Volume2, X } from 'lucide-react'
+import { Volume2, X } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { AnswerList } from '@/features/practice/AnswerList'
@@ -7,7 +7,8 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Progress } from '@/components/ui/progress'
 import type { useQuizEngine } from '@/features/practice/useQuizEngine'
-import { convertRomajiAtCursor, MEANING } from '@/engine'
+import { convertRomajiAtCursor, GROUP_HIGHLIGHTS, MEANING } from '@/engine'
+import { RedPenMark } from '@/features/practice/RedPenMark'
 import { speak, useJapaneseVoice } from '@/features/practice/useJapaneseVoice'
 import { playCorrectSfx, playTypingSfx, playWrongSfx } from '@/lib/sfx'
 
@@ -86,17 +87,17 @@ export function QuizScreen(engine: Engine) {
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-4 px-4 pt-4 sm:px-6 sm:pt-6">
       <div className="flex items-center gap-3">
-        <Button variant="destructive" size="icon" className="shrink-0" onClick={engine.endSession} aria-label="End session" title="End session">
+        <Button variant="ghost" size="icon-sm" className="text-muted-foreground shrink-0" onClick={engine.endSession} aria-label="End session" title="End session">
           <X />
         </Button>
-        <Progress value={progress} className="flex-1" aria-label="Progress" />
-        <span className="text-muted-foreground shrink-0 text-sm tabular-nums">
+        <Progress value={progress} className="h-1 flex-1" aria-label="Progress" />
+        <span className="text-muted-foreground shrink-0 text-xs tabular-nums">
           {session.masteredCount} of {session.totalQuestions}
         </span>
       </div>
 
       {questionData.levelLabels.length > 0 && (
-        <div className="flex flex-wrap justify-center gap-1.5">
+        <div className="flex flex-wrap gap-1.5">
           {questionData.levelLabels.map((label) => (
             <Badge key={label} variant="secondary">
               {label}
@@ -105,25 +106,30 @@ export function QuizScreen(engine: Engine) {
         </div>
       )}
 
-      <div
-        className={'rounded-lg p-4 text-center text-white sm:p-6 ' + (feedback ? (feedback.correct ? 'bg-emerald-600' : 'bg-destructive') : 'bg-primary')}
-      >
+      <div>
         <p className="sm:text-lg">
           <HighlightedPhrase phrase={questionData.questionPhrase} highlight={questionData.questionHighlight} />
         </p>
-        <p className="jp-text mt-2 text-3xl break-words" dangerouslySetInnerHTML={{ __html: questionData.givenWordHtml }} />
-        <p className="mt-2 text-sm text-white/80">{questionData.explanation.meaning}</p>
+        <p className="mt-2 text-3xl break-words">
+          {/* The Verb Group highlighter; red-pen text never sits on it. */}
+          <span
+            className="jp-text rounded-sm px-1.5"
+            style={{ backgroundColor: GROUP_HIGHLIGHTS[questionData.explanation.group] }}
+            dangerouslySetInnerHTML={{ __html: questionData.givenWordHtml }}
+          />
+        </p>
+        <p className="text-muted-foreground mt-2 text-sm">{questionData.explanation.meaning}</p>
         {questionData.sentence && (
-          <div className="mt-3 border-t border-white/20 pt-3" data-testid="example-sentence">
-            <span className="rounded bg-white/15 px-2 py-0.5 text-xs">{questionData.sentence.formLabel}</span>
-            <p className="jp-text mt-2 text-xl">
+          <div className="mt-4 border-t pt-3" data-testid="example-sentence">
+            <span className="text-muted-foreground text-xs">{questionData.sentence.formLabel}</span>
+            <p className="jp-text mt-1 text-xl">
               {questionData.sentence.before}
-              <span className="mx-1 inline-block min-w-16 border-b-2 border-white/70" aria-label="blank">
-                {feedback ? questionData.sentence.blank : ' '}
+              <span className="text-blue-ink border-foreground mx-1 inline-block min-w-16 border-b-2 text-center" aria-label="blank">
+                {feedback ? questionData.sentence.blank : ' '}
               </span>
               {questionData.sentence.after}
             </p>
-            <p className="mt-1 text-sm text-white/80">{questionData.sentence.en}</p>
+            <p className="text-muted-foreground mt-1 text-sm">{questionData.sentence.en}</p>
           </div>
         )}
       </div>
@@ -147,7 +153,7 @@ export function QuizScreen(engine: Engine) {
             onInput={handleInput}
             aria-invalid={inputError}
             aria-describedby={inputError ? 'answer-error' : undefined}
-            className="jp-text h-14 text-center text-2xl md:text-2xl"
+            className="jp-text text-blue-ink h-14 text-center text-2xl md:text-2xl"
           />
           {inputError && (
             <p id="answer-error" role="alert" className="text-sm text-destructive">
@@ -187,15 +193,18 @@ function HighlightedPhrase({ phrase, highlight }: { phrase: string; highlight: s
   )
 }
 
+/** Hint and explanation sit beside the question like a teacher's note in the margin. */
+const MARGIN_NOTE = 'border-l-2 border-border pl-4 text-left'
+
 function Hint({ questionData }: { questionData: NonNullable<Engine['questionData']> }) {
   const { explanation } = questionData
   return (
-    <div className="space-y-2 rounded-lg border p-4 text-left text-sm">
+    <aside aria-label="Hint" className={MARGIN_NOTE + ' space-y-2 text-sm'}>
       <p>
         This word is a <strong>{explanation.groupLabel}</strong>.
       </p>
       <p>{explanation.conversionHint}</p>
-    </div>
+    </aside>
   )
 }
 
@@ -207,19 +216,20 @@ function AnswerComparison({
   feedback: NonNullable<Engine['feedback']>
 }) {
   return (
-    <div role="status" className="space-y-1 text-center">
-      <p className={'flex items-center justify-center gap-1.5 font-semibold ' + (feedback.correct ? 'text-emerald-700' : 'text-destructive')}>
-        {feedback.correct ? <Check className="size-4" aria-hidden /> : <X className="size-4" aria-hidden />}
-        {feedback.correct ? 'Correct' : 'Not quite'}
-      </p>
-      <p>
-        <span className="text-muted-foreground">Your answer: </span>
-        <span className="jp-text">{feedback.response}</span>
-      </p>
-      <p>
-        <span className="text-muted-foreground">Correct answer: </span>
-        <AnswerList answers={questionData.answerReadingHtml} />
-      </p>
+    <div role="status" className="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <span>
+        <span className="text-muted-foreground text-sm">Your answer: </span>
+        <span className="jp-text text-blue-ink text-xl">{feedback.response}</span>
+      </span>
+      <RedPenMark correct={feedback.correct} />
+      {!feedback.correct && (
+        <span className="text-destructive [&_[data-slot=badge]]:text-destructive">
+          <span className="sr-only">Correct answer: </span>
+          <span className="text-xl">
+            <AnswerList answers={questionData.answerReadingHtml} />
+          </span>
+        </span>
+      )}
     </div>
   )
 }
@@ -228,7 +238,7 @@ function Explanation({ questionData }: { questionData: NonNullable<Engine['quest
   const { explanation } = questionData
   const voice = useJapaneseVoice()
   return (
-    <div className="space-y-4 rounded-lg border p-4 text-left">
+    <aside aria-label="Explanation" className={MARGIN_NOTE + ' space-y-4'}>
       <div>
         <h3 className="font-semibold">Root Word</h3>
         <p className="flex items-center gap-1.5">
@@ -264,7 +274,7 @@ function Explanation({ questionData }: { questionData: NonNullable<Engine['quest
       ) : (
         <FormSteps questionData={questionData} />
       )}
-    </div>
+    </aside>
   )
 }
 

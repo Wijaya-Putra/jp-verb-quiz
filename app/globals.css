@@ -7,6 +7,8 @@
   --paper: #fafbf9;
   --grid: #dce6ee;
   --ink: #24365c;
+  /* The learner's own writing: 7.0:1 on Paper */
+  --blue-ink: #1e56a0;
   --background: var(--paper);
   --foreground: var(--ink);
   --card: var(--paper);
@@ -53,6 +55,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-blue-ink: var(--blue-ink);
 }
 
 @layer base {
@@ -73,5 +76,29 @@
   :lang(ja) {
     font-family: "Klee One", "Noto Sans JP", system-ui, sans-serif;
     line-height: 1.8;
+  }
+}
+
+/* The red-pen mark draws once; the only animation in the site. */
+@keyframes pen-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pen-stroke {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: pen-draw 0.35s ease-out forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
