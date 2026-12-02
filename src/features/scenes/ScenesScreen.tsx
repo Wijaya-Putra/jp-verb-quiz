@@ -1,9 +1,9 @@
-import { Check, X } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { convertRomajiAtCursor, replyPasses } from '@/engine'
+import { convertRomajiAtCursor, replyPasses, type SceneTurn } from '@/engine'
+import { RedPenMark } from '@/features/practice/RedPenMark'
 import type { useQuizEngine } from '@/features/practice/useQuizEngine'
 import { SCENE_FORMS, SCENES } from './data'
 
@@ -41,17 +41,17 @@ export function ScenesScreen(engine: Engine) {
 function ScenePlayer({ index, onExit }: { index: number; onExit: () => void }) {
   const { scene } = SCENES[index]
   const [turnIndex, setTurnIndex] = useState(0)
-  const [results, setResults] = useState<boolean[]>([])
+  const [replies, setReplies] = useState<Array<{ text: string; passed: boolean }>>([])
   const inputRef = useRef<HTMLInputElement>(null)
   const turn = scene.turns[turnIndex]
-  const answered = results.length > turnIndex
+  const answered = replies.length > turnIndex
 
   if (!turn) {
     return (
       <main className="mx-auto max-w-2xl space-y-4 p-4 sm:p-6">
         <h1 className="text-2xl font-semibold">{scene.title}</h1>
         <p role="status">
-          Scene complete: {results.filter(Boolean).length} of {results.length} replies passed.
+          Scene complete: {replies.filter((r) => r.passed).length} of {replies.length} replies passed.
         </p>
         <Button onClick={onExit}>Back to Scenes</Button>
       </main>
@@ -73,7 +73,7 @@ function ScenePlayer({ index, onExit }: { index: number; onExit: () => void }) {
     if (answered) return next()
     // romaji assist turns a final "n" into ん only once the next letter arrives
     const value = (inputRef.current?.value.trim() ?? '').replace(/n$/, 'ん')
-    if (value) setResults((prev) => [...prev, replyPasses(value, turn, SCENE_FORMS)])
+    if (value) setReplies((prev) => [...prev, { text: value, passed: replyPasses(value, turn, SCENE_FORMS) }])
   }
 
   function next() {
@@ -81,7 +81,6 @@ function ScenePlayer({ index, onExit }: { index: number; onExit: () => void }) {
     setTurnIndex((i) => i + 1)
   }
 
-  const passed = results[turnIndex]
   return (
     <main className="mx-auto max-w-2xl space-y-4 p-4 sm:p-6">
       <div className="flex items-center justify-between gap-2">
@@ -90,28 +89,16 @@ function ScenePlayer({ index, onExit }: { index: number; onExit: () => void }) {
           {turnIndex + 1} of {scene.turns.length}
         </span>
       </div>
-      <div className="rounded-lg bg-primary text-primary-foreground p-4 sm:p-6">
-        <p className="jp-text text-xl" lang="ja">
-          {turn.prompt}
+      {/* A textbook dialogue: the speaker on the left. The data names no speakers, so A is the other person. */}
+      <dl className="grid grid-cols-[3rem_1fr] gap-x-2 gap-y-3">
+        {scene.turns.slice(0, turnIndex + 1).map((t, i) => (
+          <DialogueTurn key={i} turn={t} reply={replies[i]} />
+        ))}
+      </dl>
+      {!answered && (
+        <p className="text-sm">
+          Reply with <span className="jp-text font-semibold">{turn.word}</span> in the <strong>{turn.form}</strong> form.
         </p>
-        <p className="mt-1 text-sm text-white/80">{turn.en}</p>
-      </div>
-      <p className="text-sm">
-        Reply with <span className="jp-text font-semibold">{turn.word}</span> in the <strong>{turn.form}</strong> form.
-      </p>
-      {answered && (
-        <div role="status" className="space-y-1 rounded-lg border p-4">
-          <p className={'flex items-center gap-1.5 font-semibold ' + (passed ? 'text-emerald-700' : 'text-destructive')}>
-            {passed ? <Check className="size-4" aria-hidden /> : <X className="size-4" aria-hidden />}
-            {passed ? 'Passed' : 'Not quite'}
-          </p>
-          <p>
-            <span className="text-muted-foreground">Model reply: </span>
-            <span className="jp-text" lang="ja">
-              {turn.model}
-            </span>
-          </p>
-        </div>
       )}
       <form onSubmit={handleSubmit} className="space-y-3">
         <Input
@@ -125,7 +112,7 @@ function ScenePlayer({ index, onExit }: { index: number; onExit: () => void }) {
           spellCheck={false}
           readOnly={answered}
           onInput={handleInput}
-          className="jp-text h-14 text-xl md:text-xl"
+          className="jp-text text-blue-ink h-14 text-xl md:text-xl"
         />
         <div className="flex gap-3">
           <Button type="button" variant="outline" size="lg" onClick={onExit}>
@@ -137,5 +124,38 @@ function ScenePlayer({ index, onExit }: { index: number; onExit: () => void }) {
         </div>
       </form>
     </main>
+  )
+}
+
+function DialogueTurn({ turn, reply }: { turn: SceneTurn; reply?: { text: string; passed: boolean } }) {
+  return (
+    <>
+      <dt className="font-semibold">A</dt>
+      <dd>
+        <p className="jp-text text-xl" lang="ja">
+          {turn.prompt}
+        </p>
+        <p className="text-muted-foreground text-sm">{turn.en}</p>
+      </dd>
+      {reply && (
+        <>
+          <dt className="font-semibold">You</dt>
+          <dd role="status" className="space-y-1">
+            <p className="flex items-center gap-2">
+              <span className="jp-text text-blue-ink text-xl" lang="ja">
+                {reply.text}
+              </span>
+              <RedPenMark correct={reply.passed} className="size-8" />
+            </p>
+            <p className={'text-sm ' + (reply.passed ? 'text-muted-foreground' : 'text-destructive')}>
+              Model reply:{' '}
+              <span className="jp-text" lang="ja">
+                {turn.model}
+              </span>
+            </p>
+          </dd>
+        </>
+      )}
+    </>
   )
 }

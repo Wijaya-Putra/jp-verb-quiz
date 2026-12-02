@@ -1,7 +1,7 @@
 import { AnswerList } from '@/features/practice/AnswerList'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { RedPenMark } from '@/features/practice/RedPenMark'
 import type { useQuizEngine } from '@/features/practice/useQuizEngine'
 import type { LogEntry } from '@/engine'
 
@@ -20,26 +20,28 @@ export function ScoreScreen(engine: Engine) {
 
   const title = getPerformanceTitle(attemptedCount, completedNaturally, totalAttempts, session.totalQuestions)
 
+  // A returned test paper: the score in red pen at the top, each answer marked below.
   return (
-    <div className="mx-auto max-w-2xl space-y-6 p-6">
-      <div className="space-y-1 text-center">
+    <div className="mx-auto max-w-2xl space-y-8 p-4 sm:p-6">
+      <div className="space-y-2 text-center">
         <h1 className="text-2xl font-semibold">{title}</h1>
+        {attemptedCount > 0 && (
+          <>
+            <p className="text-destructive text-6xl font-semibold tabular-nums">
+              <span className="sr-only">Score: </span>
+              {completedGroups.length}/{attemptedCount}
+            </p>
+            <p className="text-muted-foreground text-sm">{totalAttempts} attempts in total</p>
+          </>
+        )}
       </div>
-
-      {attemptedCount > 0 && (
-        <div className="grid grid-cols-3 gap-3">
-          <StatCard value={completedGroups.length} label="Correct" tone="text-emerald-600" />
-          <StatCard value={incompleteGroups.length} label="Not completed" tone="text-destructive" />
-          <StatCard value={totalAttempts} label="Total attempts" tone="text-foreground" />
-        </div>
-      )}
 
       {attemptedCount === 0 ? (
         <p className="text-muted-foreground text-center">No questions were attempted.</p>
       ) : (
-        <div className="space-y-4">
-          <GroupSection title="Completed" tone="text-emerald-600" groups={completedGroups} showAnswer={false} />
-          <GroupSection title="Not completed" tone="text-destructive" groups={incompleteGroups} showAnswer />
+        <div className="space-y-8">
+          <GroupSection title="Completed" groups={completedGroups} correct />
+          <GroupSection title="Not completed" groups={incompleteGroups} correct={false} />
         </div>
       )}
 
@@ -63,48 +65,32 @@ function getPerformanceTitle(attemptedCount: number, completedNaturally: boolean
   return 'Session complete — lots of retries, keep at it!'
 }
 
-function StatCard({ value, label, tone }: { value: number; label: string; tone: string }) {
-  return (
-    <Card>
-      <CardContent className="space-y-1 text-center">
-        <p className={'text-3xl font-semibold tabular-nums ' + tone}>{value}</p>
-        <p className="text-muted-foreground text-xs">{label}</p>
-      </CardContent>
-    </Card>
-  )
-}
-
-function GroupSection({ title, tone, groups, showAnswer }: { title: string; tone: string; groups: Group[]; showAnswer: boolean }) {
+function GroupSection({ title, groups, correct }: { title: string; groups: Group[]; correct: boolean }) {
   if (groups.length === 0) return null
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-base">
-          <span className={tone}>{title}</span>
-          <Badge variant="secondary">{groups.length}</Badge>
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="divide-y">
+    <section className="space-y-2">
+      <h2 className="flex items-center gap-2 font-semibold">
+        {title}
+        <Badge variant="secondary">{groups.length}</Badge>
+      </h2>
+      <ul className="divide-y border-y">
         {groups.map((attempts) => {
           const last = attempts[attempts.length - 1]
           return (
-            <div key={last.id} className="flex items-center justify-between gap-4 py-2.5 first:pt-0 last:pb-0">
-              <div className="min-w-0 space-y-0.5">
+            <li key={last.id} className="flex items-center gap-3 py-2.5">
+              <RedPenMark correct={correct} className="size-8" />
+              <div className="min-w-0 flex-1 space-y-0.5">
                 <p className="jp-text truncate text-lg" dangerouslySetInnerHTML={{ __html: last.givenWordHtml }} />
                 <p className="text-muted-foreground truncate text-xs">{last.question}</p>
               </div>
               <div className="jp-text shrink-0 text-right text-sm">
-                {showAnswer ? (
-                  <>
-                    <span className="text-muted-foreground">you: </span>
-                    {last.response}
-                    <br />
-                    <span className="text-muted-foreground">answer: </span>
+                <span className="text-blue-ink">{last.response}</span>
+                {!correct && (
+                  <span className="text-destructive [&_[data-slot=badge]]:text-destructive block">
+                    <span className="sr-only">Correct answer: </span>
                     <AnswerList answers={last.answer} />
-                  </>
-                ) : (
-                  last.response
+                  </span>
                 )}
               </div>
               {attempts.length > 1 && (
@@ -112,10 +98,10 @@ function GroupSection({ title, tone, groups, showAnswer }: { title: string; tone
                   {attempts.length}x
                 </Badge>
               )}
-            </div>
+            </li>
           )
         })}
-      </CardContent>
-    </Card>
+      </ul>
+    </section>
   )
 }
