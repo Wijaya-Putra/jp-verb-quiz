@@ -154,6 +154,14 @@
    "id": 11700538
   }
  ],
+ "ba-koso": [
+  {
+   "ja": "愛すればこそ彼女と結婚したかった。",
+   "en": "It was because I loved her that I wanted to marry her.",
+   "id": 191562
+  }
+ ],
+ "ba-sore-made-da": [],
  "ba-yokatta": [
   {
    "ja": "推薦とればよかった。",
@@ -226,6 +234,23 @@
  ],
  "bakari-ka": [],
  "bakari-ni": [],
+ "bekarazu-bekarazaru": [
+  {
+   "ja": "この橋渡るべからず。",
+   "en": "Don't cross this bridge.",
+   "id": 10820483
+  },
+  {
+   "ja": "ここにゴミを捨てるべからず。",
+   "en": "Don't throw trash here.",
+   "id": 224487
+  },
+  {
+   "ja": "公園の看板には「芝生に入るべからず」と書いてあった。",
+   "en": "The sign in the park read \"Keep off the grass.\"",
+   "id": 11924166
+  }
+ ],
  "beki-da-beki-de-wa-nai": [
   {
    "ja": "見ておくべきだ。",
@@ -250,6 +275,8 @@
    "id": 11037053
   }
  ],
+ "beku-mo-nai": [],
+ "beku-shite": [],
  "buri": [
   {
    "ja": "よう、久しぶり。",
@@ -360,6 +387,7 @@
    "id": 10541586
   }
  ],
+ "dano-dano": [],
  "darake": [
   {
    "ja": "血だらけだった。",
@@ -855,6 +883,7 @@
    "id": 10497148
   }
  ],
+ "gurumi": [],
  "hajimeru-owaru-tsuzukeru": [
   {
    "ja": "夜が明け始めた。",
@@ -1036,6 +1065,18 @@
    "id": 195495
   }
  ],
+ "jimiru-jimita": [
+  {
+   "ja": "子供じみたまねはよしなさい。",
+   "en": "Don't be so childish.",
+   "id": 168808
+  },
+  {
+   "ja": "そんな子供じみたことしてたら子供扱いされるぞ。",
+   "en": "If you act in such a childish way, then you will be treated as child.",
+   "id": 2512945
+  }
+ ],
  "jou": [
   {
    "ja": "理論上は可能です。",
@@ -1128,6 +1169,7 @@
    "id": 3576084
   }
  ],
+ "kai-mo-naku": [],
  "kakeru": [
   {
    "ja": "この花は枯れかけている。",
@@ -1304,6 +1346,23 @@
    "id": 145287
   }
  ],
+ "kare-kare": [
+  {
+   "ja": "遅かれ早かれトムはやるよ。",
+   "en": "Tom will do that sooner or later.",
+   "id": 12824512
+  },
+  {
+   "ja": "遅かれ早かれ、決めないとな。",
+   "en": "It will have to be decided sooner or later.",
+   "id": 12299350
+  },
+  {
+   "ja": "多かれ少なかれ、お前は正しい。",
+   "en": "You're right, more or less.",
+   "id": 11238606
+  }
+ ],
  "kata": [
   {
    "ja": "作り方は簡単よ。",
@@ -1426,6 +1485,7 @@
    "id": 2242327
   }
  ],
+ "kitte-no": [],
  "kiwamaru-kiwamari-nai": [
   {
    "ja": "彼は貧乏極まりない。",
@@ -1598,6 +1658,7 @@
    "id": 4900184
   }
  ],
+ "koto-kono-ue-nai": [],
  "koto-naku": [
   {
    "ja": "彼女は臆することなく王の面前に出た。",
@@ -1872,6 +1933,23 @@
    "id": 11858053
   }
  ],
+ "made-da-made-no-koto-da": [
+  {
+   "ja": "上司に言われたことをしたまでだ。",
+   "en": "I just did what my boss told me to do.",
+   "id": 11998561
+  },
+  {
+   "ja": "私はただ彼の意見をそのまま言ったまでだ。",
+   "en": "I just echoed his opinion.",
+   "id": 159573
+  },
+  {
+   "ja": "良いとか悪いとか言ってるわけじゃなくて、事実を言ったまでだ。",
+   "en": "I'm not saying that that's good or bad. It's simply a fact.",
+   "id": 10711450
+  }
+ ],
  "made-even": [
   {
    "ja": "失業率は５％にまで上昇した。",
@@ -1887,6 +1965,23 @@
    "ja": "道に迷った上に、雨にまで降られた。",
    "en": "We lost our way, and what was worse, we were caught in a shower.",
    "id": 123606
+  }
+ ],
+ "made-mo-nai": [
+  {
+   "ja": "その車は修理するまでもないよ。",
+   "en": "The car isn't worth repairing.",
+   "id": 11378623
+  },
+  {
+   "ja": "健康が富に勝ることは言うまでもない。",
+   "en": "It goes without saying that health is above wealth.",
+   "id": 175531
+  },
+  {
+   "ja": "健康が最も大切であることは言うまでもない。",
+   "en": "It goes without saying that health is most important.",
+   "id": 175539
   }
  ],
  "made-ni": [
@@ -1935,6 +2030,7 @@
    "id": 173763
   }
  ],
+ "majiki": [],
  "mama": [
   {
    "ja": "空腹のまま寝た。",
@@ -1950,6 +2046,23 @@
    "ja": "町は昔のままだった。",
    "en": "The town was exactly the same as before.",
    "id": 212583
+  }
+ ],
+ "mamire": [
+  {
+   "ja": "机は埃まみれだ。",
+   "en": "Dust covers the desk.",
+   "id": 10735611
+  },
+  {
+   "ja": "床は埃まみれだった。",
+   "en": "The floor was covered with dust.",
+   "id": 9845445
+  },
+  {
+   "ja": "トムは泥まみれだった。",
+   "en": "Tom was covered with mud.",
+   "id": 10137941
   }
  ],
  "marude-you-da": [
@@ -2122,6 +2235,13 @@
    "id": 1166280
   }
  ],
+ "meku": [
+  {
+   "ja": "もうすっかり秋めいてきました。",
+   "en": "It looks as if autumn is really here.",
+   "id": 194414
+  }
+ ],
  "mitai": [
   {
    "ja": "全部あるみたい。",
@@ -2174,6 +2294,13 @@
   }
  ],
  "mo-kamawazu": [],
+ "mo-saru-koto-nagara": [
+  {
+   "ja": "失業問題もさることながら、環境問題も大切だ。",
+   "en": "Although the unemployment problem can't be ignored, the environment problem is also very important.",
+   "id": 76053
+  }
+ ],
  "mono-da": [
   {
    "ja": "君は大したものだ。",
@@ -2249,6 +2376,7 @@
    "id": 198491
   }
  ],
+ "mono-o": [],
  "mou-ta": [
   {
    "ja": "もう十分聞いた。",
@@ -2283,6 +2411,23 @@
    "id": 9961109
   }
  ],
+ "n-bakari": [
+  {
+   "ja": "トムは泣かんばかりだった。",
+   "en": "Tom was on the verge of tears.",
+   "id": 11173481
+  },
+  {
+   "ja": "彼女は喜びのあまり跳び上がらんばかりだった。",
+   "en": "She fairly jumped for joy.",
+   "id": 90613
+  },
+  {
+   "ja": "彼はまるで私たちが彼を侮辱したと言わんばかりの態度だった。",
+   "en": "He acted as though we had insulted him.",
+   "id": 1185858
+  }
+ ],
  "n-desu-no-desu": [
   {
    "ja": "熱があるんです。",
@@ -2300,6 +2445,7 @@
    "id": 123920
   }
  ],
+ "n-ga-tame-ni": [],
  "na-na-adjective": [
   {
    "ja": "音楽が好きなの？",
@@ -2468,6 +2614,7 @@
    "id": 1323429
   }
  ],
+ "nai-to-mo-kagiranai": [],
  "naide": [
   {
    "ja": "彼らは挨拶もしないで通り過ぎた。",
@@ -2664,6 +2811,41 @@
  ],
  "nara-iza-shirazu-wa-iza-shirazu": [],
  "nara-mada-shimo": [],
+ "nari": [
+  {
+   "ja": "入ってくるなり、彼は倒れた。",
+   "en": "The instant he came in, he fell down.",
+   "id": 122105
+  },
+  {
+   "ja": "私を見るなり、笑い始めたのよ。",
+   "en": "As soon as she saw me, she started to laugh.",
+   "id": 11910214
+  },
+  {
+   "ja": "トムはメアリーに会うなり、激しいキスをした。",
+   "en": "Tom greeted Mary with a passionate kiss.",
+   "id": 3450200
+  }
+ ],
+ "nari-nari": [],
+ "nari-ni-nari-no": [
+  {
+   "ja": "彼なりのカッコ良さがある。",
+   "en": "He's cool in his own way.",
+   "id": 8467988
+  },
+  {
+   "ja": "タケオは彼なりに良いやつだ。",
+   "en": "Takeo is quite a good fellow in his way.",
+   "id": 203689
+  },
+  {
+   "ja": "私には私なりの理由があった。",
+   "en": "I had my reasons.",
+   "id": 12957343
+  }
+ ],
  "nasai": [
   {
    "ja": "目を閉じなさい。",
@@ -2722,6 +2904,7 @@
    "id": 9414607
   }
  ],
+ "ni-atte": [],
  "ni-chigai-nai": [
   {
    "ja": "間違ったに違いない。",
@@ -2768,6 +2951,7 @@
    "id": 11013904
   }
  ],
+ "ni-hikikae": [],
  "ni-hoka-naranai": [],
  "ni-iku": [
   {
@@ -2791,6 +2975,18 @@
    "ja": "細部に至るまで全てが完璧だった。",
    "en": "Everything was perfect, down to the smallest detail.",
    "id": 3033017
+  }
+ ],
+ "ni-iwasereba": [
+  {
+   "ja": "俺に言わせれば、トムはただの馬鹿だよ。",
+   "en": "In my opinion, Tom is just a fool.",
+   "id": 10120196
+  },
+  {
+   "ja": "私に言わせれば、その問題は単純ではない。",
+   "en": "As far as I am concerned the question is not simple.",
+   "id": 3449153
   }
  ],
  "ni-kagirazu": [],
@@ -2866,6 +3062,14 @@
    "id": 143569
   }
  ],
+ "ni-kakotsukete": [
+  {
+   "ja": "あいつは何やかやにかこつけて、いつも文句ばかり言っている。",
+   "en": "He is complaining about something or other all the time.",
+   "id": 3598515
+  }
+ ],
+ "ni-kamakete": [],
  "ni-kanshite-ni-kansuru": [
   {
    "ja": "私は音楽に関しては門外漢だ。",
@@ -2881,6 +3085,13 @@
    "ja": "価格に関して話し合いたいのですが。",
    "en": "I'd like to discuss pricing with you.",
    "id": 187292
+  }
+ ],
+ "ni-kataku-nai": [
+  {
+   "ja": "それは想像に難くない。",
+   "en": "It's pretty easy to imagine.",
+   "id": 12629415
   }
  ],
  "ni-kawatte": [
@@ -2966,6 +3177,13 @@
    "id": 104262
   }
  ],
+ "ni-mo-hodo-ga-aru": [
+  {
+   "ja": "ふざけるにもほどがある！",
+   "en": "Even jokes have a limit!",
+   "id": 10906680
+  }
+ ],
  "ni-mo-kakawarazu": [
   {
    "ja": "私は雨にもかかわらず出かけた。",
@@ -2983,6 +3201,7 @@
    "id": 189625
   }
  ],
+ "ni-mo-mashite": [],
  "ni-motozuite": [
   {
    "ja": "実話に基づいています。",
@@ -3017,6 +3236,7 @@
    "id": 99582
   }
  ],
+ "ni-nottotte": [],
  "ni-oite-ni-okeru": [
   {
    "ja": "私の人生において、最高の日でした。",
@@ -3077,6 +3297,7 @@
    "id": 2226031
   }
  ],
+ "ni-shite": [],
  "ni-shite-wa": [
   {
    "ja": "今頃にしては暖かい。",
@@ -3094,6 +3315,7 @@
    "id": 12035424
   }
  ],
+ "ni-sokushite": [],
  "ni-sotte": [
   {
    "ja": "彼は川に沿って歩いた。",
@@ -3147,6 +3369,13 @@
    "id": 9706471
   }
  ],
+ "ni-taeru-ni-taenai": [
+  {
+   "ja": "動物がいじめられているのは見るに堪えない。",
+   "en": "I can't stand to see animals be teased.",
+   "id": 154832
+  }
+ ],
  "ni-taishite": [
   {
    "ja": "彼は誰に対しても腰が低い。",
@@ -3164,6 +3393,13 @@
    "id": 180573
   }
  ],
+ "ni-taru": [
+  {
+   "ja": "取るに足らない問題です。",
+   "en": "That is a trivial problem.",
+   "id": 205421
+  }
+ ],
  "ni-time": [
   {
    "ja": "日曜日に会おう。",
@@ -3179,6 +3415,13 @@
    "ja": "８時に起こして。",
    "en": "Get me up at eight.",
    "id": 234935
+  }
+ ],
+ "ni-todomarazu": [
+  {
+   "ja": "愛とは、ただ一つの感情であるにとどまらず、また一つの芸術でもある。",
+   "en": "Love is not just a feeling, but also an art.",
+   "id": 6855716
   }
  ],
  "ni-tomonatte": [],
@@ -3240,6 +3483,7 @@
    "id": 12378708
   }
  ],
+ "ni-wa-ataranai": [],
  "ni-watatte": [
   {
    "ja": "トムとは長年にわたって親しくしている。",
@@ -3325,6 +3569,7 @@
    "id": 11512416
   }
  ],
+ "no-itari": [],
  "no-kiwami": [],
  "no-koto-nominalizer": [
   {
@@ -3387,6 +3632,18 @@
    "ja": "部屋が汚いので、掃除します。",
    "en": "The room is dirty, so I'll clean it.",
    "id": 10918426
+  }
+ ],
+ "nomi-narazu": [
+  {
+   "ja": "彼は英語のみならずフランス語も話すことができる。",
+   "en": "He can speak not only English but also French.",
+   "id": 109706
+  },
+  {
+   "ja": "彼は日本のみならず、世界においても有名な物理学者である。",
+   "en": "He is a famous physicist not only in Japan, but in the world.",
+   "id": 119581
   }
  ],
  "noni-although": [
@@ -3481,7 +3738,12 @@
    "id": 143400
   }
  ],
+ "o-fumaete": [],
  "o-hajime": [],
+ "o-ii-koto-ni": [],
+ "o-kagiri-ni": [],
+ "o-kawakiri-ni": [],
+ "o-ki-ni": [],
  "o-kinjienai": [],
  "o-komete": [
   {
@@ -3508,6 +3770,7 @@
   }
  ],
  "o-megutte": [],
+ "o-mono-tomo-sezu": [],
  "o-moto-ni": [
   {
    "ja": "小説をもとに作られた映画です。",
@@ -3525,6 +3788,7 @@
    "id": 11294867
   }
  ],
+ "o-motte": [],
  "o-ni-naru": [
   {
    "ja": "お乗りになりませんか。",
@@ -3559,6 +3823,7 @@
    "id": 12849043
   }
  ],
+ "o-oite": [],
  "o-suru": [
   {
    "ja": "明日お話します。",
@@ -3608,6 +3873,7 @@
   }
  ],
  "o-yogi-naku-sareru": [],
+ "o-yoso-ni": [],
  "okage-de": [
   {
    "ja": "あなたのおかげです。",
@@ -4227,6 +4493,13 @@
    "id": 109097
   }
  ],
+ "tada-nomi": [
+  {
+   "ja": "ただ結果を待つのみだ。",
+   "en": "We can but wait for the results.",
+   "id": 203623
+  }
+ ],
  "tagaru": [
   {
    "ja": "クモは巣を張りたがる。",
@@ -4457,6 +4730,7 @@
    "id": 171723
   }
  ],
+ "te-habakaranai": [],
  "te-hajimete": [
   {
    "ja": "９時になってはじめて彼は帰ってきた。",
@@ -5089,6 +5363,7 @@
   }
  ],
  "to-kitara": [],
+ "to-mieru-to-miete": [],
  "to-mo-naku-to-mo-nashi-ni": [
   {
    "ja": "彼はどこからともなく現れた。",
@@ -5226,6 +5501,18 @@
    "id": 121126
   }
  ],
+ "to-wa-ie": [
+  {
+   "ja": "とは言え、頑張ったよ。",
+   "en": "Anyway, I did my best.",
+   "id": 10644033
+  },
+  {
+   "ja": "いくら好きとは言え、３日連続カレーはきついよな。",
+   "en": "No matter how much you might think you like curry, three nights in a row is more than enough.",
+   "id": 229160
+  }
+ ],
  "to-wa-kagiranai": [
   {
    "ja": "君が勝つとは限らない。",
@@ -5346,6 +5633,7 @@
    "id": 121036
   }
  ],
+ "tomo-arou": [],
  "tomo-naru-to-tomo-nareba": [],
  "toori-ni-doori-ni": [
   {
@@ -5497,6 +5785,7 @@
    "id": 196677
   }
  ],
+ "ue-wa": [],
  "uru-enai": [
   {
    "ja": "それもあり得る。",
@@ -5546,6 +5835,13 @@
    "ja": "彼は英語はもちろん、フランス語も話せるんです。",
    "en": "He speaks French as well as English.",
    "id": 9645001
+  }
+ ],
+ "wa-oroka": [
+  {
+   "ja": "ドイツ語、フランス語はおろか、彼は英語すら分からない。",
+   "en": "He does not know English, not to mention German or French.",
+   "id": 3447496
   }
  ],
  "wa-sateoki": [
@@ -5651,6 +5947,23 @@
    "ja": "掃除や洗濯が大嫌いなの。",
    "en": "I hate cleaning and doing laundry.",
    "id": 10931319
+  }
+ ],
+ "ya-ina-ya": [
+  {
+   "ja": "彼は警官を見るや否や逃亡した。",
+   "en": "As soon as he saw the policeman, he ran away.",
+   "id": 2261629
+  },
+  {
+   "ja": "座るや否や、眠り込んでしまった。",
+   "en": "As soon as I sat down, I fell asleep.",
+   "id": 10668595
+  },
+  {
+   "ja": "彼女は私を見るや否や、わっと泣き出した。",
+   "en": "The moment she saw me, she burst into tears.",
+   "id": 89261
   }
  ],
  "yara-yara": [
@@ -5969,6 +6282,23 @@
    "id": 190326
   }
  ],
+ "yue-ni": [
+  {
+   "ja": "ヤニーは精神異常のゆえの無罪を主張した。",
+   "en": "Yanni pled non-guilty by reason of insanity.",
+   "id": 10905837
+  },
+  {
+   "ja": "私の弱さゆえに、あなたを傷つけてしまった。",
+   "en": "Because of my weakness, I hurt you.",
+   "id": 10903742
+  },
+  {
+   "ja": "すべての人間は死ぬ。トムは人間である。ゆえにトムは死ぬ。",
+   "en": "All men die. Tom is a man. Therefore, Tom will die.",
+   "id": 2690741
+  }
+ ],
  "zaru-o-enai": [
   {
    "ja": "私たちは行かざるを得ない。",
@@ -6053,6 +6383,7 @@
  ],
  "zu-ni-wa-okanai-nai-de-wa-okanai": [],
  "zu-ni-wa-sumanai-nai-de-wa-sumanai": [],
+ "zu-tomo": [],
  "zukume": [
   {
    "ja": "トムもメアリーも、黒ずくめの服装だった。",
