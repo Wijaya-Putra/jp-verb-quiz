@@ -62,23 +62,25 @@ export function LandingPage() {
             <p className="text-muted-foreground leading-relaxed">Every Form, Grammar Pattern and Particle has its own page. The Dictionary shows every Form of every Word.</p>
           </div>
           <div className="grid gap-6 md:grid-cols-2">
-            <Link href="/resources" className={CARD}>
+            <Link href="/resources" aria-labelledby="resources-card" className={CARD}>
               <span className="text-blue-ink text-sm font-bold uppercase">Resources</span>
-              <span className="text-2xl font-black">Forms, Grammar and Particles</span>
+              <h3 id="resources-card" className="text-2xl font-black">Forms, Grammar and Particles</h3>
               <span className="flex flex-wrap gap-2">
                 <span className={`${CHIP} bg-muted`}>{GUIDE_FORMS.length} Forms</span>
-                <span lang="ja" className={`${CHIP} bg-primary text-primary-foreground`}>
-                  {PARTICLES.map((p) => p.particle).slice(0, 3).join(' ')}
-                </span>
+                {PARTICLES.slice(0, 3).map(({ particle }) => (
+                  <span key={particle} lang="ja" className={`${CHIP} bg-primary text-primary-foreground`}>
+                    {particle}
+                  </span>
+                ))}
                 <span className={`${CHIP} bg-muted`}>{GRAMMAR_PATTERNS.length} Grammar Patterns</span>
               </span>
               <span className="text-muted-foreground leading-relaxed">Read the structure first, then the meaning and real Example Sentences.</span>
             </Link>
-            <Link href="/dictionary" className={CARD}>
+            <Link href="/dictionary" aria-labelledby="dictionary-card" className={CARD}>
               <span className="text-blue-ink text-sm font-bold uppercase">Dictionary</span>
-              <span className="text-2xl font-black">Every Form of any Word</span>
-              <span className="text-muted-foreground flex h-12 items-center gap-2 rounded-md border-2 px-4">
-                <Search aria-hidden className="size-5" />
+              <h3 id="dictionary-card" className="text-2xl font-black">Every Form of any Word</h3>
+              <span aria-hidden className="text-muted-foreground flex h-12 items-center gap-2 rounded-md border-2 px-4">
+                <Search className="size-5" />
                 Search 行く, taberu, to read…
               </span>
               <span className="text-muted-foreground leading-relaxed">{WORD_COUNT} Words, with the conjugation of each Form.</span>
@@ -100,7 +102,7 @@ export function LandingPage() {
               </div>
             ))}
           </dl>
-          <Button size="lg" variant="outline" className="text-primary border-0" asChild>
+          <Button size="lg" variant="outline" className="text-primary focus-visible:ring-primary-foreground/70 border-0 shadow-[0_4px_0_#9fb0c9]" asChild>
             <Link href="/practice">Start practising</Link>
           </Button>
         </div>
