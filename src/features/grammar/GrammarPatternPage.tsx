@@ -3,14 +3,8 @@ import { Badge } from '@/components/ui/badge'
 import { FormLink } from '@/features/guide/FormPage'
 import { MarginNote, TextWithNote } from '@/features/guide/MarginNote'
 import { cn } from '@/lib/utils'
-import { exampleTarget, structureRows, type BlockKind, type GrammarPattern, type GrammarSentence, type StructureBlock } from './grammarData'
-
-// The label says what a block is, so its color is never the only signal.
-const BLOCK_STYLES: Record<BlockKind, { label: string; className: string }> = {
-  slot: { label: 'Fill in', className: 'bg-slot text-blue-ink' },
-  fixed: { label: 'Pattern', className: 'bg-pattern-words text-pattern-words-foreground' },
-  particle: { label: 'Particle', className: 'bg-primary text-primary-foreground' },
-}
+import { BLOCK_STYLES } from './blockStyles'
+import { exampleTarget, structureRows, type GrammarPattern, type GrammarSentence, type StructureBlock } from './grammarData'
 
 function Block({ block }: { block: StructureBlock }) {
   const { label, className } = BLOCK_STYLES[block.kind]
