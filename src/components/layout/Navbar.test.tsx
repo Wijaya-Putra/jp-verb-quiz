@@ -11,12 +11,12 @@ function tabs() {
   return within(screen.getByRole('navigation', { name: 'Main' })).getAllByRole('link')
 }
 
-describe('Navbar (issue #71)', () => {
-  it('shows four index tabs to Practice, Study, Dictionary and Progress, and the site name links Home', () => {
+describe('Navbar (issues #71, #94)', () => {
+  it('shows four index tabs to Practice, Resources, Dictionary and Progress, and the site name links Home', () => {
     render(<Navbar />)
     expect(tabs().map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
       ['Practice', '/practice'],
-      ['Study', '/study'],
+      ['Resources', '/resources'],
       ['Dictionary', '/dictionary'],
       ['Progress', '/progress'],
     ])
@@ -24,16 +24,16 @@ describe('Navbar (issue #71)', () => {
     expect(screen.queryByRole('button', { name: 'Open menu' })).not.toBeInTheDocument()
   })
 
-  it.each(['/study', '/forms', '/forms/te-form', '/grammar', '/grammar/te-mo-ii'])('marks Study as the current tab on %s', (path) => {
+  it.each(['/resources', '/forms', '/forms/te-form', '/grammar', '/grammar/te-mo-ii'])('marks Resources as the current tab on %s', (path) => {
     pathname = path
     render(<Navbar />)
-    expect(tabs().filter((a) => a.getAttribute('aria-current') === 'page').map((a) => a.textContent)).toEqual(['Study'])
+    expect(tabs().filter((a) => a.getAttribute('aria-current') === 'page').map((a) => a.textContent)).toEqual(['Resources'])
   })
 
   it('marks Dictionary as the current tab on a word page', () => {
     pathname = '/dictionary/食べる'
     render(<Navbar />)
     expect(screen.getByRole('link', { name: 'Dictionary' })).toHaveAttribute('aria-current', 'page')
-    expect(screen.getByRole('link', { name: 'Study' })).not.toHaveAttribute('aria-current')
+    expect(screen.getByRole('link', { name: 'Resources' })).not.toHaveAttribute('aria-current')
   })
 })

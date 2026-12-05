@@ -6,10 +6,10 @@ import { cn } from '@/lib/utils'
 import { ClientOnly } from './ClientOnly'
 import { SfxToggle } from './SfxToggle'
 
-// Study holds Forms (the Guide) and the Grammar Patterns.
+// Resources holds Forms (the Guide) and the Grammar Patterns.
 const TABS = [
   { href: '/practice', label: 'Practice', icon: PenLine, sections: ['/practice'] },
-  { href: '/study', label: 'Study', icon: BookOpen, sections: ['/study', '/forms', '/grammar'] },
+  { href: '/resources', label: 'Resources', icon: BookOpen, sections: ['/resources', '/forms', '/grammar'] },
   { href: '/dictionary', label: 'Dictionary', icon: BookA, sections: ['/dictionary'] },
   { href: '/progress', label: 'Progress', icon: ChartColumn, sections: ['/progress'] },
 ]
