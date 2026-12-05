@@ -17,7 +17,7 @@ describe('/resources (issue #94)', () => {
     expect(within(forms).getByText('Te-form')).toBeInTheDocument()
     const grammar = screen.getByRole('heading', { level: 2, name: 'Grammar' }).closest('a')!
     expect(grammar).toHaveAttribute('href', '/grammar')
-    expect(within(grammar).getByText(`${GRAMMAR_PATTERNS.length} patterns · N5–N1`)).toBeInTheDocument()
+    expect(within(grammar).getByText(`${GRAMMAR_PATTERNS.length} Grammar Patterns · N5–N1`)).toBeInTheDocument()
     expect(within(grammar).getByText('〜てもいい')).toBeInTheDocument()
   })
 

@@ -11,11 +11,11 @@ const CARDS: Array<{ href: string; count: string; title: string; chips: string[]
   { href: '/forms', count: `${GUIDE_FORMS.length} Forms`, title: 'Forms', chips: FORM_CHIPS.map(formLabel), text: 'How each Form changes a Word, with the rule for each Verb Group.' },
   {
     href: '/grammar',
-    count: `${GRAMMAR_PATTERNS.length} patterns · ${LEVELS[0]}–${LEVELS.at(-1)}`,
+    count: `${GRAMMAR_PATTERNS.length} Grammar Patterns · ${LEVELS[0]}–${LEVELS.at(-1)}`,
     title: 'Grammar',
     chips: GRAMMAR_CHIPS,
     chipLang: 'ja',
-    text: 'Sentence structures, sorted by JLPT Level. The structure comes first.',
+    text: 'Every Grammar Pattern by JLPT Level, with its structure first.',
   },
 ]
 

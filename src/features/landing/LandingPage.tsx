@@ -25,7 +25,7 @@ const COUNTS: Array<[value: string, term: string]> = [
 const STEPS: ReactNode[] = [
   <>
     <Link href="/forms" className="font-semibold underline underline-offset-4">
-      Study a Form
+      Read a Form
     </Link>
     : read what it means and the rule for each Verb Group.
   </>,
