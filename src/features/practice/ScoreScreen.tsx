@@ -1,7 +1,6 @@
 import { AnswerList } from '@/features/practice/AnswerList'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { RedPenMark } from '@/features/practice/RedPenMark'
 import type { useQuizEngine } from '@/features/practice/useQuizEngine'
 import type { LogEntry } from '@/engine'
 
@@ -79,7 +78,6 @@ function GroupSection({ title, groups, correct }: { title: string; groups: Group
           const last = attempts[attempts.length - 1]
           return (
             <li key={last.id} className="flex items-center gap-3 py-2.5">
-              <RedPenMark correct={correct} className="size-8" />
               <div className="min-w-0 flex-1 space-y-0.5">
                 <p className="jp-text truncate text-lg" dangerouslySetInnerHTML={{ __html: last.givenWordHtml }} />
                 <p className="text-muted-foreground truncate text-xs">{last.question}</p>

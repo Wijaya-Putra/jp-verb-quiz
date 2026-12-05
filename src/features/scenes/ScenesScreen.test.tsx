@@ -21,14 +21,13 @@ describe('ScenesScreen (issue #29)', () => {
     expect(screen.getByText('お昼は何を食べますか。')).toBeInTheDocument()
 
     reply('すしを食べます')
-    expect(screen.getByRole('img', { name: 'Correct' })).toBeInTheDocument()
+    expect(screen.getByRole('alert')).toHaveTextContent('Correct')
     expect(screen.getByText('カレーを食べます。')).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('button', { name: 'Next' }))
     expect(screen.getByText('何を飲みますか。')).toBeInTheDocument()
     reply('水を飲みました') // the wrong Form
-    expect(screen.getByRole('img', { name: 'Not quite' })).toBeInTheDocument()
-    expect(screen.getByText('水を飲みます。')).toBeInTheDocument()
+    expect(screen.getAllByRole('alert')[1]).toHaveTextContent('Model reply: 水を飲みます。')
 
     fireEvent.click(screen.getByRole('button', { name: 'Next' }))
     reply('ケーキがたべたいです')

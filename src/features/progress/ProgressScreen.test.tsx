@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { useQuizEngine } from '@/features/practice/useQuizEngine'
 import { EMPTY_PROGRESS, recordReview, recordSession, type Progress } from '@/engine'
@@ -40,14 +40,14 @@ describe('ProgressScreen', () => {
     expect(screen.getByRole('button', { name: 'Drill my weak words' })).toBeEnabled()
   })
 
-  it('shows a stamp for each practice day, with the count as text, above the tables (issue #79)', () => {
+  it('shows a filled square for each practice day, with the count as text, above the tables (issues #79, #100)', () => {
     const now = new Date()
     let progress = EMPTY_PROGRESS
     for (const hour of [8, 20]) progress = recordSession(progress, { date: new Date(now.getFullYear(), now.getMonth(), 1, hour).toISOString(), correct: 1, totalQuestions: 1, attempts: 1 })
     renderProgress(progress)
     const card = screen.getByRole('region', { name: 'Practice days' })
     expect(card).toHaveTextContent('You practised on 1 day.')
-    expect(within(card).getAllByRole('img', { name: 'Stamp', hidden: true })).toHaveLength(1)
+    expect(card.querySelectorAll('[data-practised]')).toHaveLength(1)
     expect(card.compareDocumentPosition(screen.getByText('Session history')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Export progress' }).compareDocumentPosition(screen.getByText('Session history')) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy()
   })

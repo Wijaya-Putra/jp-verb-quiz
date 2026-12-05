@@ -3,7 +3,7 @@ import { useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { convertRomajiAtCursor } from '@/engine'
-import { RedPenMark } from '@/features/practice/RedPenMark'
+import { FeedbackBar } from '@/features/practice/FeedbackBar'
 import type { SampleQuestion as Sample } from './sampleQuestions'
 
 export function SampleQuestion({ samples }: { samples: Sample[] }) {
@@ -55,15 +55,19 @@ export function SampleQuestion({ samples }: { samples: Sample[] }) {
         />
         <Button type="submit">{result === null ? 'Check' : 'Next'}</Button>
       </form>
-      <div aria-live="polite" className="flex min-h-10 items-center justify-center gap-2">
-        {result !== null && <RedPenMark correct={result} />}
-        {result === false && (
-          <span className="text-destructive">
-            <span className="sr-only">The answer is </span>
-            <span className="jp-text text-xl" lang="ja">
-              {sample.answers[0]}
-            </span>
-          </span>
+      {/* min-h keeps the page from jumping when the bar appears. */}
+      <div className="min-h-11">
+        {result !== null && (
+          <FeedbackBar correct={result}>
+            {!result && (
+              <>
+                Accepted Answer:{' '}
+                <span className="jp-text" lang="ja">
+                  {sample.answers[0]}
+                </span>
+              </>
+            )}
+          </FeedbackBar>
         )}
       </div>
     </div>

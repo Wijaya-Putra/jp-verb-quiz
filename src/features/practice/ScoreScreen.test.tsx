@@ -143,14 +143,12 @@ describe('ScoreScreen', () => {
     expect(screen.queryByText('正しい or ただしい')).not.toBeInTheDocument()
   })
 
-  it('writes the score in red pen at the top, and marks each answer with the red-pen mark (issue #74)', () => {
+  it('writes the score at the top (issue #74)', () => {
     let session = startSession([spec('a'), spec('b')])
     session = answer(session, 'a', true)
     session = answer(session, 'b', false)
 
     renderScore(session)
     expect(screen.getByText((_, el) => el?.tagName === 'P' && el.textContent === 'Score: 1/2')).toBeInTheDocument()
-    expect(screen.getAllByRole('img', { name: 'Correct' })).toHaveLength(1)
-    expect(screen.getAllByRole('img', { name: 'Not quite' })).toHaveLength(1)
   })
 })

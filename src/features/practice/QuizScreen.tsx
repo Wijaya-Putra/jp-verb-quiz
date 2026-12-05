@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Progress } from '@/components/ui/progress'
 import type { useQuizEngine } from '@/features/practice/useQuizEngine'
 import { convertRomajiAtCursor, GROUP_HIGHLIGHTS, MEANING } from '@/engine'
-import { RedPenMark } from '@/features/practice/RedPenMark'
+import { FeedbackBar } from '@/features/practice/FeedbackBar'
 import { speak, useJapaneseVoice } from '@/features/practice/useJapaneseVoice'
 import { playCorrectSfx, playTypingSfx, playWrongSfx } from '@/lib/sfx'
 
@@ -216,20 +216,18 @@ function AnswerComparison({
   feedback: NonNullable<Engine['feedback']>
 }) {
   return (
-    <div role="status" className="flex flex-wrap items-center gap-x-3 gap-y-1">
-      <span>
+    <div className="space-y-2">
+      <p>
         <span className="text-muted-foreground text-sm">Your answer: </span>
         <span className="jp-text text-blue-ink text-xl">{feedback.response}</span>
-      </span>
-      <RedPenMark correct={feedback.correct} />
-      {!feedback.correct && (
-        <span className="text-destructive [&_[data-slot=badge]]:text-destructive">
-          <span className="sr-only">Correct answer: </span>
-          <span className="text-xl">
-            <AnswerList answers={questionData.answerReadingHtml} />
-          </span>
-        </span>
-      )}
+      </p>
+      <FeedbackBar correct={feedback.correct} className="[&_[data-slot=badge]]:text-destructive">
+        {!feedback.correct && (
+          <>
+            Accepted Answer: <AnswerList answers={questionData.answerReadingHtml} />
+          </>
+        )}
+      </FeedbackBar>
     </div>
   )
 }
