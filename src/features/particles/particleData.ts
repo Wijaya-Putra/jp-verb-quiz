@@ -47,7 +47,7 @@ export function parseParticleFile(slug: string, text: string, tatoebaSentences: 
   }
 }
 
-const TATOEBA = tatoeba as Record<string, Array<Array<{ ja: string; en: string; id: number }>>>
+const TATOEBA = tatoeba as Record<string, Array<Array<{ ja: string; en: string; id: number; kana?: string; romaji?: string }>>>
 
 /** Every Particle, by JLPT Level, then the most important first. */
 export const PARTICLES: Particle[] = readdirSync(PARTICLE_DIR)

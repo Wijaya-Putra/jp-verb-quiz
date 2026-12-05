@@ -13,6 +13,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse } from 'yaml'
 import { download, lines } from './build-sentences.mjs'
+import { makeReader } from './reading.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const grammarDir = join(root, 'content', 'grammar')
@@ -105,10 +106,12 @@ async function main() {
   const sorted = Object.fromEntries(Object.keys(matches).sort().map((slug) => [slug, picked[slug]]))
   writeFileSync(outPath, JSON.stringify(sorted, null, 1) + '\n')
   // slug → one list of sentences for each use, in use order; a use with no match gets an empty list.
+  // A Particle sentence also gets its reading in kana and romaji, for a beginner.
+  const read = await makeReader()
   const byParticle = {}
   for (const key of Object.keys(useMatches)) {
     const [slug, i] = key.split('#')
-    ;(byParticle[slug] ??= [])[Number(i)] = picked[key]
+    ;(byParticle[slug] ??= [])[Number(i)] = picked[key]?.map((s) => ({ ...s, ...read(s.ja) }))
   }
   const particles = Object.fromEntries(Object.keys(byParticle).sort().map((slug) => [slug, Array.from(byParticle[slug], (list) => list ?? [])]))
   writeFileSync(particleOutPath, JSON.stringify(particles, null, 1) + '\n')

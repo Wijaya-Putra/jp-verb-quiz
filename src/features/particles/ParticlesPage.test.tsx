@@ -35,6 +35,21 @@ describe('/particles/[slug] (issue #97)', () => {
     expect(first.getAllByText('に', { selector: 'mark' }).length).toBeGreaterThanOrEqual(3)
   })
 
+  it('shows the reading of each Example Sentence in kana and romaji', async () => {
+    render(await ParticleSlugPage(params('wa')))
+    const first = within(screen.getAllByRole('region', { name: /^\d+ · / })[0])
+    const sentence = PARTICLES[0].uses[0].examples[0]
+    expect(first.getByText(sentence.kana!)).toHaveAttribute('lang', 'ja')
+    expect(first.getByText(sentence.romaji!)).toBeInTheDocument()
+  })
+
+  it('shows a choice of Particles as one particle block, each Particle linked', async () => {
+    render(await ParticleSlugPage(params('wa')))
+    const structure = within(screen.getAllByRole('region', { name: /^\d+ · / })[2]).getByRole('group', { name: 'Structure' })
+    expect(structure).toHaveTextContent('Particle に / で / と / から')
+    expect(within(structure).getByRole('link', { name: 'に' })).toHaveAttribute('href', '/particles/ni')
+  })
+
   it('links to the Grammar Patterns that use the Particle', async () => {
     render(await ParticleSlugPage(params('o')))
     const patterns = within(screen.getByRole('region', { name: 'Grammar Patterns with を' }))

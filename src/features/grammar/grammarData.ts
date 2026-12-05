@@ -14,6 +14,9 @@ export interface GrammarSentence {
   /** Where the sentence comes from: Tatoeba (with its id), OpenJLPT, or written for this site. */
   source: 'tatoeba' | 'openjlpt' | 'site'
   id?: number
+  /** The reading in kana, and in romaji, for a beginner (issue #97). */
+  kana?: string
+  romaji?: string
 }
 
 export type WordType = 'verb' | 'i-adjective' | 'na-adjective' | 'noun' | 'other'
@@ -164,7 +167,7 @@ function partsOf(alternative: string): string[] {
       i += 2
     } else parts[parts.length - 1] += c
   }
-  return parts.flatMap((part) => part.split(/ (...|…) /))
+  return parts.flatMap((part) => part.split(/ (\.\.\.|…) /))
 }
 
 /** The blocks of one formation alternative: "Verb-te + もいい" → a Verb te-form slot, then もいい. */
@@ -177,7 +180,9 @@ export function structureBlocks(alternative: string): StructureBlock[] {
     }
     // A part with no Japanese is a gap or a placeholder: "Question word + … + か", "Noun + (particle) + …".
     if (!/[぀-ヿ一-鿿]/.test(part)) return { kind: 'slot', text: part === '...' ? '…' : part }
-    return { kind: CORE_PARTICLES.includes(bareParticle(part)) ? 'particle' : 'fixed', text: part }
+    // "に / で / と" is a choice of Particles, so it is one particle block.
+    const isParticle = part.split(' / ').every((p) => CORE_PARTICLES.includes(bareParticle(p)))
+    return { kind: isParticle ? 'particle' : 'fixed', text: part }
   })
 }
 

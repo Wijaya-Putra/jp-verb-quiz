@@ -70,7 +70,13 @@ export function ParticlePage({ particle, patterns }: { particle: Particle; patte
                 <p lang="ja" className="text-lg">
                   <MarkedSentence particle={particle.particle} match={use.match} ja={sentence.ja} />
                 </p>
-                <p className="text-muted-foreground">{sentence.en}</p>
+                {sentence.kana && sentence.kana !== sentence.ja && (
+                  <p lang="ja" className="text-muted-foreground text-sm">
+                    {sentence.kana}
+                  </p>
+                )}
+                {sentence.romaji && <p className="text-muted-foreground text-sm italic">{sentence.romaji}</p>}
+                <p>{sentence.en}</p>
                 <p className="text-muted-foreground text-xs">
                   <Source sentence={sentence} />
                 </p>
