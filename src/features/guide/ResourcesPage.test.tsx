@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import nextConfig from '../../../next.config'
 import ResourcesPage from '../../../app/resources/page'
 import { GRAMMAR_PATTERNS } from '@/features/grammar/grammarData'
+import { PARTICLES } from '@/features/particles/particleData'
 import { GUIDE_FORMS } from './guideData'
 
 afterEach(cleanup)
@@ -19,6 +20,15 @@ describe('/resources (issue #94)', () => {
     expect(grammar).toHaveAttribute('href', '/grammar')
     expect(within(grammar).getByText(`${GRAMMAR_PATTERNS.length} Grammar Patterns · N5–N1`)).toBeInTheDocument()
     expect(within(grammar).getByText('〜てもいい')).toBeInTheDocument()
+  })
+
+  it('shows the Particles card with its count, between Forms and Grammar (issue #97)', () => {
+    render(<ResourcesPage />)
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['Forms', 'Particles', 'Grammar'])
+    const particles = screen.getByRole('heading', { level: 2, name: 'Particles' }).closest('a')!
+    expect(particles).toHaveAttribute('href', '/particles')
+    expect(within(particles).getByText(`${PARTICLES.length} Particles`)).toBeInTheDocument()
+    expect(within(particles).getByText('は')).toBeInTheDocument()
   })
 
   it('redirects /study permanently to /resources', async () => {

@@ -1,0 +1,299 @@
+{
+ "ga": [
+  [
+   {
+    "ja": "誰がそう思うの？",
+    "en": "Who thinks so?",
+    "id": 137003
+   },
+   {
+    "ja": "何が必要ですか。",
+    "en": "What do you need?",
+    "id": 187898
+   },
+   {
+    "ja": "何が原因ですか。",
+    "en": "What's the cause?",
+    "id": 187972
+   }
+  ],
+  [
+   {
+    "ja": "あ！蝶々がいる！",
+    "en": "Oh, there's a butterfly!",
+    "id": 4753
+   },
+   {
+    "ja": "私には夢がある。",
+    "en": "I have a dream.",
+    "id": 5035
+   },
+   {
+    "ja": "微熱があります。",
+    "en": "I have a slight fever.",
+    "id": 85582
+   }
+  ],
+  [
+   {
+    "ja": "彼は話が上手い。",
+    "en": "He is a good speaker.",
+    "id": 98857
+   },
+   {
+    "ja": "彼は字が下手だ。",
+    "en": "His handwriting is poor.",
+    "id": 105331
+   },
+   {
+    "ja": "読書が好きです。",
+    "en": "I love reading books.",
+    "id": 123400
+   }
+  ],
+  [
+   {
+    "ja": "彼は若いが、有能な男だ。",
+    "en": "He is young, but he is an able man.",
+    "id": 104605
+   },
+   {
+    "ja": "納豆はくさいが、美味い。",
+    "en": "Although natto smells awful, it is delicious.",
+    "id": 121731
+   },
+   {
+    "ja": "残念ですが、できません。",
+    "en": "I'm afraid I can't.",
+    "id": 169264
+   }
+  ]
+ ],
+ "ni": [
+  [
+   {
+    "ja": "どこにいますか？",
+    "en": "Where are you?",
+    "id": 5319
+   },
+   {
+    "ja": "僕は家にいるよ。",
+    "en": "I'll stay home.",
+    "id": 81982
+   },
+   {
+    "ja": "彼は書斎にいる。",
+    "en": "He is in his library.",
+    "id": 104262
+   }
+  ],
+  [
+   {
+    "ja": "日曜日に会おう。",
+    "en": "Let's meet on Sunday.",
+    "id": 122156
+   },
+   {
+    "ja": "私は1時に寝た。",
+    "en": "I went to bed at one o'clock.",
+    "id": 162060
+   },
+   {
+    "ja": "８時に起こして。",
+    "en": "Get me up at eight.",
+    "id": 234935
+   }
+  ],
+  [
+   {
+    "ja": "家に来ませんか。",
+    "en": "Why don't you come visit us?",
+    "id": 4856
+   },
+   {
+    "ja": "彼は店に行った。",
+    "en": "He's gone to the shops.",
+    "id": 101917
+   },
+   {
+    "ja": "彼は駅に着いた。",
+    "en": "He arrived at the station.",
+    "id": 109599
+   }
+  ],
+  [
+   {
+    "ja": "僕は中に入ろう。",
+    "en": "I'll get in.",
+    "id": 81820
+   },
+   {
+    "ja": "地下鉄に乗ろう。",
+    "en": "Let's take the subway.",
+    "id": 127015
+   },
+   {
+    "ja": "その上に座るな。",
+    "en": "Don't sit on it.",
+    "id": 208984
+   }
+  ],
+  [
+   {
+    "ja": "猫に餌をあげた？",
+    "en": "Have you fed the cat?",
+    "id": 7927766
+   },
+   {
+    "ja": "彼に本をあげたの。",
+    "en": "I gave him the book.",
+    "id": 119074
+   },
+   {
+    "ja": "誰に本をあげるの？",
+    "en": "Who will you give the book to?",
+    "id": 1047288
+   }
+  ],
+  [
+   {
+    "ja": "鳥になりたいな。",
+    "en": "I wish I were a bird.",
+    "id": 125811
+   },
+   {
+    "ja": "金持ちになった。",
+    "en": "He became rich.",
+    "id": 179668
+   },
+   {
+    "ja": "雨は雪になった。",
+    "en": "The rain became snow.",
+    "id": 1614579
+   }
+  ],
+  [
+   {
+    "ja": "蚊に噛まれたよ。",
+    "en": "I got bitten by mosquitoes.",
+    "id": 8823661
+   },
+   {
+    "ja": "蜘蛛に噛まれた。",
+    "en": "I was bitten by a spider.",
+    "id": 11792737
+   },
+   {
+    "ja": "トムに笑われた。",
+    "en": "Tom laughed at me.",
+    "id": 12072952
+   }
+  ]
+ ],
+ "o": [
+  [
+   {
+    "ja": "野菜を食べたら？",
+    "en": "Why don't you eat some vegetables?",
+    "id": 5160
+   },
+   {
+    "ja": "彼女は私を見た。",
+    "en": "She looked at me.",
+    "id": 89275
+   },
+   {
+    "ja": "彼もそれを見た。",
+    "en": "He saw it also.",
+    "id": 98805
+   }
+  ],
+  [
+   {
+    "ja": "彼は道を渡った。",
+    "en": "He crossed the street.",
+    "id": 2252792
+   },
+   {
+    "ja": "この橋を通るな。",
+    "en": "Don't cross this bridge.",
+    "id": 10820480
+   },
+   {
+    "ja": "この橋を渡るの？",
+    "en": "Are we going to cross this bridge?",
+    "id": 12093054
+   }
+  ],
+  [
+   {
+    "ja": "彼はバスを降りた。",
+    "en": "He got off the bus.",
+    "id": 111276
+   },
+   {
+    "ja": "いつここを出るの？",
+    "en": "When will you leave here?",
+    "id": 9034869
+   },
+   {
+    "ja": "七時に家を出ます。",
+    "en": "I leave home at seven o'clock.",
+    "id": 10982398
+   }
+  ]
+ ],
+ "wa": [
+  [
+   {
+    "ja": "彼は時々変です。",
+    "en": "Sometimes he can be a strange guy.",
+    "id": 4730
+   },
+   {
+    "ja": "僕は夜型なんだ。",
+    "en": "I'm a night owl.",
+    "id": 81743
+   },
+   {
+    "ja": "僕は左利きです。",
+    "en": "I'm left-handed.",
+    "id": 81890
+   }
+  ],
+  [
+   {
+    "ja": "夏は好きだけど、冬は嫌い。",
+    "en": "I like summer, but not winter.",
+    "id": 9959762
+   },
+   {
+    "ja": "夜は涼しいが、昼間は暑い。",
+    "en": "The nights are cool, but the days are hot.",
+    "id": 9966195
+   },
+   {
+    "ja": "その本は厚いが、高くはない。",
+    "en": "That book is thick, but it's not very expensive.",
+    "id": 554738
+   }
+  ],
+  [
+   {
+    "ja": "鳥には翼がある。",
+    "en": "A bird has wings.",
+    "id": 125809
+   },
+   {
+    "ja": "私には買えない。",
+    "en": "I can't afford to buy it.",
+    "id": 164542
+   },
+   {
+    "ja": "学食には飽きた。",
+    "en": "I am tired of eating at the school cafeteria.",
+    "id": 184330
+   }
+  ]
+ ]
+}

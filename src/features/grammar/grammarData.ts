@@ -129,8 +129,11 @@ export interface StructureBlock {
   form?: string
 }
 
-// shortcut: a fixed list of the core Particles; read them from the Particle library once #97 adds it.
-const PARTICLES = new Set(['は', 'が', 'を', 'に', 'で', 'へ', 'と', 'も', 'の', 'から', 'まで', 'より', 'や', 'か', 'ね', 'よ', 'など', 'だけ', 'しか', 'ばかり', 'ほど', 'くらい', 'さえ', 'こそ', 'でも'])
+/** The core Particles, the most important first. A structure part that is one of them is a particle block; the Particle library (#97, #98) gives each its page. */
+export const CORE_PARTICLES = ['は', 'が', 'を', 'に', 'で', 'へ', 'と', 'も', 'の', 'から', 'まで', 'より', 'や', 'か', 'ね', 'よ', 'など', 'だけ', 'しか', 'ばかり', 'ほど', 'くらい', 'さえ', 'こそ', 'でも']
+
+/** The Particle of a particle block, without the brackets of an optional one: "(の)" → "の". */
+export const bareParticle = (text: string) => text.replace(/^[(（](.*)[)）]$/, '$1')
 
 const SLOT_LABELS: Record<string, string> = {
   'Verb-dict': 'Verb dictionary form',
@@ -174,7 +177,7 @@ export function structureBlocks(alternative: string): StructureBlock[] {
     }
     // A part with no Japanese is a gap or a placeholder: "Question word + … + か", "Noun + (particle) + …".
     if (!/[぀-ヿ一-鿿]/.test(part)) return { kind: 'slot', text: part === '...' ? '…' : part }
-    return { kind: PARTICLES.has(part.replace(/^[(（](.*)[)）]$/, '$1')) ? 'particle' : 'fixed', text: part }
+    return { kind: CORE_PARTICLES.includes(bareParticle(part)) ? 'particle' : 'fixed', text: part }
   })
 }
 

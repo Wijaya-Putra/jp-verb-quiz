@@ -1,0 +1,21 @@
+---
+particle: は
+romaji: wa
+level: N5
+gloss: marks the topic, what the sentence is about
+uses:
+  - title: The topic of the sentence
+    structure: Noun + は + Sentence
+    match: ^(?:私|僕|彼|彼女|これ|それ|あれ|ここ|今日|父|母|兄|姉|弟|妹)は
+    exclude: [81820]
+  - title: A contrast between two things
+    structure: Noun + は + Sentence + が + Noun + は + Sentence
+    match: ^[^、。は]{1,6}は[^、。]+(?:が|けど|けれど)、[^、。は]{1,6}は
+    exclude: [6860361]
+  - title: After another particle
+    structure: Noun + に / で / と / から + は + Sentence
+    match: (?:に|で|と|から)は(?!な|あり)
+    exclude: [5035, 79419, 164710, 178690]
+---
+
+Write は but say "wa" when it is the particle. は shows what the sentence talks about; the rest of the sentence says something about it.
