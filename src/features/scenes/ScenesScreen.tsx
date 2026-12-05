@@ -3,7 +3,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { convertRomajiAtCursor, replyPasses, type SceneTurn } from '@/engine'
-import { RedPenMark } from '@/features/practice/RedPenMark'
+import { FeedbackBar } from '@/features/practice/FeedbackBar'
 import type { useQuizEngine } from '@/features/practice/useQuizEngine'
 import { SCENE_FORMS, SCENES } from './data'
 
@@ -140,19 +140,16 @@ function DialogueTurn({ turn, reply }: { turn: SceneTurn; reply?: { text: string
       {reply && (
         <>
           <dt className="font-semibold">You</dt>
-          <dd role="status" className="space-y-1">
-            <p className="flex items-center gap-2">
-              <span className="jp-text text-blue-ink text-xl" lang="ja">
-                {reply.text}
-              </span>
-              <RedPenMark correct={reply.passed} className="size-8" />
+          <dd className="space-y-2">
+            <p className="jp-text text-blue-ink text-xl" lang="ja">
+              {reply.text}
             </p>
-            <p className={'text-sm ' + (reply.passed ? 'text-muted-foreground' : 'text-destructive')}>
+            <FeedbackBar correct={reply.passed}>
               Model reply:{' '}
               <span className="jp-text" lang="ja">
                 {turn.model}
               </span>
-            </p>
+            </FeedbackBar>
           </dd>
         </>
       )}

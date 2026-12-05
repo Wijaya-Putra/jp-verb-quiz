@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { cn } from '@/lib/utils'
 import { useRef, useState, type ReactNode } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -8,17 +9,17 @@ import { formAccuracy, practiceDays, toBackup, WEAK_PAIR_MIN_ATTEMPTS, type Prog
 
 type Engine = ReturnType<typeof useQuizEngine>
 
-/** The stamp card of the current month: one stamp for each day with a finished quiz. */
-function StampCard({ progress }: { progress: Progress }) {
+/** The practice-day card of the current month: one filled square for each day with a finished quiz. */
+function PracticeDaysCard({ progress }: { progress: Progress }) {
   const days = practiceDays(progress)
   const now = new Date()
   const month = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-`
-  const stamped = new Set(days.filter((d) => d.startsWith(month)).map((d) => Number(d.slice(8))))
+  const practised = new Set(days.filter((d) => d.startsWith(month)).map((d) => Number(d.slice(8))))
   const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate()
   return (
-    <section aria-labelledby="stamp-card" className="bg-background space-y-3 rounded-md border p-4">
+    <section aria-labelledby="practice-days" className="bg-background space-y-3 rounded-md border p-4">
       <div className="flex items-baseline justify-between gap-2">
-        <h2 id="stamp-card" className="font-semibold">
+        <h2 id="practice-days" className="font-semibold">
           Practice days
         </h2>
         <p className="text-muted-foreground text-sm">{now.toLocaleDateString('en', { month: 'long', year: 'numeric' })}</p>
@@ -29,16 +30,12 @@ function StampCard({ progress }: { progress: Progress }) {
       {/* The sentence above gives the count, so the grid is only for the eye. */}
       <ol aria-hidden="true" className="mx-auto grid max-w-sm grid-cols-7 gap-1">
         {Array.from({ length: daysInMonth }, (_, i) => i + 1).map((day) => (
-          <li key={day} className="relative flex aspect-square items-start border p-0.5 text-xs text-muted-foreground">
+          <li
+            key={day}
+            data-practised={practised.has(day) || undefined}
+            className={cn('flex aspect-square items-start rounded-sm p-0.5 text-xs', practised.has(day) ? 'bg-blue-ink text-white' : 'text-muted-foreground border')}
+          >
             {day}
-            {stamped.has(day) && (
-              <svg role="img" aria-label="Stamp" viewBox="0 0 40 40" className="text-destructive absolute inset-1 -rotate-12">
-                <circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" strokeWidth="2.5" />
-                <text x="20" y="27" textAnchor="middle" fontSize="20" fill="currentColor" lang="ja">
-                  済
-                </text>
-              </svg>
-            )}
           </li>
         ))}
       </ol>
@@ -74,7 +71,7 @@ export function ProgressScreen(engine: Engine) {
   return (
     <main className="mx-auto max-w-2xl space-y-6 p-6">
       <h1 className="text-center text-2xl font-semibold">Your progress</h1>
-      <StampCard progress={progress} />
+      <PracticeDaysCard progress={progress} />
 
       <div className="flex flex-wrap justify-center gap-2">
         <Button onClick={engine.startWeakDrill} disabled={weakPairs.length === 0}>

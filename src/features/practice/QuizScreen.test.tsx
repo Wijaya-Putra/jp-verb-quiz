@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { useQuizEngine } from '@/features/practice/useQuizEngine'
 import type { QuestionData } from '@/engine'
@@ -190,7 +190,7 @@ describe('QuizScreen — before answering', () => {
 })
 
 describe('QuizScreen — after answering', () => {
-  it('on a correct answer, keeps the question and marks your answer with a red hanamaru (issue #72)', () => {
+  it('on a correct answer, keeps the question and shows a green Correct bar (issue #100)', () => {
     const engine = makeEngine({ feedback: { correct: true, response: '成らない' } })
     const { container } = render(<QuizScreen {...engine} />)
 
@@ -198,18 +198,17 @@ describe('QuizScreen — after answering', () => {
     expect(container.textContent).toContain('make the following negative')
     expect(screen.getByText('Your answer:')).toBeInTheDocument()
     expect(screen.getByText('成らない')).toBeInTheDocument()
-    expect(screen.getByRole('img', { name: 'Correct' })).toBeInTheDocument()
-    expect(screen.queryByText('Correct answer:')).not.toBeInTheDocument()
+    expect(screen.getByRole('alert')).toHaveTextContent('Correct')
+    expect(screen.queryByText(/Accepted Answer/)).not.toBeInTheDocument()
   })
 
-  it('on an incorrect answer, marks your answer with a red check and writes the correct answer beside it (issue #72)', () => {
+  it('on an incorrect answer, shows a red bar with the Accepted Answer (issue #100)', () => {
     const engine = makeEngine({ feedback: { correct: false, response: 'ならなかった' } })
     render(<QuizScreen {...engine} />)
 
     expect(screen.getByText('Your answer:')).toBeInTheDocument()
     expect(screen.getByText('ならなかった')).toBeInTheDocument()
-    expect(screen.getByRole('img', { name: 'Not quite' })).toBeInTheDocument()
-    expect(within(screen.getByRole('status')).getByText('成(な)らない')).toBeInTheDocument()
+    expect(screen.getByRole('alert')).toHaveTextContent('Accepted Answer: 成(な)らない')
   })
 
   it('shows the explanation by default, for both correct and incorrect answers, with no separate Explain step', () => {

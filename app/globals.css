@@ -24,7 +24,7 @@
   --muted-foreground: #55657f;
   --accent: #e8eff5;
   --accent-foreground: var(--ink);
-  /* Red pen: 5.4:1 on white, under 4.5:1 on every highlighter, so red text goes on white only. */
+  /* Red pen: 5.4:1 on white and 4.8:1 on --wrong-tint, under 4.5:1 on every highlighter, so red text goes on white or --wrong-tint only. */
   --destructive: #c0392b;
   /* The darker bottom edge under a Red pen button */
   --destructive-edge: #8e2a1f;
@@ -36,6 +36,10 @@
   --slot: #e3edf9;
   --pattern-words: #fdf0dc;
   --pattern-words-foreground: #7a4a00;
+  /* Feedback bars (#100): --correct on --correct-tint is 5.8:1. */
+  --correct: #1b6b35;
+  --correct-tint: #e6f4ea;
+  --wrong-tint: #fdecea;
 }
 
 /* Every rounded-* size maps onto the one scale of #92, so no page can use another corner size (rounded-full stays for pills and circles). */
@@ -73,6 +77,9 @@
   --color-slot: var(--slot);
   --color-pattern-words: var(--pattern-words);
   --color-pattern-words-foreground: var(--pattern-words-foreground);
+  --color-correct: var(--correct);
+  --color-correct-tint: var(--correct-tint);
+  --color-wrong-tint: var(--wrong-tint);
 }
 
 @layer base {
@@ -98,21 +105,6 @@
   .jp-text,
   :lang(ja) {
     line-height: 1.7;
-  }
-}
-
-/* The red-pen mark draws once; the only animation in the site. */
-@keyframes pen-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .pen-stroke {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: pen-draw 0.35s ease-out forwards;
   }
 }
 

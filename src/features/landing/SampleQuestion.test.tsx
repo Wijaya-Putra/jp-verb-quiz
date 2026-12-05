@@ -20,15 +20,14 @@ describe('SampleQuestion', () => {
   it('accepts romaji that converts to a kana answer, then moves to the next sample', () => {
     render(<SampleQuestion samples={samples} />)
     answer('tabeta')
-    expect(screen.getByRole('img', { name: 'Correct' })).toBeInTheDocument()
+    expect(screen.getByRole('alert')).toHaveTextContent('Correct')
     fireEvent.click(screen.getByRole('button', { name: 'Next' }))
     expect(screen.getByText('飲む')).toBeInTheDocument()
   })
 
-  it('marks a wrong reply with the red-pen mark and writes the answer beside it (issue #77)', () => {
+  it('shows a red bar with the Accepted Answer for a wrong reply (issue #100)', () => {
     render(<SampleQuestion samples={samples} />)
     answer('たべる')
-    expect(screen.getByRole('img', { name: 'Not quite' })).toBeInTheDocument()
-    expect(screen.getByText('食べた')).toBeInTheDocument()
+    expect(screen.getByRole('alert')).toHaveTextContent('Accepted Answer: 食べた')
   })
 })
