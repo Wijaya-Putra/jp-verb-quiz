@@ -29,6 +29,8 @@ describe('/particles/[slug] (issue #97)', () => {
     const first = within(uses[0])
     expect(first.getByRole('heading', { name: `1 · ${ni.uses[0].title}` })).toBeInTheDocument()
     expect(first.getByRole('group', { name: 'Structure' })).toHaveTextContent('Particle に')
+    // The に block does not link to the page it is on.
+    expect(within(first.getByRole('group', { name: 'Structure' })).queryByRole('link', { name: 'に' })).toBeNull()
     expect(first.getAllByRole('listitem').length).toBeGreaterThanOrEqual(3)
     expect(first.getAllByText('に', { selector: 'mark' }).length).toBeGreaterThanOrEqual(3)
   })

@@ -11,7 +11,7 @@ function tabs() {
   return within(screen.getByRole('navigation', { name: 'Main' })).getAllByRole('link')
 }
 
-describe('Navbar (issues #71, #94)', () => {
+describe('Navbar (issues #71, #94, #97)', () => {
   it('shows four index tabs to Practice, Resources, Dictionary and Progress, and the site name links Home', () => {
     render(<Navbar />)
     expect(tabs().map((a) => [a.textContent, a.getAttribute('href')])).toEqual([

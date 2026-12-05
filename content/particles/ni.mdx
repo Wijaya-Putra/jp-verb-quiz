@@ -7,25 +7,34 @@ uses:
   - title: Where something is
     structure: Place + に + ある / いる
     match: に(?:あ(?:る|ります|った|りました)|い(?:る|ます|た|ました))
-    exclude: [84619]
+    exclude: [84619, 104262]
   - title: When something happens
     structure: Time + に + Verb
     match: (?:[0-9０-９]+|[一二三四五六七八九十]+)時(?:半)?に|[月火水木金土日]曜日に
   - title: Where you go
     structure: Place + に + 行く / 来る / 帰る / 着く
     match: に(?:行|来|帰|着)
-  - title: Where you get on or in
+  - title: Where you get on, go in or sit
     structure: Noun + に + 乗る / 入る / 座る
     match: に(?:乗|入|座)
+    exclude: [81820, 208984, 3488360]
   - title: The person who receives something
-    structure: Person + に + Noun + を + あげる / 送る / 見せる / 教える / 貸す
+    structure: Someone + に + Noun + を + あげる / 送る / 見せる / 教える / 貸す
     match: に[^、。を]{1,6}を(?:あげ|送|見せ|教え|貸)
+  - title: The person you get something from
+    structure: Someone + に + Noun + を + もらう / 借りる / 習う
+    match: に[^、。を]{1,6}を(?:もら|借り|習)
+    exclude: [186977, 11571551]
+  - title: The person you meet, ask or call
+    structure: Someone + に + 会う / 聞く / 電話する
+    match: に(?:会|聞|電話)
+    exclude: [122156]
   - title: What something becomes
     structure: Noun / na-adjective + に + なる
     match: に(?:な(?:る|った|ります|りました|りたい))
     exclude: [139875]
   - title: Who does it, in a passive sentence
-    structure: Person + に + Verb (passive)
+    structure: Someone + に + Verb (passive)
     match: に[^、。]{0,6}(?:叱られ|褒められ|ほめられ|笑われ|盗まれ|噛まれ|(?<!つ)かまれ|頼まれ|聞かれ|言われ|怒られ|刺され|起こされ)
 ---
 

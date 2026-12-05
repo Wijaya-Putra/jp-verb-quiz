@@ -2,19 +2,36 @@
  "ga": [
   [
    {
+    "ja": "雨が降っている。",
+    "en": "It is raining.",
+    "id": 5212
+   },
+   {
+    "ja": "風が吹いている。",
+    "en": "The wind is blowing.",
+    "id": 84041
+   },
+   {
+    "ja": "風がやみました。",
+    "en": "The wind died away.",
+    "id": 84056
+   }
+  ],
+  [
+   {
     "ja": "誰がそう思うの？",
     "en": "Who thinks so?",
     "id": 137003
    },
    {
-    "ja": "何が必要ですか。",
-    "en": "What do you need?",
-    "id": 187898
+    "ja": "何が起こったの？",
+    "en": "What happened?",
+    "id": 188031
    },
    {
-    "ja": "何が原因ですか。",
-    "en": "What's the cause?",
-    "id": 187972
+    "ja": "何が要りますか。",
+    "en": "What do you need?",
+    "id": 2196102
    }
   ],
   [
@@ -36,19 +53,19 @@
   ],
   [
    {
-    "ja": "彼は話が上手い。",
-    "en": "He is a good speaker.",
-    "id": 98857
-   },
-   {
     "ja": "彼は字が下手だ。",
     "en": "His handwriting is poor.",
     "id": 105331
    },
    {
-    "ja": "読書が好きです。",
-    "en": "I love reading books.",
-    "id": 123400
+    "ja": "私は本が欲しい。",
+    "en": "I want a book.",
+    "id": 152811
+   },
+   {
+    "ja": "音楽が好きなの？",
+    "en": "Are you fond of music?",
+    "id": 188300
    }
   ],
   [
@@ -58,14 +75,14 @@
     "id": 104605
    },
    {
-    "ja": "納豆はくさいが、美味い。",
-    "en": "Although natto smells awful, it is delicious.",
-    "id": 121731
-   },
-   {
     "ja": "残念ですが、できません。",
     "en": "I'm afraid I can't.",
     "id": 169264
+   },
+   {
+    "ja": "夜は涼しいが、昼間は暑い。",
+    "en": "The nights are cool, but the days are hot.",
+    "id": 9966195
    }
   ]
  ],
@@ -82,9 +99,9 @@
     "id": 81982
    },
    {
-    "ja": "彼は書斎にいる。",
-    "en": "He is in his library.",
-    "id": 104262
+    "ja": "彼の後ろにいる。",
+    "en": "I'm behind him.",
+    "id": 117484
    }
   ],
   [
@@ -123,19 +140,19 @@
   ],
   [
    {
-    "ja": "僕は中に入ろう。",
-    "en": "I'll get in.",
-    "id": 81820
-   },
-   {
     "ja": "地下鉄に乗ろう。",
     "en": "Let's take the subway.",
     "id": 127015
    },
    {
-    "ja": "その上に座るな。",
-    "en": "Don't sit on it.",
-    "id": 208984
+    "ja": "馬に乗りなさい。",
+    "en": "Get on the horse.",
+    "id": 1273309
+   },
+   {
+    "ja": "どこに座りたい？",
+    "en": "Where would you like to sit?",
+    "id": 4184276
    }
   ],
   [
@@ -153,6 +170,40 @@
     "ja": "誰に本をあげるの？",
     "en": "Who will you give the book to?",
     "id": 1047288
+   }
+  ],
+  [
+   {
+    "ja": "友達にお金を借りました。",
+    "en": "I borrowed money from my friends.",
+    "id": 79312
+   },
+   {
+    "ja": "私は彼にこの本を借りた。",
+    "en": "I borrowed this book from him.",
+    "id": 154261
+   },
+   {
+    "ja": "彼女は彼に大金を借りている。",
+    "en": "She owes him a lot of money.",
+    "id": 1502267
+   }
+  ],
+  [
+   {
+    "ja": "先日彼に会った。",
+    "en": "I met him the other day.",
+    "id": 141448
+   },
+   {
+    "ja": "私は彼に会った。",
+    "en": "I saw him.",
+    "id": 154185
+   },
+   {
+    "ja": "トムに会いたい。",
+    "en": "I want to meet Tom.",
+    "id": 2125722
    }
   ],
   [
@@ -215,14 +266,14 @@
     "id": 2252792
    },
    {
-    "ja": "この橋を通るな。",
-    "en": "Don't cross this bridge.",
-    "id": 10820480
-   },
-   {
     "ja": "この橋を渡るの？",
     "en": "Are we going to cross this bridge?",
     "id": 12093054
+   },
+   {
+    "ja": "歩道を歩きなさい。",
+    "en": "Walk on the pavement.",
+    "id": 83191
    }
   ],
   [
@@ -246,19 +297,19 @@
  "wa": [
   [
    {
-    "ja": "彼は時々変です。",
-    "en": "Sometimes he can be a strange guy.",
-    "id": 4730
-   },
-   {
-    "ja": "僕は夜型なんだ。",
-    "en": "I'm a night owl.",
-    "id": 81743
-   },
-   {
     "ja": "僕は左利きです。",
     "en": "I'm left-handed.",
     "id": 81890
+   },
+   {
+    "ja": "僕は君を信じる。",
+    "en": "I believe you.",
+    "id": 81926
+   },
+   {
+    "ja": "僕は歌い続けた。",
+    "en": "I carried on singing.",
+    "id": 81979
    }
   ],
   [
@@ -273,9 +324,9 @@
     "id": 9966195
    },
    {
-    "ja": "その本は厚いが、高くはない。",
-    "en": "That book is thick, but it's not very expensive.",
-    "id": 554738
+    "ja": "トムは男だけど、私は女なの。",
+    "en": "Tom is a man, and I'm a woman.",
+    "id": 9359769
    }
   ],
   [
@@ -290,9 +341,9 @@
     "id": 164542
    },
    {
-    "ja": "学食には飽きた。",
-    "en": "I am tired of eating at the school cafeteria.",
-    "id": 184330
+    "ja": "六時には戻るよ。",
+    "en": "I'll be back at six.",
+    "id": 1504934
    }
   ]
  ]

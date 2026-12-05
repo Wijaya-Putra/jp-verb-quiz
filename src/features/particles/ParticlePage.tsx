@@ -50,7 +50,11 @@ export function ParticlePage({ particle, patterns }: { particle: Particle; patte
         </div>
       </header>
 
-      <p>{particle.body}</p>
+      <div className="space-y-3">
+        {particle.body.split(/\n\s*\n/).map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
 
       {particle.uses.map((use, i) => (
         <section key={use.title} aria-labelledby={`use-${i + 1}`} className="space-y-4 rounded-lg border-2 p-5 shadow-[0_4px_0_var(--color-border)]">
@@ -58,7 +62,7 @@ export function ParticlePage({ particle, patterns }: { particle: Particle; patte
             {i + 1} · {use.title}
           </h2>
           <div role="group" aria-label="Structure" className="flex flex-wrap items-stretch gap-3">
-            <StructureBlocks blocks={structureBlocks(use.structure)} />
+            <StructureBlocks blocks={structureBlocks(use.structure)} current={particle.slug} />
           </div>
           <ul className="space-y-3">
             {use.examples.map((sentence) => (

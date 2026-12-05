@@ -5,17 +5,19 @@ import { cn } from '@/lib/utils'
 import { BLOCK_STYLES } from './blockStyles'
 import type { StructureBlock } from './grammarData'
 
-function Block({ block }: { block: StructureBlock }) {
+function Block({ block, current }: { block: StructureBlock; current?: string }) {
   const { label, className } = BLOCK_STYLES[block.kind]
   const particle = block.kind === 'particle' ? particleByText(block.text) : null
+  // A Particle page does not link to itself.
+  const page = particle && particle.slug !== current ? particle : null
   return (
     <span className={cn('flex flex-col gap-1 rounded-sm px-4 py-2.5', className)}>
       <span className="text-xs font-bold uppercase">{label}</span>{' '}
       <span lang={block.kind === 'slot' ? undefined : 'ja'} className="text-2xl font-black sm:text-3xl">
         {block.form ? (
           <FormLink form={block.form}>{block.text}</FormLink>
-        ) : particle ? (
-          <Link href={`/particles/${particle.slug}`} className="underline underline-offset-4">
+        ) : page ? (
+          <Link href={`/particles/${page.slug}`} className="underline underline-offset-4">
             {block.text}
           </Link>
         ) : (
@@ -26,8 +28,8 @@ function Block({ block }: { block: StructureBlock }) {
   )
 }
 
-/** One row of structure blocks, joined by "+". A Verb slot links to its Form page, a particle block to its Particle page. */
-export function StructureBlocks({ blocks }: { blocks: StructureBlock[] }) {
+/** One row of structure blocks, joined by "+". A Verb slot links to its Form page, a particle block to its Particle page (except `current`, the slug of the page that shows it). */
+export function StructureBlocks({ blocks, current }: { blocks: StructureBlock[]; current?: string }) {
   return blocks.map((block, i) => (
     <span key={i} className="contents">
       {i > 0 && (
@@ -35,7 +37,7 @@ export function StructureBlocks({ blocks }: { blocks: StructureBlock[] }) {
           {' + '}
         </span>
       )}
-      <Block block={block} />
+      <Block block={block} current={current} />
     </span>
   ))
 }

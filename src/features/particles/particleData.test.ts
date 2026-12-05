@@ -56,7 +56,7 @@ describe('the Particle library (issue #97)', () => {
   })
 })
 
-describe('particleMark', () => {
+describe('particleMark (issue #97)', () => {
   it('marks the Particle inside the match of the use', () => {
     // The に of にわとり is not the Particle; the match finds the right one.
     expect(particleMark('に', 'に行', 'にわとりが庭に行く')).toEqual([6, 7])
@@ -64,7 +64,7 @@ describe('particleMark', () => {
   })
 })
 
-describe('patternsUsingParticle', () => {
+describe('patternsUsingParticle (issue #97)', () => {
   it('finds the Grammar Patterns whose structure has a block for the Particle', () => {
     expect(patternsUsingParticle('の').map((p) => p.slug)).toContain('tame-ni')
     expect(patternsUsingParticle('を').length).toBeGreaterThan(0)
