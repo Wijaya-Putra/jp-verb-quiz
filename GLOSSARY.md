@@ -48,7 +48,7 @@ A spelling of a Word in a Form that counts as correct.
 _Avoid_: Correct answer, solution
 
 **Example Sentence**:
-A Japanese sentence with its English translation that shows one Word in one Form, or one Grammar Pattern. It is a real sentence from a corpus, unless it is marked as written by hand.
+A Japanese sentence with its English translation that shows one Word in one Form, one Grammar Pattern, or one use of a Particle. It is a real sentence from a corpus, unless it is marked as written by hand.
 _Avoid_: Sample sentence, example
 
 **Fill-in-the-Blank Question**:
@@ -68,13 +68,17 @@ _Avoid_: Card, flashcard, item
 
 ### Reference
 
-**Study**:
-The part of the site where a learner reads how Japanese works: the Guide and the Grammar Patterns together. The Dictionary is not part of Study.
-_Avoid_: Learn, reference, lessons
+**Resources**:
+The part of the site where a learner reads how Japanese works: the Guide, the Grammar Patterns and the Particles, each on its own page. The Dictionary is not part of Resources.
+_Avoid_: Study, learn, lessons
 
 **Guide**:
-The reference pages that explain each Form: its use, its rule for each Verb Group, and its exceptions.
+The reference pages that explain each Form: its use, its rule for each Verb Group, and its exceptions. The site labels it "Forms".
 _Avoid_: Wiki, docs, grammar pages
+
+**Particle**:
+One Japanese particle, such as は, が or に, with its uses, the structure that each use takes, and Example Sentences.
+_Avoid_: Postposition, marker
 
 **Dictionary**:
 The pages where a learner looks up any Word and sees all of its Forms.
