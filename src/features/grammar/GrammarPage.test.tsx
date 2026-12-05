@@ -36,9 +36,17 @@ describe('/grammar (issue #96)', () => {
     expect(levels.size).toBeGreaterThan(1)
     fireEvent.change(search, { target: { value: 'もいい' } })
     expect(row('〜てもいい')).toBeDefined()
+    fireEvent.change(search, { target: { value: 'te mo ii' } })
+    expect(row('〜てもいい')).toBeDefined()
+    expect(screen.getByRole('link', { name: "〜てもいい: may; it's okay to" })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /^N5/ })).toHaveAttribute('aria-pressed', 'false')
     fireEvent.change(search, { target: { value: 'zzz' } })
     expect(rows()).toHaveLength(0)
     expect(screen.getByText('No Grammar Pattern matches “zzz”.')).toBeInTheDocument()
+    // Choosing a Level ends the search.
+    fireEvent.click(screen.getByRole('button', { name: /^N3/ }))
+    expect(search).toHaveValue('')
+    expect(rows()).toHaveLength(patternsOfLevel('N3').length)
   })
 })
 

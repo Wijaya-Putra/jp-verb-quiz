@@ -4,15 +4,15 @@ import { GRAMMAR_PATTERNS, LEVELS, structureRows } from '@/features/grammar/gram
 export const metadata = { title: 'Grammar · JP-Verb-Quiz', description: 'Grammar Patterns for JLPT N5 to N1: structure, meaning, Forms and Example Sentences.' }
 
 const ROWS: GrammarRow[] = GRAMMAR_PATTERNS.map((p) => {
-  const [blocks, ...others] = structureRows(p.formation)
+  const rows = structureRows(p.formation)
   return {
     slug: p.slug,
     pattern: p.pattern,
     meaning: p.meaning,
     level: p.level,
-    blocks,
-    more: others.length,
-    search: [p.pattern, p.romaji, p.meaning, p.formation, ...[blocks, ...others].flat().map((b) => b.text)].join('\n').toLowerCase(),
+    blocks: rows[0],
+    moreAlternatives: rows.length - 1,
+    search: [p.pattern, p.romaji, p.meaning, p.formation, ...rows.flat().map((b) => b.text)].join('\n').toLowerCase(),
   }
 })
 

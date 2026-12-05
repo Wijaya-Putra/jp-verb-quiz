@@ -14,13 +14,12 @@ export interface GrammarRow {
   level: Level
   /** The blocks of the first alternative of the formation. */
   blocks: StructureBlock[]
-  /** How many more alternatives the formation has. */
-  more: number
+  moreAlternatives: number
   /** The lower-case text that the search looks in. */
   search: string
 }
 
-/** The /grammar list: one JLPT Level at a time, and a search over every Level. */
+/** The /grammar list: one JLPT Level at a time, and a search over every JLPT Level. */
 export function GrammarList({ rows, levels }: { rows: GrammarRow[]; levels: readonly Level[] }) {
   const [level, setLevel] = useState<Level>(levels[0])
   const [query, setQuery] = useState('')
@@ -31,18 +30,22 @@ export function GrammarList({ rows, levels }: { rows: GrammarRow[]; levels: read
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div role="group" aria-label="JLPT Level" className="flex flex-wrap gap-2">
-          {levels.map((l) => (
+          {levels.map((option) => (
             <button
-              key={l}
+              key={option}
               type="button"
-              aria-pressed={l === level}
-              onClick={() => setLevel(l)}
+              // A search shows every JLPT Level, so no Level is chosen while it runs.
+              aria-pressed={!q && option === level}
+              onClick={() => {
+                setLevel(option)
+                setQuery('')
+              }}
               className={cn(
                 'min-h-11 rounded-md border-2 px-4 text-sm font-bold',
-                l === level ? 'border-primary bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground bg-background',
+                !q && option === level ? 'border-primary bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground bg-background',
               )}
             >
-              {l} · {rows.filter((row) => row.level === l).length}
+              {option} · {rows.filter((row) => row.level === option).length}
             </button>
           ))}
         </div>
@@ -58,13 +61,15 @@ export function GrammarList({ rows, levels }: { rows: GrammarRow[]; levels: read
         />
       </div>
       <p aria-live="polite" className="text-muted-foreground text-sm">
-        {q ? (shown.length ? `${shown.length} Grammar Patterns in every Level` : `No Grammar Pattern matches “${query.trim()}”.`) : `JLPT ${level} (est.)`}
+        {q ? (shown.length ? `${shown.length} Grammar Patterns in every JLPT Level` : `No Grammar Pattern matches “${query.trim()}”.`) : `JLPT ${level} (est.)`}
       </p>
       <ul aria-label="Grammar Patterns" className="space-y-3">
         {shown.map((row) => (
           <li key={row.slug}>
             <Link
               href={`/grammar/${row.slug}`}
+              // The blocks are a visual aid; the name and meaning make a short, clear link name.
+              aria-label={`${row.pattern}: ${row.meaning}`}
               className="hover:border-blue-ink flex flex-wrap items-baseline gap-x-2.5 gap-y-2 rounded-lg border-2 px-4 py-3 shadow-[0_3px_0_var(--color-border)] hover:shadow-[0_3px_0_var(--color-blue-ink)]"
             >
               <span className="flex basis-full flex-wrap items-center gap-1.5">
@@ -76,7 +81,7 @@ export function GrammarList({ rows, levels }: { rows: GrammarRow[]; levels: read
                     </span>
                   </span>
                 ))}
-                {row.more > 0 && <span className="text-muted-foreground text-xs"> +{row.more} more</span>}
+                {row.moreAlternatives > 0 && <span className="text-muted-foreground text-xs"> +{row.moreAlternatives} more</span>}
               </span>{' '}
               <span data-pattern lang="ja" className="text-muted-foreground">
                 {row.pattern}
