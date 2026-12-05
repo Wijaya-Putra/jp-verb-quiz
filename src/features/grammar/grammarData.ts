@@ -148,7 +148,7 @@ const SLOT_LABELS: Record<string, string> = {
   'na-Adj': 'na-adjective',
 }
 
-/** The parts of an alternative, split at " + " outside brackets: "Noun (number + counter)" is one part. */
+/** The parts of an alternative, split at " + " outside brackets ("Noun (number + counter)" is one part) and around a gap ("ら ... Verb-ta"). */
 function partsOf(alternative: string): string[] {
   const parts = ['']
   let depth = 0
@@ -161,7 +161,7 @@ function partsOf(alternative: string): string[] {
       i += 2
     } else parts[parts.length - 1] += c
   }
-  return parts
+  return parts.flatMap((part) => part.split(/ (...|…) /))
 }
 
 /** The blocks of one formation alternative: "Verb-te + もいい" → a Verb te-form slot, then もいい. */

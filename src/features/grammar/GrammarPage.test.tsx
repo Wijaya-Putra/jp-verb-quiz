@@ -25,7 +25,7 @@ describe('/grammar/[slug]', () => {
     expect(screen.getByText('JLPT N5 (est.)')).toBeInTheDocument()
     expect(screen.getByText("may; it's okay to")).toBeInTheDocument()
     const structure = screen.getByRole('list', { name: 'Structure' })
-    expect(within(structure).getAllByRole('listitem').map((row) => row.textContent)).toEqual(['Word Verb te-form + Pattern もいい'])
+    expect(within(structure).getAllByRole('listitem').map((row) => row.textContent)).toEqual(['Fill in Verb te-form + Pattern もいい'])
     expect(within(structure).getByRole('link', { name: 'Verb te-form' })).toHaveAttribute('href', '/forms/te-form')
     // The meaning comes right after the blocks.
     expect(structure.compareDocumentPosition(screen.getByText("may; it's okay to")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()

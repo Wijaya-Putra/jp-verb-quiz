@@ -1,15 +1,14 @@
 import Link from 'next/link'
 import { Badge } from '@/components/ui/badge'
 import { FormLink } from '@/features/guide/FormPage'
-import { formSlug } from '@/features/guide/guideData'
 import { MarginNote, TextWithNote } from '@/features/guide/MarginNote'
 import { cn } from '@/lib/utils'
 import { exampleTarget, structureRows, type BlockKind, type GrammarPattern, type GrammarSentence, type StructureBlock } from './grammarData'
 
 // The label says what a block is, so its color is never the only signal.
 const BLOCK_STYLES: Record<BlockKind, { label: string; className: string }> = {
-  slot: { label: 'Word', className: 'bg-slot text-blue-ink' },
-  fixed: { label: 'Pattern', className: 'bg-fixed text-fixed-foreground' },
+  slot: { label: 'Fill in', className: 'bg-slot text-blue-ink' },
+  fixed: { label: 'Pattern', className: 'bg-pattern-words text-pattern-words-foreground' },
   particle: { label: 'Particle', className: 'bg-primary text-primary-foreground' },
 }
 
@@ -19,13 +18,7 @@ function Block({ block }: { block: StructureBlock }) {
     <span className={cn('flex flex-col gap-1 rounded-sm px-4 py-2.5', className)}>
       <span className="text-xs font-bold uppercase">{label}</span>{' '}
       <span lang={block.kind === 'slot' ? undefined : 'ja'} className="text-2xl font-black sm:text-3xl">
-        {block.form && block.form !== 'dictionary' ? (
-          <Link href={`/forms/${formSlug(block.form)}`} className="underline underline-offset-4">
-            {block.text}
-          </Link>
-        ) : (
-          block.text
-        )}
+        {block.form ? <FormLink form={block.form}>{block.text}</FormLink> : block.text}
       </span>
     </span>
   )
@@ -49,7 +42,7 @@ function MarkedSentence({ pattern, ja }: { pattern: GrammarPattern; ja: string }
   return (
     <>
       {ja.slice(0, start)}
-      <mark className="bg-fixed text-fixed-foreground rounded-sm px-0.5">{ja.slice(start, end)}</mark>
+      <mark className="bg-pattern-words text-pattern-words-foreground rounded-sm px-0.5">{ja.slice(start, end)}</mark>
       {ja.slice(end)}
     </>
   )

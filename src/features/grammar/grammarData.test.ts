@@ -165,6 +165,7 @@ describe('structureBlocks (issue #95)', () => {
     ])
     expect(structureBlocks('Question word + … + か').map((b) => b.kind)).toEqual(['slot', 'slot', 'particle'])
     expect(structureBlocks('Noun + (particle) + も')[1]).toEqual({ kind: 'slot', text: '(particle)' })
+    expect(structureBlocks('Verb-ta + ら ... Verb-ta').map((b) => b.text)).toEqual(['Verb ta-form', 'ら', '…', 'Verb ta-form'])
   })
 
   it('gives one row for each alternative, with the shared ending', () => {
