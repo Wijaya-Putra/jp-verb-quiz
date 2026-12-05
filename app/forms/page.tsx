@@ -4,7 +4,8 @@ import { formLabel, formSlug, GUIDE_FORMS, OVERVIEWS, taberuForm } from '@/featu
 
 export const metadata = { title: 'Forms · JP-Verb-Quiz', description: 'Every Form explained: what it means, when to use it, and the rule for each Verb Group.' }
 
-const familyId = (key: string) => (key ? key.replace(' ', '-') : 'plain')
+// The plain family has the empty key; its section needs a real id.
+const familyId = (key: string) => (key ? key.replaceAll(' ', '-') : 'plain')
 
 export default function FormsPage() {
   return (
