@@ -1,15 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Klee+One:wght@400%3B600&family=Noto+Sans+JP:wght@100..900&family=Source+Sans+3:wght@200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap');
 @import "tailwindcss";
 
-/* Notebook palette (#69): Paper, Grid, Ink, Red pen. One light theme; no dark mode. */
+/* One light theme, no dark mode: a single palette keeps every contrast ratio below checked once. */
 :root {
-  --radius: 0.625rem;
-  --paper: #fafbf9;
-  --grid: #dce6ee;
   --ink: #24365c;
-  /* The learner's own writing: 7.0:1 on Paper */
+  /* The learner's own writing: 7.3:1 on white */
   --blue-ink: #1e56a0;
-  /* Every surface that holds text is solid Sheet white; the grid shows only around it. */
+  /* The darker bottom edge under a Blue ink button */
+  --blue-ink-edge: #143d73;
   --sheet: #ffffff;
   --background: var(--sheet);
   --foreground: var(--ink);
@@ -22,23 +20,31 @@
   --secondary: #eef2f5;
   --secondary-foreground: var(--ink);
   --muted: #eef2f5;
-  /* 5.7:1 on Paper */
+  /* 5.9:1 on white */
   --muted-foreground: #55657f;
   --accent: #e8eff5;
   --accent-foreground: var(--ink);
-  /* Red pen: 5.2:1 on Paper, under 4.5:1 on every highlighter, so red text goes on Paper only. */
+  /* Red pen: 5.4:1 on white, under 4.5:1 on every highlighter, so red text goes on white only. */
   --destructive: #c0392b;
-  --border: var(--grid);
-  /* 3.3:1 on Paper, the minimum for a form control boundary */
+  /* The darker bottom edge under a Red pen button */
+  --destructive-edge: #8e2a1f;
+  --border: #dce6ee;
+  /* 3.4:1 on white, the minimum for a form control boundary */
   --input: #7d8da6;
   --ring: var(--ink);
 }
 
+/* Every rounded-* size maps onto the one scale of #92, so no page can use another corner size (rounded-full stays for pills and circles). */
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius: 8px;
+  --radius-xs: 8px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
+  --radius-2xl: 12px;
+  --radius-3xl: 12px;
+  --radius-4xl: 12px;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -58,34 +64,33 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-blue-ink: var(--blue-ink);
+  --color-blue-ink-edge: var(--blue-ink-edge);
+  --color-destructive-edge: var(--destructive-edge);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  /* 93.75% of the browser size, so text and rem padding both shrink a little and the reader font setting still applies. Media queries ignore it, so breakpoints stay. */
+  html {
+    font-size: 93.75%;
+  }
   body {
-    @apply text-foreground;
-    background-color: var(--paper);
+    @apply bg-background text-foreground;
     font-family: "Noto Sans JP", system-ui, sans-serif;
-    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 24px 24px;
   }
-}
-
-/* The sheet: the content of each page sits on solid white, never on the grid lines. */
-@layer base {
+  /* Keeps the vertical space that the old white sheet had around each page. */
   main {
-    @apply bg-background md:my-6 md:rounded-lg md:border md:shadow-sm;
+    @apply md:my-6;
   }
 }
 
-/* Japanese text: Klee One for kana and kanji only. Source Sans 3 (the Latin of Noto Sans JP) comes first and has no kana or kanji, so Latin letters, digits and placeholders keep the body look. In a layer, so a text-size utility still sets its own line height. */
+/* Japanese text: the same Noto Sans JP, with more line height for kanji. In a layer, so a text-size utility still sets its own line height. */
 @layer components {
   .jp-text,
   :lang(ja) {
-    font-family: "Source Sans 3", "Klee One", "Noto Sans JP", system-ui, sans-serif;
-    line-height: 1.8;
+    line-height: 1.7;
   }
 }
 

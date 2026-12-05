@@ -2,7 +2,7 @@ import { cn } from '@/lib/utils'
 
 /**
  * A teacher's red-pen mark: a hanamaru (◎) for a correct answer, a ✓ for a wrong one.
- * Red pen goes on Paper only, never on a highlighter (contrast under 4.5:1).
+ * Red pen goes on white only, never on a highlighter (contrast under 4.5:1).
  */
 export function RedPenMark({ correct, className }: { correct: boolean; className?: string }) {
   // pathLength=1 lets .pen-stroke (app/globals.css) draw any path with the same dash values.
