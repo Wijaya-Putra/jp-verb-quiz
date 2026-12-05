@@ -133,3 +133,6 @@ export function formGuide(form: string): FormGuide | null {
     exceptions: groups.filter((g) => !REGULAR_GROUPS.includes(g.group)),
   }
 }
+
+/** The Form of 食べる that the Forms list shows on each card; empty when the engine has none. */
+export const taberuForm = (form: string) => tableOf('食べる').find((r) => r.form === form)?.kanji[0] ?? ''

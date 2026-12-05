@@ -12,12 +12,12 @@ describe('explainRule', () => {
     expect(explainRule('godan', 'te-form', '書く', rules)).toEqual({
       text: 'godan verb: 〜く → 〜いて',
       exception: false,
-      guideHref: '/guide/te-form',
+      guideHref: '/forms/te-form',
     })
   })
 
   it('shows the お prefix of a regular keigo rule (issue #30)', () => {
-    expect(explainRule('godan', 'sonkeigo', '書く', rules)).toEqual({ text: 'godan verb: 〜く → お〜きになる', exception: false, guideHref: '/guide/sonkeigo' })
+    expect(explainRule('godan', 'sonkeigo', '書く', rules)).toEqual({ text: 'godan verb: 〜く → お〜きになる', exception: false, guideHref: '/forms/sonkeigo' })
     expect(explainRule('ichidan', 'polite kenjougo', '教える', rules).text).toBe('ichidan verb: 〜る → お〜します')
   })
 
@@ -25,7 +25,7 @@ describe('explainRule', () => {
     expect(explainRule('ichidan', 'sonkeigo', '食べる', rules)).toEqual({
       text: 'ichidan verb: 食べる → 召(め)し上(あ)がる',
       exception: true,
-      guideHref: '/guide/sonkeigo',
+      guideHref: '/forms/sonkeigo',
     })
     expect(explainRule('godan', 'kenjougo', '聞く', rules).text).toBe('godan verb: 聞く → 伺(うかが)う, or お聞(き)きする')
     // 聞く follows the regular rule for sonkeigo.
@@ -36,7 +36,7 @@ describe('explainRule', () => {
     expect(explainRule('iku', 'te-form', '行[い]く', rules)).toEqual({
       text: 'godan verb: 行(い)く → 行(い)って',
       exception: true,
-      guideHref: '/guide/te-form',
+      guideHref: '/forms/te-form',
     })
   })
 

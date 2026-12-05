@@ -20,7 +20,7 @@ export default function StudyPage() {
           {OVERVIEWS.map(({ slug, title }, i) => (
             <span key={slug}>
               {i > 0 && (i === OVERVIEWS.length - 1 ? ' and ' : ', ')}
-              <Link href={`/guide/${slug}`} className="text-foreground underline underline-offset-4">
+              <Link href={`/forms/${slug}`} className="text-foreground underline underline-offset-4">
                 {title}
               </Link>
             </span>
