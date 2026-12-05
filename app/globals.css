@@ -32,6 +32,10 @@
   /* 3.4:1 on white, the minimum for a form control boundary */
   --input: #7d8da6;
   --ring: var(--ink);
+  /* Structure blocks (#95): a slot is Blue ink on a blue tint, the fixed pattern words dark amber on amber, a Particle white on Ink. */
+  --slot: #e3edf9;
+  --fixed: #fdf0dc;
+  --fixed-foreground: #7a4a00;
 }
 
 /* Every rounded-* size maps onto the one scale of #92, so no page can use another corner size (rounded-full stays for pills and circles). */
@@ -66,6 +70,9 @@
   --color-blue-ink: var(--blue-ink);
   --color-blue-ink-edge: var(--blue-ink-edge);
   --color-destructive-edge: var(--destructive-edge);
+  --color-slot: var(--slot);
+  --color-fixed: var(--fixed);
+  --color-fixed-foreground: var(--fixed-foreground);
 }
 
 @layer base {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { GUIDE_FORMS } from '@/features/guide/guideData'
 import { defaultMatch, grammarFile } from '../../../scripts/import-grammar.mjs'
-import { exampleTarget, GRAMMAR_PATTERNS, grammarPattern, libraryProblems, parseGrammarFile, patternsUsingForm, readFormation, type GrammarPattern } from './grammarData'
+import { exampleTarget, GRAMMAR_PATTERNS, grammarPattern, libraryProblems, parseGrammarFile, patternsUsingForm, readFormation, structureBlocks, structureRows, type GrammarPattern } from './grammarData'
 
 const good = (): GrammarPattern =>
   parseGrammarFile(
@@ -137,5 +137,51 @@ describe('exampleTarget (issue #78)', () => {
   it('marks most Example Sentences of the library', () => {
     const sentences = GRAMMAR_PATTERNS.flatMap((pattern) => pattern.examples.map((s) => exampleTarget(pattern, s.ja)))
     expect(sentences.filter(Boolean).length / sentences.length).toBeGreaterThan(0.95)
+  })
+})
+
+describe('structureBlocks (issue #95)', () => {
+  it('makes a slot for a token, with the Form of a Verb slot, and a fixed block for the pattern words', () => {
+    expect(structureBlocks('Verb-te + もいい')).toEqual([
+      { kind: 'slot', text: 'Verb te-form', form: 'te-form' },
+      { kind: 'fixed', text: 'もいい' },
+    ])
+  })
+
+  it('makes a particle block for a part that is exactly a Particle, also when it is optional', () => {
+    expect(structureBlocks('Noun + の + ために')).toEqual([
+      { kind: 'slot', text: 'Noun' },
+      { kind: 'particle', text: 'の' },
+      { kind: 'fixed', text: 'ために' },
+    ])
+    expect(structureBlocks('Noun + (の) + うちに')[1]).toEqual({ kind: 'particle', text: '(の)' })
+    expect(structureBlocks('Verb-plain + と思う')[1]).toEqual({ kind: 'fixed', text: 'と思う' })
+  })
+
+  it('keeps a " + " inside brackets in one slot, and makes a gap a slot', () => {
+    expect(structureBlocks('Noun (number + counter) + おきに')).toEqual([
+      { kind: 'slot', text: 'Noun (number + counter)' },
+      { kind: 'fixed', text: 'おきに' },
+    ])
+    expect(structureBlocks('Question word + … + か').map((b) => b.kind)).toEqual(['slot', 'slot', 'particle'])
+    expect(structureBlocks('Noun + (particle) + も')[1]).toEqual({ kind: 'slot', text: '(particle)' })
+  })
+
+  it('gives one row for each alternative, with the shared ending', () => {
+    expect(structureRows('Verb-dict / Noun + の + 間').map((row) => row.map((b) => b.text))).toEqual([
+      ['Verb dictionary form', '間'],
+      ['Noun', 'の', '間'],
+    ])
+  })
+
+  it('gives every Grammar Pattern at least one row, with no empty block and a known Form for each Verb slot', () => {
+    for (const p of GRAMMAR_PATTERNS) {
+      const rows = structureRows(p.formation)
+      expect(rows.length, p.slug).toBeGreaterThan(0)
+      for (const block of rows.flat()) {
+        expect(block.text.trim(), p.slug).not.toBe('')
+        if (block.kind === 'slot' && block.text.startsWith('Verb ')) expect(block.form, `${p.slug}: ${block.text}`).toBeDefined()
+      }
+    }
   })
 })
