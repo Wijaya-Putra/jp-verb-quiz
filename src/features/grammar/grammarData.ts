@@ -119,6 +119,68 @@ export function readFormation(formation: string) {
   return { connections, forms: [...forms], unknownTokens: [...unknownTokens] }
 }
 
+export type BlockKind = 'slot' | 'fixed' | 'particle'
+
+/** One block of a structure: a slot that the learner fills, the fixed words of the pattern, or a Particle. */
+export interface StructureBlock {
+  kind: BlockKind
+  text: string
+  /** The Form that a Verb slot needs. */
+  form?: string
+}
+
+// shortcut: a fixed list of the core Particles; read them from the Particle library once #97 adds it.
+const PARTICLES = new Set(['は', 'が', 'を', 'に', 'で', 'へ', 'と', 'も', 'の', 'から', 'まで', 'より', 'や', 'か', 'ね', 'よ', 'など', 'だけ', 'しか', 'ばかり', 'ほど', 'くらい', 'さえ', 'こそ', 'でも'])
+
+const SLOT_LABELS: Record<string, string> = {
+  'Verb-dict': 'Verb dictionary form',
+  'Verb-plain': 'Verb plain form',
+  'Verb-te': 'Verb te-form',
+  'Verb-ta': 'Verb ta-form',
+  'Verb-nai': 'Verb nai-form',
+  'Verb-nai stem': 'Verb nai stem',
+  'Verb-stem': 'Verb masu stem',
+  'Verb-ba': 'Verb ba-form',
+  'Verb-volitional': 'Verb volitional',
+  'i-Adj': 'i-adjective',
+  'i-Adj stem': 'i-adjective stem',
+  'i-Adj-ku': 'i-adjective ku-form',
+  'na-Adj': 'na-adjective',
+}
+
+/** The parts of an alternative, split at " + " outside brackets ("Noun (number + counter)" is one part) and around a gap ("ら ... Verb-ta"). */
+function partsOf(alternative: string): string[] {
+  const parts = ['']
+  let depth = 0
+  for (let i = 0; i < alternative.length; i++) {
+    const c = alternative[i]
+    if ('(（'.includes(c)) depth++
+    if (')）'.includes(c)) depth--
+    if (depth === 0 && alternative.startsWith(' + ', i)) {
+      parts.push('')
+      i += 2
+    } else parts[parts.length - 1] += c
+  }
+  return parts.flatMap((part) => part.split(/ (...|…) /))
+}
+
+/** The blocks of one formation alternative: "Verb-te + もいい" → a Verb te-form slot, then もいい. */
+export function structureBlocks(alternative: string): StructureBlock[] {
+  return partsOf(alternative).map((part): StructureBlock => {
+    const token = part.match(TOKEN)?.[0]
+    if (token) {
+      const form = VERB_TOKEN_FORMS[token]
+      return { kind: 'slot', text: part.replace(token, SLOT_LABELS[token] ?? token), ...(form && { form }) }
+    }
+    // A part with no Japanese is a gap or a placeholder: "Question word + … + か", "Noun + (particle) + …".
+    if (!/[぀-ヿ一-鿿]/.test(part)) return { kind: 'slot', text: part === '...' ? '…' : part }
+    return { kind: PARTICLES.has(part.replace(/^[(（](.*)[)）]$/, '$1')) ? 'particle' : 'fixed', text: part }
+  })
+}
+
+/** One row of blocks for each alternative of a formation. */
+export const structureRows = (formation: string) => withSharedEndings(alternativesOf(formation)).map(structureBlocks)
+
 /** One Grammar Pattern file: YAML frontmatter, then the MDX body. */
 export function parseGrammarFile(slug: string, text: string, tatoebaSentences: GrammarSentence[] = []): GrammarPattern {
   const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(text)

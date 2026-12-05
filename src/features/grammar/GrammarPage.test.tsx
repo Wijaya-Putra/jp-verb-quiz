@@ -24,7 +24,11 @@ describe('/grammar/[slug]', () => {
     expect(screen.getByRole('heading', { level: 1, name: '〜てもいい' })).toBeInTheDocument()
     expect(screen.getByText('JLPT N5 (est.)')).toBeInTheDocument()
     expect(screen.getByText("may; it's okay to")).toBeInTheDocument()
-    expect(screen.getByRole('table', { name: 'Structure' })).toHaveTextContent('VerbVerb-te + もいい')
+    const structure = screen.getByRole('list', { name: 'Structure' })
+    expect(within(structure).getAllByRole('listitem').map((row) => row.textContent)).toEqual(['Fill in Verb te-form + Pattern もいい'])
+    expect(within(structure).getByRole('link', { name: 'Verb te-form' })).toHaveAttribute('href', '/forms/te-form')
+    // The meaning comes right after the blocks.
+    expect(structure.compareDocumentPosition(screen.getByText("may; it's okay to")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Te-form' })).toHaveAttribute('href', '/forms/te-form')
     expect(screen.getByRole('heading', { name: 'Notes' })).toBeInTheDocument()
     const examples = within(screen.getByRole('heading', { name: 'Example Sentences' }).parentElement!)
@@ -50,5 +54,14 @@ describe('/grammar/[slug]', () => {
   it('knows every page at build time, and gives each its own title', async () => {
     expect(generateStaticParams()).toHaveLength(GRAMMAR_PATTERNS.length)
     expect((await generateMetadata(params('te-mo-ii'))).title).toContain('〜てもいい')
+  })
+})
+
+describe('structure blocks on /grammar/[slug] (issue #95)', () => {
+  it('shows one row of blocks for each alternative, with a Particle block', async () => {
+    render(await GrammarSlugPage(params('tame-ni')))
+    const rows = within(screen.getByRole('list', { name: 'Structure' })).getAllByRole('listitem')
+    expect(rows.length).toBeGreaterThan(1)
+    expect(within(rows.at(-1)!).getByText('Particle').parentElement).toHaveTextContent('Particle の')
   })
 })

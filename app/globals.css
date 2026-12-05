@@ -32,6 +32,10 @@
   /* 3.4:1 on white, the minimum for a form control boundary */
   --input: #7d8da6;
   --ring: var(--ink);
+  /* Structure blocks (#95): Blue ink on --slot is 6.1:1 and --pattern-words-foreground on --pattern-words 6.7:1, so block text needs no other color. */
+  --slot: #e3edf9;
+  --pattern-words: #fdf0dc;
+  --pattern-words-foreground: #7a4a00;
 }
 
 /* Every rounded-* size maps onto the one scale of #92, so no page can use another corner size (rounded-full stays for pills and circles). */
@@ -66,6 +70,9 @@
   --color-blue-ink: var(--blue-ink);
   --color-blue-ink-edge: var(--blue-ink-edge);
   --color-destructive-edge: var(--destructive-edge);
+  --color-slot: var(--slot);
+  --color-pattern-words: var(--pattern-words);
+  --color-pattern-words-foreground: var(--pattern-words-foreground);
 }
 
 @layer base {

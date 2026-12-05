@@ -2,14 +2,26 @@ import Link from 'next/link'
 import { Badge } from '@/components/ui/badge'
 import { FormLink } from '@/features/guide/FormPage'
 import { MarginNote, TextWithNote } from '@/features/guide/MarginNote'
-import { exampleTarget, type GrammarPattern, type GrammarSentence, type WordType } from './grammarData'
+import { cn } from '@/lib/utils'
+import { exampleTarget, structureRows, type BlockKind, type GrammarPattern, type GrammarSentence, type StructureBlock } from './grammarData'
 
-const WORD_TYPE_LABELS: Record<WordType, string> = {
-  verb: 'Verb',
-  'i-adjective': 'i-adjective',
-  'na-adjective': 'na-adjective',
-  noun: 'Noun',
-  other: 'Other',
+// The label says what a block is, so its color is never the only signal.
+const BLOCK_STYLES: Record<BlockKind, { label: string; className: string }> = {
+  slot: { label: 'Fill in', className: 'bg-slot text-blue-ink' },
+  fixed: { label: 'Pattern', className: 'bg-pattern-words text-pattern-words-foreground' },
+  particle: { label: 'Particle', className: 'bg-primary text-primary-foreground' },
+}
+
+function Block({ block }: { block: StructureBlock }) {
+  const { label, className } = BLOCK_STYLES[block.kind]
+  return (
+    <span className={cn('flex flex-col gap-1 rounded-sm px-4 py-2.5', className)}>
+      <span className="text-xs font-bold uppercase">{label}</span>{' '}
+      <span lang={block.kind === 'slot' ? undefined : 'ja'} className="text-2xl font-black sm:text-3xl">
+        {block.form ? <FormLink form={block.form}>{block.text}</FormLink> : block.text}
+      </span>
+    </span>
+  )
 }
 
 function Source({ sentence }: { sentence: GrammarSentence }) {
@@ -22,7 +34,7 @@ function Source({ sentence }: { sentence: GrammarSentence }) {
   )
 }
 
-/** An Example Sentence with its pattern marked. Every highlighter color means a Verb Group, so the pattern gets an ink underline. */
+/** An Example Sentence with its pattern marked in the amber of the fixed pattern words. */
 function MarkedSentence({ pattern, ja }: { pattern: GrammarPattern; ja: string }) {
   const target = exampleTarget(pattern, ja)
   if (!target) return <>{ja}</>
@@ -30,13 +42,13 @@ function MarkedSentence({ pattern, ja }: { pattern: GrammarPattern; ja: string }
   return (
     <>
       {ja.slice(0, start)}
-      <mark className="text-foreground decoration-foreground/60 bg-transparent underline decoration-[3px] underline-offset-[6px]">{ja.slice(start, end)}</mark>
+      <mark className="bg-pattern-words text-pattern-words-foreground rounded-sm px-0.5">{ja.slice(start, end)}</mark>
       {ja.slice(end)}
     </>
   )
 }
 
-/** One Grammar Pattern page: every field of the pattern, with links to the Guide and to related patterns. */
+/** One Grammar Pattern page: the structure first as blocks, then the Example Sentences, notes and related patterns. */
 export function GrammarPatternPage({ pattern, related }: { pattern: GrammarPattern; related: GrammarPattern[] }) {
   return (
     <main className="mx-auto max-w-3xl space-y-8 p-4 sm:p-6 lg:max-w-5xl">
@@ -46,14 +58,45 @@ export function GrammarPatternPage({ pattern, related }: { pattern: GrammarPatte
         </Link>
       </nav>
 
-      <header className="space-y-3">
-        <h1 className="jp-text text-4xl font-semibold" lang="ja">
-          {pattern.pattern}
-        </h1>
-        <p className="text-muted-foreground">{pattern.romaji}</p>
-        <Badge variant="secondary">JLPT {pattern.level} (est.)</Badge>
-        <p className="text-xl">{pattern.meaning}</p>
-      </header>
+      <section aria-labelledby="pattern" className="space-y-6 rounded-lg border-2 p-5 shadow-[0_4px_0_var(--color-border)]">
+        <header className="flex flex-wrap items-center justify-between gap-4">
+          <div className="text-muted-foreground text-lg">
+            <h1 id="pattern" lang="ja" className="inline font-bold">
+              {pattern.pattern}
+            </h1>{' '}
+            · {pattern.romaji}
+          </div>
+          <Badge>JLPT {pattern.level} (est.)</Badge>
+        </header>
+        <ul aria-label="Structure" className="space-y-3">
+          {structureRows(pattern.formation).map((row, i) => (
+            <li key={i} className="flex flex-wrap items-stretch gap-3">
+              {row.map((block, j) => (
+                <span key={j} className="contents">
+                  {j > 0 && (
+                    <span aria-hidden="true" className="text-input self-center text-2xl font-black">
+                      {' + '}
+                    </span>
+                  )}
+                  <Block block={block} />
+                </span>
+              ))}
+            </li>
+          ))}
+        </ul>
+        <p className="text-xl font-bold">{pattern.meaning}</p>
+        {pattern.forms.length > 0 && (
+          <p className="text-sm">
+            Forms used:{' '}
+            {pattern.forms.map((form, i) => (
+              <span key={form}>
+                {i > 0 && ', '}
+                <FormLink form={form} />
+              </span>
+            ))}
+          </p>
+        )}
+      </section>
 
       <TextWithNote
         note={
@@ -64,61 +107,25 @@ export function GrammarPatternPage({ pattern, related }: { pattern: GrammarPatte
           </MarginNote>
         }
       >
-        <section aria-labelledby="structure" className="space-y-2">
-          <h2 id="structure" className="text-xl font-semibold">
-            Structure
+        <section aria-labelledby="examples" className="space-y-2">
+          <h2 id="examples" className="text-xl font-semibold">
+            Example Sentences
           </h2>
-          <div className="overflow-x-auto rounded-lg border">
-            <table aria-labelledby="structure" className="w-full text-sm">
-              <tbody>
-                {Object.entries(pattern.connections).map(([type, alternatives]) => (
-                  <tr key={type} className="border-t first:border-t-0">
-                    <th scope="row" className="w-32 p-2 text-left font-medium">
-                      {WORD_TYPE_LABELS[type as WordType]}
-                    </th>
-                    <td className="jp-text p-2" lang="ja">
-                      {alternatives.map((alternative) => (
-                        <div key={alternative}>{alternative}</div>
-                      ))}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          {pattern.forms.length > 0 && (
-            <p>
-              Forms used:{' '}
-              {pattern.forms.map((form, i) => (
-                <span key={form}>
-                  {i > 0 && ', '}
-                  <FormLink form={form} />
-                </span>
-              ))}
-            </p>
-          )}
+          <ul className="space-y-3">
+            {pattern.examples.map((sentence) => (
+              <li key={sentence.ja} className="space-y-1">
+                <p className="jp-text text-lg" lang="ja">
+                  <MarkedSentence pattern={pattern} ja={sentence.ja} />
+                </p>
+                <p>{sentence.en}</p>
+                <p className="text-muted-foreground text-xs">
+                  <Source sentence={sentence} />
+                </p>
+              </li>
+            ))}
+          </ul>
         </section>
-
       </TextWithNote>
-
-      <section aria-labelledby="examples" className="space-y-2">
-        <h2 id="examples" className="text-xl font-semibold">
-          Example Sentences
-        </h2>
-        <ul className="space-y-3">
-          {pattern.examples.map((sentence) => (
-            <li key={sentence.ja} className="space-y-1">
-              <p className="jp-text text-lg" lang="ja">
-                <MarkedSentence pattern={pattern} ja={sentence.ja} />
-              </p>
-              <p>{sentence.en}</p>
-              <p className="text-muted-foreground text-xs">
-                <Source sentence={sentence} />
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
 
       {related.length > 0 && (
         <section aria-labelledby="related" className="space-y-2">
