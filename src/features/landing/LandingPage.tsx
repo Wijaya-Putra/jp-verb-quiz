@@ -1,5 +1,5 @@
+import { Search } from 'lucide-react'
 import Link from 'next/link'
-import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import rulesData from '@/data/rules.json'
 import wordsData from '@/data/words.json'
@@ -7,6 +7,7 @@ import type { Rules, WordsMap } from '@/engine'
 import { ALL_WORDS } from '@/features/dictionary/data'
 import { GRAMMAR_PATTERNS, LEVELS } from '@/features/grammar/grammarData'
 import { GUIDE_FORMS } from '@/features/guide/guideData'
+import { PARTICLES } from '@/features/particles/particleData'
 import { SCENES } from '@/features/scenes/data'
 import { buildSampleQuestions } from './sampleQuestions'
 import { SampleQuestion } from './SampleQuestion'
@@ -14,93 +15,95 @@ import { SampleQuestion } from './SampleQuestion'
 // A server component: the data stays at build time, and only the samples and the counts reach the browser.
 const samples = buildSampleQuestions(wordsData as unknown as WordsMap, rulesData as unknown as Rules)
 
+const WORD_COUNT = Object.keys(ALL_WORDS).length.toLocaleString('en')
+
 const COUNTS: Array<[value: string, term: string]> = [
-  [Object.keys(ALL_WORDS).length.toLocaleString('en'), 'Words'],
+  [WORD_COUNT, 'Words'],
   [String(GUIDE_FORMS.length), 'Forms'],
   [String(GRAMMAR_PATTERNS.length), 'Grammar Patterns'],
+  [String(PARTICLES.length), 'Particles'],
   [String(SCENES.length), 'Scenes'],
   [`${LEVELS[0]}–${LEVELS.at(-1)}`, 'JLPT Levels'],
 ]
 
-const STEPS: ReactNode[] = [
-  <>
-    <Link href="/forms" className="font-semibold underline underline-offset-4">
-      Read a Form
-    </Link>
-    : read what it means and the rule for each Verb Group.
-  </>,
-  <>
-    <Link href="/practice" className="font-semibold underline underline-offset-4">
-      Practise it
-    </Link>
-    : type the Form for real Words until you get it right.
-  </>,
-  <>
-    <span className="font-semibold">Review it when it is due</span>: each Word and Form comes back just before you forget it.
-  </>,
-]
-
-const MODES = [
-  { title: 'Conjugation', text: 'Get a Word and a Form, then type the conjugation.', href: '/practice' },
-  { title: 'Meaning Quiz', text: 'Read an English meaning and type the Japanese Word.', href: '/practice?mode=meaning' },
-  { title: 'Scenes', text: 'Reply in Japanese to the turns of a short dialogue.', href: '/practice?mode=scenes' },
-  { title: 'Review', text: 'Practise the Words and Forms that are due again.', href: '/practice?mode=review' },
-]
+const CARD = 'hover:border-primary bg-background flex flex-col gap-4 rounded-lg border-2 p-5 shadow-[0_4px_0_var(--color-border)] hover:shadow-[0_4px_0_var(--color-primary)]'
+const CHIP = 'rounded-sm px-3 py-1.5 font-bold'
 
 export function LandingPage() {
   return (
-    <main className="mx-auto max-w-3xl space-y-12 px-4 py-8 sm:px-6 sm:py-12">
-
-      <h1 className="text-3xl font-semibold sm:text-4xl">Practise the Forms of Japanese verbs and adjectives, and learn the rule behind each one.</h1>
-
-      <section aria-label="Try a question" className="space-y-6">
-        <SampleQuestion samples={samples} />
-        <div className="text-center">
-          <Button size="lg" asChild>
-            <Link href="/practice">Start practising</Link>
-          </Button>
+    <main>
+      <section aria-labelledby="hero" className="mx-auto flex max-w-5xl flex-wrap items-center gap-10 px-4 py-12 sm:px-6 sm:py-16">
+        <div className="flex flex-[1_1_22rem] flex-col gap-6">
+          <p className="text-blue-ink text-sm font-bold tracking-wide uppercase">Japanese verbs and adjectives</p>
+          <h1 id="hero" className="text-4xl leading-tight font-black sm:text-5xl">
+            Conjugate every Form until it feels natural.
+          </h1>
+          <p className="text-muted-foreground max-w-lg text-lg leading-relaxed">Type real answers for real Words. Each mistake comes back for review just before you forget it.</p>
+          <div className="flex flex-wrap gap-4 pt-2">
+            <Button size="lg" asChild>
+              <Link href="/practice">Start practising</Link>
+            </Button>
+            <Button size="lg" variant="outline" asChild>
+              <Link href="/resources">Browse resources</Link>
+            </Button>
+          </div>
+        </div>
+        <div className="flex-[1_1_20rem] rounded-lg border-2 p-5 shadow-[0_4px_0_var(--color-border)]">
+          <SampleQuestion samples={samples} />
         </div>
       </section>
 
-      <section aria-labelledby="how" className="space-y-3">
-        <h2 id="how" className="text-xl font-semibold">
-          How to learn
-        </h2>
-        <ol className="list-decimal space-y-2 pl-6">
-          {STEPS.map((step, i) => (
-            <li key={i}>{step}</li>
-          ))}
-        </ol>
+      <section aria-labelledby="refs" className="bg-muted/50 border-t-2">
+        <div className="mx-auto max-w-5xl space-y-10 px-4 py-12 sm:px-6 sm:py-16">
+          <div className="max-w-2xl space-y-3">
+            <h2 id="refs" className="text-3xl font-black">
+              Stuck on a rule? Look it up.
+            </h2>
+            <p className="text-muted-foreground leading-relaxed">Every Form, Grammar Pattern and Particle has its own page. The Dictionary shows every Form of every Word.</p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2">
+            <Link href="/resources" className={CARD}>
+              <span className="text-blue-ink text-sm font-bold uppercase">Resources</span>
+              <span className="text-2xl font-black">Forms, Grammar and Particles</span>
+              <span className="flex flex-wrap gap-2">
+                <span className={`${CHIP} bg-muted`}>{GUIDE_FORMS.length} Forms</span>
+                <span lang="ja" className={`${CHIP} bg-primary text-primary-foreground`}>
+                  {PARTICLES.map((p) => p.particle).slice(0, 3).join(' ')}
+                </span>
+                <span className={`${CHIP} bg-muted`}>{GRAMMAR_PATTERNS.length} Grammar Patterns</span>
+              </span>
+              <span className="text-muted-foreground leading-relaxed">Read the structure first, then the meaning and real Example Sentences.</span>
+            </Link>
+            <Link href="/dictionary" className={CARD}>
+              <span className="text-blue-ink text-sm font-bold uppercase">Dictionary</span>
+              <span className="text-2xl font-black">Every Form of any Word</span>
+              <span className="text-muted-foreground flex h-12 items-center gap-2 rounded-md border-2 px-4">
+                <Search aria-hidden className="size-5" />
+                Search 行く, taberu, to read…
+              </span>
+              <span className="text-muted-foreground leading-relaxed">{WORD_COUNT} Words, with the conjugation of each Form.</span>
+            </Link>
+          </div>
+        </div>
       </section>
 
-      <section aria-labelledby="contains" className="space-y-3">
-        <h2 id="contains" className="text-xl font-semibold">
-          What the site contains
-        </h2>
-        <dl className="grid grid-cols-2 gap-4 sm:grid-cols-5">
-          {COUNTS.map(([value, term]) => (
-            <div key={term} className="flex flex-col-reverse">
-              <dt className="text-muted-foreground text-sm">{term}</dt>
-              <dd className="text-2xl font-semibold tabular-nums">{value}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <section aria-labelledby="modes" className="space-y-3">
-        <h2 id="modes" className="text-xl font-semibold">
-          Ways to practise
-        </h2>
-        <ul className="space-y-2">
-          {MODES.map(({ title, text, href }) => (
-            <li key={title}>
-              <Link href={href} className="font-semibold underline underline-offset-4">
-                {title}
-              </Link>
-              <span className="text-muted-foreground">: {text}</span>
-            </li>
-          ))}
-        </ul>
+      <section aria-labelledby="contains" className="bg-primary text-primary-foreground">
+        <div className="mx-auto max-w-5xl space-y-12 px-4 py-12 sm:px-6 sm:py-16">
+          <h2 id="contains" className="text-3xl font-black">
+            What the site contains
+          </h2>
+          <dl className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6">
+            {COUNTS.map(([value, term]) => (
+              <div key={term} className="flex flex-col-reverse gap-1">
+                <dt className="text-primary-foreground/80 font-medium">{term}</dt>
+                <dd className="text-4xl font-black tabular-nums">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <Button size="lg" variant="outline" className="text-primary border-0" asChild>
+            <Link href="/practice">Start practising</Link>
+          </Button>
+        </div>
       </section>
     </main>
   )
