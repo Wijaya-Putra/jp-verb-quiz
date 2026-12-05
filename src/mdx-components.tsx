@@ -7,7 +7,7 @@ const components: MDXComponents = {
   p: (props) => <p className="leading-7" {...props} />,
   ul: (props) => <ul className="list-disc space-y-1 pl-6" {...props} />,
   ol: (props) => <ol className="list-decimal space-y-1 pl-6" {...props} />,
-  code: (props) => <code className="bg-muted rounded px-1 font-mono text-sm" {...props} />,
+  code: (props) => <code className="bg-muted rounded-sm px-1 font-mono text-sm" {...props} />,
   a: ({ href = '', ...props }) => <Link href={href} className="underline underline-offset-4" {...props} />,
 }
 
