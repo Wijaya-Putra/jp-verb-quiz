@@ -1,0 +1,22 @@
+---
+particle: も
+romaji: mo
+level: N5
+gloss: means also or too, and adds emphasis
+uses:
+  - title: Also, too
+    structure: Noun + も + Sentence
+    match: ^(?:私|僕|彼|彼女|これ|それ|あれ|父|母|兄|姉|弟|妹|犬|猫|トム)も
+  - title: Both, or neither
+    structure: Noun + も + Noun + も + Sentence
+    match: (?:私|僕|彼|彼女|父|母|兄|姉|弟|妹|犬|猫|肉|魚|英語|日本語|トム|ここ|今日|朝|コーヒー|お茶|ビール)も(?:私|僕|彼|彼女|父|母|兄|姉|弟|妹|犬|猫|肉|魚|英語|日本語|トム|メアリー|そこ|明日|夜|紅茶|お茶|ビール|ワイン|ジュース)も
+  - title: Nothing, no one or nowhere, with a negative
+    structure: Question word + (に / で / と) + も + Negative
+    match: (?:何|誰|だれ|どこ|どれ)(?:に|へ|で|と)?も[^、。]*(?:ない|ません|なかった)
+  - title: As many as, as much as
+    structure: Number + も
+    match: (?:[0-9０-９一二三四五六七八九十百千万]+)(?:時間|人|回|冊|本|杯|年|日|キロ|円|ドル|度)も(?!の)
+    exclude: [222259, 12287069, 2105546, 10320943]
+---
+
+も takes the place of は, が or を: say 私も, not 私はも. After に, で, と or へ, も comes after the particle: 東京にも.

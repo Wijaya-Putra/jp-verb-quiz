@@ -1,0 +1,27 @@
+---
+particle: から
+romaji: kara
+level: N5
+gloss: means from, because or after
+uses:
+  - title: From a place or a time
+    structure: Place / Time + から
+    match: (?:駅|家|学校|東京|大阪|日本|アメリカ|中国|朝|今日|明日|月曜日|[0-9０-９一二三四五六七八九十]+時)から(?![だでね。])
+    exclude: [234943, 10619351]
+  - title: From someone
+    structure: Someone + から + Noun + を + もらう / 借りる / 聞く
+    match: (?:父|母|友達|友だち|彼|彼女|先生|兄|姉|トム|メアリー)から[^、。]{0,8}(?:もら|聞い|借り|届)
+    exclude: [11052259]
+  - title: Because
+    structure: Sentence + から + Sentence
+    match: (?:です|ます|た|(?<!^|願い)だ|い)から、
+    exclude: [10093831, 10699199, 10790123, 11075514]
+  - title: After doing something
+    structure: Verb-te + から + Sentence
+    match: (?:て|で)から(?![もは])
+  - title: What something is made from
+    structure: Noun + から + 作る / できる
+    match: から(?:作|でき|造)
+---
+
+から after a Sentence gives the reason, and the result comes after it. After a Verb te-form, から means "after".

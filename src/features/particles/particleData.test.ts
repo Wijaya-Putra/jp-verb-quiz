@@ -23,7 +23,7 @@ const good = (): Particle => parseParticleFile('ni', FILE)
 
 describe('the Particle library (issue #97)', () => {
   it('has no problems, and sorts the Particles by JLPT Level', () => {
-    expect(PARTICLES.map((p) => p.particle)).toEqual(['は', 'が', 'を', 'に'])
+    expect(PARTICLES.map((p) => p.particle)).toEqual(['は', 'が', 'を', 'に', 'で', 'へ', 'と', 'も', 'の', 'から', 'まで', 'より', 'や', 'か', 'ね', 'よ', 'だけ', 'しか', 'くらい', 'など', 'ばかり', 'ほど', 'でも', 'さえ', 'こそ'])
     expect(particleProblems(PARTICLES)).toEqual([])
   })
 
