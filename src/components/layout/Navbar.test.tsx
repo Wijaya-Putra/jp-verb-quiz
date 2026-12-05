@@ -11,7 +11,7 @@ function tabs() {
   return within(screen.getByRole('navigation', { name: 'Main' })).getAllByRole('link')
 }
 
-describe('Navbar (issues #71, #94)', () => {
+describe('Navbar (issues #71, #94, #97)', () => {
   it('shows four index tabs to Practice, Resources, Dictionary and Progress, and the site name links Home', () => {
     render(<Navbar />)
     expect(tabs().map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
@@ -24,7 +24,7 @@ describe('Navbar (issues #71, #94)', () => {
     expect(screen.queryByRole('button', { name: 'Open menu' })).not.toBeInTheDocument()
   })
 
-  it.each(['/resources', '/forms', '/forms/te-form', '/grammar', '/grammar/te-mo-ii'])('marks Resources as the current tab on %s', (path) => {
+  it.each(['/resources', '/forms', '/forms/te-form', '/grammar', '/grammar/te-mo-ii', '/particles', '/particles/ni'])('marks Resources as the current tab on %s', (path) => {
     pathname = path
     render(<Navbar />)
     expect(tabs().filter((a) => a.getAttribute('aria-current') === 'page').map((a) => a.textContent)).toEqual(['Resources'])

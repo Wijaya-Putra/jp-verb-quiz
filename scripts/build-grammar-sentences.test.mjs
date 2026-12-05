@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { pickSentences, readMatches } from './build-grammar-sentences.mjs'
+import { pickSentences, readMatches, readUseMatches } from './build-grammar-sentences.mjs'
 
 describe('build-grammar-sentences', () => {
   it('reads the match and the excluded IDs from the frontmatter, and skips a file with no match', () => {
@@ -14,5 +14,23 @@ describe('build-grammar-sentences', () => {
     const picked = pickSentences(sentences, { a: { re: /もいい/, exclude: [2], known: ['見てもいい3'] }, b: { re: /だめ/, exclude: [] } }, 2)
     expect(picked.a.map((s) => s.id)).toEqual([1, 4])
     expect(picked.b).toEqual([])
+  })
+
+  it('reads one match for each use of a Particle, keyed by the Particle and the use number (issue #97)', () => {
+    const matches = readUseMatches({
+      ni: [
+        '---',
+        'uses:',
+        '  - { title: a, match: に行く, exclude: [5], examples: [{ ja: 京都に行く, en: x }] }',
+        '  - { title: b, match: "" }',
+        '  - { title: c, match: 時に }',
+        '---',
+      ].join('\n'),
+    })
+    expect(Object.keys(matches)).toEqual(['ni#0', 'ni#2'])
+    expect(matches['ni#0'].re.test('駅に行く')).toBe(true)
+    expect(matches['ni#0'].exclude).toEqual([5])
+    expect(matches['ni#0'].known).toEqual(['京都に行く'])
+    expect(matches['ni#2'].exclude).toEqual([])
   })
 })

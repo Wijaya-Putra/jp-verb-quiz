@@ -2,23 +2,10 @@ import Link from 'next/link'
 import { Badge } from '@/components/ui/badge'
 import { FormLink } from '@/features/guide/FormPage'
 import { MarginNote, TextWithNote } from '@/features/guide/MarginNote'
-import { cn } from '@/lib/utils'
-import { BLOCK_STYLES } from './blockStyles'
-import { exampleTarget, structureRows, type GrammarPattern, type GrammarSentence, type StructureBlock } from './grammarData'
+import { exampleTarget, structureRows, type GrammarPattern, type GrammarSentence } from './grammarData'
+import { StructureBlocks } from './StructureBlocks'
 
-function Block({ block }: { block: StructureBlock }) {
-  const { label, className } = BLOCK_STYLES[block.kind]
-  return (
-    <span className={cn('flex flex-col gap-1 rounded-sm px-4 py-2.5', className)}>
-      <span className="text-xs font-bold uppercase">{label}</span>{' '}
-      <span lang={block.kind === 'slot' ? undefined : 'ja'} className="text-2xl font-black sm:text-3xl">
-        {block.form ? <FormLink form={block.form}>{block.text}</FormLink> : block.text}
-      </span>
-    </span>
-  )
-}
-
-function Source({ sentence }: { sentence: GrammarSentence }) {
+export function Source({ sentence }: { sentence: GrammarSentence }) {
   if (sentence.source === 'site') return <Badge variant="outline">Written for this site</Badge>
   if (sentence.source === 'openjlpt') return <span>OpenJLPT</span>
   return (
@@ -65,16 +52,7 @@ export function GrammarPatternPage({ pattern, related }: { pattern: GrammarPatte
         <ul aria-label="Structure" className="space-y-3">
           {structureRows(pattern.formation).map((row, i) => (
             <li key={i} className="flex flex-wrap items-stretch gap-3">
-              {row.map((block, j) => (
-                <span key={j} className="contents">
-                  {j > 0 && (
-                    <span aria-hidden="true" className="text-input self-center text-2xl font-black">
-                      {' + '}
-                    </span>
-                  )}
-                  <Block block={block} />
-                </span>
-              ))}
+              <StructureBlocks blocks={row} />
             </li>
           ))}
         </ul>

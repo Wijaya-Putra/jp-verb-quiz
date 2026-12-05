@@ -1,0 +1,28 @@
+---
+particle: が
+romaji: ga
+level: N5
+gloss: marks the subject, who or what does something
+uses:
+  - title: The subject of an event or a description
+    structure: Noun + が + Verb
+    match: ^(?:雨|雪|風|バス|電車|猫|犬|鳥|花|桜|子供|赤ちゃん|電話)が
+    exclude: [84043]
+  - title: The subject that a question asks about
+    structure: Question word + が + Verb
+    match: (?:誰|だれ|何|どれ|どこ|どちら)が
+    exclude: [187971, 187898, 187972, 188164, 2125113]
+  - title: Something that exists
+    structure: Noun + が + ある / いる
+    match: が(?:あ(?:る|ります|った|りました)|い(?:る|ます|た|ました))
+  - title: What you like, want or can do
+    structure: Noun + が + 好き / 嫌い / 上手 / 下手 / ほしい / わかる / できる
+    match: が(?:好き|嫌い|上手(?!い)|下手|欲しい|ほしい|わか|分か|でき)
+    exclude: [79116, 123400]
+  - title: But, between two sentences
+    structure: Sentence + が + Sentence
+    match: (?:です|ます|でした|ました|た|だ|い)が、
+    exclude: [121731, 184573, 205531, 6860361]
+---
+
+が puts the focus on the subject. A question word such as 誰 or 何 takes が, never は.

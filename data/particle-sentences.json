@@ -1,0 +1,470 @@
+{
+ "ga": [
+  [
+   {
+    "ja": "雨が降っている。",
+    "en": "It is raining.",
+    "id": 5212,
+    "kana": "あめがふっている。",
+    "romaji": "Ame ga futte iru."
+   },
+   {
+    "ja": "風が吹いている。",
+    "en": "The wind is blowing.",
+    "id": 84041,
+    "kana": "かぜがふいている。",
+    "romaji": "Kaze ga fuite iru."
+   },
+   {
+    "ja": "風がやみました。",
+    "en": "The wind died away.",
+    "id": 84056,
+    "kana": "かぜがやみました。",
+    "romaji": "Kaze ga yamimashita."
+   }
+  ],
+  [
+   {
+    "ja": "誰がそう思うの？",
+    "en": "Who thinks so?",
+    "id": 137003,
+    "kana": "だれがそうおもうの？",
+    "romaji": "Dare ga sou omou no?"
+   },
+   {
+    "ja": "何が起こったの？",
+    "en": "What happened?",
+    "id": 188031,
+    "kana": "なにがおこったの？",
+    "romaji": "Nani ga okotta no?"
+   },
+   {
+    "ja": "何が要りますか。",
+    "en": "What do you need?",
+    "id": 2196102,
+    "kana": "なにがいりますか。",
+    "romaji": "Nani ga irimasu ka."
+   }
+  ],
+  [
+   {
+    "ja": "あ！蝶々がいる！",
+    "en": "Oh, there's a butterfly!",
+    "id": 4753,
+    "kana": "あ！ちょうちょうがいる！",
+    "romaji": "A! chouchou ga iru!"
+   },
+   {
+    "ja": "私には夢がある。",
+    "en": "I have a dream.",
+    "id": 5035,
+    "kana": "わたしにはゆめがある。",
+    "romaji": "Watashi ni wa yume ga aru."
+   },
+   {
+    "ja": "微熱があります。",
+    "en": "I have a slight fever.",
+    "id": 85582,
+    "kana": "びねつがあります。",
+    "romaji": "Binetsu ga arimasu."
+   }
+  ],
+  [
+   {
+    "ja": "彼は字が下手だ。",
+    "en": "His handwriting is poor.",
+    "id": 105331,
+    "kana": "かれはじがへただ。",
+    "romaji": "Kare wa ji ga heta da."
+   },
+   {
+    "ja": "私は本が欲しい。",
+    "en": "I want a book.",
+    "id": 152811,
+    "kana": "わたしはほんがほしい。",
+    "romaji": "Watashi wa hon ga hoshii."
+   },
+   {
+    "ja": "音楽が好きなの？",
+    "en": "Are you fond of music?",
+    "id": 188300,
+    "kana": "おんがくがすきなの？",
+    "romaji": "Ongaku ga suki na no?"
+   }
+  ],
+  [
+   {
+    "ja": "彼は若いが、有能な男だ。",
+    "en": "He is young, but he is an able man.",
+    "id": 104605,
+    "kana": "かれはわかいが、ゆうのうなおとこだ。",
+    "romaji": "Kare wa wakai ga, yuunou na otoko da."
+   },
+   {
+    "ja": "残念ですが、できません。",
+    "en": "I'm afraid I can't.",
+    "id": 169264,
+    "kana": "ざんねんですが、できません。",
+    "romaji": "Zannen desu ga, dekimasen."
+   },
+   {
+    "ja": "夜は涼しいが、昼間は暑い。",
+    "en": "The nights are cool, but the days are hot.",
+    "id": 9966195,
+    "kana": "よるはすずしいが、ひるまはあつい。",
+    "romaji": "Yoru wa suzushii ga, hiruma wa atsui."
+   }
+  ]
+ ],
+ "ni": [
+  [
+   {
+    "ja": "どこにいますか？",
+    "en": "Where are you?",
+    "id": 5319,
+    "kana": "どこにいますか？",
+    "romaji": "Doko ni imasu ka?"
+   },
+   {
+    "ja": "僕は家にいるよ。",
+    "en": "I'll stay home.",
+    "id": 81982,
+    "kana": "ぼくはいえにいるよ。",
+    "romaji": "Boku wa ie ni iru yo."
+   },
+   {
+    "ja": "彼の後ろにいる。",
+    "en": "I'm behind him.",
+    "id": 117484,
+    "kana": "かれのうしろにいる。",
+    "romaji": "Kare no ushiro ni iru."
+   }
+  ],
+  [
+   {
+    "ja": "日曜日に会おう。",
+    "en": "Let's meet on Sunday.",
+    "id": 122156,
+    "kana": "にちようびにあおう。",
+    "romaji": "Nichiyoubi ni aou."
+   },
+   {
+    "ja": "私は1時に寝た。",
+    "en": "I went to bed at one o'clock.",
+    "id": 162060,
+    "kana": "わたしはいちじにねた。",
+    "romaji": "Watashi wa ichiji ni neta."
+   },
+   {
+    "ja": "８時に起こして。",
+    "en": "Get me up at eight.",
+    "id": 234935,
+    "kana": "はちじにおこして。",
+    "romaji": "Hachiji ni okoshite."
+   }
+  ],
+  [
+   {
+    "ja": "家に来ませんか。",
+    "en": "Why don't you come visit us?",
+    "id": 4856,
+    "kana": "いえにきませんか。",
+    "romaji": "Ie ni kimasen ka."
+   },
+   {
+    "ja": "彼は店に行った。",
+    "en": "He's gone to the shops.",
+    "id": 101917,
+    "kana": "かれはみせにいった。",
+    "romaji": "Kare wa mise ni itta."
+   },
+   {
+    "ja": "彼は駅に着いた。",
+    "en": "He arrived at the station.",
+    "id": 109599,
+    "kana": "かれはえきについた。",
+    "romaji": "Kare wa eki ni tsuita."
+   }
+  ],
+  [
+   {
+    "ja": "地下鉄に乗ろう。",
+    "en": "Let's take the subway.",
+    "id": 127015,
+    "kana": "ちかてつにのろう。",
+    "romaji": "Chikatetsu ni norou."
+   },
+   {
+    "ja": "馬に乗りなさい。",
+    "en": "Get on the horse.",
+    "id": 1273309,
+    "kana": "うまにのりなさい。",
+    "romaji": "Uma ni nori nasai."
+   },
+   {
+    "ja": "どこに座りたい？",
+    "en": "Where would you like to sit?",
+    "id": 4184276,
+    "kana": "どこにすわりたい？",
+    "romaji": "Doko ni suwaritai?"
+   }
+  ],
+  [
+   {
+    "ja": "猫に餌をあげた？",
+    "en": "Have you fed the cat?",
+    "id": 7927766,
+    "kana": "ねこにえさをあげた？",
+    "romaji": "Neko ni esa o ageta?"
+   },
+   {
+    "ja": "彼に本をあげたの。",
+    "en": "I gave him the book.",
+    "id": 119074,
+    "kana": "かれにほんをあげたの。",
+    "romaji": "Kare ni hon o ageta no."
+   },
+   {
+    "ja": "誰に本をあげるの？",
+    "en": "Who will you give the book to?",
+    "id": 1047288,
+    "kana": "だれにほんをあげるの？",
+    "romaji": "Dare ni hon o ageru no?"
+   }
+  ],
+  [
+   {
+    "ja": "友達にお金を借りました。",
+    "en": "I borrowed money from my friends.",
+    "id": 79312,
+    "kana": "ともだちにおかねをかりました。",
+    "romaji": "Tomodachi ni okane o karimashita."
+   },
+   {
+    "ja": "私は彼にこの本を借りた。",
+    "en": "I borrowed this book from him.",
+    "id": 154261,
+    "kana": "わたしはかれにこのほんをかりた。",
+    "romaji": "Watashi wa kare ni kono hon o karita."
+   },
+   {
+    "ja": "彼女は彼に大金を借りている。",
+    "en": "She owes him a lot of money.",
+    "id": 1502267,
+    "kana": "かのじょはかれにたいきんをかりている。",
+    "romaji": "Kanojo wa kare ni taikin o karite iru."
+   }
+  ],
+  [
+   {
+    "ja": "先日彼に会った。",
+    "en": "I met him the other day.",
+    "id": 141448,
+    "kana": "せんじつかれにあった。",
+    "romaji": "Senjitsu kare ni atta."
+   },
+   {
+    "ja": "私は彼に会った。",
+    "en": "I saw him.",
+    "id": 154185,
+    "kana": "わたしはかれにあった。",
+    "romaji": "Watashi wa kare ni atta."
+   },
+   {
+    "ja": "トムに会いたい。",
+    "en": "I want to meet Tom.",
+    "id": 2125722,
+    "kana": "トムにあいたい。",
+    "romaji": "Tomu ni aitai."
+   }
+  ],
+  [
+   {
+    "ja": "鳥になりたいな。",
+    "en": "I wish I were a bird.",
+    "id": 125811,
+    "kana": "とりになりたいな。",
+    "romaji": "Tori ni naritai na."
+   },
+   {
+    "ja": "金持ちになった。",
+    "en": "He became rich.",
+    "id": 179668,
+    "kana": "かねもちになった。",
+    "romaji": "Kanemochi ni natta."
+   },
+   {
+    "ja": "雨は雪になった。",
+    "en": "The rain became snow.",
+    "id": 1614579,
+    "kana": "あめはゆきになった。",
+    "romaji": "Ame wa yuki ni natta."
+   }
+  ],
+  [
+   {
+    "ja": "蚊に噛まれたよ。",
+    "en": "I got bitten by mosquitoes.",
+    "id": 8823661,
+    "kana": "かにかまれたよ。",
+    "romaji": "Ka ni kamareta yo."
+   },
+   {
+    "ja": "蜘蛛に噛まれた。",
+    "en": "I was bitten by a spider.",
+    "id": 11792737,
+    "kana": "くもにかまれた。",
+    "romaji": "Kumo ni kamareta."
+   },
+   {
+    "ja": "トムに笑われた。",
+    "en": "Tom laughed at me.",
+    "id": 12072952,
+    "kana": "トムにわらわれた。",
+    "romaji": "Tomu ni warawareta."
+   }
+  ]
+ ],
+ "o": [
+  [
+   {
+    "ja": "野菜を食べたら？",
+    "en": "Why don't you eat some vegetables?",
+    "id": 5160,
+    "kana": "やさいをたべたら？",
+    "romaji": "Yasai o tabetara?"
+   },
+   {
+    "ja": "彼女は私を見た。",
+    "en": "She looked at me.",
+    "id": 89275,
+    "kana": "かのじょはわたしをみた。",
+    "romaji": "Kanojo wa watashi o mita."
+   },
+   {
+    "ja": "彼もそれを見た。",
+    "en": "He saw it also.",
+    "id": 98805,
+    "kana": "かれもそれをみた。",
+    "romaji": "Kare mo sore o mita."
+   }
+  ],
+  [
+   {
+    "ja": "彼は道を渡った。",
+    "en": "He crossed the street.",
+    "id": 2252792,
+    "kana": "かれはみちをわたった。",
+    "romaji": "Kare wa michi o watatta."
+   },
+   {
+    "ja": "この橋を渡るの？",
+    "en": "Are we going to cross this bridge?",
+    "id": 12093054,
+    "kana": "このはしをわたるの？",
+    "romaji": "Kono hashi o wataru no?"
+   },
+   {
+    "ja": "歩道を歩きなさい。",
+    "en": "Walk on the pavement.",
+    "id": 83191,
+    "kana": "ほどうをあるきなさい。",
+    "romaji": "Hodou o aruki nasai."
+   }
+  ],
+  [
+   {
+    "ja": "彼はバスを降りた。",
+    "en": "He got off the bus.",
+    "id": 111276,
+    "kana": "かれはバスをおりた。",
+    "romaji": "Kare wa basu o orita."
+   },
+   {
+    "ja": "いつここを出るの？",
+    "en": "When will you leave here?",
+    "id": 9034869,
+    "kana": "いつここをでるの？",
+    "romaji": "Itsu koko o deru no?"
+   },
+   {
+    "ja": "七時に家を出ます。",
+    "en": "I leave home at seven o'clock.",
+    "id": 10982398,
+    "kana": "しちじにいえをでます。",
+    "romaji": "Shichiji ni ie o demasu."
+   }
+  ]
+ ],
+ "wa": [
+  [
+   {
+    "ja": "僕は左利きです。",
+    "en": "I'm left-handed.",
+    "id": 81890,
+    "kana": "ぼくはひだりききです。",
+    "romaji": "Boku wa hidarikiki desu."
+   },
+   {
+    "ja": "僕は君を信じる。",
+    "en": "I believe you.",
+    "id": 81926,
+    "kana": "ぼくはきみをしんじる。",
+    "romaji": "Boku wa kimi o shinjiru."
+   },
+   {
+    "ja": "僕は歌い続けた。",
+    "en": "I carried on singing.",
+    "id": 81979,
+    "kana": "ぼくはうたいつづけた。",
+    "romaji": "Boku wa utai tsuzuketa."
+   }
+  ],
+  [
+   {
+    "ja": "夏は好きだけど、冬は嫌い。",
+    "en": "I like summer, but not winter.",
+    "id": 9959762,
+    "kana": "なつはすきだけど、ふゆはきらい。",
+    "romaji": "Natsu wa suki da kedo, fuyu wa kirai."
+   },
+   {
+    "ja": "夜は涼しいが、昼間は暑い。",
+    "en": "The nights are cool, but the days are hot.",
+    "id": 9966195,
+    "kana": "よるはすずしいが、ひるまはあつい。",
+    "romaji": "Yoru wa suzushii ga, hiruma wa atsui."
+   },
+   {
+    "ja": "トムは男だけど、私は女なの。",
+    "en": "Tom is a man, and I'm a woman.",
+    "id": 9359769,
+    "kana": "トムはおとこだけど、わたしはおんななの。",
+    "romaji": "Tomu wa otoko da kedo, watashi wa onna na no."
+   }
+  ],
+  [
+   {
+    "ja": "鳥には翼がある。",
+    "en": "A bird has wings.",
+    "id": 125809,
+    "kana": "とりにはつばさがある。",
+    "romaji": "Tori ni wa tsubasa ga aru."
+   },
+   {
+    "ja": "私には買えない。",
+    "en": "I can't afford to buy it.",
+    "id": 164542,
+    "kana": "わたしにはかえない。",
+    "romaji": "Watashi ni wa kaenai."
+   },
+   {
+    "ja": "六時には戻るよ。",
+    "en": "I'll be back at six.",
+    "id": 1504934,
+    "kana": "ろくじにはもどるよ。",
+    "romaji": "Rokuji ni wa modoru yo."
+   }
+  ]
+ ]
+}
