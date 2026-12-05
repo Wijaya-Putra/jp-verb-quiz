@@ -40,7 +40,7 @@ describe('Guide page of one Form', () => {
 
   it('links to the Form that it builds on and the Forms that build on it', () => {
     render(<FormPage guide={formGuide('past negative')!}>{null}</FormPage>)
-    expect(screen.getByRole('link', { name: 'Negative' })).toHaveAttribute('href', '/guide/negative')
-    expect(screen.getByRole('link', { name: 'Polite past negative' })).toHaveAttribute('href', '/guide/polite-past-negative')
+    expect(screen.getByRole('link', { name: 'Negative' })).toHaveAttribute('href', '/forms/negative')
+    expect(screen.getByRole('link', { name: 'Polite past negative' })).toHaveAttribute('href', '/forms/polite-past-negative')
   })
 })

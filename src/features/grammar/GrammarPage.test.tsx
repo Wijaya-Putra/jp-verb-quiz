@@ -25,7 +25,7 @@ describe('/grammar/[slug]', () => {
     expect(screen.getByText('JLPT N5 (est.)')).toBeInTheDocument()
     expect(screen.getByText("may; it's okay to")).toBeInTheDocument()
     expect(screen.getByRole('table', { name: 'Structure' })).toHaveTextContent('VerbVerb-te + もいい')
-    expect(screen.getByRole('link', { name: 'Te-form' })).toHaveAttribute('href', '/guide/te-form')
+    expect(screen.getByRole('link', { name: 'Te-form' })).toHaveAttribute('href', '/forms/te-form')
     expect(screen.getByRole('heading', { name: 'Notes' })).toBeInTheDocument()
     const examples = within(screen.getByRole('heading', { name: 'Example Sentences' }).parentElement!)
     expect(examples.getAllByRole('listitem').length).toBeGreaterThanOrEqual(3)

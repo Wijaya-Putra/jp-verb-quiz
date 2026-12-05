@@ -8,7 +8,7 @@ import { MarginNote, TextWithNote } from './MarginNote'
 export function FormLink({ form }: { form: string }) {
   if (form === 'dictionary') return <span>Dictionary form</span>
   return (
-    <Link href={`/guide/${formSlug(form)}`} className="underline underline-offset-4">
+    <Link href={`/forms/${formSlug(form)}`} className="underline underline-offset-4">
       {formLabel(form)}
     </Link>
   )
@@ -116,8 +116,8 @@ export function FormPage({ guide, patterns = [], children }: { guide: FormGuide;
   return (
     <main className="mx-auto max-w-3xl space-y-8 p-4 sm:p-6 lg:max-w-5xl">
       <nav aria-label="Breadcrumb" className="text-muted-foreground text-sm">
-        <Link href="/guide" className="hover:text-foreground underline underline-offset-4">
-          Guide
+        <Link href="/forms" className="hover:text-foreground underline underline-offset-4">
+          Forms
         </Link>
       </nav>
       <h1 className="text-4xl font-semibold">{guide.label}</h1>

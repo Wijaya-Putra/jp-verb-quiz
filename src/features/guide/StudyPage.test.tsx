@@ -12,7 +12,7 @@ describe('/study (issue #71)', () => {
 
     const forms = within(screen.getByRole('region', { name: 'Forms' }))
     expect(forms.getByRole('heading', { name: 'Potential' })).toBeInTheDocument()
-    expect(forms.getByRole('link', { name: 'Te-form' })).toHaveAttribute('href', '/guide/te-form')
+    expect(forms.getByRole('link', { name: 'Te-form' })).toHaveAttribute('href', '/forms/te-form')
 
     const grammar = within(screen.getByRole('region', { name: 'Grammar Patterns' }))
     expect(grammar.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['JLPT N5 (est.)', 'JLPT N4 (est.)', 'JLPT N3 (est.)', 'JLPT N2 (est.)', 'JLPT N1 (est.)'])

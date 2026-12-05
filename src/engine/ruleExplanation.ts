@@ -63,7 +63,7 @@ const readings = (raw: string, group: string, form: string, rules: Rules) =>
 /** The rule that makes the Accepted Answer of a Form, shown after the answer. Unlike the hint, it can show the answer. */
 export function explainRule(group: string, form: string, dictionaryFormRaw: string, rules: Rules): RuleExplanation {
   const label = GROUP_LABELS[group] ?? group
-  const guideHref = `/guide/${formSlug(form)}`
+  const guideHref = `/forms/${formSlug(form)}`
   const irregular = keigoIrregular(dictionaryFormRaw, form)
   if (irregular) {
     return { text: `${label}: ${withReading(dictionaryFormRaw)} → ${irregular.map(withReading).join(', or ')}`, exception: true, guideHref }

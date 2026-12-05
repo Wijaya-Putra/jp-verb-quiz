@@ -24,7 +24,7 @@ describe('Navbar (issue #71)', () => {
     expect(screen.queryByRole('button', { name: 'Open menu' })).not.toBeInTheDocument()
   })
 
-  it.each(['/study', '/guide', '/guide/te-form', '/grammar', '/grammar/te-mo-ii'])('marks Study as the current tab on %s', (path) => {
+  it.each(['/study', '/forms', '/forms/te-form', '/grammar', '/grammar/te-mo-ii'])('marks Study as the current tab on %s', (path) => {
     pathname = path
     render(<Navbar />)
     expect(tabs().filter((a) => a.getAttribute('aria-current') === 'page').map((a) => a.textContent)).toEqual(['Study'])

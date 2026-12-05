@@ -31,7 +31,7 @@ describe('/dictionary/[word]', () => {
     const table = within(screen.getByRole('table', { name: 'Every Form' }))
     expect(table.getAllByRole('columnheader').map((th) => th.textContent)).toEqual(['Positive', 'Negative'])
     expect(table.getByRole('heading', { level: 3, name: /^Progressive/ })).toBeInTheDocument()
-    expect(table.getByRole('link', { name: 'Progressive (〜ている) in the Guide' })).toHaveAttribute('href', '/guide/progressive')
+    expect(table.getByRole('link', { name: 'Progressive (〜ている) in Forms' })).toHaveAttribute('href', '/forms/progressive')
     const politePast = table.getAllByRole('rowheader', { name: /^Polite past/ })[0].closest('tr')!
     expect(politePast).toHaveTextContent('食べました')
     expect(politePast).toHaveTextContent('食べませんでした')

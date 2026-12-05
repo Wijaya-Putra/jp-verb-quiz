@@ -152,10 +152,10 @@ function Spellings({ row }: { row: FormRow }) {
 
 /** The Guide page that a Form Family's "?" opens. The plain dictionary form has no page, and "other" has no one Form. */
 function familyGuideHref(family: FormFamily): string {
-  if (family.key === '') return '/guide/polite'
-  if (family.key === 'keigo') return '/guide/' + formSlug('sonkeigo')
-  if (family.key === 'other') return '/guide/form-map'
-  return '/guide/' + formSlug(family.key)
+  if (family.key === '') return '/forms/polite'
+  if (family.key === 'keigo') return '/forms/' + formSlug('sonkeigo')
+  if (family.key === 'other') return '/forms/form-map'
+  return '/forms/' + formSlug(family.key)
 }
 
 /** Every Form in one table: a heading row per Form Family, Positive and Negative columns, one gloss per row. */
@@ -201,7 +201,7 @@ function FamilyRows({ family, rows, group }: { family: FormFamily; rows: FormRow
             {family.label}
             <Link
               href={familyGuideHref(family)}
-              aria-label={`${family.label} in the Guide`}
+              aria-label={`${family.label} in Forms`}
               className="text-muted-foreground hover:text-foreground focus-visible:ring-ring inline-flex size-5 items-center justify-center rounded-full border text-xs outline-none focus-visible:ring-2"
             >
               ?

@@ -5,7 +5,7 @@ import { FormPage } from '@/features/guide/FormPage'
 import { formFromSlug, formGuide, formSlug, GUIDE_FORMS, OVERVIEWS } from '@/features/guide/guideData'
 import { OverviewPage } from '@/features/guide/OverviewPage'
 
-// Every Guide page is known at build time.
+// Every Form page is known at build time.
 export const dynamicParams = false
 
 type Params = Promise<{ slug: string }>
@@ -23,10 +23,10 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { overview, guide } = lookUp((await params).slug)
-  return { title: `${overview?.title ?? guide?.label ?? 'Not found'} · Guide · JP-Verb-Quiz` }
+  return { title: `${overview?.title ?? guide?.label ?? 'Not found'} · Forms · JP-Verb-Quiz` }
 }
 
-export default async function GuideSlugPage({ params }: { params: Params }) {
+export default async function FormsSlugPage({ params }: { params: Params }) {
   const { slug } = await params
   const { overview, guide } = lookUp(slug)
   if (overview) {

@@ -46,7 +46,7 @@ function makeQuestionData(overrides: Partial<QuestionData> = {}): QuestionData {
       answerTags: ['negative'],
       transformPhrase: 'negative',
       conversionHint: 'From the plain dictionary form, drop 「る」 and add 「らない」.',
-      rule: { text: 'godan verb: 〜る → 〜らない', exception: false, guideHref: '/guide/negative' },
+      rule: { text: 'godan verb: 〜る → 〜らない', exception: false, guideHref: '/forms/negative' },
       reading: 'なる',
     },
     ...overrides,
@@ -253,13 +253,13 @@ describe('QuizScreen — after answering', () => {
   it('after a wrong answer, shows the rule that makes the Accepted Answer and links to the Guide page of the Form', () => {
     render(<QuizScreen {...makeEngine({ feedback: { correct: false, response: '成るない' } })} />)
     expect(screen.getByText('godan verb: 〜る → 〜らない')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /Guide/ })).toHaveAttribute('href', '/guide/negative')
+    expect(screen.getByRole('link', { name: 'See the Form' })).toHaveAttribute('href', '/forms/negative')
     expect(screen.queryByText(/exception/i)).not.toBeInTheDocument()
   })
 
   it('says that the rule is an exception for a Verb Group outside the regular rules', () => {
     const questionData = makeQuestionData({
-      explanation: { ...makeQuestionData().explanation, rule: { text: 'godan verb: 行く → 行って', exception: true, guideHref: '/guide/te-form' } },
+      explanation: { ...makeQuestionData().explanation, rule: { text: 'godan verb: 行く → 行って', exception: true, guideHref: '/forms/te-form' } },
     })
     render(<QuizScreen {...makeEngine({ feedback: { correct: false, response: '行いて' }, questionData })} />)
     expect(screen.getByText(/exception/i)).toBeInTheDocument()
