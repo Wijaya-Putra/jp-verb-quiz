@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap');
 @import "tailwindcss";
 
-/* Palette (#69, #92): Ink, Blue ink and Red pen on plain white. One light theme; no dark mode. */
+/* One light theme, no dark mode: a single palette keeps every contrast ratio below checked once. */
 :root {
   --ink: #24365c;
   /* The learner's own writing: 7.3:1 on white */
@@ -26,13 +26,15 @@
   --accent-foreground: var(--ink);
   /* Red pen: 5.4:1 on white, under 4.5:1 on every highlighter, so red text goes on white only. */
   --destructive: #c0392b;
+  /* The darker bottom edge under a Red pen button */
+  --destructive-edge: #8e2a1f;
   --border: #dce6ee;
   /* 3.4:1 on white, the minimum for a form control boundary */
   --input: #7d8da6;
   --ring: var(--ink);
 }
 
-/* One radius scale (#92): chips 8px, buttons and inputs 10px, cards 12px. Every rounded-* class maps onto it. */
+/* Every rounded-* size maps onto the one scale of #92, so no page can use another corner size (rounded-full stays for pills and circles). */
 @theme inline {
   --radius: 8px;
   --radius-xs: 8px;
@@ -63,17 +65,20 @@
   --color-ring: var(--ring);
   --color-blue-ink: var(--blue-ink);
   --color-blue-ink-edge: var(--blue-ink-edge);
+  --color-destructive-edge: var(--destructive-edge);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  /* 93.75% of the browser size, so text and rem padding both shrink a little and the reader font setting still applies. Media queries ignore it, so breakpoints stay. */
+  html {
+    font-size: 93.75%;
+  }
   body {
     @apply bg-background text-foreground;
     font-family: "Noto Sans JP", system-ui, sans-serif;
-    /* 15px: slightly smaller than the 16px of the notebook theme */
-    font-size: 0.9375rem;
   }
   /* Keeps the vertical space that the old white sheet had around each page. */
   main {

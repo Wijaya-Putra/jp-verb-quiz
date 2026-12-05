@@ -11,7 +11,7 @@ const buttonVariants = cva(
       variant: {
         default: "bg-blue-ink text-white shadow-[0_4px_0_var(--color-blue-ink-edge)] hover:bg-blue-ink/90",
         destructive:
-          "bg-destructive text-white shadow-[0_4px_0_#8e2a1f] hover:bg-destructive/90 focus-visible:ring-destructive/20",
+          "bg-destructive text-white shadow-[0_4px_0_var(--color-destructive-edge)] hover:bg-destructive/90 focus-visible:ring-destructive/20",
         outline:
           "border-2 bg-background shadow-[0_4px_0_var(--color-border)] hover:bg-accent hover:text-accent-foreground",
         secondary:
