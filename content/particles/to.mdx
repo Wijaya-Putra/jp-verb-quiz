@@ -1,0 +1,26 @@
+---
+particle: と
+romaji: to
+level: N5
+gloss: joins Nouns, marks a partner, a quote or a condition
+uses:
+  - title: And, between Nouns
+    structure: Noun + と + Noun
+    match: (?:パン|コーヒー|ペン|紙|犬|猫|父|母|兄|姉|弟|妹|私|僕|彼|トム|メアリー|ナイフ|肉|魚)と(?:パン|ミルク|紅茶|バター|ノート|鉛筆|猫|犬|父|母|兄|姉|弟|妹|私|僕|彼|彼女|トム|メアリー|フォーク|野菜)
+  - title: Together with someone
+    structure: Someone + と + Verb
+    match: (?:友達|友だち|彼|彼女|父|母|兄|姉|家族|トム|メアリー|先生)と(?:一緒|いっしょ|遊|話|結婚|旅行|けんか|喧嘩)
+  - title: A quote, with say or think
+    structure: Sentence + と + 言う / 思う
+    match: と(?:言|思|おも|いう|いった|いいまし)
+    exclude: [124416]
+  - title: When or if, as a natural result
+    structure: Verb-dict + と + Sentence
+    match: (?:る|う|く|す|む|ぶ|ぬ|つ|ぐ)と、
+    exclude: [10564315, 205484]
+  - title: The same as, or different from
+    structure: Noun + と + 同じ / 違う / 似ている
+    match: と(?:同じ|違|ちが|似)
+---
+
+と joins every Noun in a full list: "A と B" means A and B, and nothing more. For a list with more things, use や.

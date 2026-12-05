@@ -1,0 +1,22 @@
+---
+particle: か
+romaji: ka
+level: N5
+gloss: makes a question, or means or
+uses:
+  - title: A question
+    structure: Sentence + か
+    match: (?:です|ます|でした|ました|ません)か[。？?]$
+  - title: Or
+    structure: Noun + か + Noun
+    match: (?:コーヒー|紅茶|お茶|ジュース|水|ビール|ワイン|肉|魚|バス|電車|今日|明日|月曜日|火曜日|赤|青|白|黒|はい|いいえ|一つ|二つ)か(?:コーヒー|紅茶|お茶|ジュース|水|ビール|ワイン|肉|魚|バス|電車|明日|あさって|明後日|火曜日|水曜日|青|白|黒|いいえ|二つ|三つ)
+  - title: Some, with a question word
+    structure: Question word + か
+    match: (?:誰|だれ|何|なに|どこ|いつ)か(?![らっ])
+    exclude: [87979]
+  - title: A question inside a sentence
+    structure: Question word + … + か + 分かる / 知る
+    match: (?:誰|だれ|何|なに|どこ|いつ|どう|なぜ|どの|どれ|どんな)[^、。か]{0,10}か(?:分か|わか|知|教え|覚え)
+---
+
+A question with か needs no question mark: the か is enough. In casual speech, people often drop the か and say the sentence with a rising voice.

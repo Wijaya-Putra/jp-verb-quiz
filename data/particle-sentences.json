@@ -1,4 +1,405 @@
 {
+ "bakari": [
+  [
+   {
+    "ja": "君はいつもテレビばかり見ているね。",
+    "en": "You are watching TV all the time.",
+    "id": 177925,
+    "kana": "きみはいつもテレビばかりみているね。",
+    "romaji": "Kimi wa itsumo terebi bakari mite iru ne."
+   },
+   {
+    "ja": "妻はいつも私に文句ばかり言っている。",
+    "en": "My wife is always finding fault with me.",
+    "id": 163610,
+    "kana": "つまはいつもわたしにもんくばかりいっている。",
+    "romaji": "Tsuma wa itsumo watashi ni monku bakari itte iru."
+   },
+   {
+    "ja": "フレッドはいつも嘘ばかり言っている。",
+    "en": "Fred is always telling lies.",
+    "id": 196903,
+    "kana": "フレッドはいつもうそばかりいっている。",
+    "romaji": "Fureddo wa itsumo uso bakari itte iru."
+   }
+  ],
+  [
+   {
+    "ja": "その子は泣いてばかりいた。",
+    "en": "He did nothing but cry.",
+    "id": 210227,
+    "kana": "そのこはないてばかりいた。",
+    "romaji": "Sono ko wa naite bakari ita."
+   },
+   {
+    "ja": "彼女は１日中泣いてばかりいた。",
+    "en": "She did nothing but cry all day.",
+    "id": 93811,
+    "kana": "かのじょはいちにちちゅうないてばかりいた。",
+    "romaji": "Kanojo wa ichinichichuu naite bakari ita."
+   },
+   {
+    "ja": "ビルは冗談を言ってばかりいた。",
+    "en": "Bill did nothing else but joke.",
+    "id": 197305,
+    "kana": "ビルはじょうだんをいってばかりいた。",
+    "romaji": "Biru wa joudan o itte bakari ita."
+   }
+  ],
+  [
+   {
+    "ja": "昇格したばかりです！",
+    "en": "I just got promoted!",
+    "id": 11491002,
+    "kana": "しょうかくしたばかりです！",
+    "romaji": "Shoukaku shita bakari desu!"
+   },
+   {
+    "ja": "父は帰国したばかりだ。",
+    "en": "My father has just returned from abroad.",
+    "id": 84608,
+    "kana": "ちちはきこくしたばかりだ。",
+    "romaji": "Chichi wa kikoku shita bakari da."
+   },
+   {
+    "ja": "私は今着いたばかりだ。",
+    "en": "I just arrived now.",
+    "id": 157014,
+    "kana": "わたしはいまついたばかりだ。",
+    "romaji": "Watashi wa ima tsuita bakari da."
+   }
+  ]
+ ],
+ "dake": [
+  [
+   {
+    "ja": "私だけが残った。",
+    "en": "There was no one left but me.",
+    "id": 167347,
+    "kana": "わたしだけがのこった。",
+    "romaji": "Watashi dake ga nokotta."
+   },
+   {
+    "ja": "じゃ、少しだけ。",
+    "en": "Maybe just a short one.",
+    "id": 215731,
+    "kana": "じゃ、すこしだけ。",
+    "romaji": "Ja, sukoshi dake."
+   },
+   {
+    "ja": "願いは一つだけ。",
+    "en": "I have but one wish.",
+    "id": 3449190,
+    "kana": "ねがいはひとつだけ。",
+    "romaji": "Negai wa hitotsu dake."
+   }
+  ],
+  [
+   {
+    "ja": "見ているだけだ。",
+    "en": "I'm just looking around.",
+    "id": 175178,
+    "kana": "みているだけだ。",
+    "romaji": "Mite iru dake da."
+   },
+   {
+    "ja": "見てるだけです。",
+    "en": "I'm just looking.",
+    "id": 2413229,
+    "kana": "みてるだけです。",
+    "romaji": "Mi teru dake desu."
+   },
+   {
+    "ja": "眠たいだけだよ。",
+    "en": "I just want to sleep.",
+    "id": 8601921,
+    "kana": "ねむたいだけだよ。",
+    "romaji": "Nemutai dake da yo."
+   }
+  ],
+  [
+   {
+    "ja": "できるだけ早くね。",
+    "en": "Be as quick as possible.",
+    "id": 11310764,
+    "kana": "できるだけはやくね。",
+    "romaji": "Dekirudake hayaku ne."
+   },
+   {
+    "ja": "できるだけ早く来ます。",
+    "en": "I'll come as soon as I can.",
+    "id": 202302,
+    "kana": "できるだけはやくきます。",
+    "romaji": "Dekirudake hayaku kimasu."
+   },
+   {
+    "ja": "できるだけ速く走った。",
+    "en": "I ran as quickly as I could.",
+    "id": 202306,
+    "kana": "できるだけはやくはしった。",
+    "romaji": "Dekirudake hayaku hashitta."
+   }
+  ]
+ ],
+ "de": [
+  [
+   {
+    "ja": "公園で会えない？",
+    "en": "Can we meet at the park?",
+    "id": 11726736,
+    "kana": "こうえんであえない？",
+    "romaji": "Kouen de aenai?"
+   },
+   {
+    "ja": "家で待ってます。",
+    "en": "I'm waiting at home.",
+    "id": 12037982,
+    "kana": "いえでまってます。",
+    "romaji": "Ie de mattemasu."
+   },
+   {
+    "ja": "次の駅で降ります。",
+    "en": "I am getting off at the next station.",
+    "id": 150316,
+    "kana": "つぎのえきでおります。",
+    "romaji": "Tsugi no eki de orimasu."
+   }
+  ],
+  [
+   {
+    "ja": "彼は車で来ます。",
+    "en": "He'll come here by car.",
+    "id": 10558803,
+    "kana": "かれはくるまできます。",
+    "romaji": "Kare wa kuruma de kimasu."
+   },
+   {
+    "ja": "バスで行けるよ。",
+    "en": "You can get there by bus.",
+    "id": 11700119,
+    "kana": "バスでいけるよ。",
+    "romaji": "Basu de ikeru yo."
+   },
+   {
+    "ja": "列車で行きます。",
+    "en": "I'll come by train.",
+    "id": 13115756,
+    "kana": "れっしゃでいきます。",
+    "romaji": "Ressha de ikimasu."
+   }
+  ],
+  [
+   {
+    "ja": "風邪で頭が痛い。",
+    "en": "My head aches with a cold.",
+    "id": 83980,
+    "kana": "かぜであたまがいたい。",
+    "romaji": "Kaze de atama ga itai."
+   },
+   {
+    "ja": "雨で私は遅れた。",
+    "en": "I was late because of the rain.",
+    "id": 189645,
+    "kana": "あめでわたしはおくれた。",
+    "romaji": "Ame de watashi wa okureta."
+   },
+   {
+    "ja": "雨で遅れました。",
+    "en": "The rain made me late.",
+    "id": 11065593,
+    "kana": "あめでおくれました。",
+    "romaji": "Ame de okuremashita."
+   }
+  ],
+  [
+   {
+    "ja": "世界で一番愛してる。",
+    "en": "I love you more than anything in the world.",
+    "id": 3320353,
+    "kana": "せかいでいちばんあいしてる。",
+    "romaji": "Sekai de ichiban aishi teru."
+   },
+   {
+    "ja": "トムはクラスで一番だ。",
+    "en": "Tom is first in his class.",
+    "id": 200102,
+    "kana": "トムはクラスでいちばんだ。",
+    "romaji": "Tomu wa kurasu de ichiban da."
+   },
+   {
+    "ja": "世界で一番長い川は何？",
+    "en": "What is the longest river in the world?",
+    "id": 9329650,
+    "kana": "せかいでいちばんながいかわはなに？",
+    "romaji": "Sekai de ichiban nagai kawa wa nani?"
+   }
+  ],
+  [
+   {
+    "ja": "一人でできるの？",
+    "en": "Can you do that by yourself?",
+    "id": 9413637,
+    "kana": "いちにんでできるの？",
+    "romaji": "Ichinin de dekiru no?"
+   },
+   {
+    "ja": "一人でやれるよ。",
+    "en": "I can do it alone.",
+    "id": 10818004,
+    "kana": "いちにんでやれるよ。",
+    "romaji": "Ichinin de yareru yo."
+   },
+   {
+    "ja": "彼女は一人で来た。",
+    "en": "She came alone.",
+    "id": 91162,
+    "kana": "かのじょはいちにんできた。",
+    "romaji": "Kanojo wa ichinin de kita."
+   }
+  ]
+ ],
+ "demo": [
+  [
+   {
+    "ja": "日曜日でも、働きます。",
+    "en": "I work even on Sunday.",
+    "id": 6021,
+    "kana": "にちようびでも、はたらきます。",
+    "romaji": "Nichiyoubi demo, hatarakimasu."
+   },
+   {
+    "ja": "日曜日でも開いてますか。",
+    "en": "Is it open on Sunday?",
+    "id": 122169,
+    "kana": "にちようびでもひらいてますか。",
+    "romaji": "Nichiyoubi demo hiraitemasu ka."
+   },
+   {
+    "ja": "雨でもそこまで行きます。",
+    "en": "I will go there even if it rains.",
+    "id": 11394860,
+    "kana": "あめでもそこまでいきます。",
+    "romaji": "Ame de mo soko made ikimasu."
+   }
+  ],
+  [
+   {
+    "ja": "何でもするから。",
+    "en": "I'll do anything.",
+    "id": 187836,
+    "kana": "なにでもするから。",
+    "romaji": "Nani demo suru kara."
+   },
+   {
+    "ja": "何でも食べます。",
+    "en": "I'll eat anything.",
+    "id": 8534126,
+    "kana": "なにでもたべます。",
+    "romaji": "Nani demo tabemasu."
+   },
+   {
+    "ja": "誰でもできるよ。",
+    "en": "Anyone can do it.",
+    "id": 10787133,
+    "kana": "だれでもできるよ。",
+    "romaji": "Dare demo dekiru yo."
+   }
+  ],
+  [
+   {
+    "ja": "コーヒーでもどう？",
+    "en": "How about a little coffee?",
+    "id": 11563311,
+    "kana": "コーヒーでもどう？",
+    "romaji": "Koohii de mo dou?"
+   },
+   {
+    "ja": "お茶でも飲もうか？",
+    "en": "Shall we have some tea?",
+    "id": 11582986,
+    "kana": "おちゃでものもうか？",
+    "romaji": "Ocha demo nomou ka?"
+   },
+   {
+    "ja": "コーヒーでも飲め。",
+    "en": "Have some coffee.",
+    "id": 12049570,
+    "kana": "コーヒーでものめ。",
+    "romaji": "Koohii demo nome."
+   }
+  ],
+  [
+   {
+    "ja": "でも、これは良くない。",
+    "en": "However, this is not good.",
+    "id": 10952578,
+    "kana": "でも、これはよくない。",
+    "romaji": "Demo, kore wa yokunai."
+   },
+   {
+    "ja": "でも、肩が痛いんです。",
+    "en": "However, my shoulder hurts.",
+    "id": 13720471,
+    "kana": "でも、かたがいたいんです。",
+    "romaji": "Demo, kata ga itai n desu."
+   },
+   {
+    "ja": "でも、来なかったらどうするの。",
+    "en": "But what will you do if he doesn't come?",
+    "id": 202104,
+    "kana": "でも、こなかったらどうするの。",
+    "romaji": "Demo, konakattara dou suru no."
+   }
+  ]
+ ],
+ "e": [
+  [
+   {
+    "ja": "私は駅へ行った。",
+    "en": "I went to the station.",
+    "id": 158260,
+    "kana": "わたしはえきへいった。",
+    "romaji": "Watashi wa eki e itta."
+   },
+   {
+    "ja": "海外へ行きます。",
+    "en": "I'm going abroad.",
+    "id": 5961296,
+    "kana": "かいがいへいきます。",
+    "romaji": "Kaigai e ikimasu."
+   },
+   {
+    "ja": "うちへ帰ります。",
+    "en": "I'm going home.",
+    "id": 10911425,
+    "kana": "うちへかえります。",
+    "romaji": "Uchi e kaerimasu."
+   }
+  ],
+  [
+   {
+    "ja": "学校への近道だよ。",
+    "en": "It's a shortcut to the school.",
+    "id": 184379,
+    "kana": "がっこうへのちかみちだよ。",
+    "romaji": "Gakkou e no chikamichi da yo."
+   },
+   {
+    "ja": "勤勉は成功への道だ。",
+    "en": "Diligence is the way to success.",
+    "id": 179973,
+    "kana": "きんべんはせいこうへのみちだ。",
+    "romaji": "Kinben wa seikou e no michi da."
+   },
+   {
+    "ja": "成功への楽な道はない。",
+    "en": "There is no simple road to success.",
+    "id": 143238,
+    "kana": "せいこうへのらくなみちはない。",
+    "romaji": "Seikou e no raku na michi wanai."
+   }
+  ]
+ ],
  "ga": [
   [
    {
@@ -113,6 +514,640 @@
     "id": 9966195,
     "kana": "よるはすずしいが、ひるまはあつい。",
     "romaji": "Yoru wa suzushii ga, hiruma wa atsui."
+   }
+  ]
+ ],
+ "hodo": [
+  [
+   {
+    "ja": "彼は前ほど勉強しない。",
+    "en": "He doesn't study as hard as he used to.",
+    "id": 102981,
+    "kana": "かれはまえほどべんきょうしない。",
+    "romaji": "Kare wa mae hodo benkyou shinai."
+   },
+   {
+    "ja": "私は彼ほど身長がない。",
+    "en": "I am not as tall as he.",
+    "id": 153737,
+    "kana": "わたしはかれほどしんちょうがない。",
+    "romaji": "Watashi wa kare hodo shinchou ga nai."
+   },
+   {
+    "ja": "愛ほど尊いものはない。",
+    "en": "There's nothing as precious as love.",
+    "id": 1614179,
+    "kana": "あいほどとうといものはない。",
+    "romaji": "Ai hodo toutoi mono wanai."
+   }
+  ],
+  [
+   {
+    "ja": "３分ほどちょうだい。",
+    "en": "Give me three minutes.",
+    "id": 9191921,
+    "kana": "さんふんほどちょうだい。",
+    "romaji": "Sanfun hodo choudai."
+   },
+   {
+    "ja": "３分ほど待ちなさい。",
+    "en": "Wait just 3 minutes.",
+    "id": 10070841,
+    "kana": "さんふんほどまちなさい。",
+    "romaji": "Sanfun hodo machi nasai."
+   },
+   {
+    "ja": "５分ほど浸しましょう。",
+    "en": "Steep for about 5 minutes.",
+    "id": 9961024,
+    "kana": "ごふんほどひたしましょう。",
+    "romaji": "Gofun hodo hitashimashou."
+   }
+  ],
+  [
+   {
+    "ja": "早ければ早いほどいい。",
+    "en": "The sooner, the better.",
+    "id": 139697,
+    "kana": "はやければはやいほどいい。",
+    "romaji": "Hayakereba hayai hodo ii."
+   },
+   {
+    "ja": "多ければ多いほど良い。",
+    "en": "The more, the better.",
+    "id": 13066281,
+    "kana": "おおければおおいほどよい。",
+    "romaji": "Ookereba ooi hodo yoi."
+   },
+   {
+    "ja": "データはあればあるほどいい。",
+    "en": "The more data we have, the better.",
+    "id": 11045144,
+    "kana": "データはあればあるほどいい。",
+    "romaji": "Deeta wa areba aru hodo ii."
+   }
+  ]
+ ],
+ "ka": [
+  [
+   {
+    "ja": "家に来ませんか。",
+    "en": "Why don't you come visit us?",
+    "id": 4856,
+    "kana": "いえにきませんか。",
+    "romaji": "Ie ni kimasen ka."
+   },
+   {
+    "ja": "おいくつですか？",
+    "en": "How old are you?",
+    "id": 5078,
+    "kana": "おいくつですか？",
+    "romaji": "O ikutsu desu ka?"
+   },
+   {
+    "ja": "どこにいますか？",
+    "en": "Where are you?",
+    "id": 5319,
+    "kana": "どこにいますか？",
+    "romaji": "Doko ni imasu ka?"
+   }
+  ],
+  [
+   {
+    "ja": "お茶かコーヒーが飲みたいな。",
+    "en": "I would like tea or coffee.",
+    "id": 161228,
+    "kana": "おちゃかコーヒーがのみたいな。",
+    "romaji": "Ocha ka koohii ga nomitai na."
+   },
+   {
+    "ja": "紅茶かコーヒーはいかがですか。",
+    "en": "Care for tea or coffee?",
+    "id": 173507,
+    "kana": "こうちゃかコーヒーはいかがですか。",
+    "romaji": "Koucha ka koohii wa ikaga desu ka."
+   },
+   {
+    "ja": "お茶かコーヒーはいかがですか？",
+    "en": "Would you like some tea or coffee?",
+    "id": 8729175,
+    "kana": "おちゃかコーヒーはいかがですか？",
+    "romaji": "Ocha ka koohii wa ikaga desu ka?"
+   }
+  ],
+  [
+   {
+    "ja": "なにか問題でも？",
+    "en": "What's the matter?",
+    "id": 79874,
+    "kana": "なにかもんだいでも？",
+    "romaji": "Nani ka mondai demo?"
+   },
+   {
+    "ja": "誰か助けてくれ。",
+    "en": "Someone help me.",
+    "id": 136892,
+    "kana": "だれかたすけてくれ。",
+    "romaji": "Dare ka tasukete kure."
+   },
+   {
+    "ja": "何か食べようか。",
+    "en": "How about a bite?",
+    "id": 187940,
+    "kana": "なにかたべようか。",
+    "romaji": "Nani ka tabeyou ka."
+   }
+  ],
+  [
+   {
+    "ja": "今何時か分かる？",
+    "en": "Do you know what the time is?",
+    "id": 4636745,
+    "kana": "いまなんじかわかる？",
+    "romaji": "Ima nanji ka wakaru?"
+   },
+   {
+    "ja": "私が誰かわかる？",
+    "en": "Do you know who I am?",
+    "id": 10037930,
+    "kana": "わたしがだれかわかる？",
+    "romaji": "Watashi ga dare ka wakaru?"
+   },
+   {
+    "ja": "何の日か分かる？",
+    "en": "Do you know what day it is?",
+    "id": 11588808,
+    "kana": "なにのひかわかる？",
+    "romaji": "Nani no hi ka wakaru?"
+   }
+  ]
+ ],
+ "kara": [
+  [
+   {
+    "ja": "私は駅から歩いた。",
+    "en": "I walked from the station.",
+    "id": 158274,
+    "kana": "わたしはえきからあるいた。",
+    "romaji": "Watashi wa eki kara aruita."
+   },
+   {
+    "ja": "中国から来ました。",
+    "en": "I came from China.",
+    "id": 2672966,
+    "kana": "ちゅうごくからきました。",
+    "romaji": "Chuugoku kara kimashita."
+   },
+   {
+    "ja": "彼女は９時から働く。",
+    "en": "She works from nine.",
+    "id": 93484,
+    "kana": "かのじょはきゅうじからはたらく。",
+    "romaji": "Kanojo wa kyuuji kara hataraku."
+   }
+  ],
+  [
+   {
+    "ja": "トムから聞いた。",
+    "en": "Tom told me.",
+    "id": 10907051,
+    "kana": "トムからきいた。",
+    "romaji": "Tomu kara kiita."
+   },
+   {
+    "ja": "彼から電話をもらった。",
+    "en": "I had a phone call from him.",
+    "id": 1196408,
+    "kana": "かれからでんわをもらった。",
+    "romaji": "Kare kara denwa o moratta."
+   },
+   {
+    "ja": "トムから全部聞いたよ。",
+    "en": "I heard all about it from Tom.",
+    "id": 12167976,
+    "kana": "トムからぜんぶきいたよ。",
+    "romaji": "Tomu kara zenbu kiita yo."
+   }
+  ],
+  [
+   {
+    "ja": "眠いから、寝るね。",
+    "en": "I'm sleepy, so I'm going to bed.",
+    "id": 9199895,
+    "kana": "ねむいから、ねるね。",
+    "romaji": "Nemui kara, neru ne."
+   },
+   {
+    "ja": "もう遅いから、帰るよ。",
+    "en": "Since it's already late, I'll go home.",
+    "id": 10619357,
+    "kana": "もうおそいから、かえるよ。",
+    "romaji": "Mou osoi kara, kaeru yo."
+   },
+   {
+    "ja": "疲れたから、早く寝よっと。",
+    "en": "I'm tired, so I'm going to go to bed early.",
+    "id": 9199863,
+    "kana": "つかれたから、はやくねよっと。",
+    "romaji": "Tsukareta kara, hayaku neyo tto."
+   }
+  ],
+  [
+   {
+    "ja": "食べてから寝たよ。",
+    "en": "After we ate, we went to sleep.",
+    "id": 10617667,
+    "kana": "たべてからねたよ。",
+    "romaji": "Tabete kara neta yo."
+   },
+   {
+    "ja": "考えてから言いなさい。",
+    "en": "You should think before you speak.",
+    "id": 173468,
+    "kana": "かんがえてからいいなさい。",
+    "romaji": "Kangaete kara ii nasai."
+   },
+   {
+    "ja": "考えてから話しなさい。",
+    "en": "Think before you speak.",
+    "id": 3388440,
+    "kana": "かんがえてからはなしなさい。",
+    "romaji": "Kangaete kara hanashi nasai."
+   }
+  ],
+  [
+   {
+    "ja": "紙は木から作られる。",
+    "en": "Paper is made from wood.",
+    "id": 151205,
+    "kana": "かみはきからつくられる。",
+    "romaji": "Kami wa ki kara tsukurareru."
+   },
+   {
+    "ja": "紙は木材からできている。",
+    "en": "Paper is made from wood.",
+    "id": 151202,
+    "kana": "かみはもくざいからできている。",
+    "romaji": "Kami wa mokuzai kara dekite iru."
+   },
+   {
+    "ja": "小麦粉は小麦から作られる。",
+    "en": "Flour is made from wheat.",
+    "id": 146886,
+    "kana": "こむぎこはこむぎからつくられる。",
+    "romaji": "Komugiko wa komugi kara tsukurareru."
+   }
+  ]
+ ],
+ "koso": [
+  [
+   {
+    "ja": "今こそ行動する時だ。",
+    "en": "Now is the time for action.",
+    "id": 172857,
+    "kana": "いまこそこうどうするときだ。",
+    "romaji": "Ima koso koudou suru toki da."
+   },
+   {
+    "ja": "君こそ本当の働き者だ。",
+    "en": "You're a real hard worker.",
+    "id": 8670452,
+    "kana": "きみこそほんとうのはたらきものだ。",
+    "romaji": "Kimi koso hontou no hatarakimono da."
+   },
+   {
+    "ja": "今年こそ優勝できそうだ。",
+    "en": "This year in particular, it seems like we can win the championship.",
+    "id": 10990138,
+    "kana": "ことしこそゆうしょうできそうだ。",
+    "romaji": "Kotoshi koso yuushou dekisou da."
+   }
+  ],
+  [
+   {
+    "ja": "彼女のことを愛していたからこそ、結婚しなかったんだ。",
+    "en": "It's because I loved her that I didn't marry her.",
+    "id": 9451659,
+    "kana": "かのじょのことをあいしていたからこそ、けっこんしなかったんだ。",
+    "romaji": "Kanojo no koto o aishite ita kara koso, kekkon shinakatta n da."
+   }
+  ]
+ ],
+ "kurai": [
+  [
+   {
+    "ja": "彼は３０歳くらいだ。",
+    "en": "He is about thirty.",
+    "id": 1177058,
+    "kana": "かれはさんぜろさいくらいだ。",
+    "romaji": "Kare wa san zerosai kurai da."
+   },
+   {
+    "ja": "彼は４０歳くらいです。",
+    "en": "He is about forty.",
+    "id": 115111,
+    "kana": "かれはよんぜろさいくらいです。",
+    "romaji": "Kare wa yon zerosai kurai desu."
+   },
+   {
+    "ja": "トムは3歳くらいです。",
+    "en": "Tom is about three years old.",
+    "id": 8002419,
+    "kana": "トムはさんさいくらいです。",
+    "romaji": "Tomu wa sansai kurai desu."
+   }
+  ],
+  [
+   {
+    "ja": "どのくらい深い？",
+    "en": "How deep?",
+    "id": 200411,
+    "kana": "どのくらいふかい？",
+    "romaji": "Dono kurai fukai?"
+   },
+   {
+    "ja": "どのくらい高い？",
+    "en": "How high is it?",
+    "id": 200413,
+    "kana": "どのくらいたかい？",
+    "romaji": "Dono kurai takai?"
+   },
+   {
+    "ja": "どのくらい広い？",
+    "en": "How big?",
+    "id": 200414,
+    "kana": "どのくらいひろい？",
+    "romaji": "Dono kurai hiroi?"
+   }
+  ],
+  [
+   {
+    "ja": "信じられないくらいうまいね。",
+    "en": "That was fabulous.",
+    "id": 145732,
+    "kana": "しんじられないくらいうまいね。",
+    "romaji": "Shinjirarenai kurai umai ne."
+   },
+   {
+    "ja": "ヨットに乗れるくらいの風はある？",
+    "en": "Is it windy enough to go sailing?",
+    "id": 8799146,
+    "kana": "ヨットにのれるくらいのかぜはある？",
+    "romaji": "Yotto ni noreru kurai no kaze wa aru?"
+   },
+   {
+    "ja": "やっと家を買えるくらいになったよ。",
+    "en": "At last we can afford a house.",
+    "id": 10796809,
+    "kana": "やっといえをかえるくらいになったよ。",
+    "romaji": "Yatto ie o kaeru kurai ni natta yo."
+   }
+  ]
+ ],
+ "made": [
+  [
+   {
+    "ja": "空港まで送るよ。",
+    "en": "I'll drive you to the airport.",
+    "id": 179328,
+    "kana": "くうこうまでおくるよ。",
+    "romaji": "Kuukou made okuru yo."
+   },
+   {
+    "ja": "彼は駅まで行った。",
+    "en": "He went as far as the station.",
+    "id": 109591,
+    "kana": "かれはえきまでいった。",
+    "romaji": "Kare wa eki made itta."
+   },
+   {
+    "ja": "私は駅まで歩いた。",
+    "en": "I walked as far as the station.",
+    "id": 158253,
+    "kana": "わたしはえきまであるいた。",
+    "romaji": "Watashi wa eki made aruita."
+   }
+  ],
+  [
+   {
+    "ja": "今まで何してたの？",
+    "en": "What have you been doing all this while?",
+    "id": 11241492,
+    "kana": "いままでなにしてたの？",
+    "romaji": "Ima made nani shi teta no?"
+   },
+   {
+    "ja": "明日までいなさい。",
+    "en": "Stay until tomorrow.",
+    "id": 12703164,
+    "kana": "あしたまでいなさい。",
+    "romaji": "Ashita made i nasai."
+   },
+   {
+    "ja": "朝まで一緒にいよう。",
+    "en": "Stay with me till dawn.",
+    "id": 126223,
+    "kana": "あさまでいっしょにいよう。",
+    "romaji": "Asa made issho ni iyou."
+   }
+  ],
+  [
+   {
+    "ja": "六時までに戻る。",
+    "en": "I'll be back by six o'clock.",
+    "id": 152249,
+    "kana": "ろくじまでにもどる。",
+    "romaji": "Rokuji made ni modoru."
+   },
+   {
+    "ja": "９時までには戻る。",
+    "en": "I will be back by nine.",
+    "id": 234905,
+    "kana": "きゅうじまでにはもどる。",
+    "romaji": "Kyuuji made ni wa modoru."
+   },
+   {
+    "ja": "六時までに戻ります。",
+    "en": "I'll be back by six o'clock.",
+    "id": 1055803,
+    "kana": "ろくじまでにもどります。",
+    "romaji": "Rokuji made ni modorimasu."
+   }
+  ]
+ ],
+ "mo": [
+  [
+   {
+    "ja": "彼もそれを見た。",
+    "en": "He saw it also.",
+    "id": 98805,
+    "kana": "かれもそれをみた。",
+    "romaji": "Kare mo sore o mita."
+   },
+   {
+    "ja": "私も元気ですよ。",
+    "en": "I'm fine too.",
+    "id": 152193,
+    "kana": "わたしもげんきですよ。",
+    "romaji": "Watashi mo genki desu yo."
+   },
+   {
+    "ja": "私も１７歳です。",
+    "en": "I am seventeen years old, too.",
+    "id": 152225,
+    "kana": "わたしもいちななさいです。",
+    "romaji": "Watashi mo ichi nanasai desu."
+   }
+  ],
+  [
+   {
+    "ja": "猫も犬も大好きだよ。",
+    "en": "I love both cats and dogs.",
+    "id": 12976408,
+    "kana": "ねこもいぬもだいすきだよ。",
+    "romaji": "Neko mo inu mo daisuki da yo."
+   },
+   {
+    "ja": "トムも私も疲れていた。",
+    "en": "Both Tom and I were tired.",
+    "id": 8662757,
+    "kana": "トムもわたしもつかれていた。",
+    "romaji": "Tomu mo watashi mo tsukarete ita."
+   },
+   {
+    "ja": "トムも私も高校生です。",
+    "en": "Tom and I are both high school students.",
+    "id": 12146406,
+    "kana": "トムもわたしもこうこうせいです。",
+    "romaji": "Tomu mo watashi mo koukousei desu."
+   }
+  ],
+  [
+   {
+    "ja": "誰も来なかった。",
+    "en": "Nobody came.",
+    "id": 5093,
+    "kana": "だれもこなかった。",
+    "romaji": "Dare mo konakatta."
+   },
+   {
+    "ja": "何も忘れてない？",
+    "en": "Are you sure you haven't forgotten anything?",
+    "id": 187660,
+    "kana": "なにもわすれてない？",
+    "romaji": "Nani mo wasure tenai?"
+   },
+   {
+    "ja": "何も変わらない。",
+    "en": "That won't change anything.",
+    "id": 187662,
+    "kana": "なにもかわらない。",
+    "romaji": "Nani mo kawaranai."
+   }
+  ],
+  [
+   {
+    "ja": "２時間も待たされた。",
+    "en": "I was kept waiting for as long as two hours.",
+    "id": 235489,
+    "kana": "にじかんもまたされた。",
+    "romaji": "Nijikan mo matasareta."
+   },
+   {
+    "ja": "２時間も待てないよ。",
+    "en": "Two hours is too long to wait.",
+    "id": 235490,
+    "kana": "にじかんもまてないよ。",
+    "romaji": "Nijikan mo matenai yo."
+   },
+   {
+    "ja": "試験は３時間もある。",
+    "en": "The exam is 3 hours long.",
+    "id": 11038570,
+    "kana": "しけんはさんじかんもある。",
+    "romaji": "Shiken wa sanjikan mo aru."
+   }
+  ]
+ ],
+ "nado": [
+  [
+   {
+    "ja": "２、４、６などは偶数です。",
+    "en": "Two, four, six, etc. are even numbers.",
+    "id": 235605,
+    "kana": "に、よん、ろくなどはぐうすうです。",
+    "romaji": "Ni, yon, roku nado wa guusuu desu."
+   },
+   {
+    "ja": "家にお米や缶詰などストックしてる？",
+    "en": "Do you stock things like rice and canned foods at home?",
+    "id": 10661517,
+    "kana": "いえにおべいやかんづめなどストックしてる？",
+    "romaji": "Ie ni o bei ya kanzume nado sutokku shi teru?"
+   },
+   {
+    "ja": "味噌、納豆などの発酵食品は健康にいい。",
+    "en": "Fermented foods like miso and natto are good for your health.",
+    "id": 11045396,
+    "kana": "みそ、なっとうなどのはっこうしょくひんはけんこうにいい。",
+    "romaji": "Miso, nattou nado no hakkou shokuhin wa kenkou ni ii."
+   }
+  ],
+  [
+   {
+    "ja": "お茶などいかがでしょう。",
+    "en": "Would you like tea or something?",
+    "id": 1987791,
+    "kana": "おちゃなどいかがでしょう。",
+    "romaji": "Ocha nado ikaga deshou."
+   }
+  ]
+ ],
+ "ne": [
+  [
+   {
+    "ja": "彼は冷静ですね。",
+    "en": "He is cool, isn't he?",
+    "id": 98914,
+    "kana": "かれはれいせいですね。",
+    "romaji": "Kare wa reisei desu ne."
+   },
+   {
+    "ja": "大きくなったね。",
+    "en": "How you've grown!",
+    "id": 137759,
+    "kana": "おおきくなったね。",
+    "romaji": "Ookiku natta ne."
+   },
+   {
+    "ja": "相変わらずだね。",
+    "en": "You never change, do you?",
+    "id": 140423,
+    "kana": "あいかわらずだね。",
+    "romaji": "Aikawarazu da ne."
+   }
+  ],
+  [
+   {
+    "ja": "天気、悪いよね。",
+    "en": "The weather's bad, isn't it?",
+    "id": 1167506,
+    "kana": "てんき、わるいよね。",
+    "romaji": "Tenki, warui yo ne."
+   },
+   {
+    "ja": "何とかなるよね？",
+    "en": "It's going to be all right, isn't it?",
+    "id": 9030431,
+    "kana": "なんとかなるよね？",
+    "romaji": "Nantoka naru yo ne?"
+   },
+   {
+    "ja": "泳げるんだよね？",
+    "en": "You can swim, can't you?",
+    "id": 9834909,
+    "kana": "およげるんだよね？",
+    "romaji": "Oyogeru n da yo ne?"
    }
   ]
  ],
@@ -325,6 +1360,123 @@
    }
   ]
  ],
+ "no": [
+  [
+   {
+    "ja": "あなたの名前は？",
+    "en": "What is your name?",
+    "id": 5061,
+    "kana": "あなたのなまえは？",
+    "romaji": "Anata no namae wa?"
+   },
+   {
+    "ja": "彼女の髪は短い。",
+    "en": "She has short hair.",
+    "id": 94068,
+    "kana": "かのじょのかみはみじかい。",
+    "romaji": "Kanojo no kami wa mijikai."
+   },
+   {
+    "ja": "彼の靴は茶色だ。",
+    "en": "His shoes are brown.",
+    "id": 117753,
+    "kana": "かれのくつはちゃいろだ。",
+    "romaji": "Kare no kutsu wa chairo da."
+   }
+  ],
+  [
+   {
+    "ja": "日本の家は小さい。",
+    "en": "Japanese houses are small.",
+    "id": 122658,
+    "kana": "にっぽんのいえはちいさい。",
+    "romaji": "Nippon no ie wa chiisai."
+   },
+   {
+    "ja": "彼は英語の先生です。",
+    "en": "He is a teacher of English.",
+    "id": 109699,
+    "kana": "かれはえいごのせんせいです。",
+    "romaji": "Kare wa eigo no sensei desu."
+   },
+   {
+    "ja": "私は日本の学生です。",
+    "en": "I'm a Japanese student.",
+    "id": 2352879,
+    "kana": "わたしはにっぽんのがくせいです。",
+    "romaji": "Watashi wa nippon no gakusei desu."
+   }
+  ],
+  [
+   {
+    "ja": "黒いのが私のよ。",
+    "en": "The black one is mine.",
+    "id": 9043986,
+    "kana": "くろいのがわたしのよ。",
+    "romaji": "Kuroi no ga watashi no yo."
+   },
+   {
+    "ja": "青いのはありますか。",
+    "en": "Do you have any in blue?",
+    "id": 1077377,
+    "kana": "あおいのはありますか。",
+    "romaji": "Aoi no wa arimasu ka."
+   },
+   {
+    "ja": "一番高いのにします。",
+    "en": "I'll take the most expensive one.",
+    "id": 9149298,
+    "kana": "いちばんたかいのにします。",
+    "romaji": "Ichiban takai no ni shimasu."
+   }
+  ],
+  [
+   {
+    "ja": "歌うのが得意です。",
+    "en": "I'm good at singing.",
+    "id": 157996,
+    "kana": "うたうのがとくいです。",
+    "romaji": "Utau no ga tokui desu."
+   },
+   {
+    "ja": "彼は歌うのが上手だ。",
+    "en": "He is good at singing.",
+    "id": 109201,
+    "kana": "かれはうたうのがじょうずだ。",
+    "romaji": "Kare wa utau no ga jouzu da."
+   },
+   {
+    "ja": "寝るのが好きなんだ。",
+    "en": "I like sleeping.",
+    "id": 145666,
+    "kana": "ねるのがすきなんだ。",
+    "romaji": "Neru no ga suki na n da."
+   }
+  ],
+  [
+   {
+    "ja": "ここから遠いの？",
+    "en": "Is it far from here?",
+    "id": 5055,
+    "kana": "ここからとおいの？",
+    "romaji": "Koko kara tooi no?"
+   },
+   {
+    "ja": "勉強は難しいの？",
+    "en": "Is the school work hard?",
+    "id": 83293,
+    "kana": "べんきょうはむずかしいの？",
+    "romaji": "Benkyou wa muzukashii no?"
+   },
+   {
+    "ja": "彼はいくつなの？",
+    "en": "How old is he?",
+    "id": 114689,
+    "kana": "かれはいくつなの？",
+    "romaji": "Kare wa ikutsu na no?"
+   }
+  ]
+ ],
  "o": [
   [
    {
@@ -396,6 +1548,219 @@
    }
   ]
  ],
+ "sae": [
+  [
+   {
+    "ja": "そして十分な水さえない。",
+    "en": "And there is not even enough water.",
+    "id": 213496,
+    "kana": "そしてじゅうぶんなみずさえない。",
+    "romaji": "Soshite juubun na mizu sae nai."
+   },
+   {
+    "ja": "名前さえ言わないつもり？",
+    "en": "Aren't you even going to tell me your name?",
+    "id": 10135988,
+    "kana": "なまえさえいわないつもり？",
+    "romaji": "Namae sae iwanai tsumori?"
+   },
+   {
+    "ja": "子供でさえもそれはわかる。",
+    "en": "Even a child can understand that.",
+    "id": 168690,
+    "kana": "こどもでさえもそれはわかる。",
+    "romaji": "Kodomo de sae mo sore wa wakaru."
+   }
+  ],
+  [
+   {
+    "ja": "水さえあればいい。",
+    "en": "We only need water.",
+    "id": 12453472,
+    "kana": "みずさえあればいい。",
+    "romaji": "Mizu sae areba ii."
+   },
+   {
+    "ja": "雨がやみさえすればなあ。",
+    "en": "If only the rain would stop.",
+    "id": 189829,
+    "kana": "あめがやみさえすればなあ。",
+    "romaji": "Ame ga yami sae sureba naa."
+   },
+   {
+    "ja": "水がありさえすればいい。",
+    "en": "All we need is water.",
+    "id": 10516148,
+    "kana": "みずがありさえすればいい。",
+    "romaji": "Mizu ga ari sae sureba ii."
+   }
+  ]
+ ],
+ "shika": [
+  [
+   {
+    "ja": "金は少ししかない。",
+    "en": "I have little money.",
+    "id": 179727,
+    "kana": "きんはすこししかない。",
+    "romaji": "Kin wa sukoshi shika nai."
+   },
+   {
+    "ja": "私しか居ないのか？",
+    "en": "Am I alone here?",
+    "id": 2353997,
+    "kana": "わたししかいないのか？",
+    "romaji": "Watashi shika inai no ka?"
+   },
+   {
+    "ja": "あと1日しかない。",
+    "en": "There's only a day left.",
+    "id": 2464847,
+    "kana": "あといちにちしかない。",
+    "romaji": "Ato ichinichi shika nai."
+   }
+  ],
+  [
+   {
+    "ja": "自分でやるしかないよ。",
+    "en": "You'll have to do that on your own.",
+    "id": 11752934,
+    "kana": "じぶんでやるしかないよ。",
+    "romaji": "Jibun de yaru shika nai yo."
+   },
+   {
+    "ja": "座って待つしかなかった。",
+    "en": "There was no choice but to sit and wait.",
+    "id": 170846,
+    "kana": "すわってまつしかなかった。",
+    "romaji": "Suwatte matsu shika nakatta."
+   },
+   {
+    "ja": "行くしかなかったんだよ。",
+    "en": "I had no choice but to go.",
+    "id": 9118444,
+    "kana": "いくしかなかったんだよ。",
+    "romaji": "Iku shika nakatta n da yo."
+   }
+  ]
+ ],
+ "to": [
+  [
+   {
+    "ja": "姉と弟がいます。",
+    "en": "I have a sister and a brother.",
+    "id": 11047968,
+    "kana": "あねとおとうとがいます。",
+    "romaji": "Ane to otouto ga imasu."
+   },
+   {
+    "ja": "彼と私は先生です。",
+    "en": "He and I are teachers.",
+    "id": 119188,
+    "kana": "かれとわたしはせんせいです。",
+    "romaji": "Kare to watashi wa sensei desu."
+   },
+   {
+    "ja": "彼と私は兄弟です。",
+    "en": "He and I are brothers.",
+    "id": 119189,
+    "kana": "かれとわたしはきょうだいです。",
+    "romaji": "Kare to watashi wa kyoudai desu."
+   }
+  ],
+  [
+   {
+    "ja": "トムと遊びたい？",
+    "en": "Do you want to play with Tom?",
+    "id": 10593098,
+    "kana": "トムとあそびたい？",
+    "romaji": "Tomu to asobitai?"
+   },
+   {
+    "ja": "誰かトムと話した？",
+    "en": "Has anybody spoken to Tom?",
+    "id": 3597407,
+    "kana": "だれかトムとはなした？",
+    "romaji": "Dare ka tomu to hanashita?"
+   },
+   {
+    "ja": "トムと話すの嫌だ。",
+    "en": "I don't want to talk to Tom.",
+    "id": 10736094,
+    "kana": "トムとはなすのいやだ。",
+    "romaji": "Tomu to hanasu no iya da."
+   }
+  ],
+  [
+   {
+    "ja": "彼は来ると思う。",
+    "en": "I think he'll come.",
+    "id": 99142,
+    "kana": "かれはくるとおもう。",
+    "romaji": "Kare wa kuru to omou."
+   },
+   {
+    "ja": "彼は誰だと思う？",
+    "en": "Who do you think he is?",
+    "id": 102306,
+    "kana": "かれはだれだとおもう？",
+    "romaji": "Kare wa dare da to omou?"
+   },
+   {
+    "ja": "晴れだと思うよ。",
+    "en": "I think it will be sunny.",
+    "id": 143025,
+    "kana": "はれだとおもうよ。",
+    "romaji": "Hare da to omou yo."
+   }
+  ],
+  [
+   {
+    "ja": "よく見ると、虫がいるよ。",
+    "en": "If you look carefully, you'll find some insects.",
+    "id": 10380252,
+    "kana": "よくみると、むしがいるよ。",
+    "romaji": "Yoku miru to, mushi ga iru yo."
+   },
+   {
+    "ja": "夏になると、むし暑くなる。",
+    "en": "It gets hot and humid in summer.",
+    "id": 187252,
+    "kana": "なつになると、むしあつくなる。",
+    "romaji": "Natsu ni naru to, mushiatsuku naru."
+   },
+   {
+    "ja": "その話聞くと、笑っちゃう。",
+    "en": "I can't stop laughing when I hear that story.",
+    "id": 10723747,
+    "kana": "そのはなしきくと、わらっちゃう。",
+    "romaji": "Sono hanashi kiku to, wara chau."
+   }
+  ],
+  [
+   {
+    "ja": "彼女と同じ意見です。",
+    "en": "I agreed with her.",
+    "id": 1218591,
+    "kana": "かのじょとおなじいけんです。",
+    "romaji": "Kanojo to onaji iken desu."
+   },
+   {
+    "ja": "彼は彼女と同じ身長だ。",
+    "en": "He is as tall as her.",
+    "id": 101063,
+    "kana": "かれはかのじょとおなじしんちょうだ。",
+    "romaji": "Kare wa kanojo to onaji shinchou da."
+   },
+   {
+    "ja": "これは注文と違います。",
+    "en": "This isn't what I ordered.",
+    "id": 2255796,
+    "kana": "これはちゅうもんとちがいます。",
+    "romaji": "Kore wa chuumon to chigaimasu."
+   }
+  ]
+ ],
  "wa": [
   [
    {
@@ -464,6 +1829,173 @@
     "id": 1504934,
     "kana": "ろくじにはもどるよ。",
     "romaji": "Rokuji ni wa modoru yo."
+   }
+  ]
+ ],
+ "ya": [
+  [
+   {
+    "ja": "魚や肉を売っているんだよ。",
+    "en": "They sell fish and meat.",
+    "id": 182093,
+    "kana": "さかなやにくをうっているんだよ。",
+    "romaji": "Sakana ya niku o utte iru n da yo."
+   },
+   {
+    "ja": "新鮮な野菜や果物は健康にいい。",
+    "en": "Fresh fruit and vegetables are good for your health.",
+    "id": 2976568,
+    "kana": "しんせんなやさいやくだものはけんこうにいい。",
+    "romaji": "Shinsen na yasai ya kudamono wa kenkou ni ii."
+   },
+   {
+    "ja": "冷蔵庫の中に野菜や卵があります。",
+    "en": "There are vegetables and eggs in the refrigerator.",
+    "id": 10984940,
+    "kana": "れいぞうこのなかにやさいやたまごがあります。",
+    "romaji": "Reizouko no naka ni yasai ya tamago ga arimasu."
+   }
+  ],
+  [
+   {
+    "ja": "家にお米や缶詰などストックしてる？",
+    "en": "Do you stock things like rice and canned foods at home?",
+    "id": 10661517,
+    "kana": "いえにおべいやかんづめなどストックしてる？",
+    "romaji": "Ie ni o bei ya kanzume nado sutokku shi teru?"
+   },
+   {
+    "ja": "私たちはサンドイッチやケーキなどを食べた。",
+    "en": "We ate sandwiches, cakes, and so on.",
+    "id": 166510,
+    "kana": "わたしたちはサンドイッチやケーキなどをたべた。",
+    "romaji": "Watashitachi wa sandoitchi ya keeki nado o tabeta."
+   },
+   {
+    "ja": "彼はライオンやゾウなどたくさんの動物を銃で撃った。",
+    "en": "He shot many lions, elephants, and other animals.",
+    "id": 2064061,
+    "kana": "かれはライオンやゾウなどたくさんのどうぶつをじゅうでうった。",
+    "romaji": "Kare wa raion ya zou nado takusan no doubutsu o juu de utta."
+   }
+  ]
+ ],
+ "yo": [
+  [
+   {
+    "ja": "夕食ができたよ。",
+    "en": "Dinner is ready.",
+    "id": 79116,
+    "kana": "ゆうしょくができたよ。",
+    "romaji": "Yuushoku ga dekita yo."
+   },
+   {
+    "ja": "歩くの疲れたよ。",
+    "en": "I am tired from walking.",
+    "id": 81753,
+    "kana": "あるくのつかれたよ。",
+    "romaji": "Aruku no tsukareta yo."
+   },
+   {
+    "ja": "聞こえませんよ。",
+    "en": "I can't hear you.",
+    "id": 83623,
+    "kana": "きこえませんよ。",
+    "romaji": "Kikoemasen yo."
+   }
+  ],
+  [
+   {
+    "ja": "息抜きしようよ。",
+    "en": "Let's ease up.",
+    "id": 139893,
+    "kana": "いきぬきしようよ。",
+    "romaji": "Ikinuki shiyou yo."
+   },
+   {
+    "ja": "酒でも飲もうよ。",
+    "en": "Let's have a drink or something.",
+    "id": 148456,
+    "kana": "さけでものもうよ。",
+    "romaji": "Sake demo nomou yo."
+   },
+   {
+    "ja": "音楽を聞こうよ。",
+    "en": "Let's listen to some music.",
+    "id": 188264,
+    "kana": "おんがくをきこうよ。",
+    "romaji": "Ongaku o kikou yo."
+   }
+  ],
+  [
+   {
+    "ja": "誤解しないでよ。",
+    "en": "Don't get me wrong.",
+    "id": 174212,
+    "kana": "ごかいしないでよ。",
+    "romaji": "Gokai shinaide yo."
+   },
+   {
+    "ja": "脅かさないでよ。",
+    "en": "Don't scare me like that!",
+    "id": 180084,
+    "kana": "おびやかさないでよ。",
+    "romaji": "Obiyakasanaide yo."
+   },
+   {
+    "ja": "それを見せてよ。",
+    "en": "Let me have a look at it.",
+    "id": 204605,
+    "kana": "それをみせてよ。",
+    "romaji": "Sore o misete yo."
+   }
+  ]
+ ],
+ "yori": [
+  [
+   {
+    "ja": "彼は君より強い。",
+    "en": "He's stronger than you.",
+    "id": 108038,
+    "kana": "かれはきみよりつよい。",
+    "romaji": "Kare wa kimi yori tsuyoi."
+   },
+   {
+    "ja": "金は鉄より重い。",
+    "en": "Gold is heavier than iron.",
+    "id": 179719,
+    "kana": "きんはてつよりおもい。",
+    "romaji": "Kin wa tetsu yori omoi."
+   },
+   {
+    "ja": "弟は俺より強い。",
+    "en": "My brother is stronger than me.",
+    "id": 8584535,
+    "kana": "おとうとはおれよりつよい。",
+    "romaji": "Otouto wa ore yori tsuyoi."
+   }
+  ],
+  [
+   {
+    "ja": "夏より春の方が好き。",
+    "en": "I prefer spring to summer.",
+    "id": 10741336,
+    "kana": "なつよりはるのほうがすき。",
+    "romaji": "Natsu yori haru no hou ga suki."
+   },
+   {
+    "ja": "赤より青の方が好き。",
+    "en": "I like blue better than red.",
+    "id": 10989488,
+    "kana": "あかよりあおのほうがすき。",
+    "romaji": "Aka yori ao no hou ga suki."
+   },
+   {
+    "ja": "ラムより牛の方が好き。",
+    "en": "I like beef more than lamb.",
+    "id": 11512416,
+    "kana": "ラムよりうしのほうがすき。",
+    "romaji": "Ramu yori ushi no hou ga suki."
    }
   ]
  ]

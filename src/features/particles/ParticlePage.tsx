@@ -36,7 +36,7 @@ export function ParticlePage({ particle, patterns }: { particle: Particle; patte
         <span
           aria-hidden="true"
           lang="ja"
-          className="bg-primary text-primary-foreground flex size-28 items-center justify-center rounded-lg text-6xl font-black shadow-[0_4px_0_var(--color-blue-ink-edge)]"
+          className="bg-primary text-primary-foreground flex h-28 min-w-28 items-center px-4 whitespace-nowrap justify-center rounded-lg text-6xl font-black shadow-[0_4px_0_var(--color-blue-ink-edge)]"
         >
           {particle.particle}
         </span>

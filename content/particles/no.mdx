@@ -1,0 +1,26 @@
+---
+particle: の
+romaji: no
+level: N5
+gloss: joins two Nouns, and turns a Verb into a Noun
+uses:
+  - title: Whose
+    structure: Noun + の + Noun
+    match: ^(?:私|僕|彼|彼女|あなた|父|母|兄|姉|弟|妹|トム)の
+    exclude: [117484]
+  - title: What kind, from where, or about what
+    structure: Noun + の + Noun
+    match: (?:日本|英語|日本語|数学|歴史|音楽|東京|京都|木|紙|夏|冬)の(?:本|先生|車|会社|学生|映画|歌|家|箱|町|大学|休み|テスト|授業)
+  - title: The one, in place of a Noun
+    structure: i-Adj + の
+    match: (?:赤い|青い|白い|黒い|大きい|小さい|新しい|古い|安い|高い)の(?:が|を|は|に|で|も|です)
+    exclude: [3555812]
+  - title: Doing something, as a Noun
+    structure: Verb-dict + の + が / は / を
+    match: (?:る|う|く|す|む|ぶ|ぬ|つ|ぐ)の(?:が(?:好き|嫌い|上手|下手|得意|苦手|楽しい|難しい|大変)|は(?:楽しい|難しい|大変|簡単|危険)|を(?:忘れ|見|聞|手伝|待))
+  - title: A soft question, in casual speech
+    structure: Sentence + の
+    match: の[？?]$
+---
+
+The first Noun describes the second: 日本の車 is a car from Japan. In a long chain, each の adds one more step: 私の友達の車.

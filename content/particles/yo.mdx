@@ -1,0 +1,19 @@
+---
+particle: よ
+romaji: yo
+level: N5
+gloss: tells the listener something new, at the end of a sentence
+uses:
+  - title: Telling the listener something new
+    structure: Sentence + よ
+    match: (?:です|ます|ました|でした|ません|だ|た|い)よ[。！!]?$
+    exclude: [80903]
+  - title: Pushing a suggestion
+    structure: Verb-volitional + よ
+    match: (?:ましょう|よう|ろう|こう|そう|ごう|とう|もう|のう|ぼう)よ[。！!]?$
+  - title: A strong request
+    structure: Verb-te + よ
+    match: (?:て|で)よ[。！!]?$
+---
+
+よ tells the listener something they do not know yet. Too much よ can sound pushy.

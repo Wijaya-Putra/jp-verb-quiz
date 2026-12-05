@@ -1,0 +1,25 @@
+---
+particle: で
+romaji: de
+level: N5
+gloss: marks where an action happens, or the means, the cause or the scope
+uses:
+  - title: The place of an action
+    structure: Place + で + Verb
+    match: (?:家|部屋|学校|図書館|公園|店|駅|台所|会社|レストラン|プール|海|川|庭|教室)で(?!す|し|は|も|あ)
+    exclude: [2313071, 102416, 103023]
+  - title: The means, such as a vehicle, a tool or a language
+    structure: Noun + で + Verb
+    match: (?:バス|電車|車|自転車|タクシー|飛行機|船|地下鉄|箸|はし|ペン|鉛筆|ナイフ|英語|日本語|フランス語|電話|メール)で(?!す|し)
+  - title: The cause
+    structure: Noun + で + Verb
+    match: (?:病気|風邪|かぜ|事故|雨|雪|地震|台風|火事|けが|怪我)で(?!す|し|は|も)
+  - title: The scope of "the most"
+    structure: Noun + で + 一番 + Adjective
+    match: で(?:一番|いちばん)
+  - title: How many people, or the total
+    structure: Number + で + Verb
+    match: (?:一人|ひとり|二人|ふたり|三人|みんな|皆|全部|家族)で(?!す|し|は|も)
+---
+
+で marks where an action happens. With ある or いる, use に for the place, not で.
