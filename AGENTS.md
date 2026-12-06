@@ -9,3 +9,5 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 <!-- END:nextjs-agent-rules -->
 
 Verify a change with `npm run check` (type check, lint, tests). `npm run forms -- <Word>` prints every Form of a Word.
+
+Git pushes do not deploy (`git.deploymentEnabled: false` in `vercel.json`, to save Vercel deployment quota). Do not turn auto-deploy back on. Deploy only when the user asks, with `vercel --prod` from a clean, up-to-date `main`: it uploads local files, not the GitHub commit.
