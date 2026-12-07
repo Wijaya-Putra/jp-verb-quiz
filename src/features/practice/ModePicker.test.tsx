@@ -4,31 +4,32 @@ import { ModePicker } from './ModePicker'
 
 afterEach(cleanup)
 
-const props = { meaning: false, onMeaning: () => {} }
+const props = { mode: 'conjugation' as const, onMode: () => {} }
+const NAMES = ['Conjugation', 'Meaning Quiz', 'Particles']
 
 describe('ModePicker', () => {
-  it('shows only Conjugation and the Meaning Quiz; Conjugation is selected (issue #115)', () => {
+  it('shows Conjugation, the Meaning Quiz and Particles; Conjugation is selected (issues #115, #121)', () => {
     render(<ModePicker {...props} />)
-    expect(screen.getAllByRole('button').map((b) => b.firstChild?.textContent)).toEqual(['Conjugation', 'Meaning Quiz'])
+    expect(screen.getAllByRole('button').map((b) => b.firstChild?.textContent)).toEqual(NAMES)
     expect(screen.getByRole('button', { name: 'Conjugation' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByRole('button', { name: 'Meaning Quiz' })).toHaveAttribute('aria-pressed', 'false')
   })
 
   it('explains each mode in one line (issue #73)', () => {
     render(<ModePicker {...props} />)
-    for (const name of ['Conjugation', 'Meaning Quiz']) expect(screen.getByRole('button', { name })).toHaveAccessibleDescription(/\w/)
+    for (const name of NAMES) expect(screen.getByRole('button', { name })).toHaveAccessibleDescription(/\w/)
   })
 
-  it('selects the Meaning Quiz, and Conjugation again', () => {
-    const onMeaning = vi.fn()
-    const { rerender } = render(<ModePicker {...props} onMeaning={onMeaning} />)
-    fireEvent.click(screen.getByRole('button', { name: 'Meaning Quiz' }))
-    expect(onMeaning).toHaveBeenLastCalledWith(true)
+  it('selects another mode, and Conjugation again', () => {
+    const onMode = vi.fn()
+    const { rerender } = render(<ModePicker {...props} onMode={onMode} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Particles' }))
+    expect(onMode).toHaveBeenLastCalledWith('particles')
 
-    rerender(<ModePicker {...props} meaning onMeaning={onMeaning} />)
+    rerender(<ModePicker mode="meaning" onMode={onMode} />)
     expect(screen.getByRole('button', { name: 'Meaning Quiz' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByRole('button', { name: 'Conjugation' })).toHaveAttribute('aria-pressed', 'false')
     fireEvent.click(screen.getByRole('button', { name: 'Conjugation' }))
-    expect(onMeaning).toHaveBeenLastCalledWith(false)
+    expect(onMode).toHaveBeenLastCalledWith('conjugation')
   })
 })

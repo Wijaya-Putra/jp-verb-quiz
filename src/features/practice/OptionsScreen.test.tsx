@@ -13,10 +13,12 @@ afterEach(() => {
 function makeEngine(overrides: Partial<Engine> = {}): Engine {
   return {
     options: DEFAULT_OPTIONS,
+    mode: 'conjugation',
     poolSize: 100,
     startError: null,
     setFlag: vi.fn(),
     setFlags: vi.fn(),
+    setMode: vi.fn(),
     setQuestionFocus: vi.fn(),
     setNumQuestions: vi.fn(),
     setDisplayMode: vi.fn(),
@@ -149,7 +151,7 @@ describe('OptionsScreen — Answer Style (issue #116)', () => {
   })
 
   it('turns Typed off in the Meaning Quiz, with the note "This mode is Choice only." (issue #118)', () => {
-    renderScreen({ options: { ...DEFAULT_OPTIONS, answerStyle: 'typed', flags: { ...DEFAULT_OPTIONS.flags, meaning_quiz: true } } })
+    renderScreen({ mode: 'meaning', options: { ...DEFAULT_OPTIONS, answerStyle: 'typed', flags: { ...DEFAULT_OPTIONS.flags, meaning_quiz: true } } })
     expect(screen.getByRole('button', { name: 'Typed' })).toBeDisabled()
     expect(screen.getByRole('button', { name: 'Choice (4 choices)' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByText('This mode is Choice only.')).toBeInTheDocument()

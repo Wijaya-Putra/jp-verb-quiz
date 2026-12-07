@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
-import { DISPLAY_MODE_OPTIONS, FORM_OPTION_KEYS, GROUP_OPTION_KEYS, LEVEL_OPTION_KEYS, type AnswerStyle } from '@/engine'
+import { DEFAULT_PARTICLES, DISPLAY_MODE_OPTIONS, FORM_OPTION_KEYS, GROUP_OPTION_KEYS, LEVEL_OPTION_KEYS, particleFlag, type AnswerStyle, type ParticleQuestionsMap } from '@/engine'
 import type { useQuizEngine } from '@/features/practice/useQuizEngine'
 import { cn } from '@/lib/utils'
 import { ModePicker } from './ModePicker'
@@ -30,10 +30,7 @@ export function OptionsScreen(engine: Engine) {
 
       <section aria-label="Mode" className="space-y-3">
         <h2 className="text-lg font-semibold">1. Choose a mode</h2>
-        <ModePicker
-          meaning={engine.options.flags.meaning_quiz === true}
-          onMeaning={(on) => engine.setFlag('meaning_quiz', on)}
-        />
+        <ModePicker mode={engine.mode} onMode={engine.setMode} />
       </section>
 
       <section aria-label="Options" className="space-y-3 rounded-lg border p-4 sm:p-6">
@@ -55,10 +52,13 @@ export function OptionsScreen(engine: Engine) {
 }
 
 function OptionsForm({ engine, error, onStart }: { engine: Engine; error: React.ReactNode; onStart: () => void }) {
-  const { options, poolSize, sentencesLoading, wordsLoading } = engine
+  const { options, poolSize, sentencesLoading, wordsLoading, particlesLoading, particleData } = engine
   // The Meaning Quiz is Choice only and asks no Form change: no Question Focus, Word display, trick questions or Fill-in-the-Blank.
-  const meaning = options.flags.meaning_quiz === true
-  const answerStyle = meaning ? 'choice' : options.answerStyle
+  const meaning = engine.mode === 'meaning'
+  // shortcut: the Particles mode is Typed only until issue #122 adds its Choice style.
+  const particles = engine.mode === 'particles'
+  const answerStyle = meaning ? 'choice' : particles ? 'typed' : options.answerStyle
+  const onlyStyle = meaning ? 'Choice' : particles ? 'Typed' : null
 
   return (
     <div className="space-y-4">
@@ -72,7 +72,7 @@ function OptionsForm({ engine, error, onStart }: { engine: Engine; error: React.
               key={style}
               type="button"
               aria-pressed={answerStyle === style}
-              disabled={meaning && style === 'typed'}
+              disabled={!!onlyStyle && style !== answerStyle}
               onClick={() => engine.setAnswerStyle(style)}
               className={cn(
                 'focus-visible:ring-ring min-h-11 rounded-md border-2 border-b-4 px-4 text-sm font-semibold outline-none focus-visible:ring-2',
@@ -84,7 +84,7 @@ function OptionsForm({ engine, error, onStart }: { engine: Engine; error: React.
           ))}
         </div>
         <p className="text-muted-foreground text-sm">
-          {meaning ? 'This mode is Choice only.' : 'The site remembers your last choice.'}
+          {onlyStyle ? `This mode is ${onlyStyle} only.` : 'The site remembers your last choice.'}
         </p>
       </div>
 
@@ -93,7 +93,7 @@ function OptionsForm({ engine, error, onStart }: { engine: Engine; error: React.
           <Label htmlFor="numQuestions">Number of Questions</Label>
           <Input id="numQuestions" type="number" inputMode="numeric" min={1} className="w-28" value={options.numQuestions} onChange={(e) => engine.setNumQuestions(e.target.value)} />
         </div>
-        {!meaning && (
+        {engine.mode === 'conjugation' && (
           <div className="space-y-1.5">
             <Label htmlFor="questionFocus">Question Focus</Label>
             <Select value={options.questionFocus} onValueChange={engine.setQuestionFocus}>
@@ -123,9 +123,37 @@ function OptionsForm({ engine, error, onStart }: { engine: Engine; error: React.
       </div>
       {error}
       <Badge variant="secondary" className="text-sm" aria-live="polite">
-        {wordsLoading ? 'Loading Words…' : sentencesLoading ? 'Loading example sentences…' : `${!meaning && options.flags.fill_in_blank ? 'Fill-in-the-Blank Questions' : 'Quiz Pool size'}: ${poolSize}`}
+        {particles
+          ? particlesLoading
+            ? 'Loading Particle sentences…'
+            : `Particle Questions: ${poolSize}`
+          : wordsLoading
+            ? 'Loading Words…'
+            : sentencesLoading ? 'Loading example sentences…' : `${!meaning && options.flags.fill_in_blank ? 'Fill-in-the-Blank Questions' : 'Quiz Pool size'}: ${poolSize}`}
       </Badge>
 
+      {particles ? (
+        particleData && <OptionGroup title="Particles" keys={particleKeys(particleData)} labels={particleLabels(particleData)} engine={engine} />
+      ) : (
+        <WordOptions engine={engine} meaning={meaning} />
+      )}
+    </div>
+  )
+}
+
+/** The checkbox flags of the offered Particles: the default ones first. */
+function particleKeys(data: ParticleQuestionsMap): string[] {
+  const offered = Object.keys(data).filter((slug) => data[slug].offered)
+  return [...DEFAULT_PARTICLES.filter((slug) => offered.includes(slug)), ...offered.filter((slug) => !DEFAULT_PARTICLES.includes(slug))].map(particleFlag)
+}
+
+const particleLabels = (data: ParticleQuestionsMap) => Object.fromEntries(Object.entries(data).map(([slug, { particle }]) => [particleFlag(slug), particle]))
+
+/** The options of the Conjugation and Meaning Quiz modes: Forms, Word filters and display. */
+function WordOptions({ engine, meaning }: { engine: Engine; meaning: boolean }) {
+  const { options } = engine
+  return (
+    <>
       {!options.flags.plain && !options.flags.polite && <p className="text-destructive text-sm">You must select at least one of 'Plain' and 'Polite'.</p>}
 
       <Accordion type="multiple" defaultValue={['forms']}>
@@ -182,11 +210,11 @@ function OptionsForm({ engine, error, onStart }: { engine: Engine; error: React.
           </AccordionContent>
         </AccordionItem>
       </Accordion>
-    </div>
+    </>
   )
 }
 
-function OptionGroup({ title, keys, engine }: { title: string; keys: readonly string[]; engine: Engine }) {
+function OptionGroup({ title, keys, labels = LABELS, engine }: { title: string; keys: readonly string[]; labels?: Record<string, string>; engine: Engine }) {
   const { options } = engine
   const allChecked = keys.every((key) => options.flags[key] ?? false)
   const allId = `${title}-select-all`.replace(/\W+/g, '-')
@@ -205,7 +233,7 @@ function OptionGroup({ title, keys, engine }: { title: string; keys: readonly st
           <div key={key} className="flex items-center gap-2">
             <Checkbox id={key} checked={options.flags[key] ?? false} onCheckedChange={(checked) => engine.setFlag(key, checked === true)} />
             <Label htmlFor={key} className="font-normal">
-              {LABELS[key] ?? key}
+              {labels[key] ?? key}
             </Label>
           </div>
         ))}
