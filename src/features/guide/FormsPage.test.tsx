@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import nextConfig from '../../../next.config'
 import FormsSlugPage from '../../../app/forms/[slug]/page'
 import FormsPage from '../../../app/forms/page'
-import { FORM_FAMILIES } from './formFamilies'
+import { FORM_FAMILIES } from '@/engine'
 import { formSlug, GUIDE_FORMS } from './guideData'
 
 // Vitest has no MDX compiler; the prose is not under test here.

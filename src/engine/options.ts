@@ -73,6 +73,7 @@ export const DEFAULT_OPTIONS: QuizOptions = {
   questionFocus: 'none',
   numQuestions: '10',
   displayMode: 'kanji-paren',
+  answerStyle: 'typed',
 }
 
 export function buildQuestionPool(words: WordsMap, options: QuizOptions): string[] {

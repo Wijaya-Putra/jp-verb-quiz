@@ -6,13 +6,18 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
-import { DISPLAY_MODE_OPTIONS, FORM_OPTION_KEYS, GROUP_OPTION_KEYS, LEVEL_OPTION_KEYS } from '@/engine'
+import { DISPLAY_MODE_OPTIONS, FORM_OPTION_KEYS, GROUP_OPTION_KEYS, LEVEL_OPTION_KEYS, type AnswerStyle } from '@/engine'
 import type { useQuizEngine } from '@/features/practice/useQuizEngine'
+import { cn } from '@/lib/utils'
 import { ModePicker } from './ModePicker'
 import { LABELS } from './optionLabels'
 
 const ADJECTIVE_KEYS = ['i-adjective', 'na-adjective', 'ii']
 const VERB_KEYS = GROUP_OPTION_KEYS.filter((k) => !ADJECTIVE_KEYS.includes(k))
+const ANSWER_STYLES: Array<[AnswerStyle, string]> = [
+  ['typed', 'Typed'],
+  ['choice', 'Choice (4 choices)'],
+]
 
 type Engine = ReturnType<typeof useQuizEngine>
 
@@ -52,8 +57,37 @@ export function OptionsScreen(engine: Engine) {
 function OptionsForm({ engine, error, onStart }: { engine: Engine; error: React.ReactNode; onStart: () => void }) {
   const { options, poolSize, sentencesLoading, wordsLoading } = engine
 
+  const typedOnly = options.flags.meaning_quiz || options.flags.fill_in_blank
+
   return (
     <div className="space-y-4">
+      <div className="space-y-2">
+        <span id="answer-style" className="text-sm font-semibold">
+          Answer Style
+        </span>
+        <div role="group" aria-labelledby="answer-style" className="flex gap-2">
+          {ANSWER_STYLES.map(([style, label]) => (
+            <button
+              key={style}
+              type="button"
+              aria-pressed={options.answerStyle === style}
+              onClick={() => engine.setAnswerStyle(style)}
+              className={cn(
+                'focus-visible:ring-ring min-h-11 rounded-md border-2 border-b-4 px-4 text-sm font-semibold outline-none focus-visible:ring-2',
+                options.answerStyle === style ? 'border-blue-ink text-blue-ink bg-blue-ink/10' : 'border-input bg-background hover:bg-accent',
+              )}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <p className="text-muted-foreground text-sm">
+          The site remembers your last choice.
+          {/* shortcut: Fill-in-the-Blank and the Meaning Quiz ask Typed questions only, until issues #117 and #118 add their Choice style. */}
+          {options.answerStyle === 'choice' && typedOnly && ' Fill-in-the-Blank and the Meaning Quiz are Typed for now.'}
+        </p>
+      </div>
+
       <div className="flex flex-wrap items-end gap-4">
         <div className="space-y-1.5">
           <Label htmlFor="numQuestions">Number of Questions</Label>

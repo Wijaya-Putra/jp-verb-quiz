@@ -311,6 +311,33 @@ describe('useQuizEngine', () => {
     })
   })
 
+  describe('Answer Style (issue #116)', () => {
+    it('remembers the Answer Style after a reload; old saved options without one are Typed', () => {
+      localStorage.setItem('conjugationDrillOptions', JSON.stringify({ numQuestions: '5' }))
+      const hook = renderHook(() => useQuizEngine())
+      expect(hook.result.current.options.answerStyle).toBe('typed')
+      act(() => hook.result.current.setAnswerStyle('choice'))
+      hook.unmount()
+      expect(renderHook(() => useQuizEngine()).result.current.options.answerStyle).toBe('choice')
+    })
+
+    it('a Choice quiz asks 4 choices; the Accepted Answer is right and a Distractor is wrong', () => {
+      const hook = renderHook(() => useQuizEngine())
+      act(() => hook.result.current.setAnswerStyle('choice'))
+      act(() => hook.result.current.startQuiz())
+      const choices = hook.result.current.questionData!.choices!
+      expect(choices).toHaveLength(4)
+      expect(hook.result.current.session!.queue.some((spec) => spec.transformation.tags.includes('trick'))).toBe(false)
+
+      act(() => hook.result.current.submitAnswer(choices.find((c) => !c.accepted)!.text))
+      expect(hook.result.current.feedback!.correct).toBe(false)
+      act(() => hook.result.current.proceed())
+      // The question comes back later; answer the next one right.
+      act(() => hook.result.current.submitAnswer(hook.result.current.questionData!.choices!.find((c) => c.accepted)!.text))
+      expect(hook.result.current.feedback!.correct).toBe(true)
+    })
+  })
+
   describe('Meaning Quiz (issue #28)', () => {
     it('asks the Words of the Quiz Pool by meaning and accepts the kana reading', () => {
       const hook = renderHook(() => useQuizEngine())

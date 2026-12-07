@@ -20,6 +20,7 @@ function makeEngine(overrides: Partial<Engine> = {}): Engine {
     setQuestionFocus: vi.fn(),
     setNumQuestions: vi.fn(),
     setDisplayMode: vi.fn(),
+    setAnswerStyle: vi.fn(),
     resetToDefaults: vi.fn(),
     startQuiz: vi.fn(),
     ...overrides,
@@ -124,5 +125,31 @@ describe('OptionsScreen', () => {
     expect(trick).toBeChecked()
     fireEvent.click(trick)
     expect(engine.setFlag).toHaveBeenCalledWith('trick', false)
+  })
+})
+
+describe('OptionsScreen — Answer Style (issue #116)', () => {
+  it('shows Typed and Choice at the top of the options, with the saved style pressed', () => {
+    renderScreen({ options: { ...DEFAULT_OPTIONS, answerStyle: 'choice' } })
+    const options = within(screen.getByRole('region', { name: 'Options' }))
+    const group = within(options.getByRole('group', { name: 'Answer Style' }))
+    expect(group.getByRole('button', { name: 'Typed' })).toHaveAttribute('aria-pressed', 'false')
+    expect(group.getByRole('button', { name: 'Choice (4 choices)' })).toHaveAttribute('aria-pressed', 'true')
+    expect(options.getByText('The site remembers your last choice.')).toBeInTheDocument()
+    // At the top: before the number of questions.
+    expect(options.getByRole('group', { name: 'Answer Style' }).compareDocumentPosition(options.getByLabelText('Number of Questions'))).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+  })
+
+  it('a click on a style calls setAnswerStyle', () => {
+    const engine = renderScreen()
+    fireEvent.click(screen.getByRole('button', { name: 'Choice (4 choices)' }))
+    expect(engine.setAnswerStyle).toHaveBeenCalledWith('choice')
+    fireEvent.click(screen.getByRole('button', { name: 'Typed' }))
+    expect(engine.setAnswerStyle).toHaveBeenLastCalledWith('typed')
+  })
+
+  it('says that the Meaning Quiz and Fill-in-the-Blank stay Typed for now', () => {
+    renderScreen({ options: { ...DEFAULT_OPTIONS, answerStyle: 'choice', flags: { ...DEFAULT_OPTIONS.flags, fill_in_blank: true } } })
+    expect(screen.getByText(/Fill-in-the-Blank and the Meaning Quiz are Typed for now/)).toBeInTheDocument()
   })
 })

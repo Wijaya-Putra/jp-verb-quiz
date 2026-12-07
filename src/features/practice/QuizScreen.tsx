@@ -7,12 +7,16 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Progress } from '@/components/ui/progress'
 import type { useQuizEngine } from '@/features/practice/useQuizEngine'
-import { convertRomajiAtCursor, GROUP_HIGHLIGHTS, MEANING } from '@/engine'
+import { commaList, convertRomajiAtCursor, GROUP_HIGHLIGHTS, MEANING, type Choice } from '@/engine'
 import { FeedbackBar } from '@/features/practice/FeedbackBar'
 import { speak, useJapaneseVoice } from '@/features/practice/useJapaneseVoice'
 import { playCorrectSfx, playTypingSfx, playWrongSfx } from '@/lib/sfx'
+import { cn } from '@/lib/utils'
 
 type Engine = ReturnType<typeof useQuizEngine>
+type QuestionData = NonNullable<Engine['questionData']>
+
+const REPORT_URL = 'https://github.com/Wijaya-Putra/jp-verb-quiz/issues/new'
 
 const JAPANESE_TEXT_PATTERN =
   /^[\u{3040}-\u{309f}\u{30a0}-\u{30ff}\u{3190}-\u{319f}\u{31f0}-\u{31ff}\u{3400}-\u{4dbf}\u{4e00}-\u{9ffc}\u{f900}-\u{faff}\u{ff00}-\u{ffef}]*$/u
@@ -20,6 +24,8 @@ const JAPANESE_TEXT_PATTERN =
 export function QuizScreen(engine: Engine) {
   const { session, questionData, feedback, showHint } = engine
   const inputRef = useRef<HTMLInputElement>(null)
+  const nextRef = useRef<HTMLButtonElement>(null)
+  const choices = questionData?.choices ?? null
   const [inputError, setInputError] = useState(false)
 
   // The input stays mounted during feedback, so that a phone keeps its keyboard open. Clear it for each new question.
@@ -28,8 +34,25 @@ export function QuizScreen(engine: Engine) {
   }, [questionData])
 
   useEffect(() => {
-    inputRef.current?.focus()
-  }, [feedback, questionData, showHint])
+    // A Choice question has no text box: after the answer, Enter or Space on the focused Next goes on.
+    if (choices && feedback) nextRef.current?.focus()
+    else inputRef.current?.focus()
+  }, [choices, feedback, questionData, showHint])
+
+  // The keys 1–4 pick a choice, but not while the learner types in a text field.
+  useEffect(() => {
+    if (!choices || feedback) return
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.ctrlKey || e.altKey || e.metaKey || e.repeat) return
+      if (e.target instanceof HTMLElement && (e.target.closest('input, textarea, select') || e.target.isContentEditable)) return
+      const choice = /^[1-4]$/.test(e.key) ? choices![Number(e.key) - 1] : undefined
+      if (!choice) return
+      e.preventDefault()
+      engine.submitAnswer(choice.text)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [choices, feedback, engine])
 
   useEffect(() => {
     if (!feedback) return
@@ -138,45 +161,115 @@ export function QuizScreen(engine: Engine) {
 
       {/* Sticky above the phone tab bar (h-14); with interactive-widget=resizes-content (app/layout.tsx), both sit above the phone keyboard. */}
       <div className="bg-background sticky bottom-14 mt-auto md:bottom-0 space-y-3 border-t py-3">
-        {feedback && <AnswerComparison questionData={questionData} feedback={feedback} />}
-        <form onSubmit={handleSubmit} className="space-y-3">
-          <Input
-            ref={inputRef}
-            lang="ja"
-            placeholder="答え"
-            aria-label="Your answer"
-            autoComplete="off"
-            autoCapitalize="off"
-            autoCorrect="off"
-            spellCheck={false}
-            enterKeyHint={feedback ? 'next' : 'done'}
-            onInput={handleInput}
-            aria-invalid={inputError}
-            aria-describedby={inputError ? 'answer-error' : undefined}
-            className="jp-text text-blue-ink h-14 text-center text-2xl md:text-2xl"
-          />
-          {inputError && (
-            <p id="answer-error" role="alert" className="text-sm text-destructive">
-              Type your answer in Japanese (kana or kanji). Romaji turns into kana as you type.
-            </p>
-          )}
-          {feedback ? (
-            <Button type="submit" size="lg" className="w-full">
-              OK, next question
-            </Button>
-          ) : (
-            <div className="flex gap-3">
-              <Button type="button" variant="outline" size="lg" className="shrink-0" onClick={engine.toggleHint}>
-                {showHint ? 'Hide hint' : 'Hint'}
-              </Button>
-              <Button type="submit" size="lg" className="flex-1">
-                Submit
-              </Button>
-            </div>
-          )}
-        </form>
+        {choices ? (
+          <ChoiceAnswer choices={choices} feedback={feedback} onPick={(choice) => engine.submitAnswer(choice.text)} />
+        ) : (
+          <>
+            {feedback && <AnswerComparison questionData={questionData} feedback={feedback} />}
+            <form onSubmit={handleSubmit} className="space-y-3">
+              <Input
+                ref={inputRef}
+                lang="ja"
+                placeholder="答え"
+                aria-label="Your answer"
+                autoComplete="off"
+                autoCapitalize="off"
+                autoCorrect="off"
+                spellCheck={false}
+                enterKeyHint={feedback ? 'next' : 'done'}
+                onInput={handleInput}
+                aria-invalid={inputError}
+                aria-describedby={inputError ? 'answer-error' : undefined}
+                className="jp-text text-blue-ink h-14 text-center text-2xl md:text-2xl"
+              />
+              {inputError && (
+                <p id="answer-error" role="alert" className="text-sm text-destructive">
+                  Type your answer in Japanese (kana or kanji). Romaji turns into kana as you type.
+                </p>
+              )}
+              {!feedback && (
+                <div className="flex gap-3">
+                  <Button type="button" variant="outline" size="lg" className="shrink-0" onClick={engine.toggleHint}>
+                    {showHint ? 'Hide hint' : 'Hint'}
+                  </Button>
+                  <Button type="submit" size="lg" className="flex-1">
+                    Submit
+                  </Button>
+                </div>
+              )}
+            </form>
+          </>
+        )}
+        <div className="flex items-center justify-between gap-4">
+          <a href={reportHref(questionData)} target="_blank" rel="noreferrer" className="text-muted-foreground text-sm underline underline-offset-4">
+            Report a problem
+          </a>
+          <Button ref={nextRef} type="button" size="lg" disabled={!feedback} onClick={engine.proceed}>
+            Next
+          </Button>
+        </div>
       </div>
     </main>
+  )
+}
+
+/** A new GitHub issue, filled in with what the learner sees, so that a report names the exact question. */
+function reportHref(questionData: QuestionData): string {
+  const mode = questionData.sentence ? 'Fill-in-the-Blank' : questionData.spec.transformation.type === MEANING ? 'Meaning Quiz' : 'Conjugation'
+  const lines = [
+    `Question ID: ${questionData.spec.id}`,
+    `Mode: ${mode}, ${questionData.choices ? 'Choice' : 'Typed'}`,
+    `Question: ${questionData.questionPhrase}`,
+    `Shown: ${questionData.givenWordHtml}`,
+    ...(questionData.sentence ? [`Sentence: ${questionData.sentence.before}＿${questionData.sentence.after}`] : []),
+    ...(questionData.choices ? [`Choices: ${questionData.choices.map((c) => c.html).join(' / ')}`] : []),
+    '',
+    'What is wrong:',
+  ]
+  return `${REPORT_URL}?${new URLSearchParams({ title: `Problem with question ${questionData.spec.id}`, body: lines.join('\n') })}`
+}
+
+// "te-form" already says "form": "the te-form", "the past negative", "the dictionary form".
+const formName = (form: string) => (form === 'dictionary' ? 'dictionary form' : form)
+
+/** The 4 choices; after the answer they mark the pick and the Accepted Answer, and the bar names the Form of each choice. */
+function ChoiceAnswer({ choices, feedback, onPick }: { choices: Choice[]; feedback: Engine['feedback']; onPick: (choice: Choice) => void }) {
+  const answer = choices.find((c) => c.accepted)!
+  const distractors = choices.filter((c) => !c.accepted)
+  return (
+    <div className="space-y-3">
+      {feedback && (
+        <FeedbackBar correct={feedback.correct}>
+          <span className="block font-normal">
+            {answer.html} is the {formName(answer.form)}.{distractors.length > 0 && ` ${commaList(distractors.map((c) => `${c.html} is the ${formName(c.form)}`))}.`}
+          </span>
+        </FeedbackBar>
+      )}
+      <div role="group" aria-label="Choices" className="grid gap-2 sm:grid-cols-2">
+        {choices.map((choice, i) => {
+          const picked = feedback?.response === choice.text
+          const mark = feedback && (choice.accepted ? 'accepted' : picked ? 'picked' : null)
+          return (
+            <button
+              key={choice.form}
+              type="button"
+              disabled={!!feedback}
+              onClick={() => onPick(choice)}
+              className={cn(
+                'focus-visible:ring-ring flex min-h-14 items-center gap-3 rounded-md border-2 border-b-4 px-4 py-2 text-left outline-none focus-visible:ring-2',
+                mark === 'accepted' ? 'border-correct bg-correct-tint' : mark === 'picked' ? 'border-destructive bg-wrong-tint' : 'border-input bg-background enabled:hover:bg-accent',
+              )}
+            >
+              <span className="text-muted-foreground rounded-sm border px-2 text-sm font-semibold">{i + 1}</span>
+              <span className="jp-text text-xl">{choice.html}</span>
+              {feedback && (picked || choice.accepted) && (
+                <span className={cn('ml-auto text-sm font-semibold', mark === 'accepted' ? 'text-correct' : 'text-destructive')}>{picked ? 'Your answer' : 'Accepted Answer'}</span>
+              )}
+            </button>
+          )
+        })}
+      </div>
+    </div>
   )
 }
 
@@ -196,7 +289,7 @@ function HighlightedPhrase({ phrase, highlight }: { phrase: string; highlight: s
 /** Hint and explanation sit beside the question like a teacher's note in the margin. */
 const MARGIN_NOTE = 'border-l-2 border-border pl-4 text-left'
 
-function Hint({ questionData }: { questionData: NonNullable<Engine['questionData']> }) {
+function Hint({ questionData }: { questionData: QuestionData }) {
   const { explanation } = questionData
   return (
     <aside aria-label="Hint" className={MARGIN_NOTE + ' space-y-2 text-sm'}>

@@ -59,11 +59,15 @@ export type OptionFlags = Record<string, boolean>
 /** How the Japanese word is displayed: kanji only, hiragana only, or "kanji(hiragana)" inline. */
 export type DisplayMode = 'kanji' | 'kana' | 'kanji-paren'
 
+/** How the learner answers in a session: type the answer, or pick 1 of 4 choices. */
+export type AnswerStyle = 'typed' | 'choice'
+
 export interface QuizOptions {
   flags: OptionFlags
   questionFocus: string
   numQuestions: string
   displayMode: DisplayMode
+  answerStyle: AnswerStyle
 }
 
 /** A real Japanese sentence that contains one Word in one Form (see scripts/build-sentences.mjs). */

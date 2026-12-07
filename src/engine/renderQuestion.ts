@@ -1,3 +1,4 @@
+import { buildChoices, type Choice } from './choices'
 import { getConversionHint } from './conversionHint'
 import { getVerbForms } from './conjugate'
 import { splitSentence } from './fillInBlank'
@@ -102,6 +103,8 @@ export interface QuestionData {
   isKatakana: boolean
   isTrick: boolean
   levelLabels: string[]
+  /** The 4 choices of a Choice question; null for a Typed question. */
+  choices: Choice[] | null
   /** The Example Sentence of a Fill-in-the-Blank Question, split around the blank; null for other questions. */
   sentence: { before: string; after: string; blank: string; en: string; formLabel: string } | null
   explanation: {
@@ -185,6 +188,8 @@ export function buildQuestionData(
     isKatakana: KATAKANA_PATTERN.test(word.reading),
     isTrick: transformation.tags.includes('trick'),
     levelLabels: getLevelLabels(word),
+    // shortcut: Fill-in-the-Blank and the Meaning Quiz stay Typed; issues #117 and #118 add their Choice style.
+    choices: options.answerStyle === 'choice' && !spec.sentence && !meaningAnswerSet ? buildChoices(transformation.to, forms, mode, rng) : null,
     sentence: spec.sentence ? { ...splitSentence(spec.sentence.jp, spec.sentence.blank), blank: spec.sentence.blank, en: spec.sentence.en, formLabel } : null,
     explanation: {
       dictionaryHtml,

@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { useQuizEngine } from '@/features/practice/useQuizEngine'
 import type { QuestionData } from '@/engine'
@@ -33,6 +33,7 @@ function makeQuestionData(overrides: Partial<QuestionData> = {}): QuestionData {
     isKatakana: false,
     isTrick: false,
     levelLabels: ['N5 (est.)'],
+    choices: null,
     sentence: null,
     explanation: {
       dictionaryHtml: '成(な)る',
@@ -348,14 +349,14 @@ describe('QuizScreen — after answering', () => {
 
   it('leaves Enter on a focused button to that button (e.g. Play pronunciation), instead of advancing', () => {
     // The browser turns Enter on a focused button into a native click, so the handler
-    // must not also advance - otherwise "OK, next question" would skip two questions,
+    // must not also advance - otherwise "Next" would skip two questions,
     // and the audio button could never be used from the keyboard.
     stubJapaneseVoice()
     const engine = makeEngine({ feedback: { correct: true, response: '成らない' } })
     render(<QuizScreen {...engine} />)
 
     fireEvent.keyDown(screen.getByRole('button', { name: 'Play pronunciation' }), { key: 'Enter' })
-    fireEvent.keyDown(screen.getByRole('button', { name: 'OK, next question' }), { key: 'Enter' })
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Next' }), { key: 'Enter' })
     expect(engine.proceed).not.toHaveBeenCalled()
   })
 })
@@ -364,5 +365,89 @@ describe('QuizScreen — accessibility', () => {
   it('gives the answer input an accessible name beyond just its placeholder', () => {
     render(<QuizScreen {...makeEngine()} />)
     expect(screen.getByRole('textbox', { name: 'Your answer' })).toBeInTheDocument()
+  })
+})
+
+const CHOICES = [
+  { form: 'negative', text: '食べない', html: '食(た)べない', accepted: false },
+  { form: 'past negative', text: '食べなかった', html: '食(た)べなかった', accepted: true },
+  { form: 'polite past negative', text: '食べませんでした', html: '食(た)べませんでした', accepted: false },
+  { form: 'past', text: '食べた', html: '食(た)べた', accepted: false },
+]
+const choiceQuestion = () => makeQuestionData({ choices: CHOICES, answerKanji: ['食べなかった'], answerReadingHtml: ['食(た)べなかった'] })
+
+describe('QuizScreen — Choice style (issue #116)', () => {
+  it('shows the 4 choices as numbered buttons, and no text box', () => {
+    render(<QuizScreen {...makeEngine({ questionData: choiceQuestion() })} />)
+    const group = within(screen.getByRole('group', { name: 'Choices' }))
+    expect(group.getAllByRole('button').map((b) => b.textContent)).toEqual(['1食(た)べない', '2食(た)べなかった', '3食(た)べませんでした', '4食(た)べた'])
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
+  })
+
+  it('a click on a choice answers with that choice', () => {
+    const engine = makeEngine({ questionData: choiceQuestion() })
+    render(<QuizScreen {...engine} />)
+    fireEvent.click(screen.getByRole('button', { name: /食\(た\)べた$/ }))
+    expect(engine.submitAnswer).toHaveBeenCalledWith('食べた')
+  })
+
+  it('the keys 1–4 answer, but not while focus is in a text field or after the answer', () => {
+    const engine = makeEngine({ questionData: choiceQuestion() })
+    const { rerender } = render(<QuizScreen {...engine} />)
+    fireEvent.keyDown(window, { key: '2' })
+    expect(engine.submitAnswer).toHaveBeenCalledWith('食べなかった')
+
+    const field = document.body.appendChild(document.createElement('input'))
+    fireEvent.keyDown(field, { key: '3' })
+    field.remove()
+    fireEvent.keyDown(window, { key: '5' })
+    fireEvent.keyDown(window, { key: '1', ctrlKey: true })
+    expect(engine.submitAnswer).toHaveBeenCalledTimes(1)
+
+    rerender(<QuizScreen {...engine} feedback={{ correct: true, response: '食べなかった' }} />)
+    fireEvent.keyDown(window, { key: '1' })
+    expect(engine.submitAnswer).toHaveBeenCalledTimes(1)
+  })
+
+  it('after a wrong pick, marks the pick and the Accepted Answer, and names the Form of every choice', () => {
+    render(<QuizScreen {...makeEngine({ questionData: choiceQuestion(), feedback: { correct: false, response: '食べた' } })} />)
+    expect(screen.getByRole('button', { name: /食\(た\)べた/ })).toHaveTextContent('Your answer')
+    expect(screen.getByRole('button', { name: /食\(た\)べなかった/ })).toHaveTextContent('Accepted Answer')
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      '食(た)べなかった is the past negative. 食(た)べない is the negative, 食(た)べませんでした is the polite past negative and 食(た)べた is the past.',
+    )
+    expect(screen.queryByText('Your answer:')).not.toBeInTheDocument()
+  })
+
+  it('after a right pick, says Correct, marks the pick and focuses Next', () => {
+    render(<QuizScreen {...makeEngine({ questionData: choiceQuestion(), feedback: { correct: true, response: '食べなかった' } })} />)
+    expect(screen.getByRole('alert')).toHaveTextContent(/^Correct/)
+    expect(screen.getByRole('button', { name: /食\(た\)べなかった/ })).toHaveTextContent('Your answer')
+    expect(screen.getByRole('button', { name: 'Next' })).toHaveFocus()
+  })
+})
+
+describe('QuizScreen — bottom bar (issue #116)', () => {
+  it.each([
+    ['Typed', makeQuestionData()],
+    ['Choice', choiceQuestion()],
+  ])('in %s style, "Next" is always shown and goes on only after the answer', (_style, questionData) => {
+    const engine = makeEngine({ questionData })
+    const { rerender } = render(<QuizScreen {...engine} />)
+    expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled()
+
+    rerender(<QuizScreen {...engine} feedback={{ correct: true, response: '成らない' }} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    expect(engine.proceed).toHaveBeenCalledTimes(1)
+  })
+
+  it('"Report a problem" opens a new GitHub issue with the question ID, the mode and the shown text', () => {
+    render(<QuizScreen {...makeEngine({ questionData: choiceQuestion() })} />)
+    const link = screen.getByRole('link', { name: 'Report a problem' })
+    expect(link).toHaveAttribute('target', '_blank')
+    const url = new URL(link.getAttribute('href')!)
+    expect(url.origin + url.pathname).toBe('https://github.com/Wijaya-Putra/jp-verb-quiz/issues/new')
+    const body = url.searchParams.get('body')!
+    for (const text of ['なる::dictionary::negative', 'Conjugation, Choice', 'make the following negative', '成(な)る', '食(た)べなかった']) expect(body).toContain(text)
   })
 })
