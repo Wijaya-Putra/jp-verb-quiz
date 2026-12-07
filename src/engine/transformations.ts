@@ -68,10 +68,19 @@ const TO_PHRASE: Record<string, string> = {
 
 export const FILL_IN_BLANK = 'fill-in-blank'
 
+/** The transformation type of a Meaning Quiz question: one Word in one Form, asked for its English meaning. */
+export const MEANING = 'meaning'
+
 /** The transformation of a Fill-in-the-Blank Question: the Learner sees the dictionary form and types the sentence's Form. */
 export function fillInBlankTransformation(form: string): Transformation {
   const to_tags = calculateTags(form)
   return { from: 'dictionary', to: form, phrase: FILL_IN_BLANK, type: FILL_IN_BLANK, from_tags: ['plain'], to_tags, tags: arrayUnique(['plain', ...to_tags]) }
+}
+
+/** The transformation of a Meaning Quiz question: the Word in one Form, asked for its English meaning. Its tags make the Form filters apply. */
+export function meaningTransformation(form: string): Transformation {
+  const tags = calculateTags(form)
+  return { from: form, to: form, phrase: MEANING, type: MEANING, from_tags: tags, to_tags: tags, tags }
 }
 
 function calculateTags(tagString: string): string[] {

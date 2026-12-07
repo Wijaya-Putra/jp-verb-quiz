@@ -56,6 +56,9 @@ export function OptionsScreen(engine: Engine) {
 
 function OptionsForm({ engine, error, onStart }: { engine: Engine; error: React.ReactNode; onStart: () => void }) {
   const { options, poolSize, sentencesLoading, wordsLoading } = engine
+  // The Meaning Quiz is Choice only and asks no Form change: no Question Focus, Word display, trick questions or Fill-in-the-Blank.
+  const meaning = options.flags.meaning_quiz === true
+  const answerStyle = meaning ? 'choice' : options.answerStyle
 
   return (
     <div className="space-y-4">
@@ -68,11 +71,12 @@ function OptionsForm({ engine, error, onStart }: { engine: Engine; error: React.
             <button
               key={style}
               type="button"
-              aria-pressed={options.answerStyle === style}
+              aria-pressed={answerStyle === style}
+              disabled={meaning && style === 'typed'}
               onClick={() => engine.setAnswerStyle(style)}
               className={cn(
                 'focus-visible:ring-ring min-h-11 rounded-md border-2 border-b-4 px-4 text-sm font-semibold outline-none focus-visible:ring-2',
-                options.answerStyle === style ? 'border-blue-ink text-blue-ink bg-blue-ink/10' : 'border-input bg-background hover:bg-accent',
+                answerStyle === style ? 'border-blue-ink text-blue-ink bg-blue-ink/10' : 'border-input bg-background enabled:hover:bg-accent disabled:text-muted-foreground disabled:cursor-not-allowed',
               )}
             >
               {label}
@@ -80,9 +84,7 @@ function OptionsForm({ engine, error, onStart }: { engine: Engine; error: React.
           ))}
         </div>
         <p className="text-muted-foreground text-sm">
-          The site remembers your last choice.
-          {/* shortcut: the Meaning Quiz asks Typed questions only, until issue #118 adds its Choice style. */}
-          {options.answerStyle === 'choice' && options.flags.meaning_quiz && ' The Meaning Quiz is Typed for now.'}
+          {meaning ? 'This mode is Choice only.' : 'The site remembers your last choice.'}
         </p>
       </div>
 
@@ -91,23 +93,25 @@ function OptionsForm({ engine, error, onStart }: { engine: Engine; error: React.
           <Label htmlFor="numQuestions">Number of Questions</Label>
           <Input id="numQuestions" type="number" inputMode="numeric" min={1} className="w-28" value={options.numQuestions} onChange={(e) => engine.setNumQuestions(e.target.value)} />
         </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="questionFocus">Question Focus</Label>
-          <Select value={options.questionFocus} onValueChange={engine.setQuestionFocus}>
-            <SelectTrigger id="questionFocus" className="w-52">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="none">None</SelectItem>
-              {FORM_OPTION_KEYS.filter((k) => k !== 'plain' && k !== 'polite').map((k) => (
-                <SelectItem key={k} value={k}>
-                  {LABELS[k]}
-                </SelectItem>
-              ))}
-              <SelectItem value="tetakei">Godan て / た form</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
+        {!meaning && (
+          <div className="space-y-1.5">
+            <Label htmlFor="questionFocus">Question Focus</Label>
+            <Select value={options.questionFocus} onValueChange={engine.setQuestionFocus}>
+              <SelectTrigger id="questionFocus" className="w-52">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="none">None</SelectItem>
+                {FORM_OPTION_KEYS.filter((k) => k !== 'plain' && k !== 'polite').map((k) => (
+                  <SelectItem key={k} value={k}>
+                    {LABELS[k]}
+                  </SelectItem>
+                ))}
+                <SelectItem value="tetakei">Godan て / た form</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        )}
         <div className="flex gap-2">
           <Button size="lg" onClick={onStart}>
             Start
@@ -119,7 +123,7 @@ function OptionsForm({ engine, error, onStart }: { engine: Engine; error: React.
       </div>
       {error}
       <Badge variant="secondary" className="text-sm" aria-live="polite">
-        {wordsLoading ? 'Loading Words…' : sentencesLoading ? 'Loading example sentences…' : `${options.flags.meaning_quiz ? 'Words' : options.flags.fill_in_blank ? 'Fill-in-the-Blank Questions' : 'Quiz Pool size'}: ${poolSize}`}
+        {wordsLoading ? 'Loading Words…' : sentencesLoading ? 'Loading example sentences…' : `${!meaning && options.flags.fill_in_blank ? 'Fill-in-the-Blank Questions' : 'Quiz Pool size'}: ${poolSize}`}
       </Badge>
 
       {!options.flags.plain && !options.flags.polite && <p className="text-destructive text-sm">You must select at least one of 'Plain' and 'Polite'.</p>}
@@ -145,30 +149,36 @@ function OptionsForm({ engine, error, onStart }: { engine: Engine; error: React.
         <AccordionItem value="display">
           <AccordionTrigger>Display</AccordionTrigger>
           <AccordionContent className="space-y-4">
-            <div className="flex items-center justify-between gap-4">
-              <Label htmlFor="displayMode" className="font-normal">
-                Word display
-              </Label>
-              <Select value={options.displayMode} onValueChange={engine.setDisplayMode}>
-                <SelectTrigger id="displayMode" className="w-44">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {DISPLAY_MODE_OPTIONS.map(({ value, label }) => (
-                    <SelectItem key={value} value={value}>
-                      {label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <SwitchRow id="trick" label="Trick questions (answer may match the given form)" engine={engine} />
+            {!meaning && (
+              <>
+                <div className="flex items-center justify-between gap-4">
+                  <Label htmlFor="displayMode" className="font-normal">
+                    Word display
+                  </Label>
+                  <Select value={options.displayMode} onValueChange={engine.setDisplayMode}>
+                    <SelectTrigger id="displayMode" className="w-44">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {DISPLAY_MODE_OPTIONS.map(({ value, label }) => (
+                        <SelectItem key={value} value={value}>
+                          {label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <SwitchRow id="trick" label="Trick questions (answer may match the given form)" engine={engine} />
+              </>
+            )}
             <SwitchRow id="go_to_next_question" label="Automatically go to the next question on success" engine={engine} />
-            <SwitchRow
-              id="fill_in_blank"
-              label="Fill-in-the-Blank: type the word in the form that a real example sentence uses (only words and forms with a sentence)"
-              engine={engine}
-            />
+            {!meaning && (
+              <SwitchRow
+                id="fill_in_blank"
+                label="Fill-in-the-Blank: type the word in the form that a real example sentence uses (only words and forms with a sentence)"
+                engine={engine}
+              />
+            )}
           </AccordionContent>
         </AccordionItem>
       </Accordion>

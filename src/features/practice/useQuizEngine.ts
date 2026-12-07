@@ -92,8 +92,9 @@ function loadSavedSession(conjugations: Record<string, WordConjugations>): Sessi
     const raw = localStorage.getItem(SESSION_STORAGE_KEY)
     if (!raw) return null
     const saved = JSON.parse(raw) as SessionState
+    // A Meaning Quiz question saved before issue #118 (id "<Word>::meaning") asks no Form: it no longer fits.
     const fits = (spec: QuestionSpec) =>
-      !!conjugations[spec?.entry]?.[spec.transformation?.from]?.forms.length && !!conjugations[spec.entry][spec.transformation.to]?.forms.length
+      !!conjugations[spec?.entry]?.[spec.transformation?.from]?.forms.length && !!conjugations[spec.entry][spec.transformation.to]?.forms.length && !spec.id.endsWith('::meaning')
     if (!Array.isArray(saved.queue) || saved.queue.length === 0 || !Array.isArray(saved.log) || !saved.queue.every(fits)) return null
     return saved
   } catch {
@@ -208,7 +209,7 @@ export function useQuizEngine(search: string = window.location.search) {
   }, [words, conjugations, readingConjugations])
 
   // The Example Sentences are large (~700 KB gzipped), so they load only when the Learner turns Fill-in-the-Blank on.
-  // The Meaning Quiz mode wins over Fill-in-the-Blank: it asks no Form.
+  // The Meaning Quiz mode wins over Fill-in-the-Blank, a Conjugation setting.
   const meaningMode = options.flags.meaning_quiz === true
   const fillMode = !meaningMode && options.flags.fill_in_blank === true
   const [sentences, setSentences] = useState<SentencesMap | null>(null)
@@ -227,7 +228,7 @@ export function useQuizEngine(search: string = window.location.search) {
   const poolSize = useMemo(
     () =>
       meaningMode
-        ? meaningQuizSpecs(words, questionPool, options).length
+        ? meaningQuizSpecs(words, questionPool, formsByWord, options).length
         : fillMode
           ? sentences
             ? fillInBlankSpecs(words, sentences, questionPool, formsByWord, options).length
@@ -284,9 +285,9 @@ export function useQuizEngine(search: string = window.location.search) {
     else startQuizWith(options, questionPool, poolSize)
   }
 
-  /** A Meaning Quiz: random Words of the Quiz Pool, each asked by its English meaning. */
+  /** A Meaning Quiz: random Word and Form pairs of the Quiz Pool, each asked for its English meaning. */
   function startMeaningQuiz() {
-    beginRandomSession(meaningQuizSpecs(words, questionPool, options), 'No Words for the current filters.')
+    beginRandomSession(meaningQuizSpecs(words, questionPool, formsByWord, options), 'No Words for the current filters.')
   }
 
   /** A quiz of the requested length, picked at random from the specs. */

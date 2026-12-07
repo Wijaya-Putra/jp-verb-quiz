@@ -79,6 +79,11 @@ const ADJECTIVE_GLOSSES: Record<string, string> = {
   'past negative': 'was not ~',
   'te-form': 'is ~ and…',
   'te-form negative': 'is not ~ and…',
+  provisional: 'if it is ~ (〜ば)',
+  'provisional negative': 'if it is not ~ (〜なければ)',
+  tari: 'is sometimes ~',
+  'tari negative': 'is sometimes not ~',
+  sou: 'looks ~',
 }
 const ADJECTIVE_GROUPS = ['i-adjective', 'ii', 'na-adjective', 'copula']
 

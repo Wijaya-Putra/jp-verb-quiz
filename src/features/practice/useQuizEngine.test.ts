@@ -1,7 +1,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import wordsData from '@/data/words.json'
-import { DEFAULT_OPTIONS, GROUP_OPTION_KEYS, wordPassesFilters, type WordsMap } from '@/engine'
+import { DEFAULT_OPTIONS, GROUP_OPTION_KEYS, type WordsMap } from '@/engine'
 import { useQuizEngine } from './useQuizEngine'
 
 const words = wordsData as unknown as WordsMap
@@ -337,23 +337,22 @@ describe('useQuizEngine', () => {
     })
   })
 
-  describe('Meaning Quiz (issue #28)', () => {
-    it('asks the Words of the Quiz Pool by meaning and accepts the kana reading', () => {
+  describe('Meaning Quiz (issue #118)', () => {
+    it('asks a Word in a Form for its English meaning, in Choice style even when the saved Answer Style is Typed', () => {
       const hook = renderHook(() => useQuizEngine())
-      const conjugationPool = hook.result.current.poolSize
       act(() => hook.result.current.setFlag('meaning_quiz', true))
-      const pool = Object.values(words).filter((w) => !w.unverified && wordPassesFilters(w, DEFAULT_OPTIONS) && DEFAULT_OPTIONS.flags[w.group])
-      expect(hook.result.current.poolSize).toBe(pool.length)
-      expect(hook.result.current.poolSize).not.toBe(conjugationPool)
+      expect(hook.result.current.options.answerStyle).toBe('typed')
+      expect(hook.result.current.poolSize).toBeGreaterThan(0)
 
       act(() => hook.result.current.setNumQuestions('3'))
       act(() => hook.result.current.startQuiz())
       const q = hook.result.current.questionData!
       expect(q.spec.transformation.type).toBe('meaning')
-      expect(q.givenWordHtml).toBe(words[q.spec.entry].meaning)
+      expect(words[q.spec.entry].unverified).toBeFalsy()
+      expect(q.choices).toHaveLength(4)
       expect(hook.result.current.session!.totalQuestions).toBe(3)
 
-      act(() => hook.result.current.submitAnswer(q.answerKana[0]))
+      act(() => hook.result.current.submitAnswer(q.choices!.find((c) => c.accepted)!.text))
       expect(hook.result.current.feedback!.correct).toBe(true)
     })
   })

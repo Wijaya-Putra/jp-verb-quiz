@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { calculateTransformations, calculateAllConjugations, DEFAULT_OPTIONS, fillInBlankTransformation, startSession, type QuestionSpec, type QuizOptions, type Rules, type WordsMap } from '@/engine'
+import { calculateTransformations, calculateAllConjugations, DEFAULT_OPTIONS, fillInBlankTransformation, meaningTransformation, startSession, type QuestionSpec, type QuizOptions, type Rules, type WordsMap } from '@/engine'
 import rulesData from '@/data/rules.json'
 import wordsData from '@/data/words.json'
 import { OptionsScreen } from './OptionsScreen'
@@ -94,5 +94,63 @@ describe('Conjugation settings in Choice style (issue #117)', () => {
     const missed = screen.getByRole('heading', { name: /^Not completed/ }).closest('section')!
     expect(missed).toHaveTextContent(wrong)
     expect(missed).toHaveTextContent('飲んだ')
+  })
+})
+
+describe('the Meaning Quiz (issue #118)', () => {
+  const meaningQuestion = (word: string, form: string): QuestionSpec => ({ entry: word, transformation: meaningTransformation(form), id: `${word}::meaning::${form}` })
+
+  it('is Choice only: the Typed button is off with a note, and the Conjugation-only options are hidden', () => {
+    localStorage.setItem('conjugationDrillOptions', JSON.stringify({ ...DEFAULT_OPTIONS, answerStyle: 'typed' }))
+    render(<Practice />)
+    fireEvent.click(screen.getByRole('button', { name: 'Meaning Quiz' }))
+    expect(screen.getByRole('button', { name: 'Typed' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Choice (4 choices)' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByText('This mode is Choice only.')).toBeInTheDocument()
+    expect(screen.queryByLabelText('Question Focus')).not.toBeInTheDocument()
+    expect(screen.queryByText('Word display')).not.toBeInTheDocument()
+    expect(screen.queryByRole('switch', { name: /Trick questions/ })).not.toBeInTheDocument()
+    expect(screen.queryByRole('switch', { name: /Fill-in-the-Blank/ })).not.toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }))
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
+    expect(choiceButtons()).toHaveLength(4)
+  })
+
+  it('the Forms filters change which questions are asked', () => {
+    render(<Practice />)
+    fireEvent.click(screen.getByRole('button', { name: 'Meaning Quiz' }))
+    const size = () => Number(screen.getByText(/Quiz Pool size/).textContent!.match(/\d+/)![0])
+    const before = size()
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Progressive' }))
+    expect(size()).toBeGreaterThan(before)
+  })
+
+  it('shows the Form with its reading and 4 English choices; the right meaning is Correct, and the bar names the Form of every choice', () => {
+    openQuiz([meaningQuestion('飲む', 'past negative')], {}, { meaning_quiz: true })
+    expect(screen.getByText('What does this mean?')).toBeInTheDocument()
+    expect(screen.getByText('飲まなかった')).toBeInTheDocument()
+    expect(screen.getByText('のまなかった')).toBeInTheDocument()
+    expect(choiceTexts()).toContain('did not drink')
+    expect(choiceTexts()).toHaveLength(4)
+
+    pick('did not drink')
+    const bar = screen.getByRole('alert')
+    expect(bar).toHaveTextContent(/^Correct/)
+    expect(bar).toHaveTextContent('飲まなかった is the past negative of 飲む.')
+    for (const text of choiceTexts().filter((t) => !t.startsWith('did not drink'))) expect(bar).toHaveTextContent(`"${text}" is`)
+  })
+
+  it('a wrong English choice is marked, and the score screen lists the English answers', () => {
+    openQuiz([meaningQuestion('飲む', 'past negative')], {}, { meaning_quiz: true })
+    const wrong = choiceTexts().find((t) => t !== 'did not drink')!
+    pick(wrong)
+    expect(screen.getByRole('alert')).not.toHaveTextContent(/^Correct/)
+    expect(screen.getByRole('button', { name: /did not drink/ })).toHaveTextContent('Accepted Answer')
+    fireEvent.click(screen.getByRole('button', { name: 'End session' }))
+    const missed = screen.getByRole('heading', { name: /^Not completed/ }).closest('section')!
+    expect(missed).toHaveTextContent(wrong)
+    expect(missed).toHaveTextContent('did not drink')
+    expect(missed).toHaveTextContent('飲まなかった')
   })
 })

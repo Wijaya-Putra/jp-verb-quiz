@@ -29,6 +29,13 @@ describe('Form Families', () => {
   it('glosses an adjective as a state', () => {
     expect(formGloss('dictionary', 'i-adjective')).toBe('is ~')
     expect(formGloss('polite past negative', 'na-adjective')).toBe('was not ~')
-    expect(formGloss('provisional', 'i-adjective')).toBe('if ~ (〜ば)')
+    expect(formGloss('provisional', 'i-adjective')).toBe('if it is ~ (〜ば)')
+  })
+
+  it('glosses the そう and たり Forms of an adjective as a state, not an action (issue #118)', () => {
+    expect(formGloss('sou', 'na-adjective')).toBe('looks ~')
+    expect(formGloss('polite sou', 'i-adjective')).toBe('looks ~')
+    expect(formGloss('tari negative', 'ii')).toBe('is sometimes not ~')
+    expect(formGloss('sou')).toBe('looks like it will ~')
   })
 })

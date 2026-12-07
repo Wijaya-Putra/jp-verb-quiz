@@ -141,6 +141,11 @@ export function QuizScreen(engine: Engine) {
             dangerouslySetInnerHTML={{ __html: questionData.givenWordHtml }}
           />
         </p>
+        {questionData.givenReading && (
+          <p lang="ja" className="jp-text text-muted-foreground mt-1">
+            {questionData.givenReading}
+          </p>
+        )}
         <p className="text-muted-foreground mt-2 text-sm">{questionData.explanation.meaning}</p>
         {questionData.sentence && (
           <div className="mt-4 border-t pt-3" data-testid="example-sentence">
@@ -162,7 +167,7 @@ export function QuizScreen(engine: Engine) {
       {/* Sticky above the phone tab bar (h-14); with interactive-widget=resizes-content (app/layout.tsx), both sit above the phone keyboard. */}
       <div className="bg-background sticky bottom-14 mt-auto md:bottom-0 space-y-3 border-t py-3">
         {choices ? (
-          <ChoiceAnswer choices={choices} feedback={feedback} onPick={(choice) => engine.submitAnswer(choice.text)} />
+          <ChoiceAnswer choices={choices} feedback={feedback} dictionaryHtml={questionData.explanation.dictionaryHtml} onPick={(choice) => engine.submitAnswer(choice.text)} />
         ) : (
           <>
             {feedback && <AnswerComparison questionData={questionData} feedback={feedback} />}
@@ -232,17 +237,21 @@ function reportHref(questionData: QuestionData): string {
 // "te-form" already says "form": "the te-form", "the past negative", "the dictionary form".
 const formName = (form: string) => (form === 'dictionary' ? 'dictionary form' : form)
 
-/** The 4 choices; after the answer they mark the pick and the Accepted Answer, and the bar names the Form of each choice. */
-function ChoiceAnswer({ choices, feedback, onPick }: { choices: Choice[]; feedback: Engine['feedback']; onPick: (choice: Choice) => void }) {
+/**
+ * The 4 choices; after the answer they mark the pick and the Accepted Answer, and the bar names the Form of each choice.
+ * An English choice of the Meaning Quiz is named by its Japanese Form instead.
+ */
+function ChoiceAnswer({ choices, feedback, dictionaryHtml, onPick }: { choices: Choice[]; feedback: Engine['feedback']; dictionaryHtml: string; onPick: (choice: Choice) => void }) {
   const answer = choices.find((c) => c.accepted)!
   const distractors = choices.filter((c) => !c.accepted)
+  const explanation = answer.jp
+    ? `${answer.jp} is the ${formName(answer.form)} of ${dictionaryHtml}.${distractors.length > 0 ? ` ${commaList(distractors.map((c) => `"${c.html}" is ${c.jp}`))}.` : ''}`
+    : `${answer.html} is the ${formName(answer.form)}.${distractors.length > 0 ? ` ${commaList(distractors.map((c) => `${c.html} is the ${formName(c.form)}`))}.` : ''}`
   return (
     <div className="space-y-3">
       {feedback && (
         <FeedbackBar correct={feedback.correct}>
-          <span className="block font-normal">
-            {answer.html} is the {formName(answer.form)}.{distractors.length > 0 && ` ${commaList(distractors.map((c) => `${c.html} is the ${formName(c.form)}`))}.`}
-          </span>
+          <span className="block font-normal">{explanation}</span>
         </FeedbackBar>
       )}
       <div role="group" aria-label="Choices" className="grid gap-2 sm:grid-cols-2">
@@ -251,7 +260,7 @@ function ChoiceAnswer({ choices, feedback, onPick }: { choices: Choice[]; feedba
           const mark = feedback && (choice.accepted ? 'accepted' : picked ? 'picked' : null)
           return (
             <button
-              key={choice.form}
+              key={choice.form + choice.text}
               type="button"
               disabled={!!feedback}
               onClick={() => onPick(choice)}
@@ -261,7 +270,7 @@ function ChoiceAnswer({ choices, feedback, onPick }: { choices: Choice[]; feedba
               )}
             >
               <span className="text-muted-foreground rounded-sm border px-2 text-sm font-semibold">{i + 1}</span>
-              <span className="jp-text text-xl">{choice.html}</span>
+              <span className={cn('text-xl', !choice.jp && 'jp-text')}>{choice.html}</span>
               {feedback && (picked || choice.accepted) && (
                 <span className={cn('ml-auto text-sm font-semibold', mark === 'accepted' ? 'text-correct' : 'text-destructive')}>{picked ? 'Your answer' : 'Accepted Answer'}</span>
               )}
@@ -355,16 +364,8 @@ function Explanation({ questionData }: { questionData: NonNullable<Engine['quest
         )}
         {explanation.notes && <p className="mt-2 text-sm">{explanation.notes}</p>}
       </div>
-      {questionData.spec.transformation.type === MEANING ? (
-        <div>
-          <h3 className="font-semibold">Accepted Answers</h3>
-          <p>
-            <AnswerList answers={questionData.answerReadingHtml} />
-          </p>
-        </div>
-      ) : (
-        <FormSteps questionData={questionData} />
-      )}
+      {/* The feedback bar of a Meaning Quiz question already names the Form of every choice. */}
+      {questionData.spec.transformation.type !== MEANING && <FormSteps questionData={questionData} />}
     </aside>
   )
 }
