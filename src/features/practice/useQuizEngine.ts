@@ -25,6 +25,7 @@ import {
   transformationPassesFilters,
   validQuestion,
   wordPassesFilters,
+  type JlptLevel,
   type JlptOptions,
   type JlptQuestion,
   type JlptType,
@@ -285,7 +286,7 @@ export function useQuizEngine(search: string = window.location.search) {
 
   // The JLPT Drill loads the content files of one level, when the learner picks it.
   const jlptLevel = options.jlpt.level
-  const [jlptData, setJlptData] = useState<{ level: string; questions: Partial<Record<JlptType, JlptQuestion[]>> } | null>(null)
+  const [jlptData, setJlptData] = useState<{ level: JlptLevel; questions: Partial<Record<JlptType, JlptQuestion[]>> } | null>(null)
   useEffect(() => {
     if (!jlptMode || jlptData?.level === jlptLevel) return
     let cancelled = false

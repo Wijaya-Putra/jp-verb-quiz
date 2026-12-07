@@ -5,8 +5,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { MISREAD } from './particle-questions.mjs'
-import { makeTokenizer, tokenKana, toHiragana } from './reading.mjs'
+import { makeTokenizer, MISREAD, tokenKana, toHiragana } from './reading.mjs'
 
 const KANJI = /[\p{Script=Han}々]/u
 
@@ -46,7 +45,7 @@ function soundEdits(list, i, stemCount) {
   const prev = list[i - 1]
   const next = list[i + 1]
   const edits = []
-  const edit = (to, change) => edits.push({ index: i, to, change: `${change} (${change.includes('long vowel') && to === '' ? prev + m : m} → ${to === '' ? prev : to})` })
+  const edit = (to, change) => edits.push({ index: i, to, change: `${change} (${to === '' ? prev + m : m} → ${to === '' ? prev : to})` })
   const rest = m.slice(1)
   if (VOICED[m[0]]) edit(VOICED[m[0]] + rest, 'adds a dakuten')
   if (HALF_VOICED[m[0]]) edit(HALF_VOICED[m[0]] + rest, 'adds a handakuten')
@@ -56,7 +55,8 @@ function soundEdits(list, i, stemCount) {
   else if (/[ou]/.test(vowel(m)) && !/^[あいうえおんっ]/.test(next ?? '') && m !== 'う') edit(m + 'う', 'adds a long vowel')
   else if (vowel(m) === 'e' && !/^[あいうえおんっ]/.test(next ?? '') && m !== 'え') edit(m + 'い', 'adds a long vowel')
   if (/^[くきちつ]$/.test(m) && i + 1 < stemCount && DOUBLES.test(next)) edit('っ', 'adds a small っ')
-  if (m === 'っ' && next) edit(/^[かきくけこ]/.test(next) ? 'く' : 'つ', 'drops the small っ')
+  // Dropped, not made a full mora: く or つ would guess the kanji's reading (結 is けつ, not けく).
+  if (m === 'っ' && next) edit('', 'drops the small っ')
   if (rest && YOON[vowel(m)] === rest) {
     const row = ROWS.find((r) => r[1] === m[0])
     if (row) edit(row['aiueo'.indexOf(vowel(m))], 'drops the small ゃゅょ')
@@ -112,7 +112,7 @@ INSTRUCTIONS.N2 = INSTRUCTIONS.N1
 /** Why a sentence gives no 漢字読み question. */
 export const DROP = {
   form: 'the Form has no kanji part of the Word',
-  compound: 'the Word is not a kanji compound',
+  compound: 'the Word is not a する verb or な-adjective of 2 or more kanji',
   twice: 'the Form occurs more than once',
   word: 'the Form is not one whole kuromoji word',
   reading: 'kuromoji reads the Form another way',
@@ -120,6 +120,9 @@ export const DROP = {
   misread: 'kuromoji reads the sentence wrongly',
   grid: 'no sound grid fits the reading',
 }
+
+// kuromoji reads 日本 as にっぽん; in a learner's sentence it is にほん.
+const kana = (t) => (t.surface_form === '日本' ? 'にほん' : tokenKana(t))
 
 /** The stem parts of one kuromoji token: kana as text, the kanji with their reading as ruby when a kanji is above the level. */
 function tokenParts(text, kana, easyKanji) {
@@ -137,15 +140,15 @@ const joinParts = (parts) => parts.reduce((list, p) => (list.length && !p.ruby &
 
 /**
  * A 漢字読み question for one Word in one Tatoeba sentence, or { reason } from DROP.
- * word: { key, dictionary, reading }; sentence: { id, ja, blank }; tokens: kuromoji tokens of the sentence;
+ * word: { dictionary, reading }; sentence: { id, ja, blank }; tokens: kuromoji tokens of the sentence;
  * forbidden: the correct readings of the Word (JMdict); easyKanji: the kanji of the level and below, which get no furigana.
  */
 export function buildQuestion({ word, sentence, level, tokens, forbidden, easyKanji }) {
   const { ja, blank } = sentence
   const target = targetReading(word.dictionary, word.reading, blank)
   if (!target) return { reason: DROP.form }
-  // The sound grid is for 音読み compounds; a kun word gets the real-word Distractors of research 4.1 B (not built yet).
-  if (!/^[\p{Script=Han}々]{2,}$/u.test(target.stem)) return { reason: DROP.compound }
+  // shortcut: a する verb or な-adjective of 2+ kanji stands for an 音読み compound, the words of the sound grid, so a few 熟字訓 (下手) pass; check the kanji readings when the data has them, and give kun words the real-word Distractors of research 4.1 B.
+  if (!/^[\p{Script=Han}々]{2,}$/u.test(target.stem) || !/(する|だ)$/.test(word.dictionary)) return { reason: DROP.compound }
   if (ja.indexOf(blank) !== ja.lastIndexOf(blank)) return { reason: DROP.twice }
   if (MISREAD.test(ja)) return { reason: DROP.misread }
   if (tokens.some((t) => t.word_type === 'UNKNOWN' && KANJI.test(t.surface_form))) return { reason: DROP.unknown }
@@ -159,15 +162,15 @@ export function buildQuestion({ word, sentence, level, tokens, forbidden, easyKa
     const text = ja.slice(at, at + t.surface_form.length)
     const inside = at >= start && at + text.length <= end
     if (!inside && at < end && at + text.length > start) return { reason: DROP.word }
-    if (inside) targetKana += tokenKana(t)
-    else stem.push(...tokenParts(text, tokenKana(t), easyKanji))
+    if (inside) targetKana += kana(t)
+    else stem.push(...tokenParts(text, kana(t), easyKanji))
     if (at + text.length === end) stem.push({ text: blank, target: true })
     at += text.length
   }
   const correct = target.stemReading + target.tail
   if (toHiragana(targetKana) !== correct) return { reason: DROP.reading }
 
-  const id = `${level.toLowerCase()}-kanji-reading-${sentence.id}-${word.key}`
+  const id = `${level.toLowerCase()}-kanji-reading-${sentence.id}-${word.dictionary}`
   const grid = soundGrid(target.stemReading, target.tail, hash(id), forbidden)
   if (!grid) return { reason: DROP.grid }
   const answer = hash(id + '#answer') % 4
@@ -196,6 +199,8 @@ async function main() {
   }
   const tokenize = await makeTokenizer()
   const easyKanji = new Set()
+  // 2 Word keys can share a dictionary form (保証する): the same sentence then gives the same question once.
+  const seen = new Set()
   for (const level of LEVELS) {
     const levelWords = Object.entries(words).filter(([, w]) => w.level === level)
     // shortcut: the kanji of the Words (verbs and adjectives) of the level stand for the kanji of the level, so nouns get more furigana than needed; use a kanji list by level when one is in the data.
@@ -212,9 +217,12 @@ async function main() {
           const t = r !== w.reading && targetReading(w.dictionary, r, sentence.blank)
           return t ? [t.stemReading + t.tail] : []
         })
-        const q = buildQuestion({ word: { key, dictionary: w.dictionary, reading: w.reading }, sentence: { id: sentence.id, ja: sentence.jp, blank: sentence.blank }, level, tokens: tokenize(sentence.jp), forbidden, easyKanji })
+        const q = buildQuestion({ word: { dictionary: w.dictionary, reading: w.reading }, sentence: { id: sentence.id, ja: sentence.jp, blank: sentence.blank }, level, tokens: tokenize(sentence.jp), forbidden, easyKanji })
         if (q.reason) drops[q.reason] = (drops[q.reason] ?? 0) + 1
-        else made.push(q)
+        else if (!seen.has(q.id)) {
+          seen.add(q.id)
+          made.push(q)
+        }
       }
       // The easiest sentences first: the fewest words with furigana, then the shortest.
       const ruby = (q) => q.stem.filter((p) => p.ruby).length

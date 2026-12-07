@@ -42,7 +42,7 @@ describe('soundGrid (issue #123)', () => {
     const changes = (reading) => Array.from({ length: 30 }, (_, seed) => soundGrid(reading, '', seed, []).distractors.flatMap((d) => d.changes)).flat()
     expect(changes('けいかく')).toContain('drops the long vowel (けい → け)')
     expect(changes('しょうかい')).toContain('drops the small ゃゅょ (しょ → そ)')
-    expect(changes('がっこう')).toContain('drops the small っ (っ → く)')
+    expect(changes('がっこう')).toContain('drops the small っ (がっ → が)')
     expect(changes('がくこう')).toContain('adds a small っ (く → っ)')
     expect(changes('ぶんか')).toContain('removes the dakuten (ぶ → ふ)')
     expect(changes('そうこ')).toContain('adds a long vowel (こ → こう)')
@@ -128,8 +128,18 @@ describe('buildQuestion (issue #123)', () => {
     expect(build({ key: '結婚', dictionary: '結婚する', reading: 'けっこんする' }, '結婚式に出た。', '結婚')).toEqual({ reason: DROP.word })
   })
 
-  it('drops a Word that is not a kanji compound: the sound grid is for 音読み compounds (research 4.1 A)', () => {
+  it('drops a Word that is not a する verb or な-adjective of 2 or more kanji: the sound grid is for 音読み compounds (research 4.1 A)', () => {
     expect(build({ key: '泳ぐ', dictionary: '泳ぐ', reading: 'およぐ' }, '若いとき、よく泳いだ。', '泳いだ')).toEqual({ reason: DROP.compound })
+    expect(build({ key: '面白い', dictionary: '面白い', reading: 'おもしろい' }, 'それは面白い。', '面白い')).toEqual({ reason: DROP.compound })
+    expect(build({ key: '出来る', dictionary: '出来る', reading: 'できる' }, '料理が出来る。', '出来る')).toEqual({ reason: DROP.compound })
+  })
+
+  it('reads 日本 as にほん in the furigana, not にっぽん', () => {
+    expect(build(STUDY, '日本経済を勉強した。', '勉強した').stem).toContainEqual({ text: '日本', ruby: 'にほん' })
+  })
+
+  it('names the question by the dictionary form of the Word', () => {
+    expect(build({ ...STUDY, key: '～勉' }, '毎日日本語を勉強した。', '勉強した').id).toBe('n5-kanji-reading-42-勉強する')
   })
 
   it('drops a Word whose reading is too short for a sound grid', () => {

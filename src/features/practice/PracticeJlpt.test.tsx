@@ -59,6 +59,8 @@ describe('the JLPT Drill setup (issue #123)', () => {
     render(<Practice />)
     fireEvent.click(screen.getByRole('button', { name: 'JLPT Drill' }))
     fireEvent.click(await screen.findByRole('checkbox', { name: 'Kanji reading (漢字読み)' }, { timeout: 10_000 }))
+    // The level loads lazily; until then Start says that it is still loading.
+    await screen.findByText('JLPT questions: 0', undefined, { timeout: 10_000 })
     fireEvent.click(screen.getByRole('button', { name: 'Start' }))
     expect(screen.getByRole('alert')).toHaveTextContent('No JLPT questions')
   })
