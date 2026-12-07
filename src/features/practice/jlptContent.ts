@@ -4,10 +4,22 @@ type Load = () => Promise<{ default: unknown }>
 
 /** The JLPT Drill content files, by level and type; only these types are offered. Each loads only when the learner picks its level. */
 export const JLPT_CONTENT: Record<JlptLevel, Partial<Record<JlptType, Load>>> = {
-  N5: { 'kanji-reading': () => import('@/data/jlpt/n5/kanji-reading.json') },
-  N4: { 'kanji-reading': () => import('@/data/jlpt/n4/kanji-reading.json') },
-  N3: { 'kanji-reading': () => import('@/data/jlpt/n3/kanji-reading.json') },
-  N2: { 'kanji-reading': () => import('@/data/jlpt/n2/kanji-reading.json') },
+  N5: {
+    'kanji-reading': () => import('@/data/jlpt/n5/kanji-reading.json'),
+    'kanji-writing': () => import('@/data/jlpt/n5/kanji-writing.json'),
+  },
+  N4: {
+    'kanji-reading': () => import('@/data/jlpt/n4/kanji-reading.json'),
+    'kanji-writing': () => import('@/data/jlpt/n4/kanji-writing.json'),
+  },
+  N3: {
+    'kanji-reading': () => import('@/data/jlpt/n3/kanji-reading.json'),
+    'kanji-writing': () => import('@/data/jlpt/n3/kanji-writing.json'),
+  },
+  N2: {
+    'kanji-reading': () => import('@/data/jlpt/n2/kanji-reading.json'),
+    'kanji-writing': () => import('@/data/jlpt/n2/kanji-writing.json'),
+  },
   N1: { 'kanji-reading': () => import('@/data/jlpt/n1/kanji-reading.json') },
 }
 

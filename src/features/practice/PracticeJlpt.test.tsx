@@ -44,21 +44,33 @@ describe('the JLPT Drill setup (issue #123)', () => {
     expect(within(screen.getByRole('group', { name: 'Section' })).getAllByRole('button').map((b) => b.textContent)).toEqual(['Vocabulary文字・語彙'])
     const type = await screen.findByRole('checkbox', { name: 'Kanji reading (漢字読み)' }, { timeout: 10_000 })
     expect(type).toHaveAttribute('data-state', 'checked')
-    expect(screen.queryByRole('checkbox', { name: /表記/ })).not.toBeInTheDocument()
+    expect(screen.getByRole('checkbox', { name: 'Kanji writing (表記)' })).toHaveAttribute('data-state', 'checked')
+    expect(screen.queryByRole('checkbox', { name: /文脈規定/ })).not.toBeInTheDocument()
     expect(screen.queryByRole('group', { name: 'Answer Style' })).not.toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('button', { name: 'N3' }))
     expect(screen.getByRole('button', { name: 'N3' })).toHaveAttribute('aria-pressed', 'true')
     await screen.findByText(/^JLPT questions: [1-9]/, undefined, { timeout: 10_000 })
     fireEvent.click(screen.getByRole('button', { name: 'Start' }))
-    expect(screen.getByTestId('jlpt-instruction')).toHaveTextContent('読み方')
+    expect(screen.getByTestId('jlpt-instruction')).toHaveTextContent(/読み方|漢字で書く/)
     expect(choiceButtons()).toHaveLength(4)
+  })
+
+  it('offers 表記 at N5–N2 but not at N1, where the real test has no 表記 (issue #124)', async () => {
+    render(<Practice />)
+    fireEvent.click(screen.getByRole('button', { name: 'JLPT Drill' }))
+    await screen.findByRole('checkbox', { name: 'Kanji writing (表記)' }, { timeout: 10_000 })
+    fireEvent.click(screen.getByRole('button', { name: 'N1' }))
+    await screen.findByText(/^JLPT questions: [1-9]/, undefined, { timeout: 10_000 })
+    expect(screen.getByRole('checkbox', { name: 'Kanji reading (漢字読み)' })).toBeInTheDocument()
+    expect(screen.queryByRole('checkbox', { name: 'Kanji writing (表記)' })).not.toBeInTheDocument()
   })
 
   it('does not start with every question type turned off', async () => {
     render(<Practice />)
     fireEvent.click(screen.getByRole('button', { name: 'JLPT Drill' }))
     fireEvent.click(await screen.findByRole('checkbox', { name: 'Kanji reading (漢字読み)' }, { timeout: 10_000 }))
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Kanji writing (表記)' }))
     // The level loads lazily; until then Start says that it is still loading.
     await screen.findByText('JLPT questions: 0', undefined, { timeout: 10_000 })
     fireEvent.click(screen.getByRole('button', { name: 'Start' }))
