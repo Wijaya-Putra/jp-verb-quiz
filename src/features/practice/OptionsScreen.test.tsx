@@ -22,9 +22,6 @@ function makeEngine(overrides: Partial<Engine> = {}): Engine {
     setDisplayMode: vi.fn(),
     resetToDefaults: vi.fn(),
     startQuiz: vi.fn(),
-    reviews: { due: [], next: null },
-    startReview: vi.fn(),
-    openScenes: vi.fn(),
     ...overrides,
   } as unknown as Engine
 }
@@ -58,17 +55,16 @@ describe('OptionsScreen', () => {
     expect(engine.startQuiz).toHaveBeenCalledTimes(1)
   })
 
-  it('shows the start error under the step that caused it (issues #73, #114)', () => {
-    const engine = makeEngine({ reviews: { due: [{} as never], next: null } })
-    const { rerender } = render(<OptionsScreen {...engine} />)
-    fireEvent.click(screen.getByRole('button', { name: /^Review/ }))
-    rerender(<OptionsScreen {...engine} startError="No Reviews are due." />)
-    expect(within(screen.getByRole('region', { name: 'Mode' })).getByRole('alert')).toHaveTextContent('No Reviews are due.')
-    expect(within(screen.getByRole('region', { name: 'Options' })).queryByRole('alert')).not.toBeInTheDocument()
-
-    fireEvent.click(screen.getByRole('button', { name: 'Start' }))
-    rerender(<OptionsScreen {...engine} startError="Not enough available questions for the current filters." />)
+  it('shows the start error under the options (issues #73, #115)', () => {
+    renderScreen({ startError: 'Not enough available questions for the current filters.' })
     expect(within(screen.getByRole('region', { name: 'Options' })).getByRole('alert')).toHaveTextContent('Not enough available questions')
+    expect(within(screen.getByRole('region', { name: 'Mode' })).queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  it('has no Scenes or Review mode (issue #115)', () => {
+    renderScreen()
+    expect(screen.queryByRole('button', { name: 'Scenes' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /^Review/ })).not.toBeInTheDocument()
   })
 
   it('changing the number of questions calls setNumQuestions', () => {

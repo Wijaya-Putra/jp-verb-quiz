@@ -1,7 +1,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import wordsData from '@/data/words.json'
-import { DEFAULT_OPTIONS, GROUP_OPTION_KEYS, toBackup, wordPassesFilters, type WordsMap } from '@/engine'
+import { DEFAULT_OPTIONS, GROUP_OPTION_KEYS, wordPassesFilters, type WordsMap } from '@/engine'
 import { useQuizEngine } from './useQuizEngine'
 
 const words = wordsData as unknown as WordsMap
@@ -329,12 +329,10 @@ describe('useQuizEngine', () => {
 
       act(() => hook.result.current.submitAnswer(q.answerKana[0]))
       expect(hook.result.current.feedback!.correct).toBe(true)
-      // A Review is one Word in one Form; the Meaning Quiz asks no Form.
-      expect(hook.result.current.progress.reviews).toEqual({})
     })
   })
 
-  describe('progress (issue #5)', () => {
+  describe('saved quiz, and no Review or Scenes (issues #5, #115)', () => {
     type Hook = { result: { current: ReturnType<typeof useQuizEngine> } }
     const answerRight = (hook: Hook) => act(() => hook.result.current.submitAnswer(hook.result.current.questionData!.answerKanji[0]))
     const answerWrong = (hook: Hook) => act(() => hook.result.current.submitAnswer('__never_matches__'))
@@ -347,21 +345,14 @@ describe('useQuizEngine', () => {
       return hook
     }
 
-    it('keeps Review Records and the Session History after a page reload', () => {
+    it('answers save nothing but the unfinished quiz (issue #115)', () => {
       const hook = startQuiz('1')
-      const spec = hook.result.current.questionData!.spec
       answerWrong(hook)
       next(hook)
       answerRight(hook)
       next(hook)
       expect(hook.result.current.screen).toBe('score')
-      hook.unmount()
-
-      const reloaded = renderHook(() => useQuizEngine())
-      const { reviews, sessions } = reloaded.result.current.progress
-      expect(reviews[spec.entry + '::' + spec.transformation.to]).toMatchObject({ correct: 1, wrong: 1, interval: 1 })
-      expect(sessions).toHaveLength(1)
-      expect(sessions[0]).toMatchObject({ correct: 1, totalQuestions: 1, attempts: 2 })
+      expect(localStorage.getItem('conjugationDrillProgress')).toBeNull()
     })
 
     it('resumes an unfinished quiz after a page reload, and forgets it once the quiz ends', () => {
@@ -381,95 +372,10 @@ describe('useQuizEngine', () => {
       expect(renderHook(() => useQuizEngine()).result.current.screen).toBe('options')
     })
 
-    it('gives the same progress after an export and an import into a clean browser', () => {
-      const hook = startQuiz('2')
-      answerWrong(hook)
-      next(hook)
-      act(() => hook.result.current.endSession())
-      const before = hook.result.current.progress
-      const backup = toBackup(before)
-      hook.unmount()
-      localStorage.clear()
-
-      const clean = renderHook(() => useQuizEngine())
-      expect(clean.result.current.progress).toEqual({ reviews: {}, sessions: [] })
-      let error: string | null = 'not called'
-      act(() => {
-        error = clean.result.current.importProgress(backup)
-      })
-      expect(error).toBeNull()
-      expect(clean.result.current.progress).toEqual(before)
-    })
-
-    it('rejects a broken or foreign Progress Backup and keeps the current progress', () => {
-      const hook = startQuiz('1')
-      answerWrong(hook)
-      const before = hook.result.current.progress
-      for (const text of ['{ broken', '{"name": "some other app"}']) {
-        let error: string | null = null
-        act(() => {
-          error = hook.result.current.importProgress(text)
-        })
-        expect(error).toBeTruthy()
-        expect(hook.result.current.progress).toEqual(before)
-      }
-    })
-
-    it('"Drill my weak words" asks only the Weak Pairs, each for its weak Form', () => {
-      const hook = startQuiz('1')
-      const spec = hook.result.current.questionData!.spec
-      for (let i = 0; i < 3; i++) {
-        answerWrong(hook)
-        next(hook)
-      }
-      act(() => hook.result.current.backToStart())
-      act(() => hook.result.current.startWeakDrill())
-
-      expect(hook.result.current.weakPairs.map((w) => w.entry)).toEqual([spec.entry])
-      expect(hook.result.current.screen).toBe('quiz')
-      expect(hook.result.current.session!.queue.map((q) => [q.entry, q.transformation.to])).toEqual([[spec.entry, spec.transformation.to]])
-    })
-
-    it('the Review mode asks only the due Reviews (issue #27)', () => {
-      const hook = startQuiz('2')
-      const wrongSpec = hook.result.current.questionData!.spec
-      answerWrong(hook) // due now
-      act(() => hook.result.current.endSession())
-      act(() => hook.result.current.backToStart())
-      expect(hook.result.current.reviews.due).toEqual([{ entry: wrongSpec.entry, form: wrongSpec.transformation.to }])
-
-      act(() => hook.result.current.startReview())
-      expect(hook.result.current.session!.queue.map((q) => [q.entry, q.transformation.to])).toEqual([[wrongSpec.entry, wrongSpec.transformation.to]])
-      answerRight(hook) // due in 1 day
-      next(hook)
-      act(() => hook.result.current.backToStart())
-      expect(hook.result.current.reviews.due).toEqual([])
-      expect(hook.result.current.reviews.next).not.toBeNull()
-
-      act(() => hook.result.current.startReview())
-      expect(hook.result.current.startError).toMatch(/No Reviews are due/)
-    })
-
-    it('/practice?mode=review starts the due Reviews at once, and the mode leaves the URL (issue #77)', () => {
-      const first = startQuiz('2')
-      const wrongSpec = first.result.current.questionData!.spec
-      answerWrong(first) // due now
-      act(() => first.result.current.endSession())
-      act(() => first.result.current.backToStart())
-      first.unmount()
-
-      window.history.pushState(null, '', '/practice?mode=review')
-      const hook = renderHook(() => useQuizEngine())
-      expect(hook.result.current.screen).toBe('quiz')
-      expect(hook.result.current.session!.queue.map((q) => [q.entry, q.transformation.to])).toEqual([[wrongSpec.entry, wrongSpec.transformation.to]])
-      expect(window.location.search).toBe('')
-    })
-
-    it('"Drill my weak words" shows an error when there are no Weak Pairs yet', () => {
-      const hook = renderHook(() => useQuizEngine())
-      act(() => hook.result.current.startWeakDrill())
-      expect(hook.result.current.startError).toMatch(/No Weak Pairs yet/)
+    it.each(['scenes', 'review'])('/practice?mode=%s opens the normal options screen (issue #115)', (mode) => {
+      const hook = renderHook(() => useQuizEngine(`mode=${mode}`))
       expect(hook.result.current.screen).toBe('options')
+      expect(hook.result.current.session).toBeNull()
     })
   })
 })

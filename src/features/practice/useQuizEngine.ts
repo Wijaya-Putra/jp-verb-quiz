@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import rulesData from '@/data/rules.json'
 import wordsData from '@/data/words.json'
 import {
@@ -13,22 +13,13 @@ import {
   getVerbForms,
   groupLogByQuestion,
   isSessionComplete,
-  loadProgress,
-  MEANING,
   meaningQuizSpecs,
   pickQuestionSpec,
   recordAnswer,
-  recordReview,
-  recordSession,
-  parseBackup,
-  reviewSchedule,
-  saveProgress,
   startSession,
   transformationPassesFilters,
   validQuestion,
-  weakPairs,
   wordPassesFilters,
-  type Progress,
   type QuestionData,
   type QuestionSpec,
   type QuizOptions,
@@ -117,7 +108,7 @@ function shuffle<T>(items: T[]): void {
   }
 }
 
-export type Screen = 'options' | 'quiz' | 'score' | 'scenes'
+export type Screen = 'options' | 'quiz' | 'score'
 
 export interface Feedback {
   correct: boolean
@@ -126,7 +117,7 @@ export interface Feedback {
 
 /** search: the URL query. During a client-side navigation window.location still holds the old URL, so /practice passes useSearchParams(). */
 export function useQuizEngine(search: string = window.location.search) {
-  // The home page links to /practice?mode=meaning, ?mode=scenes and ?mode=review.
+  // The home page links to /practice?mode=meaning. Old links with ?mode=scenes or ?mode=review open the options (issue #115).
   const [startMode] = useState(() => new URLSearchParams(search).get('mode'))
   const [options, setOptions] = useState<QuizOptions>(() => {
     const stored = loadStoredOptions()
@@ -178,12 +169,11 @@ export function useQuizEngine(search: string = window.location.search) {
   const transformations = useMemo(() => calculateTransformations(conjugations), [conjugations])
 
   const [restored] = useState(() => loadSavedSession(conjugations))
-  const [screen, setScreen] = useState<Screen>(restored ? 'quiz' : startMode === 'scenes' ? 'scenes' : 'options')
+  const [screen, setScreen] = useState<Screen>(restored ? 'quiz' : 'options')
   const [session, setSession] = useState<SessionState | null>(restored)
   const [questionData, setQuestionData] = useState<QuestionData | null>(() =>
     restored ? buildQuestionData(currentSpec(restored)!, words, conjugations, options, Math.random, readingConjugations, rules) : null,
   )
-  const [progress, setProgress] = useState<Progress>(loadProgress)
   const [feedback, setFeedback] = useState<Feedback | null>(null)
   const [showHint, setShowHint] = useState(false)
   const [startError, setStartError] = useState<string | null>(null)
@@ -191,10 +181,6 @@ export function useQuizEngine(search: string = window.location.search) {
   useEffect(() => {
     localStorage.setItem(OPTIONS_STORAGE_KEY, JSON.stringify(options))
   }, [options])
-
-  useEffect(() => {
-    saveProgress(progress)
-  }, [progress])
 
   useEffect(() => {
     if (screen === 'quiz' && session) localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session))
@@ -314,33 +300,6 @@ export function useQuizEngine(search: string = window.location.search) {
     beginRandomSession(fillInBlankSpecs(words, sentences, questionPool, formsByWord, options), 'No Fill-in-the-Blank Questions for the current filters.')
   }
 
-  // A Word removed from words.json, or marked unverified, never comes back in a drill.
-  const isKnown = useCallback((entry: string) => !!words[entry] && !words[entry].unverified, [words])
-  const weak = useMemo(() => weakPairs(progress, isKnown).map((pair) => ({ ...pair, dictionary: words[pair.entry].dictionary })), [progress, words, isKnown])
-  // shortcut: the Reviews of JMdict Words count only while the JMdict Words are loaded; load them for the Review mode if learners review many JMdict Words.
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- screen on purpose: it refreshes "now" each time the learner comes back to the options
-  const reviews = useMemo(() => reviewSchedule(progress, new Date(), isKnown), [progress, isKnown, screen])
-
-  /** One question for each Word × Form pair, asking for that Form. */
-  function specsFor(pairs: Array<{ entry: string; form: string }>): QuestionSpec[] {
-    return pairs.flatMap(({ entry, form }) => {
-      const forms = formsByWord[entry]
-      const candidates = transformations.filter((t) => t.to === form && !t.tags.includes('trick') && forms.furigana[t.from]?.length && forms.furigana[t.to]?.length)
-      const transformation = candidates[Math.floor(Math.random() * candidates.length)]
-      return transformation ? [{ entry, transformation, id: entry + '::' + transformation.from + '::' + transformation.to }] : []
-    })
-  }
-
-  /** "Drill my weak words": one question for each Weak Pair, asking for the Form that the Learner gets wrong. */
-  function startWeakDrill() {
-    beginSession(specsFor(weak), options, 'No Weak Pairs yet: a Weak Pair needs at least 3 attempts and at least one wrong answer.')
-  }
-
-  /** The Review mode: one question for each due Review, most overdue first. */
-  function startReview() {
-    beginSession(specsFor(reviews.due), options, 'No Reviews are due.')
-  }
-
   /** A quiz with only one Word: random Forms of that Word, whatever the filters say. */
   function startWordDrill(entry: string) {
     const forms = formsByWord[entry]
@@ -363,16 +322,6 @@ export function useQuizEngine(search: string = window.location.search) {
     startWordDrill(drillWord)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- startWordDrill reads the current render's Words
   }, [drillWord, drillWords])
-
-  // The home page's "Continue" links to /practice?mode=review. A quiz in progress wins; the mode leaves the URL, so that a reload does not start it again.
-  const reviewStarted = useRef(false)
-  useEffect(() => {
-    if (startMode !== 'review' || restored || reviewStarted.current) return
-    reviewStarted.current = true
-    window.history.replaceState(null, '', window.location.pathname)
-    startReview()
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on the first render
-  }, [])
 
   function startQuizWith(opts: QuizOptions, pool: string[], size: number) {
     // A pool smaller than the requested length gives a shorter quiz, never a repeated question.
@@ -423,25 +372,15 @@ export function useQuizEngine(search: string = window.location.search) {
 
     setSession(nextSession)
     setFeedback({ correct, response: trimmed })
-    // A Review is one Word in one Form; a Meaning Quiz question asks no Form.
-    if (spec.transformation.type !== MEANING) setProgress((prev) => recordReview(prev, spec.entry, spec.transformation.to, correct))
 
     if (correct && options.flags.go_to_next_question) {
       proceedFrom(nextSession)
     }
   }
 
-  /** Shows the score screen and adds the quiz to the Session History (when the Learner answered anything). */
-  function finishSession(finished: SessionState) {
-    setScreen('score')
-    if (finished.log.length === 0) return
-    const record = { date: new Date().toISOString(), correct: finished.masteredCount, totalQuestions: finished.totalQuestions, attempts: finished.log.length }
-    setProgress((prev) => recordSession(prev, record))
-  }
-
   function proceedFrom(nextSession: SessionState) {
     if (isSessionComplete(nextSession)) {
-      finishSession(nextSession)
+      setScreen('score')
       return
     }
     renderCurrent(currentSpec(nextSession)!)
@@ -455,16 +394,11 @@ export function useQuizEngine(search: string = window.location.search) {
   /** Ends the session early, going straight to the score screen with whatever's been attempted so far. */
   function endSession() {
     if (!session) return
-    finishSession(session)
+    setScreen('score')
   }
 
   function toggleHint() {
     setShowHint((prev) => !prev)
-  }
-
-  function openScenes() {
-    setStartError(null)
-    setScreen('scenes')
   }
 
   function backToStart() {
@@ -472,16 +406,6 @@ export function useQuizEngine(search: string = window.location.search) {
     setQuestionData(null)
     setStartError(null)
     setScreen('options')
-  }
-
-  /** Replaces the progress with a Progress Backup. Returns an error message for a broken or foreign file, which leaves the progress unchanged. */
-  function importProgress(text: string): string | null {
-    try {
-      setProgress(parseBackup(text))
-      return null
-    } catch (error) {
-      return error instanceof Error ? error.message : 'The file could not be read.'
-    }
   }
 
   const history = useMemo(() => (session ? groupLogByQuestion(session.log) : []), [session])
@@ -498,9 +422,6 @@ export function useQuizEngine(search: string = window.location.search) {
     sentencesLoading,
     wordsLoading,
     history,
-    progress,
-    weakPairs: weak,
-    reviews,
     setFlag,
     setFlags,
     setQuestionFocus,
@@ -513,9 +434,5 @@ export function useQuizEngine(search: string = window.location.search) {
     endSession,
     toggleHint,
     backToStart,
-    importProgress,
-    startWeakDrill,
-    startReview,
-    openScenes,
   }
 }

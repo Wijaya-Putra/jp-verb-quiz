@@ -1,5 +1,5 @@
 'use client'
-import { BookA, BookOpen, ChartColumn, PenLine } from 'lucide-react'
+import { BookA, BookOpen, PenLine } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
@@ -11,7 +11,6 @@ const TABS = [
   { href: '/practice', label: 'Practice', icon: PenLine, sections: ['/practice'] },
   { href: '/resources', label: 'Resources', icon: BookOpen, sections: ['/resources', '/forms', '/grammar', '/particles'] },
   { href: '/dictionary', label: 'Dictionary', icon: BookA, sections: ['/dictionary'] },
-  { href: '/progress', label: 'Progress', icon: ChartColumn, sections: ['/progress'] },
 ]
 
 export function Navbar() {
@@ -27,7 +26,7 @@ export function Navbar() {
         {/* One landmark: a bottom tab bar below md, index tabs along the top from md. */}
         <nav
           aria-label="Main"
-          className="bg-background fixed inset-x-0 bottom-0 z-20 grid h-14 grid-cols-4 border-t md:static md:-mb-px md:flex md:h-auto md:gap-1 md:border-0 md:bg-transparent"
+          className="bg-background fixed inset-x-0 bottom-0 z-20 grid h-14 grid-cols-3 border-t md:static md:-mb-px md:flex md:h-auto md:gap-1 md:border-0 md:bg-transparent"
         >
           {TABS.map(({ href, label, icon: Icon, sections }) => {
             const active = sections.some((s) => pathname === s || pathname.startsWith(s + '/'))

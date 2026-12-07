@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -17,21 +16,8 @@ const VERB_KEYS = GROUP_OPTION_KEYS.filter((k) => !ADJECTIVE_KEYS.includes(k))
 
 type Engine = ReturnType<typeof useQuizEngine>
 
-/** Where the learner pressed start, so that a start error shows under that step. */
-type Step = 'mode' | 'options'
-
 export function OptionsScreen(engine: Engine) {
   const { startError } = engine
-  const [errorStep, setErrorStep] = useState<Step>('options')
-
-  function errorFor(step: Step) {
-    if (!startError || errorStep !== step) return null
-    return (
-      <p role="alert" className="text-destructive text-sm">
-        {startError}
-      </p>
-    )
-  }
 
   return (
     <main className="mx-auto max-w-3xl space-y-8 p-4 sm:p-6">
@@ -42,26 +28,21 @@ export function OptionsScreen(engine: Engine) {
         <ModePicker
           meaning={engine.options.flags.meaning_quiz === true}
           onMeaning={(on) => engine.setFlag('meaning_quiz', on)}
-          onScenes={engine.openScenes}
-          dueCount={engine.reviews.due.length}
-          nextDue={engine.reviews.next}
-          onReview={() => {
-            setErrorStep('mode')
-            engine.startReview()
-          }}
         />
-        {errorFor('mode')}
       </section>
 
       <section aria-label="Options" className="space-y-3 rounded-lg border p-4 sm:p-6">
         <h2 className="text-lg font-semibold">2. Set the options</h2>
         <OptionsForm
           engine={engine}
-          error={errorFor('options')}
-          onStart={() => {
-            setErrorStep('options')
-            engine.startQuiz()
-          }}
+          error={
+            startError && (
+              <p role="alert" className="text-destructive text-sm">
+                {startError}
+              </p>
+            )
+          }
+          onStart={engine.startQuiz}
         />
       </section>
     </main>

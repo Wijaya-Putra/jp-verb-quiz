@@ -4,7 +4,7 @@ Read by the reviewer. The type check, the linter and the tests enforce the mecha
 
 ## Japanese content
 
-Scenes, keigo answers, Accepted Answers, Example Sentences and Guide prose must be natural, correct Japanese at the level they state. Check the Japanese itself, not only that the tests pass: a test proves that the engine and the data agree, not that the Japanese is right.
+Keigo answers, Accepted Answers, Example Sentences and Guide prose must be natural, correct Japanese at the level they state. Check the Japanese itself, not only that the tests pass: a test proves that the engine and the data agree, not that the Japanese is right.
 
 ## Domain terms
 

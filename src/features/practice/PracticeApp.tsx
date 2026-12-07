@@ -2,13 +2,12 @@
 import { useSearchParams } from 'next/navigation'
 import { Suspense } from 'react'
 import { ClientOnly } from '@/components/layout/ClientOnly'
-import { ScenesScreen } from '@/features/scenes/ScenesScreen'
 import { OptionsScreen } from './OptionsScreen'
 import { QuizScreen } from './QuizScreen'
 import { ScoreScreen } from './ScoreScreen'
 import { useQuizEngine } from './useQuizEngine'
 
-const screens = { quiz: QuizScreen, score: ScoreScreen, options: OptionsScreen, scenes: ScenesScreen }
+const screens = { quiz: QuizScreen, score: ScoreScreen, options: OptionsScreen }
 
 function Practice() {
   const engine = useQuizEngine(useSearchParams().toString())
