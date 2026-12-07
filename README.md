@@ -48,7 +48,6 @@ So I forked it and figured I could continue that work and learn the code base a 
 - More verbs (thousands, spanning JLPT N5–N1)
 - JLPT-level filtering, and Common Words (from JMdict) in the default Quiz Pool
 - A mobile-friendly /practice with spoken pronunciation (Web Speech API)
-- Presets, including a built-in 7-day study curriculum
 - Example sentences and an "Explain" panel
 - A full rewrite to React + TypeScript, with a unit-tested conjugation engine
 

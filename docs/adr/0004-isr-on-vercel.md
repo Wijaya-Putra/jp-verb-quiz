@@ -9,5 +9,5 @@ A database (for example MongoDB) was rejected: the Word data is read-only and al
 ## Consequences
 
 - The site needs Vercel serverless functions (free on the Hobby plan, within its limits). Every other page is still static.
-- Still no accounts, no database, no API keys and no LLM calls. All learner data (progress, Presets, Reviews) stays in the browser. A feature that needs any of these needs a new ADR first.
+- Still no accounts, no database, no API keys and no LLM calls. All learner data (progress, Reviews) stays in the browser. A feature that needs any of these needs a new ADR first.
 - A server-side module (such as `src/features/dictionary/data.ts`, ~12 MB of JSON) must never be imported by a client component.

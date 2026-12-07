@@ -7,4 +7,4 @@ The site uses Next.js (App Router) with `output: 'export'` and deploys to Vercel
 ## Consequences
 
 - Any feature that needs a server (an LLM call, accounts, a shared database) needs a new ADR first.
-- All learner data (progress, Presets, Reviews) stays in the browser.
+- All learner data (progress, Reviews) stays in the browser.

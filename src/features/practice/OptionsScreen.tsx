@@ -1,4 +1,3 @@
-import { SlidersHorizontal } from 'lucide-react'
 import { useState } from 'react'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Badge } from '@/components/ui/badge'
@@ -7,11 +6,9 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { Switch } from '@/components/ui/switch'
-import { BUILTIN_PRESETS, DISPLAY_MODE_OPTIONS, FORM_OPTION_KEYS, GROUP_OPTION_KEYS, LEVEL_OPTION_KEYS, type QuizOptions } from '@/engine'
+import { DISPLAY_MODE_OPTIONS, FORM_OPTION_KEYS, GROUP_OPTION_KEYS, LEVEL_OPTION_KEYS } from '@/engine'
 import type { useQuizEngine } from '@/features/practice/useQuizEngine'
-import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { ModePicker } from './ModePicker'
 import { LABELS } from './optionLabels'
 
@@ -20,28 +17,12 @@ const VERB_KEYS = GROUP_OPTION_KEYS.filter((k) => !ADJECTIVE_KEYS.includes(k))
 
 type Engine = ReturnType<typeof useQuizEngine>
 
-const AND_LIST = new Intl.ListFormat('en', { type: 'conjunction' })
-
-function presetSummary(options: QuizOptions) {
-  return `${options.numQuestions} questions: ${AND_LIST.format(FORM_OPTION_KEYS.filter((k) => options.flags[k]).map((k) => LABELS[k]))}`
-}
-
 /** Where the learner pressed start, so that a start error shows under that step. */
-type Step = 'mode' | 'preset' | 'custom'
+type Step = 'mode' | 'options'
 
-const BUILTIN_NAMES = Object.keys(BUILTIN_PRESETS)
-
-/** The start of /practice in two steps: choose a mode, then a Preset and Start. The Custom options sit behind Customise. */
 export function OptionsScreen(engine: Engine) {
-  const { presets, startError } = engine
-  const [customOpen, setCustomOpen] = useState(false)
-  const [selected, setSelected] = useState(BUILTIN_NAMES[0])
-  const [errorStep, setErrorStep] = useState<Step>('preset')
-  const isMobile = useMediaQuery('(max-width: 767px)')
-
-  const savedNames = Object.keys(presets).sort()
-  // After a Delete, the selected name no longer exists: fall back to the first built-in Preset.
-  const currentName = BUILTIN_PRESETS[selected] || presets[selected] ? selected : BUILTIN_NAMES[0]
+  const { startError } = engine
+  const [errorStep, setErrorStep] = useState<Step>('options')
 
   function errorFor(step: Step) {
     if (!startError || errorStep !== step) return null
@@ -51,17 +32,6 @@ export function OptionsScreen(engine: Engine) {
       </p>
     )
   }
-
-  const custom = (
-    <CustomOptions
-      engine={engine}
-      error={errorFor('custom')}
-      onGo={() => {
-        setErrorStep('custom')
-        engine.startQuiz()
-      }}
-    />
-  )
 
   return (
     <main className="mx-auto max-w-3xl space-y-8 p-4 sm:p-6">
@@ -83,98 +53,23 @@ export function OptionsScreen(engine: Engine) {
         {errorFor('mode')}
       </section>
 
-      <section aria-label="Preset" className="space-y-3">
-        <h2 className="text-lg font-semibold">2. Choose a Preset</h2>
-        <ul role="radiogroup" aria-label="Preset" className="space-y-2">
-          {[...BUILTIN_NAMES, ...savedNames].map((name, i) => {
-            const mine = !BUILTIN_PRESETS[name]
-            return (
-              <li key={name} className="has-[:checked]:border-foreground has-[:checked]:ring-foreground bg-background flex items-center gap-2 rounded-md border has-[:checked]:ring-1">
-                <label className="flex flex-1 cursor-pointer items-start gap-3 px-3 py-2">
-                  <input
-                    type="radio"
-                    name="preset"
-                    value={name}
-                    checked={name === currentName}
-                    onChange={() => setSelected(name)}
-                    aria-describedby={(mine ? `preset-mine-${i} ` : '') + `preset-summary-${i}`}
-                    className="accent-primary mt-1.5 size-4"
-                  />
-                  <span>
-                    <span className="font-medium">{name}</span>
-                    {mine && (
-                      <Badge id={`preset-mine-${i}`} aria-hidden variant="secondary" className="ml-2">
-                        Mine
-                      </Badge>
-                    )}
-                    <span id={`preset-summary-${i}`} aria-hidden className="text-muted-foreground block text-sm">
-                      {presetSummary(BUILTIN_PRESETS[name] ?? presets[name])}
-                    </span>
-                  </span>
-                </label>
-                {mine && (
-                  <Button variant="ghost" size="sm" className="mr-2" aria-label={`Delete ${name}`} onClick={() => engine.removePreset(name)}>
-                    Delete
-                  </Button>
-                )}
-              </li>
-            )
-          })}
-        </ul>
-        <Button
-          size="lg"
-          className="w-full sm:w-auto"
-          onClick={() => {
-            setErrorStep('preset')
-            engine.startPreset(currentName)
+      <section aria-label="Options" className="space-y-3 rounded-lg border p-4 sm:p-6">
+        <h2 className="text-lg font-semibold">2. Set the options</h2>
+        <OptionsForm
+          engine={engine}
+          error={errorFor('options')}
+          onStart={() => {
+            setErrorStep('options')
+            engine.startQuiz()
           }}
-        >
-          Start
-        </Button>
-        {errorFor('preset')}
+        />
       </section>
-
-      <Button variant="outline" aria-expanded={customOpen} aria-controls={isMobile ? undefined : 'custom-options'} onClick={() => setCustomOpen((open) => !open)}>
-        <SlidersHorizontal />
-        Customise
-      </Button>
-
-      {isMobile ? (
-        <Sheet open={customOpen} onOpenChange={setCustomOpen}>
-          <SheetContent side="bottom" className="max-h-[90svh] overflow-y-auto" aria-describedby={undefined}>
-            <SheetHeader>
-              <SheetTitle>Custom options</SheetTitle>
-            </SheetHeader>
-            <div className="px-4 pb-6">{custom}</div>
-          </SheetContent>
-        </Sheet>
-      ) : (
-        customOpen && (
-          <section id="custom-options" aria-label="Custom options" className="rounded-lg border p-4 sm:p-6">
-            {custom}
-          </section>
-        )
-      )}
     </main>
   )
 }
 
-function CustomOptions({ engine, error, onGo }: { engine: Engine; error: React.ReactNode; onGo: () => void }) {
+function OptionsForm({ engine, error, onStart }: { engine: Engine; error: React.ReactNode; onStart: () => void }) {
   const { options, poolSize, sentencesLoading, wordsLoading } = engine
-  const [presetName, setPresetName] = useState('')
-  const [saveError, setSaveError] = useState('')
-
-  function save(e: React.FormEvent) {
-    e.preventDefault()
-    const name = presetName.trim()
-    if (!name) return
-    if (BUILTIN_PRESETS[name]) {
-      setSaveError(`"${name}" is a built-in Preset name. Choose a different name.`)
-      return
-    }
-    setSaveError('')
-    engine.saveAsNewPreset(name)
-  }
 
   return (
     <div className="space-y-4">
@@ -201,8 +96,8 @@ function CustomOptions({ engine, error, onGo }: { engine: Engine; error: React.R
           </Select>
         </div>
         <div className="flex gap-2">
-          <Button size="lg" onClick={onGo}>
-            Go
+          <Button size="lg" onClick={onStart}>
+            Start
           </Button>
           <Button size="lg" variant="secondary" onClick={engine.resetToDefaults}>
             Reset
@@ -264,30 +159,6 @@ function CustomOptions({ engine, error, onGo }: { engine: Engine; error: React.R
           </AccordionContent>
         </AccordionItem>
       </Accordion>
-
-      <form onSubmit={save} className="flex flex-wrap items-end gap-2">
-        <div className="min-w-40 flex-1 space-y-1.5">
-          <Label htmlFor="presetName">Preset name</Label>
-          <Input
-            id="presetName"
-            value={presetName}
-            aria-invalid={!!saveError}
-            aria-describedby={saveError ? 'preset-error' : undefined}
-            onChange={(e) => {
-              setPresetName(e.target.value)
-              setSaveError('')
-            }}
-          />
-        </div>
-        <Button type="submit" variant="outline">
-          Save Preset
-        </Button>
-        {saveError && (
-          <p id="preset-error" role="alert" className="text-destructive w-full text-sm">
-            {saveError}
-          </p>
-        )}
-      </form>
     </div>
   )
 }
