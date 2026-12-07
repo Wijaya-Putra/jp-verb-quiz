@@ -39,9 +39,17 @@ _Avoid_: Frequent word, popular word
 The set of Words that a quiz can ask about, after the learner's filters.
 _Avoid_: Word list, deck
 
-**Preset**:
-A saved set of quiz options that the learner can load in one step.
-_Avoid_: Profile, template
+**Answer Style**:
+How the learner answers in one session: **Typed** (the learner types the answer) or **Choice** (the learner picks one of 4 choices). The learner picks it before the session starts. The Meaning Quiz is Choice only.
+_Avoid_: Input mode, answer mode, quiz type
+
+**Distractor**:
+One of the 3 wrong choices of a Choice question. In the Conjugation mode, a Distractor is a real Form of the same Word, never a wrong conjugation.
+_Avoid_: Wrong answer, decoy, option
+
+**JLPT Drill**:
+A practice mode that asks original questions in the style of one JLPT section (Vocabulary, Grammar or Reading) at one JLPT Level. It is untimed and Choice only.
+_Avoid_: Mock test, exam, JLPT quiz
 
 **Accepted Answer**:
 A spelling of a Word in a Form that counts as correct.
@@ -54,17 +62,13 @@ _Avoid_: Sample sentence, example
 **Fill-in-the-Blank Question**:
 A question that shows a real example sentence with one Word blanked out; the learner types that Word in the Form the sentence uses.
 
+**Particle Question**:
+A question that shows a real Example Sentence with one Particle blanked out; the learner gives that Particle. The Particle of the original sentence is the only Accepted Answer.
+_Avoid_: Particle quiz item, cloze
+
 **Meaning Quiz**:
-A quiz mode that shows an English meaning; the learner types the Japanese Word.
+A quiz mode that shows one Word in one Form, such as 食べなかった; the learner picks its English meaning, such as "did not eat", from 4 choices.
 _Avoid_: Translation mode, reverse quiz
-
-**Scene**:
-A short scripted dialogue in which each turn asks the learner to reply with a target Word in a target Form.
-_Avoid_: Conversation, chat, roleplay
-
-**Review**:
-One Word in one Form that the learner practises on a spaced-repetition schedule; it is due when its delay has passed.
-_Avoid_: Card, flashcard, item
 
 ### Reference
 
