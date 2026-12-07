@@ -99,8 +99,27 @@ describe('Choice questions in buildQuestionData (issue #116)', () => {
     expect(choices!.filter((c) => c.accepted).map((c) => c.text)).toEqual([answerKanji[0]])
   })
 
-  it('a Fill-in-the-Blank Question stays Typed until issue #117', () => {
+  it('a Fill-in-the-Blank Question in Choice style has 4 choices with the Form of the blank among them (issue #117)', () => {
     const sentence = { jp: '何も食べなかった。', en: 'I ate nothing.', form: 'past negative', blank: '食べなかった' }
-    expect(build('choice', { sentence }).choices).toBeNull()
+    const choices = build('choice', { sentence }).choices!
+    expect(choices).toHaveLength(4)
+    expect(choices.filter((c) => c.accepted).map((c) => c.text)).toEqual(['食べなかった'])
+  })
+
+  it('the Accepted Answer choice of a Fill-in-the-Blank Question has the spelling of the blank, not the first spelling of the Form (issue #117)', () => {
+    const sentence = { jp: 'ここに来ないでください。', en: 'Please do not come here.', form: 'te-form negative', blank: '来ないで' }
+    const fill = { id: '来る::fill::te-form negative', entry: '来る', transformation: { ...spec.transformation, from: 'dictionary', to: 'te-form negative' }, sentence }
+    for (let i = 0; i < 10; i++) {
+      const choices = build('choice', fill).choices!
+      expect(choices.filter((c) => c.accepted).map((c) => c.text)).toEqual(['来ないで'])
+    }
+  })
+
+  it('the Accepted Answer choice of a trick question has the spelling of the given Word (issue #117)', () => {
+    const trick = { id: '来る::te-form negative::te-form negative', entry: '来る', transformation: { ...spec.transformation, from: 'te-form negative', to: 'te-form negative', tags: ['trick'] } }
+    for (let i = 0; i < 20; i++) {
+      const { choices, givenWordHtml } = build('choice', trick)
+      expect(choices!.find((c) => c.accepted)!.html).toBe(givenWordHtml)
+    }
   })
 })

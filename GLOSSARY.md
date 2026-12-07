@@ -60,7 +60,7 @@ A Japanese sentence with its English translation that shows one Word in one Form
 _Avoid_: Sample sentence, example
 
 **Fill-in-the-Blank Question**:
-A question that shows a real example sentence with one Word blanked out; the learner types that Word in the Form the sentence uses.
+A question that shows a real example sentence with one Word blanked out; the learner gives that Word in the Form the sentence uses (types it, or picks it in Choice style).
 
 **Particle Question**:
 A question that shows a real Example Sentence with one Particle blanked out; the learner gives that Particle. The Particle of the original sentence is the only Accepted Answer.

@@ -173,6 +173,10 @@ export function buildQuestionData(
     ? ['fill in the blank with the', formLabel, 'of the following']
     : (QUESTION_PHRASES[transformation.phrase] ?? ['', transformation.phrase, ''])
 
+  // The Accepted Answer choice keeps the spelling that the question shows: the blank of the sentence, or the given Word of a trick question.
+  const blankIndex = spec.sentence ? Math.max(0, answerKanji.indexOf(spec.sentence.blank), answerKana.indexOf(spec.sentence.blank)) : 0
+  const answerIndex = transformation.from === transformation.to && !spec.sentence ? candidateIndex : blankIndex
+
   // A Meaning Quiz question shows the English meaning and accepts every Word with that meaning.
   const meaningAnswerSet = transformation.type === MEANING ? meaningAnswers(entry, words, conjugations, readingConjugations) : null
 
@@ -188,8 +192,8 @@ export function buildQuestionData(
     isKatakana: KATAKANA_PATTERN.test(word.reading),
     isTrick: transformation.tags.includes('trick'),
     levelLabels: getLevelLabels(word),
-    // shortcut: Fill-in-the-Blank and the Meaning Quiz stay Typed; issues #117 and #118 add their Choice style.
-    choices: options.answerStyle === 'choice' && !spec.sentence && !meaningAnswerSet ? buildChoices(transformation.to, forms, mode, rng) : null,
+    // shortcut: the Meaning Quiz stays Typed; issue #118 adds its Choice style.
+    choices: options.answerStyle === 'choice' && !meaningAnswerSet ? buildChoices(transformation.to, forms, mode, rng, answerIndex) : null,
     sentence: spec.sentence ? { ...splitSentence(spec.sentence.jp, spec.sentence.blank), blank: spec.sentence.blank, en: spec.sentence.en, formLabel } : null,
     explanation: {
       dictionaryHtml,

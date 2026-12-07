@@ -57,8 +57,6 @@ export function OptionsScreen(engine: Engine) {
 function OptionsForm({ engine, error, onStart }: { engine: Engine; error: React.ReactNode; onStart: () => void }) {
   const { options, poolSize, sentencesLoading, wordsLoading } = engine
 
-  const typedOnly = options.flags.meaning_quiz || options.flags.fill_in_blank
-
   return (
     <div className="space-y-4">
       <div className="space-y-2">
@@ -83,8 +81,8 @@ function OptionsForm({ engine, error, onStart }: { engine: Engine; error: React.
         </div>
         <p className="text-muted-foreground text-sm">
           The site remembers your last choice.
-          {/* shortcut: Fill-in-the-Blank and the Meaning Quiz ask Typed questions only, until issues #117 and #118 add their Choice style. */}
-          {options.answerStyle === 'choice' && typedOnly && ' Fill-in-the-Blank and the Meaning Quiz are Typed for now.'}
+          {/* shortcut: the Meaning Quiz asks Typed questions only, until issue #118 adds its Choice style. */}
+          {options.answerStyle === 'choice' && options.flags.meaning_quiz && ' The Meaning Quiz is Typed for now.'}
         </p>
       </div>
 
