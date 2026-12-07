@@ -36,7 +36,7 @@ export function markBlank(tokens, particle, particles) {
 
 /**
  * slug → { particle, offered, sentences }: up to `want` Particle Questions for each Particle, and drops: slug → { reason → count }.
- * `sentences` come in the order to prefer; a sentence that one of the Particle's uses matches (`res`) comes first,
+ * `sentences` come in the order to prefer; a sentence that one of the Particle's uses matches comes first, with the use's title,
  * then any other sentence with the Particle, so a Particle with few use sentences gets more from Tatoeba.
  * A Particle with fewer than `min` sentences is not offered.
  */
@@ -45,9 +45,10 @@ export function pickQuestions(sentences, particles, tokenize, { want, min }) {
   const tokensOf = new Map()
   const questions = {}
   const drops = {}
-  for (const [slug, { particle, res, exclude }] of Object.entries(particles)) {
+  for (const [slug, { particle, uses, exclude }] of Object.entries(particles)) {
     const candidates = sentences.filter((s) => s.ja.includes(particle) && !exclude.includes(s.id))
-    const ofUse = (s) => res.some((re) => re.test(s.ja))
+    const titleOf = (s) => uses.find(({ re }) => re.test(s.ja))?.title
+    const ofUse = (s) => !!titleOf(s)
     const picked = []
     drops[slug] = {}
     for (const s of [...candidates.filter(ofUse), ...candidates.filter((s) => !ofUse(s))]) {
@@ -56,7 +57,7 @@ export function pickQuestions(sentences, particles, tokenize, { want, min }) {
       const tokens = tokensOf.get(s.ja)
       const mark = markBlank(tokens, particle, texts)
       if (mark.reason) drops[slug][mark.reason] = (drops[slug][mark.reason] ?? 0) + 1
-      else picked.push({ ...s, kana: tokensKana(tokens), ...mark })
+      else picked.push({ ...s, kana: tokensKana(tokens), ...mark, ...(titleOf(s) && { use: titleOf(s) }) })
     }
     questions[slug] = { particle, offered: picked.length >= min, sentences: picked }
   }

@@ -10,7 +10,7 @@ function Practice() {
 }
 
 const sentence = (particle: string, s: ParticleSentence) => ({ ...s, particle })
-const WA = sentence('は', { id: 1, ja: '僕は左利きです。', en: "I'm left-handed.", kana: 'ぼくはひだりききです。', blank: [1, 2], kanaBlank: [2, 3] })
+const WA = sentence('は', { id: 1, ja: '僕は左利きです。', en: "I'm left-handed.", kana: 'ぼくはひだりききです。', blank: [1, 2], kanaBlank: [2, 3], use: 'The topic of the sentence' })
 const DE = sentence('で', { id: 2, ja: '家で寝る。', en: 'I sleep at home.', kana: 'いえでねる。', blank: [1, 2], kanaBlank: [2, 3] })
 const spec = (slug: string, particle: QuestionSpec['particle']): QuestionSpec => ({
   id: `${slug}::${particle!.id}`,
@@ -20,8 +20,8 @@ const spec = (slug: string, particle: QuestionSpec['particle']): QuestionSpec =>
 })
 
 /** Opens the Practice page on a saved Particles quiz with these questions. */
-function openQuiz(specs: QuestionSpec[]) {
-  localStorage.setItem('conjugationDrillOptions', JSON.stringify({ ...DEFAULT_OPTIONS, flags: { ...DEFAULT_OPTIONS.flags, particle_quiz: true } }))
+function openQuiz(specs: QuestionSpec[], answerStyle: 'typed' | 'choice' = 'typed') {
+  localStorage.setItem('conjugationDrillOptions', JSON.stringify({ ...DEFAULT_OPTIONS, answerStyle, flags: { ...DEFAULT_OPTIONS.flags, particle_quiz: true } }))
   localStorage.setItem('conjugationDrillSession', JSON.stringify(startSession(specs)))
   render(<Practice />)
 }
@@ -102,5 +102,44 @@ describe('the Particles mode in Typed style (issue #121)', () => {
     type('x')
     expect(screen.getByRole('alert')).toHaveTextContent('Type the particle in Japanese.')
     expect(screen.getByRole('button', { name: 'Check' })).toBeInTheDocument()
+  })
+})
+
+describe('the Particles mode in Choice style (issue #122)', () => {
+  const choiceButtons = () => within(screen.getByRole('group', { name: 'Choices' })).getAllByRole('button')
+  const pick = (text: string) => fireEvent.click(choiceButtons().find((b) => b.textContent!.includes(text))!)
+
+  it('shows 4 different choices with the Particle among them, and no text field', () => {
+    openQuiz([spec('wa', WA)], 'choice')
+    const texts = choiceButtons().map((b) => b.textContent!.slice(1))
+    expect(new Set(texts).size).toBe(4)
+    expect(texts).toContain('は')
+    expect(screen.queryByRole('textbox', { name: 'Your answer' })).not.toBeInTheDocument()
+  })
+
+  it('marks a pick of the Particle as correct, and a pick of a Distractor as wrong', () => {
+    openQuiz([spec('wa', WA)], 'choice')
+    pick('は')
+    expect(screen.getAllByRole('alert')[0]).toHaveTextContent('Correct')
+
+    cleanup()
+    openQuiz([spec('wa', WA)], 'choice')
+    const distractor = choiceButtons().map((b) => b.textContent!.slice(1)).find((t) => t !== 'は')!
+    pick(distractor)
+    expect(screen.getAllByRole('alert')[0]).toHaveTextContent('Accepted Answer: は')
+  })
+
+  it("explains the answer with the use of the Particle and links to the Particle's page", () => {
+    openQuiz([spec('wa', WA)], 'choice')
+    pick('は')
+    const explanation = screen.getByRole('complementary', { name: 'Explanation' })
+    expect(explanation).toHaveTextContent('The topic of the sentence')
+    expect(within(explanation).getByRole('link')).toHaveAttribute('href', '/particles/wa')
+  })
+
+  it('explains a Typed answer too, also when the sentence has no use', () => {
+    openQuiz([spec('de', DE)])
+    type('de')
+    expect(within(screen.getByRole('complementary', { name: 'Explanation' })).getByRole('link')).toHaveAttribute('href', '/particles/de')
   })
 })

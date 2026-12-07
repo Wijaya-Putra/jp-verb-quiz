@@ -57,13 +57,13 @@ export function readUseMatches(files) {
   return matches
 }
 
-/** slug → { particle, res, exclude }: a Particle's text, the RegExps of its uses and the Tatoeba IDs that any use skips. */
+/** slug → { particle, uses, exclude }: a Particle's text, the title and RegExp of each use, and the Tatoeba IDs that any use skips. */
 export function readParticles(files) {
   const particles = {}
   for (const [slug, text] of Object.entries(files)) {
     const data = frontmatter(text)
     const uses = (data?.uses ?? []).filter((use) => use.match)
-    particles[slug] = { particle: String(data.particle), res: uses.map((use) => new RegExp(use.match)), exclude: uses.flatMap((use) => use.exclude ?? []) }
+    particles[slug] = { particle: String(data.particle), uses: uses.map((use) => ({ title: String(use.title), re: new RegExp(use.match) })), exclude: uses.flatMap((use) => use.exclude ?? []) }
   }
   return particles
 }
