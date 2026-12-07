@@ -1,7 +1,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import wordsData from '@/data/words.json'
-import { BUILTIN_PRESETS, DEFAULT_OPTIONS, GROUP_OPTION_KEYS, toBackup, transformationPassesFilters, wordPassesFilters, type WordsMap } from '@/engine'
+import { DEFAULT_OPTIONS, GROUP_OPTION_KEYS, toBackup, wordPassesFilters, type WordsMap } from '@/engine'
 import { useQuizEngine } from './useQuizEngine'
 
 const words = wordsData as unknown as WordsMap
@@ -16,7 +16,7 @@ function clearCookies() {
 describe('useQuizEngine', () => {
   beforeEach(() => {
     localStorage.clear()
-    clearCookies() // presets are cookie-backed, independent of localStorage
+    clearCookies() // old saved Preset data lived in a cookie
   })
 
   it('toggleHint flips showHint, and it resets to false on the next question', () => {
@@ -143,82 +143,16 @@ describe('useQuizEngine', () => {
       expect(hook.result.current.options.displayMode).toBe('kanji-paren')
     })
 
+    it('ignores old saved Preset data: a broken Preset cookie does not break the page (issue #114)', () => {
+      document.cookie = `conjugationDrillPresets=${encodeURIComponent('{not valid json')}; path=/`
+      const hook = renderHook(() => useQuizEngine())
+      expect(hook.result.current.options).toEqual(DEFAULT_OPTIONS)
+    })
+
     it('falls back to defaults when the stored value is corrupt JSON, rather than crashing', () => {
       localStorage.setItem('conjugationDrillOptions', '{not valid json')
       const hook = renderHook(() => useQuizEngine())
       expect(hook.result.current.options).toEqual(DEFAULT_OPTIONS)
-    })
-  })
-
-  describe('presets', () => {
-    it("applyPreset loads a built-in preset's options", () => {
-      const hook = renderHook(() => useQuizEngine())
-      act(() => hook.result.current.applyPreset('Core Fundamentals'))
-      expect(hook.result.current.options.numQuestions).toBe('30')
-    })
-
-    it("applyPreset loads a previously-saved custom preset's options", () => {
-      const hook = renderHook(() => useQuizEngine())
-      act(() => hook.result.current.setNumQuestions('17'))
-      act(() => hook.result.current.saveAsNewPreset('My Preset'))
-      act(() => hook.result.current.resetToDefaults())
-      expect(hook.result.current.options.numQuestions).toBe(DEFAULT_OPTIONS.numQuestions)
-
-      act(() => hook.result.current.applyPreset('My Preset'))
-      expect(hook.result.current.options.numQuestions).toBe('17')
-    })
-
-    it('applyPreset with an unknown name is a no-op', () => {
-      const hook = renderHook(() => useQuizEngine())
-      const before = hook.result.current.options
-      act(() => hook.result.current.applyPreset('does-not-exist'))
-      expect(hook.result.current.options).toBe(before) // same reference - state was never touched
-    })
-
-    it('saveAsNewPreset stores the current options under the given name', () => {
-      const hook = renderHook(() => useQuizEngine())
-      act(() => hook.result.current.setNumQuestions('8'))
-      act(() => hook.result.current.saveAsNewPreset('My Preset'))
-      expect(hook.result.current.presets['My Preset'].numQuestions).toBe('8')
-    })
-
-    it('saveAsNewPreset ignores an empty name', () => {
-      const hook = renderHook(() => useQuizEngine())
-      act(() => hook.result.current.saveAsNewPreset(''))
-      expect(hook.result.current.presets).toEqual({})
-    })
-
-    it('saveAsNewPreset refuses to overwrite a built-in preset name', () => {
-      const hook = renderHook(() => useQuizEngine())
-      act(() => hook.result.current.saveAsNewPreset('Core Fundamentals'))
-      expect(hook.result.current.presets).toEqual({})
-    })
-
-    it("updateSelectedPreset overwrites an existing custom preset's saved options", () => {
-      const hook = renderHook(() => useQuizEngine())
-      act(() => hook.result.current.saveAsNewPreset('My Preset'))
-      act(() => hook.result.current.setNumQuestions('99'))
-      act(() => hook.result.current.updateSelectedPreset('My Preset'))
-      expect(hook.result.current.presets['My Preset'].numQuestions).toBe('99')
-    })
-
-    it('removePreset deletes a custom preset', () => {
-      const hook = renderHook(() => useQuizEngine())
-      act(() => hook.result.current.saveAsNewPreset('My Preset'))
-      expect(hook.result.current.presets['My Preset']).toBeDefined()
-
-      act(() => hook.result.current.removePreset('My Preset'))
-      expect(hook.result.current.presets['My Preset']).toBeUndefined()
-    })
-
-    it('updateSelectedPreset and removePreset both ignore built-in preset names', () => {
-      const hook = renderHook(() => useQuizEngine())
-      act(() => hook.result.current.saveAsNewPreset('My Preset'))
-
-      act(() => hook.result.current.updateSelectedPreset('Core Fundamentals'))
-      act(() => hook.result.current.removePreset('Core Fundamentals'))
-
-      expect(hook.result.current.presets['My Preset']).toBeDefined() // untouched by either no-op
     })
   })
 
@@ -295,28 +229,6 @@ describe('useQuizEngine', () => {
       expect(new Set(ids).size).toBe(ids.length)
       expect(totalQuestions).toBe(ids.length)
       expect(totalQuestions).toBeLessThanOrEqual(poolSize)
-    })
-
-    it('startPreset applies a built-in preset and starts its quiz in one call', () => {
-      const hook = renderHook(() => useQuizEngine())
-      const preset = BUILTIN_PRESETS['Adjective Mastery']
-      act(() => hook.result.current.startPreset('Adjective Mastery'))
-
-      expect(hook.result.current.screen).toBe('quiz')
-      expect(hook.result.current.options.flags).toEqual(preset.flags)
-      const { queue, totalQuestions } = hook.result.current.session!
-      expect(totalQuestions).toBe(Number(preset.numQuestions))
-      for (const spec of queue) {
-        expect(wordPassesFilters(words[spec.entry], preset)).toBe(true)
-        expect(transformationPassesFilters(spec.transformation, preset)).toBe(true)
-      }
-      expect(hook.result.current.questionData!.spec.id).toBe(queue[0].id)
-    })
-
-    it('startPreset ignores a name that is not a built-in preset', () => {
-      const hook = renderHook(() => useQuizEngine())
-      act(() => hook.result.current.startPreset('No such preset'))
-      expect(hook.result.current.screen).toBe('options')
     })
 
     it('startQuiz sets a startError instead of starting when the filters allow no valid questions', () => {

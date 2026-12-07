@@ -2,17 +2,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import rulesData from '@/data/rules.json'
 import wordsData from '@/data/words.json'
 import {
-  BUILTIN_PRESETS,
   buildQuestionData,
   buildQuestionPool,
   calculateAllConjugations,
   calculateAllReadingConjugations,
   calculateTransformations,
   currentSpec,
-  deletePreset,
   DEFAULT_OPTIONS,
   fillInBlankSpecs,
-  getPresets,
   getVerbForms,
   groupLogByQuestion,
   isSessionComplete,
@@ -25,15 +22,12 @@ import {
   recordSession,
   parseBackup,
   reviewSchedule,
-  saveNewPreset,
   saveProgress,
   startSession,
   transformationPassesFilters,
-  updatePreset,
   validQuestion,
   weakPairs,
   wordPassesFilters,
-  type PresetMap,
   type Progress,
   type QuestionData,
   type QuestionSpec,
@@ -53,10 +47,7 @@ const OPTIONS_STORAGE_KEY = 'conjugationDrillOptions'
 /** The unfinished quiz, saved after every answer so that a closed tab does not lose it. */
 const SESSION_STORAGE_KEY = 'conjugationDrillSession'
 
-// Migrates options saved before the kana/furigana_always switches were
-// replaced by a single displayMode choice, so old localStorage values and
-// cookie presets don't silently lose the user's prior kanji/kana/furigana
-// preference (or end up with a missing displayMode at runtime).
+// Old saved options used kana/furigana_always switches; keep that choice as a displayMode.
 function migrateOptions(stored: Partial<QuizOptions> & { flags?: Record<string, boolean> }): QuizOptions {
   const displayMode = stored.displayMode ?? (stored.flags?.kana ? 'kana' : stored.flags?.furigana_always ? 'kanji-paren' : DEFAULT_OPTIONS.displayMode)
 
@@ -186,7 +177,6 @@ export function useQuizEngine(search: string = window.location.search) {
   const readingConjugations = useMemo(() => calculateAllReadingConjugations(words, rules), [words])
   const transformations = useMemo(() => calculateTransformations(conjugations), [conjugations])
 
-  const [presets, setPresets] = useState<PresetMap>(getPresets)
   const [restored] = useState(() => loadSavedSession(conjugations))
   const [screen, setScreen] = useState<Screen>(restored ? 'quiz' : startMode === 'scenes' ? 'scenes' : 'options')
   const [session, setSession] = useState<SessionState | null>(restored)
@@ -221,7 +211,7 @@ export function useQuizEngine(search: string = window.location.search) {
   // Forms only depend on conjugations (computed once, independent of
   // options), so they're precomputed once instead of re-derived from scratch
   // on every filter change - that repeated bracket/rule parsing across ~2800
-  // words was the main source of lag when toggling checkboxes or presets.
+  // words was the main source of lag when toggling checkboxes.
   const formsByWord = useMemo(() => {
     const map: Record<string, VerbFormSet> = {}
     for (const entry of Object.keys(words)) {
@@ -290,27 +280,6 @@ export function useQuizEngine(search: string = window.location.search) {
     setOptions(DEFAULT_OPTIONS)
   }
 
-  function applyPreset(name: string) {
-    const preset = BUILTIN_PRESETS[name] ?? presets[name]
-    if (!preset) return
-    setOptions(migrateOptions(preset))
-  }
-
-  function saveAsNewPreset(name: string) {
-    if (!name || BUILTIN_PRESETS[name]) return
-    setPresets(saveNewPreset(name, options))
-  }
-
-  function updateSelectedPreset(name: string) {
-    if (!name || BUILTIN_PRESETS[name]) return
-    setPresets(updatePreset(name, options))
-  }
-
-  function removePreset(name: string) {
-    if (!name || BUILTIN_PRESETS[name]) return
-    setPresets(deletePreset(name))
-  }
-
   function renderCurrent(spec: QuestionSpec, opts: QuizOptions = options) {
     setQuestionData(buildQuestionData(spec, words, conjugations, opts, Math.random, readingConjugations, rules))
     setFeedback(null)
@@ -343,16 +312,6 @@ export function useQuizEngine(search: string = window.location.search) {
       return
     }
     beginRandomSession(fillInBlankSpecs(words, sentences, questionPool, formsByWord, options), 'No Fill-in-the-Blank Questions for the current filters.')
-  }
-
-  /** Quick start: applies a built-in preset and starts its quiz in one step (state updates are not visible until the next render). */
-  function startPreset(name: string) {
-    const preset = BUILTIN_PRESETS[name]
-    if (!preset) return
-    const opts = migrateOptions(preset)
-    setOptions(opts)
-    const pool = buildQuestionPool(words, opts)
-    startQuizWith(opts, pool, countQuestions(words, opts, pool, transformations, formsByWord, conjugations))
   }
 
   // A Word removed from words.json, or marked unverified, never comes back in a drill.
@@ -529,7 +488,6 @@ export function useQuizEngine(search: string = window.location.search) {
 
   return {
     options,
-    presets,
     screen,
     session,
     questionData,
@@ -549,12 +507,7 @@ export function useQuizEngine(search: string = window.location.search) {
     setNumQuestions,
     setDisplayMode,
     resetToDefaults,
-    applyPreset,
-    saveAsNewPreset,
-    updateSelectedPreset,
-    removePreset,
     startQuiz,
-    startPreset,
     submitAnswer,
     proceed,
     endSession,
