@@ -1,3 +1,4 @@
+import type { JlptOptions, JlptQuestion } from './jlpt'
 import type { ParticleSentence } from './particles'
 
 export interface Word {
@@ -70,6 +71,7 @@ export interface QuizOptions {
   numQuestions: string
   displayMode: DisplayMode
   answerStyle: AnswerStyle
+  jlpt: JlptOptions
 }
 
 /** A real Japanese sentence that contains one Word in one Form (see scripts/build-sentences.mjs). */
@@ -94,6 +96,8 @@ export interface QuestionSpec {
   sentence?: ExampleSentence
   /** Set for a Particle Question; entry is then the Particle's slug. */
   particle?: ParticleSentence & { particle: string }
+  /** Set for a JLPT Drill question; entry is then its type. */
+  jlpt?: JlptQuestion
 }
 
 export interface VerbFormSet {

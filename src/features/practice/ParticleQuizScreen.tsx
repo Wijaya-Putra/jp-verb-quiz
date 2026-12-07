@@ -3,11 +3,11 @@ import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { convertRomajiAtCursor } from '@/engine'
+import { ChoiceButtons } from '@/features/practice/ChoiceButtons'
 import { FeedbackBar } from '@/features/practice/FeedbackBar'
 import { JAPANESE_TEXT_PATTERN, QuizHeader, REPORT_URL } from '@/features/practice/QuizScreen'
 import type { useQuizEngine } from '@/features/practice/useQuizEngine'
 import { playCorrectSfx, playTypingSfx, playWrongSfx } from '@/lib/sfx'
-import { cn } from '@/lib/utils'
 
 type Engine = ReturnType<typeof useQuizEngine>
 type Question = NonNullable<Engine['particleQuestion']>
@@ -30,18 +30,6 @@ export function ParticleQuizScreen(engine: Engine) {
   useEffect(() => {
     if (choices && feedback) nextRef.current?.focus()
   }, [choices, feedback])
-
-  // The keys 1–4 pick a choice.
-  useEffect(() => {
-    if (!choices || feedback) return
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.ctrlKey || e.altKey || e.metaKey || e.repeat || !/^[1-4]$/.test(e.key)) return
-      e.preventDefault()
-      engine.submitAnswer(choices![Number(e.key) - 1])
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [choices, feedback, engine])
 
   useEffect(() => {
     if (!feedback) return
@@ -110,28 +98,7 @@ export function ParticleQuizScreen(engine: Engine) {
       <div className="bg-background sticky bottom-14 mt-auto space-y-3 border-t py-3 md:bottom-0">
         {feedback && <FeedbackBar correct={feedback.correct}>{!feedback.correct && <>Accepted Answer: {question.particle}</>}</FeedbackBar>}
         {choices ? (
-          <div role="group" aria-label="Choices" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {choices.map((choice, i) => {
-              const mark = feedback && (choice === question.particle ? 'accepted' : feedback.response === choice ? 'picked' : null)
-              return (
-                <button
-                  key={choice}
-                  type="button"
-                  disabled={!!feedback}
-                  onClick={() => engine.submitAnswer(choice)}
-                  className={cn(
-                    'focus-visible:ring-ring flex min-h-14 items-center gap-3 rounded-md border-2 border-b-4 px-4 py-2 outline-none focus-visible:ring-2',
-                    mark === 'accepted' ? 'border-correct bg-correct-tint' : mark === 'picked' ? 'border-destructive bg-wrong-tint' : 'border-input bg-background enabled:hover:bg-accent',
-                  )}
-                >
-                  <span className="text-muted-foreground rounded-sm border px-2 text-sm font-semibold">{i + 1}</span>
-                  <span lang="ja" className="jp-text text-xl">
-                    {choice}
-                  </span>
-                </button>
-              )
-            })}
-          </div>
+          <ChoiceButtons choices={choices} accepted={question.particle} feedback={feedback} onPick={engine.submitAnswer} />
         ) : (
           // After the answer only the text field is left, so Enter submits the form and goes on.
           <form onSubmit={handleSubmit} className="flex gap-3">

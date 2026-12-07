@@ -11,7 +11,7 @@ export const DROP = {
 
 // kuromoji reads a number digit by digit (30 → さんぜろ) and 一人, 二人 as いちにん, ににん.
 // shortcut: drops these sentences instead of fixing the reading; upgrade when a Particle runs short of sentences.
-const MISREAD = /[0-9０-９]{2}|[一二12１２]人/
+export const MISREAD = /[0-9０-９]{2}|[一二12１２]人/
 
 // The て/で of a verb's te-form (読んで) is a connective particle to kuromoji, not the Particle で.
 const isParticle = (t, particle) => t.surface_form === particle && t.pos === '助詞' && !(t.pos_detail_1 === '接続助詞' && /^[てで]$/.test(particle))

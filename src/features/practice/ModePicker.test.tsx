@@ -5,10 +5,10 @@ import { ModePicker } from './ModePicker'
 afterEach(cleanup)
 
 const props = { mode: 'conjugation' as const, onMode: () => {} }
-const NAMES = ['Conjugation', 'Meaning Quiz', 'Particles']
+const NAMES = ['Conjugation', 'Meaning Quiz', 'Particles', 'JLPT Drill']
 
 describe('ModePicker', () => {
-  it('shows Conjugation, the Meaning Quiz and Particles; Conjugation is selected (issues #115, #121)', () => {
+  it('shows Conjugation, the Meaning Quiz, Particles and the JLPT Drill; Conjugation is selected (issues #115, #121, #123)', () => {
     render(<ModePicker {...props} />)
     expect(screen.getAllByRole('button').map((b) => b.firstChild?.textContent)).toEqual(NAMES)
     expect(screen.getByRole('button', { name: 'Conjugation' })).toHaveAttribute('aria-pressed', 'true')

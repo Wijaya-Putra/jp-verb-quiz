@@ -1,0 +1,18 @@
+import type { JlptLevel, JlptQuestion, JlptType } from '@/engine'
+
+type Load = () => Promise<{ default: unknown }>
+
+/** The JLPT Drill content files, by level and type; only these types are offered. Each loads only when the learner picks its level. */
+export const JLPT_CONTENT: Record<JlptLevel, Partial<Record<JlptType, Load>>> = {
+  N5: { 'kanji-reading': () => import('@/data/jlpt/n5/kanji-reading.json') },
+  N4: { 'kanji-reading': () => import('@/data/jlpt/n4/kanji-reading.json') },
+  N3: { 'kanji-reading': () => import('@/data/jlpt/n3/kanji-reading.json') },
+  N2: { 'kanji-reading': () => import('@/data/jlpt/n2/kanji-reading.json') },
+  N1: { 'kanji-reading': () => import('@/data/jlpt/n1/kanji-reading.json') },
+}
+
+/** All questions of one level, by type. */
+export async function loadJlptLevel(level: JlptLevel): Promise<Partial<Record<JlptType, JlptQuestion[]>>> {
+  const entries = await Promise.all(Object.entries(JLPT_CONTENT[level]).map(async ([type, load]) => [type, (await load()).default as JlptQuestion[]] as const))
+  return Object.fromEntries(entries)
+}

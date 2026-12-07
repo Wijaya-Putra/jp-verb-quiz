@@ -1,0 +1,97 @@
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { DEFAULT_OPTIONS, startSession, type JlptQuestion, type QuestionSpec } from '@/engine'
+import { PracticeScreen } from './PracticeApp'
+import { useQuizEngine } from './useQuizEngine'
+
+/** The Practice page without the Next.js router. */
+function Practice() {
+  return <PracticeScreen {...useQuizEngine('')} />
+}
+
+const QUESTION: JlptQuestion = {
+  id: 'n5-kanji-reading-1-勉強',
+  level: 'N5',
+  type: 'kanji-reading',
+  instruction: '＿＿＿の ことばは ひらがなで どう かきますか。',
+  stem: [{ text: '毎日' }, { text: '日本語', ruby: 'にほんご' }, { text: 'を' }, { text: '勉強した', target: true }, { text: '。' }],
+  choices: ['べんきょした', 'べんきょうした', 'へんきょした', 'へんきょうした'],
+  answer: 1,
+  explanation: '勉強した reads べんきょうした here. べんきょした drops the long vowel (きょう → きょ).',
+  source: 'generated',
+  tatoeba: 1,
+}
+const spec = (q: JlptQuestion): QuestionSpec => ({ id: q.id, entry: q.type, transformation: { from: 'jlpt', to: 'jlpt', phrase: 'jlpt', type: 'jlpt', from_tags: [], to_tags: [], tags: [] }, jlpt: q })
+
+/** Opens the Practice page on a saved JLPT Drill with these questions. */
+function openDrill(questions: JlptQuestion[]) {
+  localStorage.setItem('conjugationDrillOptions', JSON.stringify({ ...DEFAULT_OPTIONS, flags: { ...DEFAULT_OPTIONS.flags, jlpt_drill: true } }))
+  localStorage.setItem('conjugationDrillSession', JSON.stringify(startSession(questions.map(spec))))
+  render(<Practice />)
+}
+
+const choiceButtons = () => within(screen.getByRole('group', { name: 'Choices' })).getAllByRole('button')
+const pick = (text: string) => fireEvent.click(choiceButtons().find((b) => b.textContent!.slice(1) === text)!)
+
+beforeEach(() => localStorage.clear())
+afterEach(cleanup)
+
+describe('the JLPT Drill setup (issue #123)', () => {
+  it('offers the JLPT Drill with a level, the sections that have content and their question types, all on', async () => {
+    render(<Practice />)
+    fireEvent.click(screen.getByRole('button', { name: 'JLPT Drill' }))
+    expect(within(screen.getByRole('group', { name: 'Level' })).getAllByRole('button').map((b) => b.textContent)).toEqual(['N5', 'N4', 'N3', 'N2', 'N1'])
+    expect(within(screen.getByRole('group', { name: 'Section' })).getAllByRole('button').map((b) => b.textContent)).toEqual(['Vocabulary文字・語彙'])
+    const type = await screen.findByRole('checkbox', { name: 'Kanji reading (漢字読み)' }, { timeout: 10_000 })
+    expect(type).toHaveAttribute('data-state', 'checked')
+    expect(screen.queryByRole('checkbox', { name: /表記/ })).not.toBeInTheDocument()
+    expect(screen.queryByRole('group', { name: 'Answer Style' })).not.toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'N3' }))
+    expect(screen.getByRole('button', { name: 'N3' })).toHaveAttribute('aria-pressed', 'true')
+    await screen.findByText(/^JLPT questions: [1-9]/, undefined, { timeout: 10_000 })
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }))
+    expect(screen.getByTestId('jlpt-instruction')).toHaveTextContent('読み方')
+    expect(choiceButtons()).toHaveLength(4)
+  })
+
+  it('does not start with every question type turned off', async () => {
+    render(<Practice />)
+    fireEvent.click(screen.getByRole('button', { name: 'JLPT Drill' }))
+    fireEvent.click(await screen.findByRole('checkbox', { name: 'Kanji reading (漢字読み)' }, { timeout: 10_000 }))
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }))
+    expect(screen.getByRole('alert')).toHaveTextContent('No JLPT questions')
+  })
+})
+
+describe('a JLPT Drill question (issue #123)', () => {
+  it('shows the instruction and the sentence: the target underlined without furigana, other hard kanji with furigana', () => {
+    openDrill([QUESTION])
+    expect(screen.getByTestId('jlpt-instruction')).toHaveTextContent(QUESTION.instruction)
+    const stem = screen.getByTestId('jlpt-stem')
+    expect(stem.querySelector('u')).toHaveTextContent('勉強した')
+    expect(stem.querySelector('u rt')).toBeNull()
+    expect(stem.querySelector('rt')).toHaveTextContent('にほんご')
+  })
+
+  it('marks the answer as correct and explains it and each Distractor, with Next at the bottom', () => {
+    openDrill([QUESTION, QUESTION])
+    pick('べんきょうした')
+    expect(screen.getAllByRole('alert')[0]).toHaveTextContent('Correct')
+    expect(screen.getByRole('complementary', { name: 'Explanation' })).toHaveTextContent('drops the long vowel')
+    expect(screen.getByRole('button', { name: 'Next' })).toBeEnabled()
+  })
+
+  it('marks a Distractor as wrong and shows the answer; the keys 1–4 pick a choice', () => {
+    openDrill([QUESTION])
+    fireEvent.keyDown(window, { key: '1' })
+    expect(screen.getAllByRole('alert')[0]).toHaveTextContent('Answer: べんきょうした')
+  })
+
+  it('ends on the score screen after the last question', () => {
+    openDrill([QUESTION])
+    pick('べんきょうした')
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    expect(screen.queryByTestId('jlpt-stem')).not.toBeInTheDocument()
+  })
+})
