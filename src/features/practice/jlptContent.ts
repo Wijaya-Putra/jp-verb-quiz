@@ -31,6 +31,7 @@ export const JLPT_CONTENT: Record<JlptLevel, Partial<Record<JlptType, Load>>> = 
   N1: {
     'kanji-reading': () => import('@/data/jlpt/n1/kanji-reading.json'),
     'grammar-form': () => import('@/data/jlpt/n1/grammar-form.json'),
+    'sentence-building': () => import('@/data/jlpt/n1/sentence-building.json'),
   },
 }
 

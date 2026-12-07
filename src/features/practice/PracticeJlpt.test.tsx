@@ -81,11 +81,11 @@ describe('the JLPT Drill setup (issue #123)', () => {
     expect(choiceButtons()).toHaveLength(4)
   })
 
-  it('offers 文の組み立て at N5–N2 and shows 4 blank slots, one with the ★ (issue #126)', async () => {
+  it('offers 文の組み立て at each level and shows 4 blank slots, one with the ★ (issue #126)', async () => {
     render(<Practice />)
     fireEvent.click(screen.getByRole('button', { name: 'JLPT Drill' }))
     fireEvent.click(screen.getByRole('button', { name: 'Grammar文法' }))
-    for (const level of ['N5', 'N4', 'N3', 'N2']) {
+    for (const level of ['N5', 'N4', 'N3', 'N2', 'N1']) {
       fireEvent.click(screen.getByRole('button', { name: level }))
       expect(await screen.findByRole('checkbox', { name: 'Sentence building ★ (文の組み立て)' }, { timeout: 10_000 })).toHaveAttribute('data-state', 'checked')
     }

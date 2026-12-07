@@ -220,6 +220,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     // shortcut: at N1–N2 one pattern gives up to 5 questions, as Tatoeba has few long sentences; lower it when more native sentences come in.
     perPattern: (level) => (LONG_LEVELS.includes(level) ? 5 : 3),
     // 2 patterns of one sentence can give the same 4 pieces.
+    // Tatoeba has few long native sentences, so a level with any question is offered (N1 has about 15).
+    min: 1,
     onePerSentence: true,
     finish: (questions, level) => {
       // 2 sentences with the same 4 pieces (遅かれ早かれ、君は困った) are one question twice.

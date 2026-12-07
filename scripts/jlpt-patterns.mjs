@@ -30,14 +30,14 @@ export const readPatterns = (files) =>
   })
 
 /**
- * Builds the questions of one type for each level and writes the levels with QUESTIONS_MIN or more. For each Grammar Pattern
+ * Builds the questions of one type for each level and writes the levels with `min` or more (QUESTIONS_MIN). For each Grammar Pattern
  * of the level that usePattern takes, the sentences that match it go to build in Tatoeba order (the shortest first), until
  * the pattern gives perPattern(level) questions (3, as for the Example Sentences of build-grammar-sentences.mjs).
  * build({ pattern, sentence, level, tokens, patterns, easyKanji, seen }) returns a question or { reason }.
  * maxLength(level): the longest sentence of the level. onePerSentence: a sentence gives at most one question of a level.
  * finish(questions, level): the questions of a level as they are written. report(questions): more text for the log line of a level.
  */
-export async function buildFromPatterns({ type, build, usePattern = () => true, maxLength = () => 40, perPattern = () => 3, onePerSentence = false, finish = (questions) => questions, report = () => '' }) {
+export async function buildFromPatterns({ type, build, usePattern = () => true, maxLength = () => 40, perPattern = () => 3, min = QUESTIONS_MIN, onePerSentence = false, finish = (questions) => questions, report = () => '' }) {
   download(false)
   const patterns = readPatterns(readDir(join(root, 'content', 'grammar')))
   const { sentences, corpus } = await readTatoeba(Math.max(...LEVELS.map(maxLength)))
@@ -68,7 +68,7 @@ export async function buildFromPatterns({ type, build, usePattern = () => true, 
     }
     const file = join(root, 'data', 'jlpt', level.toLowerCase(), `${type}.json`)
     questions = finish(questions, level)
-    if (questions.length < QUESTIONS_MIN) {
+    if (questions.length < min) {
       // The file of an earlier build goes too, so the level is not offered.
       rmSync(file, { force: true })
       console.log(`${level}: only ${questions.length} questions, not written; dropped:`, drops)
