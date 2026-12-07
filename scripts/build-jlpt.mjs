@@ -122,10 +122,10 @@ export const DROP = {
 }
 
 // kuromoji reads 日本 as にっぽん; in a learner's sentence it is にほん.
-const kana = (t) => (t.surface_form === '日本' ? 'にほん' : tokenKana(t))
+export const kana = (t) => (t.surface_form === '日本' ? 'にほん' : tokenKana(t))
 
 /** The stem parts of one kuromoji token: kana as text, the kanji with their reading as ruby when a kanji is above the level. */
-function tokenParts(text, kana, easyKanji) {
+export function tokenParts(text, kana, easyKanji) {
   if (![...text].some((ch) => KANJI.test(ch) && !easyKanji.has(ch))) return [{ text }]
   let start = 0
   while (start < text.length && text[start] === kana[start] && !KANJI.test(text[start])) start++
@@ -136,7 +136,7 @@ function tokenParts(text, kana, easyKanji) {
 }
 
 /** Joins neighbouring parts without ruby. */
-const joinParts = (parts) => parts.reduce((list, p) => (list.length && !p.ruby && !p.target && !list.at(-1).ruby && !list.at(-1).target ? [...list.slice(0, -1), { text: list.at(-1).text + p.text }] : [...list, p]), [])
+export const joinParts = (parts) => parts.reduce((list, p) => (list.length && !p.ruby && !p.target && !list.at(-1).ruby && !list.at(-1).target ? [...list.slice(0, -1), { text: list.at(-1).text + p.text }] : [...list, p]), [])
 
 /**
  * A 漢字読み question for one Word in one Tatoeba sentence, or { reason } from DROP.
