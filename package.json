@@ -16,7 +16,8 @@
     "build-sentences": "node scripts/build-sentences.mjs",
     "build-words": "node scripts/build-words.mjs",
     "import-grammar": "node scripts/import-grammar.mjs",
-    "build-grammar-sentences": "node scripts/build-grammar-sentences.mjs"
+    "build-grammar-sentences": "node scripts/build-grammar-sentences.mjs",
+    "build-jlpt": "node scripts/build-jlpt.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

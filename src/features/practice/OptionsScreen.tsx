@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
-import { DEFAULT_PARTICLES, DISPLAY_MODE_OPTIONS, FORM_OPTION_KEYS, GROUP_OPTION_KEYS, LEVEL_OPTION_KEYS, particleFlag, type AnswerStyle, type ParticleQuestionsMap } from '@/engine'
+import { DEFAULT_PARTICLES, DISPLAY_MODE_OPTIONS, FORM_OPTION_KEYS, GROUP_OPTION_KEYS, JLPT_LEVELS, LEVEL_OPTION_KEYS, particleFlag, type AnswerStyle, type ParticleQuestionsMap } from '@/engine'
 import type { useQuizEngine } from '@/features/practice/useQuizEngine'
 import { cn } from '@/lib/utils'
 import { ModePicker } from './ModePicker'
@@ -56,36 +56,41 @@ function OptionsForm({ engine, error, onStart }: { engine: Engine; error: React.
   // The Meaning Quiz is Choice only and asks no Form change: no Question Focus, Word display, trick questions or Fill-in-the-Blank.
   const meaning = engine.mode === 'meaning'
   const particles = engine.mode === 'particles'
+  const jlpt = engine.mode === 'jlpt'
   const answerStyle = meaning ? 'choice' : options.answerStyle
   const onlyStyle = meaning ? 'Choice' : null
 
   return (
     <div className="space-y-4">
-      <div className="space-y-2">
-        <span id="answer-style" className="text-sm font-semibold">
-          Answer Style
-        </span>
-        <div role="group" aria-labelledby="answer-style" className="flex gap-2">
-          {ANSWER_STYLES.map(([style, label]) => (
-            <button
-              key={style}
-              type="button"
-              aria-pressed={answerStyle === style}
-              disabled={!!onlyStyle && style !== answerStyle}
-              onClick={() => engine.setAnswerStyle(style)}
-              className={cn(
-                'focus-visible:ring-ring min-h-11 rounded-md border-2 border-b-4 px-4 text-sm font-semibold outline-none focus-visible:ring-2',
-                answerStyle === style ? 'border-blue-ink text-blue-ink bg-blue-ink/10' : 'border-input bg-background enabled:hover:bg-accent disabled:text-muted-foreground disabled:cursor-not-allowed',
-              )}
-            >
-              {label}
-            </button>
-          ))}
+      {jlpt ? (
+        <JlptOptions engine={engine} />
+      ) : (
+        <div className="space-y-2">
+          <span id="answer-style" className="text-sm font-semibold">
+            Answer Style
+          </span>
+          <div role="group" aria-labelledby="answer-style" className="flex gap-2">
+            {ANSWER_STYLES.map(([style, label]) => (
+              <button
+                key={style}
+                type="button"
+                aria-pressed={answerStyle === style}
+                disabled={!!onlyStyle && style !== answerStyle}
+                onClick={() => engine.setAnswerStyle(style)}
+                className={cn(
+                  'focus-visible:ring-ring min-h-11 rounded-md border-2 border-b-4 px-4 text-sm font-semibold outline-none focus-visible:ring-2',
+                  answerStyle === style ? 'border-blue-ink text-blue-ink bg-blue-ink/10' : 'border-input bg-background enabled:hover:bg-accent disabled:text-muted-foreground disabled:cursor-not-allowed',
+                )}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <p className="text-muted-foreground text-sm">
+            {onlyStyle ? `This mode is ${onlyStyle} only.` : 'The site remembers your last choice.'}
+          </p>
         </div>
-        <p className="text-muted-foreground text-sm">
-          {onlyStyle ? `This mode is ${onlyStyle} only.` : 'The site remembers your last choice.'}
-        </p>
-      </div>
+      )}
 
       <div className="flex flex-wrap items-end gap-4">
         <div className="space-y-1.5">
@@ -122,20 +127,78 @@ function OptionsForm({ engine, error, onStart }: { engine: Engine; error: React.
       </div>
       {error}
       <Badge variant="secondary" className="text-sm" aria-live="polite">
-        {particles
-          ? particlesLoading
-            ? 'Loading Particle sentences…'
-            : `Particle Questions: ${poolSize}`
-          : wordsLoading
-            ? 'Loading Words…'
-            : sentencesLoading ? 'Loading example sentences…' : `${!meaning && options.flags.fill_in_blank ? 'Fill-in-the-Blank Questions' : 'Quiz Pool size'}: ${poolSize}`}
+        {jlpt
+          ? engine.jlptLoading
+            ? 'Loading JLPT questions…'
+            : `JLPT questions: ${poolSize}`
+          : particles
+            ? particlesLoading
+              ? 'Loading Particle sentences…'
+              : `Particle Questions: ${poolSize}`
+            : wordsLoading
+              ? 'Loading Words…'
+              : sentencesLoading ? 'Loading example sentences…' : `${!meaning && options.flags.fill_in_blank ? 'Fill-in-the-Blank Questions' : 'Quiz Pool size'}: ${poolSize}`}
       </Badge>
 
       {particles ? (
         particleData && <OptionGroup title="Particles" keys={particleKeys(particleData)} labels={particleLabels(particleData)} engine={engine} />
       ) : (
-        <WordOptions engine={engine} meaning={meaning} />
+        !jlpt && <WordOptions engine={engine} meaning={meaning} />
       )}
+    </div>
+  )
+}
+
+const segmentClass = (pressed: boolean) =>
+  cn(
+    'focus-visible:ring-ring min-h-11 rounded-md border-2 border-b-4 px-4 text-left text-sm font-semibold outline-none focus-visible:ring-2',
+    pressed ? 'border-blue-ink text-blue-ink bg-blue-ink/10' : 'border-input bg-background hover:bg-accent',
+  )
+
+/** The JLPT Drill setup (issue #123): one level, one section, and its question types that have content, all on by default. */
+function JlptOptions({ engine }: { engine: Engine }) {
+  const { level, off } = engine.options.jlpt
+  return (
+    <div className="space-y-4">
+      <p className="text-muted-foreground text-sm">Original questions in the style of the real test. Untimed. Choice only.</p>
+      <div className="space-y-2">
+        <span id="jlpt-level" className="text-sm font-semibold">
+          Level
+        </span>
+        <div role="group" aria-labelledby="jlpt-level" className="flex flex-wrap gap-2">
+          {JLPT_LEVELS.map((l) => (
+            <button key={l} type="button" aria-pressed={l === level} onClick={() => engine.setJlpt({ level: l })} className={segmentClass(l === level)}>
+              {l}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="space-y-2">
+        <span id="jlpt-section" className="text-sm font-semibold">
+          Section
+        </span>
+        <div role="group" aria-labelledby="jlpt-section" className="grid gap-2 sm:grid-cols-3">
+          {engine.jlptSections.map((s) => (
+            <button key={s.id} type="button" aria-pressed={s.id === engine.jlptSection} onClick={() => engine.setJlpt({ section: s.id })} className={cn(segmentClass(s.id === engine.jlptSection), 'py-2')}>
+              <span className="block">{s.en}</span>
+              <span lang="ja" className="text-muted-foreground block font-normal">
+                {s.ja}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <fieldset className="space-y-2">
+        <legend className="mb-2 text-sm font-semibold">Question types</legend>
+        {engine.jlptTypes.map((t) => (
+          <div key={t.id} className="flex items-center gap-2">
+            <Checkbox id={`jlpt-${t.id}`} checked={!off.includes(t.id)} onCheckedChange={(checked) => engine.setJlptType(t.id, checked === true)} />
+            <Label htmlFor={`jlpt-${t.id}`} className="font-normal">
+              {t.en} (<span lang="ja">{t.ja}</span>)
+            </Label>
+          </div>
+        ))}
+      </fieldset>
     </div>
   )
 }

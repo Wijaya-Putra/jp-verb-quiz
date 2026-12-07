@@ -6,6 +6,7 @@ const MODES: Array<[Mode, string, string]> = [
   ['conjugation', 'Conjugation', 'Change a Word into the Form that the question asks for.'],
   ['meaning', 'Meaning Quiz', 'See a Form such as 食べなかった. Pick its meaning.'],
   ['particles', 'Particles', 'Fill the missing particle in a real sentence.'],
+  ['jlpt', 'JLPT Drill', 'Original questions in the style of the JLPT. Untimed. Choice only.'],
 ]
 
 /** Step 1 of /practice: the selected mode. */

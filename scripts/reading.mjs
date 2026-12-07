@@ -30,6 +30,10 @@ const PUNCTUATION = { '。': '.', '、': ',', '？': '?', '！': '!', '「': '"'
 // The dictionary reads 七時 as ななじ; a clock time is しちじ.
 const fixReading = (kana) => kana.replace(/ななじ/g, 'しちじ')
 
+// kuromoji reads a number digit by digit (30 → さんぜろ) and 一人, 二人 as いちにん, ににん.
+// shortcut: the scripts drop these sentences instead of fixing the reading; upgrade when a Particle or a JLPT level runs short of sentences.
+export const MISREAD = /[0-9０-９]{2}|[一二12１２]人/
+
 export const toHiragana = (text) => text.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
 const isKatakana = (text) => /^[゠-ヿ]+$/.test(text)
 

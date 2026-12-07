@@ -13,6 +13,8 @@ import {
   getVerbForms,
   groupLogByQuestion,
   isSessionComplete,
+  JLPT_SECTIONS,
+  JLPT_TYPES,
   meaningQuizSpecs,
   particleAnswerAccepted,
   particleChoices,
@@ -23,6 +25,10 @@ import {
   transformationPassesFilters,
   validQuestion,
   wordPassesFilters,
+  type JlptLevel,
+  type JlptOptions,
+  type JlptQuestion,
+  type JlptType,
   type ParticleQuestionsMap,
   type QuestionData,
   type QuestionSpec,
@@ -35,6 +41,7 @@ import {
   type WordConjugations,
   type WordsMap,
 } from '@/engine'
+import { JLPT_CONTENT, loadJlptLevel } from './jlptContent'
 
 const curatedWords = wordsData as unknown as WordsMap
 const rules = rulesData as unknown as Rules
@@ -52,6 +59,7 @@ function migrateOptions(stored: Partial<QuizOptions> & { flags?: Record<string, 
     flags: { ...DEFAULT_OPTIONS.flags, ...stored.flags },
     displayMode,
     answerStyle: stored.answerStyle ?? DEFAULT_OPTIONS.answerStyle,
+    jlpt: { ...DEFAULT_OPTIONS.jlpt, ...stored.jlpt },
   }
 }
 
@@ -99,6 +107,7 @@ function loadSavedSession(conjugations: Record<string, WordConjugations>): Sessi
     // A Meaning Quiz question saved before issue #118 (id "<Word>::meaning") asks no Form: it no longer fits.
     const fits = (spec: QuestionSpec) =>
       !!spec?.particle ||
+      !!spec?.jlpt ||
       !!conjugations[spec?.entry]?.[spec.transformation?.from]?.forms.length && !!conjugations[spec.entry][spec.transformation.to]?.forms.length && !spec.id.endsWith('::meaning')
     if (!Array.isArray(saved.queue) || saved.queue.length === 0 || !Array.isArray(saved.log) || !saved.queue.every(fits)) return null
     return saved
@@ -117,8 +126,8 @@ function shuffle<T>(items: T[]): void {
 
 export type Screen = 'options' | 'quiz' | 'score'
 
-/** The Practice modes; the options store the mode as the flags meaning_quiz and particle_quiz. */
-export type Mode = 'conjugation' | 'meaning' | 'particles'
+/** The Practice modes; the options store the mode as the flags meaning_quiz, particle_quiz and jlpt_drill. */
+export type Mode = 'conjugation' | 'meaning' | 'particles' | 'jlpt'
 
 /** The Particle Question on screen: its sentence, the Particle's slug for the link to its page, and the 4 choices in Choice style. */
 function particleOnScreen(spec: QuestionSpec, options: QuizOptions) {
@@ -128,6 +137,19 @@ function particleOnScreen(spec: QuestionSpec, options: QuizOptions) {
 }
 
 const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+
+/** A JLPT Drill question as a session spec; it asks no Form change, so its transformation is a placeholder. */
+const jlptSpec = (q: JlptQuestion): QuestionSpec => ({
+  id: q.id,
+  entry: q.type,
+  transformation: { from: 'jlpt', to: 'jlpt', phrase: 'jlpt', type: 'jlpt', from_tags: [], to_tags: [], tags: [] },
+  jlpt: q,
+})
+
+/** The sentence of a JLPT Drill question for the score screen, with the target underlined. */
+const jlptStemHtml = (q: JlptQuestion) => q.stem.map((p) => (p.target ? `<u>${escapeHtml(p.text)}</u>` : escapeHtml(p.text))).join('')
+
+const isWordSpec = (spec: QuestionSpec) => !spec.particle && !spec.jlpt
 
 export interface Feedback {
   correct: boolean
@@ -191,10 +213,11 @@ export function useQuizEngine(search: string = window.location.search) {
   const [screen, setScreen] = useState<Screen>(restored ? 'quiz' : 'options')
   const [session, setSession] = useState<SessionState | null>(restored)
   const [questionData, setQuestionData] = useState<QuestionData | null>(() =>
-    restored && !currentSpec(restored)!.particle ? buildQuestionData(currentSpec(restored)!, words, conjugations, options, Math.random, readingConjugations, rules) : null,
+    restored && isWordSpec(currentSpec(restored)!) ? buildQuestionData(currentSpec(restored)!, words, conjugations, options, Math.random, readingConjugations, rules) : null,
   )
   // The question on screen: it stays until Next, though a correct answer already takes it off the queue.
   const [particleQuestion, setParticleQuestion] = useState(() => restored && particleOnScreen(currentSpec(restored)!, options))
+  const [jlptQuestion, setJlptQuestion] = useState<JlptQuestion | null>(() => (restored && currentSpec(restored)!.jlpt) || null)
   const [feedback, setFeedback] = useState<Feedback | null>(null)
   const [showHint, setShowHint] = useState(false)
   const [startError, setStartError] = useState<string | null>(null)
@@ -229,9 +252,10 @@ export function useQuizEngine(search: string = window.location.search) {
 
   // The Example Sentences are large (~700 KB gzipped), so they load only when the Learner turns Fill-in-the-Blank on.
   // The Meaning Quiz and the Particles mode win over Fill-in-the-Blank, a Conjugation setting.
-  const particleMode = options.flags.particle_quiz === true
-  const meaningMode = !particleMode && options.flags.meaning_quiz === true
-  const mode: Mode = particleMode ? 'particles' : meaningMode ? 'meaning' : 'conjugation'
+  const jlptMode = options.flags.jlpt_drill === true
+  const particleMode = !jlptMode && options.flags.particle_quiz === true
+  const meaningMode = !jlptMode && !particleMode && options.flags.meaning_quiz === true
+  const mode: Mode = jlptMode ? 'jlpt' : particleMode ? 'particles' : meaningMode ? 'meaning' : 'conjugation'
   const fillMode = mode === 'conjugation' && options.flags.fill_in_blank === true
   const [sentences, setSentences] = useState<SentencesMap | null>(null)
   useEffect(() => {
@@ -260,9 +284,35 @@ export function useQuizEngine(search: string = window.location.search) {
   }, [particleMode, particleData])
   const particlesLoading = particleMode && !particleData
 
+  // The JLPT Drill loads the content files of one level, when the learner picks it.
+  const jlptLevel = options.jlpt.level
+  const [jlptData, setJlptData] = useState<{ level: JlptLevel; questions: Partial<Record<JlptType, JlptQuestion[]>> } | null>(null)
+  useEffect(() => {
+    if (!jlptMode || jlptData?.level === jlptLevel) return
+    let cancelled = false
+    loadJlptLevel(jlptLevel).then((questions) => {
+      if (!cancelled) setJlptData({ level: jlptLevel, questions })
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [jlptMode, jlptLevel, jlptData])
+  const jlptLoading = jlptMode && jlptData?.level !== jlptLevel
+  // Only the types and sections that have content at the level are offered.
+  const jlptSections = JLPT_SECTIONS.filter((s) => JLPT_TYPES.some((t) => t.section === s.id && JLPT_CONTENT[jlptLevel][t.id]))
+  const jlptSection = jlptSections.find((s) => s.id === options.jlpt.section)?.id ?? jlptSections[0]?.id
+  const jlptTypes = JLPT_TYPES.filter((t) => t.section === jlptSection && JLPT_CONTENT[jlptLevel][t.id])
+  const jlptPool = useMemo(
+    () => (jlptData?.level === jlptLevel ? jlptTypes.filter((t) => !options.jlpt.off.includes(t.id)).flatMap((t) => jlptData.questions[t.id] ?? []) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- jlptTypes follows from the level and the section
+    [jlptData, jlptLevel, jlptSection, options.jlpt.off],
+  )
+
   const poolSize = useMemo(
     () =>
-      particleMode
+      jlptMode
+        ? jlptPool.length
+        : particleMode
         ? particleData
           ? particleQuizSpecs(particleData, options).length
           : 0
@@ -274,7 +324,7 @@ export function useQuizEngine(search: string = window.location.search) {
             : 0
           : countQuestions(words, options, questionPool, transformations, formsByWord, conjugations),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- options.flags, questionFocus and answerStyle on purpose: typing a question count must not recount the pool
-    [words, particleMode, particleData, meaningMode, fillMode, sentences, questionPool, transformations, formsByWord, conjugations, options.flags, options.questionFocus, options.answerStyle],
+    [words, jlptMode, jlptPool, particleMode, particleData, meaningMode, fillMode, sentences, questionPool, transformations, formsByWord, conjugations, options.flags, options.questionFocus, options.answerStyle],
   )
 
   function setFlag(key: string, value: boolean) {
@@ -292,7 +342,16 @@ export function useQuizEngine(search: string = window.location.search) {
   }
 
   function setMode(next: Mode) {
-    setOptions((prev) => ({ ...prev, flags: { ...prev.flags, meaning_quiz: next === 'meaning', particle_quiz: next === 'particles' } }))
+    setOptions((prev) => ({ ...prev, flags: { ...prev.flags, meaning_quiz: next === 'meaning', particle_quiz: next === 'particles', jlpt_drill: next === 'jlpt' } }))
+  }
+
+  function setJlpt(change: Partial<JlptOptions>) {
+    setOptions((prev) => ({ ...prev, jlpt: { ...prev.jlpt, ...change } }))
+  }
+
+  /** Turns one JLPT question type on or off. */
+  function setJlptType(type: JlptType, on: boolean) {
+    setOptions((prev) => ({ ...prev, jlpt: { ...prev.jlpt, off: on ? prev.jlpt.off.filter((t) => t !== type) : [...prev.jlpt.off, type] } }))
   }
 
   function setQuestionFocus(value: string) {
@@ -317,15 +376,17 @@ export function useQuizEngine(search: string = window.location.search) {
 
   function renderCurrent(spec: QuestionSpec, opts: QuizOptions = options) {
     // A Particle Question has no Word: the Particle screen reads spec.particle.
-    setQuestionData(spec.particle ? null : buildQuestionData(spec, words, conjugations, opts, Math.random, readingConjugations, rules))
+    setQuestionData(!isWordSpec(spec) ? null : buildQuestionData(spec, words, conjugations, opts, Math.random, readingConjugations, rules))
     setParticleQuestion(particleOnScreen(spec, opts))
+    setJlptQuestion(spec.jlpt ?? null)
     setFeedback(null)
     setShowHint(false)
   }
 
   function startQuiz() {
     // A Particles quiz uses no Words, so it does not wait for them.
-    if (particleMode) startParticleQuiz()
+    if (jlptMode) startJlptDrill()
+    else if (particleMode) startParticleQuiz()
     else if (wordsLoading) setStartError('The Words are still loading. Try again in a moment.')
     else if (meaningMode) startMeaningQuiz()
     else if (fillMode) startFillInBlank()
@@ -344,6 +405,15 @@ export function useQuizEngine(search: string = window.location.search) {
       return
     }
     beginRandomSession(particleQuizSpecs(particleData, options), 'No Particle Questions: check at least one Particle.')
+  }
+
+  /** A JLPT Drill: random questions of the checked types of the level and section. */
+  function startJlptDrill() {
+    if (jlptLoading) {
+      setStartError('The JLPT questions are still loading. Try again in a moment.')
+      return
+    }
+    beginRandomSession(jlptPool.map(jlptSpec), 'No JLPT questions: turn on at least one question type.')
   }
 
   /** A quiz of the requested length, picked at random from the specs. */
@@ -417,6 +487,7 @@ export function useQuizEngine(search: string = window.location.search) {
   }
 
   function submitAnswer(response: string) {
+    if (session && jlptQuestion) return submitJlptAnswer(response, jlptQuestion)
     if (session && particleQuestion) return submitParticleAnswer(response.trim(), particleQuestion)
     if (!session || !questionData) return
 
@@ -448,6 +519,21 @@ export function useQuizEngine(search: string = window.location.search) {
       correct,
     })
     finishAnswer(nextSession, correct, response)
+  }
+
+  function submitJlptAnswer(response: string, q: JlptQuestion) {
+    const spec = currentSpec(session!)!
+    const answer = q.choices[q.answer]
+    const type = JLPT_TYPES.find((t) => t.id === q.type)!
+    const nextSession = recordAnswer(session!, spec, {
+      id: spec.id,
+      question: `${type.en} (${type.ja})`,
+      givenWordHtml: jlptStemHtml(q),
+      response,
+      answer: [answer],
+      correct: response === answer,
+    })
+    finishAnswer(nextSession, response === answer, response)
   }
 
   function finishAnswer(nextSession: SessionState, correct: boolean, response: string) {
@@ -486,6 +572,7 @@ export function useQuizEngine(search: string = window.location.search) {
     setSession(null)
     setQuestionData(null)
     setParticleQuestion(null)
+    setJlptQuestion(null)
     setStartError(null)
     setScreen('options')
   }
@@ -507,10 +594,17 @@ export function useQuizEngine(search: string = window.location.search) {
     particleData,
     particlesLoading,
     particleQuestion,
+    jlptQuestion,
+    jlptLoading,
+    jlptSections,
+    jlptSection,
+    jlptTypes,
     history,
     setFlag,
     setFlags,
     setMode,
+    setJlpt,
+    setJlptType,
     setQuestionFocus,
     setNumQuestions,
     setDisplayMode,

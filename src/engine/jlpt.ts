@@ -1,0 +1,60 @@
+// The JLPT Drill (issue #123): levels, sections and question types of the real test, and the shape of one question.
+
+export const JLPT_LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'] as const
+export type JlptLevel = (typeof JLPT_LEVELS)[number]
+
+export const JLPT_SECTIONS = [
+  { id: 'vocabulary', en: 'Vocabulary', ja: '文字・語彙' },
+  { id: 'grammar', en: 'Grammar', ja: '文法' },
+  { id: 'reading', en: 'Reading', ja: '読解' },
+] as const
+export type JlptSection = (typeof JLPT_SECTIONS)[number]['id']
+
+/** The first-release question types, with the English and the Japanese name. */
+export const JLPT_TYPES = [
+  { id: 'kanji-reading', section: 'vocabulary', en: 'Kanji reading', ja: '漢字読み' },
+  { id: 'kanji-writing', section: 'vocabulary', en: 'Kanji writing', ja: '表記' },
+  { id: 'word-in-context', section: 'vocabulary', en: 'Word in context', ja: '文脈規定' },
+  { id: 'paraphrase', section: 'vocabulary', en: 'Paraphrase', ja: '言い換え類義' },
+  { id: 'grammar-form', section: 'grammar', en: 'Grammar form', ja: '文法形式の判断' },
+  { id: 'sentence-building', section: 'grammar', en: 'Sentence building ★', ja: '文の組み立て' },
+  { id: 'short-passage', section: 'reading', en: 'Short passages', ja: '内容理解（短文）' },
+  { id: 'mid-passage', section: 'reading', en: 'Mid passages', ja: '内容理解（中文）' },
+] as const satisfies ReadonlyArray<{ id: string; section: JlptSection; en: string; ja: string }>
+export type JlptType = (typeof JLPT_TYPES)[number]['id']
+
+/** One part of a question's sentence: plain text, a word with its furigana, or the target (shown underlined, without furigana). */
+export interface JlptStemPart {
+  text: string
+  ruby?: string
+  target?: true
+}
+
+/** One JLPT Drill question, as the content files store it. */
+export interface JlptQuestion {
+  id: string
+  level: JlptLevel
+  type: JlptType
+  /** In Japanese, in the wording style of the level. */
+  instruction: string
+  stem: JlptStemPart[]
+  choices: string[]
+  /** The index of the answer in choices. */
+  answer: number
+  /** In English: why the answer is right and each Distractor wrong. */
+  explanation: string
+  source: 'generated' | 'ai'
+  /** The stored result of the AI checks (ADR 0006); only for an AI-written question. */
+  aiCheck?: { passed: boolean }
+  /** The Tatoeba ID of the sentence, for a generated question. */
+  tatoeba?: number
+}
+
+/** The options of the JLPT Drill: one level, one section, and the types the learner turned off. */
+export interface JlptOptions {
+  level: JlptLevel
+  section: JlptSection
+  off: JlptType[]
+}
+
+export const DEFAULT_JLPT_OPTIONS: JlptOptions = { level: 'N5', section: 'vocabulary', off: [] }

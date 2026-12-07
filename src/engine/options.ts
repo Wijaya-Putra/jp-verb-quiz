@@ -1,3 +1,4 @@
+import { DEFAULT_JLPT_OPTIONS } from './jlpt'
 import { DEFAULT_PARTICLES, particleFlag } from './particles'
 import type { DisplayMode, QuizOptions, Word, WordsMap } from './types'
 
@@ -64,6 +65,7 @@ export const DEFAULT_OPTIONS: QuizOptions = {
     fill_in_blank: false,
     meaning_quiz: false,
     particle_quiz: false,
+    jlpt_drill: false,
     ...Object.fromEntries(DEFAULT_PARTICLES.map((slug) => [particleFlag(slug), true])),
     n5: true,
     n4: true,
@@ -77,6 +79,7 @@ export const DEFAULT_OPTIONS: QuizOptions = {
   numQuestions: '10',
   displayMode: 'kanji-paren',
   answerStyle: 'typed',
+  jlpt: DEFAULT_JLPT_OPTIONS,
 }
 
 export function buildQuestionPool(words: WordsMap, options: QuizOptions): string[] {
