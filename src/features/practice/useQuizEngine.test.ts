@@ -327,7 +327,6 @@ describe('useQuizEngine', () => {
       act(() => hook.result.current.startQuiz())
       const choices = hook.result.current.questionData!.choices!
       expect(choices).toHaveLength(4)
-      expect(hook.result.current.session!.queue.some((spec) => spec.transformation.tags.includes('trick'))).toBe(false)
 
       act(() => hook.result.current.submitAnswer(choices.find((c) => !c.accepted)!.text))
       expect(hook.result.current.feedback!.correct).toBe(false)

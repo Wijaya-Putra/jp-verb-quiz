@@ -281,8 +281,7 @@ export function useQuizEngine(search: string = window.location.search) {
     if (wordsLoading) setStartError('The Words are still loading. Try again in a moment.')
     else if (meaningMode) startMeaningQuiz()
     else if (fillMode) startFillInBlank()
-    // shortcut: a trick question in Choice style shows its own answer as the given Word; issue #117 decides how Choice asks it.
-    else startQuizWith(options.answerStyle === 'choice' ? { ...options, flags: { ...options.flags, trick: false } } : options, questionPool, poolSize)
+    else startQuizWith(options, questionPool, poolSize)
   }
 
   /** A Meaning Quiz: random Words of the Quiz Pool, each asked by its English meaning. */

@@ -26,12 +26,13 @@ function shuffled<T>(items: T[], rng: () => number): T[] {
 /**
  * The Accepted Answer of the asked Form and up to 3 Distractors, in random order. A Distractor is a real Form of the same Word:
  * first from the Form Family of the asked Form, then from the other families. Fewer than 4 choices only when the Word has fewer Forms.
+ * answerIndex: which spelling of the asked Form the Accepted Answer shows (the blank of a sentence, the given Word of a trick question).
  */
-export function buildChoices(answerForm: string, forms: VerbFormSet, mode: DisplayMode, rng: () => number = Math.random): Choice[] {
-  const choiceOf = (form: string, accepted: boolean): Choice => {
-    const kanji = forms.kanji[form][0]
-    const kana = forms.hiragana[form][0] ?? kanji
-    const html = mode === 'kana' ? kana : mode === 'kanji-paren' ? wordWithParenReading(forms.furigana[form][0], kana) : kanji
+export function buildChoices(answerForm: string, forms: VerbFormSet, mode: DisplayMode, rng: () => number = Math.random, answerIndex = 0): Choice[] {
+  const choiceOf = (form: string, accepted: boolean, i = 0): Choice => {
+    const kanji = forms.kanji[form][i]
+    const kana = forms.hiragana[form][i] ?? forms.hiragana[form][0] ?? kanji
+    const html = mode === 'kana' ? kana : mode === 'kanji-paren' ? wordWithParenReading(forms.furigana[form][i], kana) : kanji
     return { form, text: mode === 'kana' ? kana : kanji, html, accepted }
   }
 
@@ -54,5 +55,5 @@ export function buildChoices(answerForm: string, forms: VerbFormSet, mode: Displ
     if (kana) taken.add(kana)
     distractors.push(choice)
   }
-  return shuffled([choiceOf(answerForm, true), ...distractors], rng)
+  return shuffled([choiceOf(answerForm, true, answerIndex), ...distractors], rng)
 }
