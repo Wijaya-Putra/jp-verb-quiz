@@ -74,7 +74,7 @@ describe('Conjugation settings in Choice style (issue #117)', () => {
     openQuiz([formQuestion('食べる', 'negative', 'past negative'), formQuestion('飲む', 'dictionary', 'past')], { displayMode: 'kanji' }, { go_to_next_question: true })
     pick('食べなかった')
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
-    expect(screen.getByText('飲む')).toBeInTheDocument()
+    expect(screen.getByText('飲む', { ignore: 'button *' })).toBeInTheDocument()
     expect(screen.getByText('1 of 2')).toBeInTheDocument()
 
     pick(choiceTexts().find((text) => text !== '飲んだ')!)
