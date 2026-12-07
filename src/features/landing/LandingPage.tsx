@@ -8,7 +8,6 @@ import { ALL_WORDS } from '@/features/dictionary/data'
 import { GRAMMAR_PATTERNS, LEVELS } from '@/features/grammar/grammarData'
 import { GUIDE_FORMS } from '@/features/guide/guideData'
 import { PARTICLES } from '@/features/particles/particleData'
-import { SCENES } from '@/features/scenes/data'
 import { buildSampleQuestions } from './sampleQuestions'
 import { SampleQuestion } from './SampleQuestion'
 
@@ -22,7 +21,6 @@ const COUNTS: Array<[value: string, term: string]> = [
   [String(GUIDE_FORMS.length), 'Forms'],
   [String(GRAMMAR_PATTERNS.length), 'Grammar Patterns'],
   [String(PARTICLES.length), 'Particles'],
-  [String(SCENES.length), 'Scenes'],
   [`${LEVELS[0]}–${LEVELS.at(-1)}`, 'JLPT Levels'],
 ]
 
@@ -38,7 +36,7 @@ export function LandingPage() {
           <h1 id="hero" className="text-4xl leading-tight font-black sm:text-5xl">
             Conjugate every Form until it feels natural.
           </h1>
-          <p className="text-muted-foreground max-w-lg text-lg leading-relaxed">Type real answers for real Words. Each mistake comes back for review just before you forget it.</p>
+          <p className="text-muted-foreground max-w-lg text-lg leading-relaxed">Type real answers for real Words. Each mistake comes back until you get it right.</p>
           <div className="flex flex-wrap gap-4 pt-2">
             <Button size="lg" asChild>
               <Link href="/practice">Start practising</Link>
@@ -94,7 +92,7 @@ export function LandingPage() {
           <h2 id="contains" className="text-3xl font-black">
             What the site contains
           </h2>
-          <dl className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6">
+          <dl className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
             {COUNTS.map(([value, term]) => (
               <div key={term} className="flex flex-col-reverse gap-1">
                 <dt className="text-primary-foreground/80 font-medium">{term}</dt>
