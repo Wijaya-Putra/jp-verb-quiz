@@ -30,7 +30,7 @@ const PER_PATTERN = 3
 const QUESTIONS_WANTED = 30
 export const QUESTIONS_MIN = 20
 
-function frontmatter(text) {
+export function frontmatter(text) {
   const front = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)
   return front && parse(front[1])
 }
@@ -87,20 +87,23 @@ export const readDir = (dir) =>
       .map((f) => [f.replace(/\.mdx$/, ''), readFileSync(join(dir, f), 'utf8')]),
   )
 
-async function main() {
-  download(process.argv.includes('--refresh'))
-  const matches = readMatches(readDir(grammarDir))
-  const particleFiles = readDir(particleDir)
-  const useMatches = readUseMatches(particleFiles)
-
+/**
+ * The Tatoeba sentences of the cached export after the filter of ADR 0006. sentences: the ones of MIN_LENGTH to MAX_LENGTH
+ * characters with an English translation, { ja, en, id }, the shortest first, then the lowest ID. distrusted: the texts of that
+ * length that the filter drops. corpus: the texts of any length that the filter keeps.
+ */
+export async function readTatoeba() {
   const trust = await loadTrust()
   const candidates = new Map()
   // Sentences of the right length that the filter drops: each set counts the ones its matches find.
   const distrusted = []
+  const corpus = []
   for await (const line of lines('jpn')) {
     const [id, , text, user] = line.split('\t')
+    const trusted = !trust.reason({ id: Number(id), user })
+    if (trusted) corpus.push(text)
     if ([...text].length < MIN_LENGTH || [...text].length > MAX_LENGTH) continue
-    if (trust.reason({ id: Number(id), user })) distrusted.push(text)
+    if (!trusted) distrusted.push(text)
     else candidates.set(Number(id), text)
   }
   const englishOf = new Map()
@@ -119,6 +122,15 @@ async function main() {
     .sort((a, b) => a[1].length - b[1].length || a[0] - b[0])
     .filter(([id]) => englishText.has(englishOf.get(id)))
     .map(([id, ja]) => ({ ja, en: englishText.get(englishOf.get(id)), id }))
+  return { sentences, distrusted, corpus }
+}
+
+async function main() {
+  download(process.argv.includes('--refresh'))
+  const matches = readMatches(readDir(grammarDir))
+  const particleFiles = readDir(particleDir)
+  const useMatches = readUseMatches(particleFiles)
+  const { sentences, distrusted } = await readTatoeba()
   const picked = pickSentences(sentences, { ...matches, ...useMatches })
   const sorted = Object.fromEntries(Object.keys(matches).sort().map((slug) => [slug, picked[slug]]))
   writeFileSync(outPath, JSON.stringify(sorted, null, 1) + '\n')
