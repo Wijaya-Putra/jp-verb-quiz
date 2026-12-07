@@ -48,8 +48,8 @@ export interface JlptQuestion {
   /** In English: why the answer is right and each Distractor wrong. */
   explanation: string
   source: 'generated' | 'ai'
-  /** The stored result of the AI checks (ADR 0006); only for an AI-written question. */
-  aiCheck?: { passed: boolean }
+  /** The stored result of the AI check (ADR 0006, scripts/ai-check.mjs); only for an AI-written question. */
+  aiCheck?: { passed: boolean; hash: string; solvers: number[]; judge: { natural: boolean; levelRight: boolean; explanationRight: boolean; reasons: string }; unknownWords: string[] }
   /** 文の組み立て: the index in choices of the piece of each slot, in the original order. */
   order?: number[]
   /** The choices with furigana, one list of parts per choice; only when a kanji of a choice is above the level. */

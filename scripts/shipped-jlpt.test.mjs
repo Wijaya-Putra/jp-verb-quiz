@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { JLPT_LEVELS, JLPT_TYPES } from '@/engine/jlpt'
 import { JLPT_CONTENT } from '@/features/practice/jlptContent'
+import { aiCheckIsCurrent, contentHash } from './ai-check.mjs'
 
 const dir = join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'jlpt')
 /** [level, type, questions] for each content file data/jlpt/<level>/<type>.json. */
@@ -22,7 +23,7 @@ function problems(level, type, questions) {
     if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) bad('no valid answer index')
     if (!q.explanation?.trim()) bad('no explanation')
     if (!q.instruction?.trim() || !q.stem?.length) bad('no instruction or no stem')
-    if (q.source === 'ai' ? q.aiCheck?.passed !== true : q.source !== 'generated') bad('an AI-written question without a passed AI check, or an unknown source')
+    if (q.source === 'ai' ? !aiCheckIsCurrent(q) : q.source !== 'generated') bad('an AI-written question without a passed AI check of its current content, or an unknown source')
     if (type === 'sentence-building') {
       const slots = q.stem?.filter((p) => p.slot) ?? []
       const star = slots.findIndex((p) => p.slot === 'star')
@@ -48,6 +49,14 @@ describe('the shipped JLPT Drill questions (issue #123)', () => {
     const shipped = files().map(([level, type]) => `${level}/${type}`).sort()
     const offered = Object.entries(JLPT_CONTENT).flatMap(([level, types]) => Object.keys(types).map((type) => `${level}/${type}`)).sort()
     expect(offered).toEqual(shipped)
+  })
+
+  it('fail the check for an AI-written question with no AI check result, a failed one, or one for older content (issue #127)', () => {
+    const ai = { id: 'a', level: 'N5', type: 'kanji-reading', instruction: 'x', stem: [{ text: 'x', target: true }], choices: ['あ', 'い', 'う', 'え'], answer: 0, explanation: 'x', source: 'ai' }
+    const checked = { ...ai, aiCheck: { passed: true, hash: contentHash(ai) } }
+    expect(problems('N5', 'kanji-reading', [checked])).toEqual([])
+    const bad = [{ ...ai, id: 'none' }, { ...checked, id: 'failed', aiCheck: { ...checked.aiCheck, passed: false } }, { ...checked, id: 'changed', answer: 1 }]
+    expect(problems('N5', 'kanji-reading', bad).map((p) => p.split(':')[0])).toEqual(['none', 'failed', 'changed'])
   })
 
   it('put the ★ of 文の組み立て in slot 3 for about 85–90% of items, and in slot 1 or 4 only at N1–N2 (issue #126)', () => {
