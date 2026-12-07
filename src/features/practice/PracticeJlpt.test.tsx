@@ -81,6 +81,24 @@ describe('the JLPT Drill setup (issue #123)', () => {
     expect(choiceButtons()).toHaveLength(4)
   })
 
+  it('offers 文の組み立て at N5–N3 and shows 4 blank slots, one with the ★ (issue #126)', async () => {
+    render(<Practice />)
+    fireEvent.click(screen.getByRole('button', { name: 'JLPT Drill' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Grammar文法' }))
+    for (const level of ['N5', 'N4', 'N3']) {
+      fireEvent.click(screen.getByRole('button', { name: level }))
+      expect(await screen.findByRole('checkbox', { name: 'Sentence building ★ (文の組み立て)' }, { timeout: 10_000 })).toHaveAttribute('data-state', 'checked')
+    }
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Grammar form (文法形式の判断)' }))
+    await screen.findByText(/^JLPT questions: [1-9]/, undefined, { timeout: 10_000 })
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }))
+    expect(screen.getByTestId('jlpt-instruction')).toHaveTextContent('★')
+    const slots = screen.getByTestId('jlpt-stem').querySelectorAll('[data-slot]')
+    expect(slots).toHaveLength(4)
+    expect([...slots].filter((s) => s.textContent === '★')).toHaveLength(1)
+    expect(choiceButtons()).toHaveLength(4)
+  })
+
   it('does not start with every question type turned off', async () => {
     render(<Practice />)
     fireEvent.click(screen.getByRole('button', { name: 'JLPT Drill' }))

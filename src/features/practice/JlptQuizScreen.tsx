@@ -36,7 +36,12 @@ export function JlptQuizScreen(engine: ReturnType<typeof useQuizEngine>) {
         </p>
         <p lang="ja" data-testid="jlpt-stem" className="jp-text text-2xl leading-loose break-words sm:text-3xl">
           {question.stem.map((part, i) =>
-            part.target ? (
+            part.slot ? (
+              // A blank slot of 文の組み立て, as in the real test: ＿＿ ＿＿ ＿★＿ ＿＿.
+              <span key={i} data-slot={part.slot} className="mx-1 inline-block w-14 border-b-2 border-current text-center align-baseline sm:w-20">
+                {part.slot === 'star' ? '★' : ' '}
+              </span>
+            ) : part.target ? (
               <u key={i} className="underline-offset-8">
                 {part.text}
               </u>

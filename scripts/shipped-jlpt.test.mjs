@@ -23,6 +23,12 @@ function problems(level, type, questions) {
     if (!q.explanation?.trim()) bad('no explanation')
     if (!q.instruction?.trim() || !q.stem?.length) bad('no instruction or no stem')
     if (q.source === 'ai' ? q.aiCheck?.passed !== true : q.source !== 'generated') bad('an AI-written question without a passed AI check, or an unknown source')
+    if (type === 'sentence-building') {
+      const slots = q.stem?.filter((p) => p.slot) ?? []
+      const star = slots.findIndex((p) => p.slot === 'star')
+      if (slots.length !== 4 || slots.filter((p) => p.slot === 'star').length !== 1) bad('not 4 slots with one ★')
+      if ([...(q.order ?? [])].sort().join('') !== '0123' || q.order[star] !== q.answer) bad('no order of the 4 pieces, or the answer is not the piece of the ★ slot')
+    }
   }
   return found
 }
@@ -43,6 +49,16 @@ describe('the shipped JLPT Drill questions (issue #123)', () => {
     expect(offered).toEqual(shipped)
   })
 
+  it('put the ★ of 文の組み立て in slot 3 for about 85–90% of items, and in slot 1 or 4 only at N1–N2 (issue #126)', () => {
+    for (const [level, type, questions] of files().filter(([, type]) => type === 'sentence-building')) {
+      const stars = questions.map((q) => q.stem.filter((p) => p.slot).findIndex((p) => p.slot === 'star') + 1)
+      const share = stars.filter((s) => s === 3).length / stars.length
+      expect(share, `${level}/${type}`).toBeGreaterThan(0.8)
+      expect(share, `${level}/${type}`).toBeLessThan(0.95)
+      if (!['N1', 'N2'].includes(level)) expect(stars.filter((s) => s === 1 || s === 4), `${level}/${type}`).toEqual([])
+    }
+  })
+
   it('fail the check for a wrong level, repeated choices, a bad answer index, no explanation or an unchecked AI-written question', () => {
     const good = { id: 'a', level: 'N5', type: 'kanji-reading', instruction: 'x', stem: [{ text: 'x', target: true }], choices: ['あ', 'い', 'う', 'え'], answer: 0, explanation: 'x', source: 'generated' }
     expect(problems('N5', 'kanji-reading', [good])).toEqual([])
@@ -54,5 +70,10 @@ describe('the shipped JLPT Drill questions (issue #123)', () => {
       { ...good, id: 'ai', source: 'ai', aiCheck: { passed: false } },
     ]
     expect(problems('N5', 'kanji-reading', bad).map((p) => p.split(':')[0])).toEqual(['level', 'choices', 'answer', 'explanation', 'ai'])
+    const slot = (s) => ({ text: '＿', slot: s })
+    const building = { ...good, type: 'sentence-building', stem: [slot('blank'), slot('blank'), slot('star'), slot('blank')], order: [2, 0, 3, 1], answer: 3 }
+    expect(problems('N5', 'sentence-building', [building])).toEqual([])
+    expect(problems('N5', 'sentence-building', [{ ...building, answer: 0 }])).toHaveLength(1)
+    expect(problems('N5', 'sentence-building', [{ ...building, stem: building.stem.slice(0, 3) }])).toHaveLength(1)
   })
 })

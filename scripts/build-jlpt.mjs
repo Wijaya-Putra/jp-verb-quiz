@@ -135,8 +135,9 @@ export function tokenParts(text, kana, easyKanji) {
   return parts.filter((p) => p.text)
 }
 
-/** Joins neighbouring parts without ruby. */
-export const joinParts = (parts) => parts.reduce((list, p) => (list.length && !p.ruby && !p.target && !list.at(-1).ruby && !list.at(-1).target ? [...list.slice(0, -1), { text: list.at(-1).text + p.text }] : [...list, p]), [])
+/** Joins neighbouring plain parts: no ruby, target or slot. */
+const plain = (p) => !p.ruby && !p.target && !p.slot
+export const joinParts = (parts) => parts.reduce((list, p) => (list.length && plain(p) && plain(list.at(-1)) ? [...list.slice(0, -1), { text: list.at(-1).text + p.text }] : [...list, p]), [])
 
 /**
  * A 漢字読み question for one Word in one Tatoeba sentence, or { reason } from DROP.

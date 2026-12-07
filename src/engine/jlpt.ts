@@ -23,11 +23,15 @@ export const JLPT_TYPES = [
 ] as const satisfies ReadonlyArray<{ id: string; section: JlptSection; en: string; ja: string }>
 export type JlptType = (typeof JLPT_TYPES)[number]['id']
 
-/** One part of a question's sentence: plain text, a word with its furigana, or the target (shown underlined, without furigana). */
+/**
+ * One part of a question's sentence: plain text, a word with its furigana, the target (shown underlined, without furigana),
+ * or a slot of 文の組み立て (a blank, or the ★ slot of the answer).
+ */
 export interface JlptStemPart {
   text: string
   ruby?: string
   target?: true
+  slot?: 'blank' | 'star'
 }
 
 /** One JLPT Drill question, as the content files store it. */
@@ -46,6 +50,8 @@ export interface JlptQuestion {
   source: 'generated' | 'ai'
   /** The stored result of the AI checks (ADR 0006); only for an AI-written question. */
   aiCheck?: { passed: boolean }
+  /** 文の組み立て: the index in choices of the piece of each slot, in the original order. */
+  order?: number[]
   /** The Tatoeba ID of the sentence, for a generated question. */
   tatoeba?: number
 }
