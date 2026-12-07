@@ -3,26 +3,17 @@
 // The pattern of the sentence is blanked, and the Distractors are patterns of its family (docs/research/jlpt-question-rules.md 5.1,
 // pattern 1): patterns of the level or below that share its head or its tail. Writes data/jlpt/<level>/grammar-form.json.
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { frontmatter, readDir, readTatoeba } from './build-grammar-sentences.mjs'
 import { hash, joinParts, kana, tokenParts } from './build-jlpt.mjs'
-import { download } from './build-sentences.mjs'
-import { makeTokenizer, MISREAD } from './reading.mjs'
+import { buildFromPatterns, LEVELS } from './jlpt-patterns.mjs'
+import { MISREAD } from './reading.mjs'
+
+export { variantsOf } from './jlpt-patterns.mjs'
 
 const KANJI = /[\p{Script=Han}々]/u
-const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1']
 const BLANK = '（　　）'
 /** The characters on each side of the blank that the check of a Distractor against the native sentences looks at. */
 const WINDOW = 1
-
-/** The text of each variant of a pattern: 〜くらい / 〜ぐらい（extent） → くらい, ぐらい. A pattern of 2 parts (〜ば〜ほど) has none: it needs 2 blanks. */
-export const variantsOf = (pattern) =>
-  String(pattern)
-    .split(/\s*\/\s*/)
-    .map((variant) => variant.replace(/（[^）]*）/g, '').replace(/^[〜～]/, '').trim())
-    .filter((variant) => variant && !/[〜～A-Za-z(]/.test(variant))
 
 /**
  * The family of an answer (research 5.1, pattern 1): { text, pattern } for each variant of another pattern of the level or below
@@ -124,59 +115,5 @@ export function buildGrammarQuestion({ pattern, sentence, level, tokens, pattern
 
 // ---- The build ----
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-/** As for the Example Sentences of build-grammar-sentences.mjs: one pattern gives at most this many questions. */
-const PER_PATTERN = 3
-/** A level with fewer questions is not offered. */
-export const QUESTIONS_MIN = 20
-
-/** The Grammar Patterns with at least one variant, as buildGrammarQuestion takes them; re is null for a pattern without a match. */
-export const readPatterns = (files) =>
-  Object.entries(files).flatMap(([slug, text]) => {
-    const data = frontmatter(text)
-    const variants = variantsOf(data.pattern)
-    if (!variants.length) return []
-    const known = (data.examples ?? []).map((e) => e.ja)
-    return [{ slug, level: data.level, pattern: String(data.pattern), meaning: String(data.meaning), related: data.related ?? [], variants, re: data.match ? new RegExp(data.match) : null, exclude: data.exclude ?? [], known }]
-  })
-
-async function main() {
-  download(false)
-  const patterns = readPatterns(readDir(join(root, 'content', 'grammar')))
-  const { sentences, corpus } = await readTatoeba()
-  const text = corpus.join('\n')
-  const seen = (part) => text.includes(part)
-  const words = JSON.parse(readFileSync(join(root, 'data', 'words.json'), 'utf8'))
-  const tokenize = await makeTokenizer()
-  const easyKanji = new Set()
-  for (const level of LEVELS) {
-    // shortcut: as in build-jlpt.mjs, the kanji of the Words of the level stand for the kanji of the level; use a kanji list by level when one is in the data.
-    for (const w of Object.values(words)) if (w.level === level) for (const ch of w.dictionary) if (KANJI.test(ch)) easyKanji.add(ch)
-    const questions = []
-    const drops = {}
-    for (const pattern of patterns.filter((p) => p.level === level && p.re)) {
-      let made = 0
-      for (const sentence of sentences) {
-        if (made === PER_PATTERN) break
-        if (pattern.exclude.includes(sentence.id) || pattern.known.includes(sentence.ja) || !pattern.re.test(sentence.ja)) continue
-        const q = buildGrammarQuestion({ pattern, sentence, level, tokens: tokenize(sentence.ja), patterns, easyKanji, seen })
-        if (q.reason) drops[q.reason] = (drops[q.reason] ?? 0) + 1
-        else {
-          questions.push(q)
-          made++
-        }
-      }
-    }
-    const file = join(root, 'data', 'jlpt', level.toLowerCase(), 'grammar-form.json')
-    if (questions.length < QUESTIONS_MIN) {
-      console.log(`${level}: only ${questions.length} questions, not written; dropped:`, drops)
-      continue
-    }
-    mkdirSync(dirname(file), { recursive: true })
-    // One question per line: a rebuild gives a readable diff.
-    writeFileSync(file, `[\n${questions.map((q) => JSON.stringify(q)).join(',\n')}\n]\n`)
-    console.log(`${level}: ${questions.length} questions; dropped:`, drops)
-  }
-}
-
-if (process.argv[1] === fileURLToPath(import.meta.url)) await main()
+// A pattern of 2 parts (〜ば〜ほど) has no variant: it needs 2 blanks.
+if (process.argv[1] === fileURLToPath(import.meta.url)) await buildFromPatterns({ type: 'grammar-form', build: buildGrammarQuestion, usePattern: (p) => p.variants.length > 0 })

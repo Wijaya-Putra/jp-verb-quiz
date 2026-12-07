@@ -1,33 +1,31 @@
 import { beforeAll, describe, expect, it } from 'vitest'
-import { buildSentenceQuestion, DROP, starSlot } from './sentence-building.mjs'
+import { buildSentenceQuestion, DROP, starSlots, withStar } from './sentence-building.mjs'
 import { makeTokenizer } from './reading.mjs'
 
-describe('starSlot (issue #126)', () => {
-  const share = (level) => {
+describe('starSlots (issue #126)', () => {
+  const share = (level, count) => {
     const counts = [0, 0, 0, 0, 0]
-    for (let i = 0; i < 2000; i++) counts[starSlot(`${level}-sentence-building-${i}`, level)]++
-    return counts.map((n) => n / 2000)
+    for (const slot of starSlots(Array.from({ length: count }, (_, i) => `${level}-sentence-building-${i}`), level)) counts[slot]++
+    return counts.map((n) => n / count)
   }
 
   it('puts the ★ in slot 3 for about 85–90% of items and in slot 2 for the rest at N3–N5, never in slot 1 or 4', () => {
     for (const level of ['N5', 'N4', 'N3']) {
-      const [, s1, s2, s3, s4] = share(level)
-      expect(s1 + s4).toBe(0)
-      expect(s3).toBeGreaterThan(0.84)
-      expect(s3).toBeLessThan(0.91)
-      expect(s2).toBeCloseTo(1 - s3)
+      for (const count of [25, 50, 200]) {
+        const [, s1, s2, s3, s4] = share(level, count)
+        expect(s1 + s4).toBe(0)
+        expect(s3).toBeGreaterThanOrEqual(0.85)
+        expect(s3).toBeLessThanOrEqual(0.9)
+        expect(s2).toBeCloseTo(1 - s3)
+      }
     }
   })
 
   it('uses slots 1 and 4 only rarely, at N1–N2', () => {
     for (const level of ['N2', 'N1']) {
-      const [, s1, s2, s3, s4] = share(level)
-      expect(s3).toBeGreaterThan(0.84)
-      expect(s3).toBeLessThan(0.91)
-      expect(s2).toBeGreaterThan(0.06)
-      expect(s1).toBeGreaterThan(0)
-      expect(s4).toBeGreaterThan(0)
-      expect(s1 + s4).toBeLessThan(0.06)
+      const [, s1, s2, s3, s4] = share(level, 100)
+      expect([s1, s2, s3, s4]).toEqual([0.02, 0.1, 0.86, 0.02])
+      expect(share(level, 20)[3]).toBe(0.9)
     }
   })
 })
@@ -39,7 +37,7 @@ describe('buildSentenceQuestion (issue #126)', () => {
   }, 60_000)
   const PATTERN = { slug: 'bakari', level: 'N4', pattern: '〜たばかり', meaning: 'just did', re: /たばかり/ }
   const SENTENCE = { id: 5, ja: '私はこの本を読み始めたばかりです。', en: 'I have just started reading this book.' }
-  const build = (extra = {}) => buildSentenceQuestion({ pattern: PATTERN, sentence: SENTENCE, level: 'N4', tokens: tokenize(SENTENCE.ja), easyKanji: new Set('私本読始'), ...extra })
+  const build = (extra = {}) => buildSentenceQuestion({ pattern: PATTERN, sentence: SENTENCE, level: 'N4', tokens: tokenize(SENTENCE.ja), easyKanji: new Set('私本読始'), seen: () => false, ...extra })
 
   it('cuts the sentence into 4 pieces around the pattern; in the original order, the ★ piece is the answer', () => {
     const q = build()
@@ -47,7 +45,8 @@ describe('buildSentenceQuestion (issue #126)', () => {
     const slots = q.stem.filter((p) => p.slot)
     expect(slots).toHaveLength(4)
     const star = slots.findIndex((p) => p.slot === 'star')
-    expect(star).toBe(starSlot(q.id, 'N4') - 1)
+    // Slot 3 until the build spreads the ★ over the level.
+    expect(star).toBe(2)
     // Put back in the original order, the pieces give the original sentence.
     const pieces = q.order.map((i) => q.choices[i])
     expect(pieces).toEqual(['この', '本を', '読み始めた', 'ばかりです'])
@@ -56,6 +55,13 @@ describe('buildSentenceQuestion (issue #126)', () => {
     expect(q.choices[q.answer]).toBe(pieces[star])
     expect(q.choices).not.toEqual(pieces)
     expect(q.explanation).toContain(SENTENCE.ja)
+  })
+
+  it('moves the ★: the slot, the answer and the explanation follow it', () => {
+    const q = withStar(build(), 2)
+    expect(q.stem.filter((p) => p.slot).map((p) => p.slot)).toEqual(['blank', 'star', 'blank', 'blank'])
+    expect(q.choices[q.answer]).toBe('本を')
+    expect(q.explanation.startsWith('In order: この / 本を / 読み始めた / ばかりです, so 本を goes in the ★ slot. The sentence: ')).toBe(true)
   })
 
   it('gives no question when 2 pieces can trade places, such as 2 phrases that end in a case particle', () => {
@@ -87,6 +93,19 @@ describe('buildSentenceQuestion (issue #126)', () => {
     const sentence = { id: 10, ja: '私はバラやユリのような花が好きです。', en: 'x' }
     const q = build({ sentence, pattern: { ...PATTERN, re: /のような/ }, tokens: tokenize(sentence.ja) })
     expect(q.order.map((i) => q.choices[i])).toEqual(['ユリの', 'ような', '花が', '好きです'])
+  })
+
+  it('gives no question when native sentences put 2 of the pieces the other way round, because that order can be right too', () => {
+    const native = ['その本を読み始めたこの店で']
+    expect(build({ seen: (text) => native.some((s) => s.includes(text)) })).toEqual({ reason: DROP.native })
+  })
+
+  it('gives the choices furigana for a kanji above the level, and none when every kanji is easy', () => {
+    expect(build()).not.toHaveProperty('choiceParts')
+    const q = build({ easyKanji: new Set('私') })
+    const parts = q.choiceParts[q.choices.indexOf('読み始めた')]
+    expect(parts.filter((p) => p.ruby).map((p) => `${p.text}:${p.ruby}`).join(' ')).toBe('読:よ 始:はじ')
+    expect(parts.map((p) => p.text).join('')).toBe('読み始めた')
   })
 
   it('gives no question for a sentence without the pattern', () => {

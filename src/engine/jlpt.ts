@@ -52,6 +52,8 @@ export interface JlptQuestion {
   aiCheck?: { passed: boolean }
   /** 文の組み立て: the index in choices of the piece of each slot, in the original order. */
   order?: number[]
+  /** The choices with furigana, one list of parts per choice; only when a kanji of a choice is above the level. */
+  choiceParts?: JlptStemPart[][]
   /** The Tatoeba ID of the sentence, for a generated question. */
   tatoeba?: number
 }

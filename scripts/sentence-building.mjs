@@ -3,28 +3,38 @@
 // 4 pieces of the sentence around the pattern become 4 slots; one is the ★ slot (docs/research/jlpt-question-rules.md 5.2).
 // The choices are the pieces in a shuffled order, and the answer is the piece in the ★ slot. Writes data/jlpt/<level>/sentence-building.json.
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { readDir, readTatoeba } from './build-grammar-sentences.mjs'
 import { hash, joinParts, kana, tokenParts } from './build-jlpt.mjs'
-import { download } from './build-sentences.mjs'
-import { QUESTIONS_MIN, readPatterns } from './grammar-form.mjs'
-import { makeTokenizer, MISREAD } from './reading.mjs'
+import { buildFromPatterns } from './jlpt-patterns.mjs'
+import { MISREAD } from './reading.mjs'
 
 const KANJI = /[\p{Script=Han}々]/u
-const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1']
-/** A longer piece is a whole clause: the drill keeps pieces short. */
+/** A longer piece is a whole clause: the drill keeps pieces short. N1–N2 pieces can be 2 文節. */
 const MAX_PIECE = 12
+const MAX_LONG_PIECE = 16
+
+const LONG_LEVELS = ['N1', 'N2']
+/** The share of each ★ slot but slot 3 (research 5.2): slot 2 for 12% at N3–N5; at N1–N2 slot 2 for 10%, slots 1 and 4 for 2% each. */
+const STAR_SHARES = { short: [[2, 0.12]], long: [[1, 0.02], [4, 0.02], [2, 0.1]] }
 
 /**
- * The ★ slot (1–4) of a question (research 5.2): slot 3 for about 86–88% of items, slot 2 for the rest;
- * slots 1 and 4 only at N1–N2, in about 2% of items each.
+ * The ★ slot (1–4) of each question of one level, by its ID: the shares of STAR_SHARES, as near as the count allows, and slot 3
+ * for the rest. A seeded order picks the questions of each slot, so the same build gives the same slots.
  */
-export function starSlot(id, level) {
-  const h = hash(id + '#star') % 100
-  if (level === 'N1' || level === 'N2') return h < 2 ? 1 : h < 4 ? 4 : h < 14 ? 2 : 3
-  return h < 12 ? 2 : 3
+export function starSlots(ids, level) {
+  const slots = ids.map(() => 3)
+  const ranked = ids.map((id, k) => [hash(id + '#star'), k]).sort((a, b) => a[0] - b[0]).map(([, k]) => k)
+  for (const [slot, share] of STAR_SHARES[LONG_LEVELS.includes(level) ? 'long' : 'short']) for (let n = Math.round(ids.length * share); n > 0; n--) slots[ranked.shift()] = slot
+  return slots
+}
+
+/** The question with its ★ in slot `star` (1–4): the slots of the stem, the answer and the explanation. */
+export function withStar(q, star) {
+  const pieces = q.order.map((i) => q.choices[i])
+  let k = 0
+  const stem = q.stem.map((p) => (p.slot ? (++k === star ? { text: '＿★＿', slot: 'star' } : { text: '＿＿＿', slot: 'blank' }) : p))
+  const rest = q.explanation.slice(q.explanation.indexOf('The sentence: '))
+  return { ...q, stem, answer: q.order[star - 1], explanation: `In order: ${pieces.join(' / ')}, so ${pieces[star - 1]} goes in the ★ slot. ${rest}` }
 }
 
 /** The instruction in the wording style of each level (research 5.2). */
@@ -46,6 +56,7 @@ export const DROP = {
   long: 'every 4 pieces around the pattern hold a piece that is too long',
   same: 'every 4 pieces around the pattern hold 2 same pieces',
   free: 'every 4 pieces around the pattern hold 2 pieces that can trade places',
+  native: 'every 4 pieces around the pattern hold 2 pieces that native sentences put the other way round',
 }
 
 const INDEPENDENT = ['名詞', '動詞', '形容詞', '副詞', '連体詞', '接続詞', '感動詞', '接頭詞', 'フィラー']
@@ -84,7 +95,7 @@ export function piecesOf(ja, tokens) {
 
 /** A piece that can stand in many places: a phrase that ends in a particle (not の), a bare noun (casual speech drops を), or an adverb (もう, 早く). */
 function free(piece) {
-  const last = piece.tokens.at(-1)
+  const last = piece.tokens.findLast((t) => t.surface_form !== '、')
   return (
     (last.pos === '助詞' && !['連体化', '終助詞'].includes(last.pos_detail_1)) ||
     last.pos === '名詞' ||
@@ -101,7 +112,12 @@ function modifier(piece, next) {
   const head = next?.tokens[0]
   // The next piece is the noun, or another modifier of it (日本の古い大学).
   if (!['名詞', '形容詞', '動詞', '連体詞', '接頭詞'].includes(head?.pos) || head.pos_detail_1 === '非自立') return false
-  const last = piece.tokens.at(-1)
+  return modifies(piece)
+}
+
+/** A 文節 in the form that modifies a noun: 〜の, この, 大好きな, or a verb or adjective. */
+function modifies(piece) {
+  const last = piece.tokens.findLast((t) => t.surface_form !== '、')
   return last.pos_detail_1 === '連体化' || last.pos === '連体詞' || (['動詞', '形容詞', '助動詞'].includes(last.pos) && ['基本形', '体言接続'].includes(last.conjugated_form))
 }
 
@@ -109,102 +125,112 @@ function modifier(piece, next) {
 const SHUFFLES = [...Array(256).keys()].map((n) => [(n >> 6) & 3, (n >> 4) & 3, (n >> 2) & 3, n & 3]).filter((o) => new Set(o).size === 4 && o.join('') !== '0123')
 
 /**
+ * The size of each of the 4 pieces, in 文節: one each first; at N1–N2 then also 2 (research 5.2: N1 pieces are up to clauses of
+ * 10+ characters). A piece of 2 文節 is a phrase: the first modifies the second (特別な場合を), or a case phrase goes with its
+ * verb (車を売り払った); never 限り私は.
+ */
+const ONE_EACH = [[1, 1, 1, 1]]
+const ONE_OR_TWO = [...Array(16).keys()].map((n) => [0, 1, 2, 3].map((bit) => ((n >> bit) & 1) + 1))
+
+const phrase = (a, b) => !a.text.endsWith('、') && (modifies(a) || (a.tokens.at(-1).pos_detail_1 === '格助詞' && b.tokens[0].pos === '動詞'))
+
+/** One piece of some 文節 next to each other. */
+const join = (list) => ({ text: list.map((p) => p.text).join(''), start: list[0].start, end: list.at(-1).end, tokens: list.flatMap((p) => p.tokens) })
+
+/**
  * A 文の組み立て question for one Grammar Pattern in one Tatoeba sentence, or { reason } from DROP.
  * pattern: { slug, pattern, meaning, re }; sentence: { id, ja, en }; tokens: kuromoji tokens of the sentence;
- * easyKanji: the kanji without furigana. Only one order of the 4 pieces must be right, so 2 pieces that can trade places
- * (2 phrases that end in a particle, or 2 modifiers of one noun) give no question.
+ * easyKanji: the kanji without furigana; seen(text): true when a native sentence contains the text.
  */
-export function buildSentenceQuestion({ pattern, sentence, level, tokens, easyKanji }) {
+export function buildSentenceQuestion({ pattern, sentence, level, tokens, easyKanji, seen }) {
   const { ja } = sentence
   const match = pattern.re.exec(ja)
   if (!match) return { reason: DROP.match }
-  if (MISREAD.test(ja)) return { reason: DROP.misread }
+  // 厚かましいったら reads as 厚かまし + 言ったら: an adjective stem before a verb but がる is a misreading.
+  if (MISREAD.test(ja) || tokens.some((t, i) => t.conjugated_form === 'ガル接続' && tokens[i + 1]?.pos === '動詞' && tokens[i + 1].basic_form !== 'がる')) return { reason: DROP.misread }
   if (tokens.some((t) => t.word_type === 'UNKNOWN' && KANJI.test(t.surface_form))) return { reason: DROP.unknown }
 
-  const all = piecesOf(ja, tokens)
-  const words = all.filter((p) => p.tokens[0].pos !== '記号')
+  const long = LONG_LEVELS.includes(level)
+  const all = long ? withCommas(piecesOf(ja, tokens)) : piecesOf(ja, tokens)
+  const words = all.filter((p) => !mark(p))
   const start = match.index
   const end = start + match[0].length
   // A window with punctuation is no candidate, so its reason is the last resort.
   let reason = DROP.punctuation
-  for (let i = 0; i + 4 <= all.length; i++) {
-    const window = all.slice(i, i + 4)
-    if (window[0].start > start || window[3].end < end || window.some((p) => p.tokens[0].pos === '記号')) continue
-    reason =
-      words.length === 4
-        ? DROP.outside
-        : window.some((p) => p.text.length > MAX_PIECE)
-          ? DROP.long
-          : new Set(window.map((p) => p.text)).size < 4
-            ? DROP.same
-            : // 2 〜の phrases trade places too (ドイツ語の授業の後で / 授業のドイツ語の後で).
-              window.filter(free).length > 1 || window.filter((p, k) => modifier(p, all[i + k + 1])).length > 1 || window.filter((p) => p.tokens.at(-1).pos_detail_1 === '連体化').length > 1
-              ? DROP.free
-              : null
-    if (reason) continue
+  for (const sizes of long ? ONE_OR_TWO : ONE_EACH) {
+    for (let i = 0; i < all.length; i++) {
+      const after = i + sizes[0] + sizes[1] + sizes[2] + sizes[3]
+      if (after > all.length) break
+      let at = i
+      const groups = sizes.map((n) => all.slice(at, (at += n)))
+      if (groups.some((g) => g.length === 2 && !phrase(g[0], g[1]))) continue
+      const window = groups.map(join)
+      if (window[0].start > start || window[3].end < end || window.some(mark)) continue
+      reason = words.every((w) => w.start >= window[0].start && w.end <= window[3].end) ? DROP.outside : windowProblem(window, all[after], seen, long ? MAX_LONG_PIECE : MAX_PIECE)
+      if (reason) continue
 
-    const id = `${level.toLowerCase()}-sentence-building-${sentence.id}-${pattern.slug}`
-    const star = starSlot(id, level)
-    const parts = (pieces) => pieces.flatMap((p) => p.tokens.flatMap((t) => tokenParts(t.surface_form, kana(t), easyKanji)))
-    const slots = window.map((_, k) => (k + 1 === star ? { text: '＿★＿', slot: 'star' } : { text: '＿＿＿', slot: 'blank' }))
-    const stem = [...parts(all.slice(0, i)), ...slots, ...parts(all.slice(i + 4))]
+      const id = `${level.toLowerCase()}-sentence-building-${sentence.id}-${pattern.slug}`
+      const parts = (pieces) => pieces.flatMap((p) => p.tokens.flatMap((t) => tokenParts(t.surface_form, kana(t), easyKanji)))
+      const stem = [...parts(all.slice(0, i)), ...window.map(() => ({ text: '＿＿＿', slot: 'blank' })), ...parts(all.slice(after))]
 
-    const pieces = window.map((p) => p.text)
-    const shuffle = SHUFFLES[hash(id + '#order') % SHUFFLES.length]
-    const choices = shuffle.map((k) => pieces[k])
-    const order = pieces.map((_, k) => shuffle.indexOf(k))
-    const explanation = [`In order: ${pieces.join(' / ')}, so ${pieces[star - 1]} goes in the ★ slot.`, `The sentence: ${ja} ("${sentence.en}")`, `${pattern.pattern} means "${pattern.meaning}".`].join(' ')
-    // shortcut: the choices are plain text, so a kanji above the level has no furigana there; add ruby to choices when the screen supports it.
-    return { id, level, type: 'sentence-building', instruction: INSTRUCTIONS[level], stem: joinParts(stem), choices, answer: order[star - 1], order, explanation, source: 'generated', tatoeba: sentence.id }
+      const pieces = window.map((p) => p.text)
+      const shuffle = SHUFFLES[hash(id + '#order') % SHUFFLES.length]
+      const choices = shuffle.map((k) => pieces[k])
+      const order = pieces.map((_, k) => shuffle.indexOf(k))
+      // The furigana of the choices, as in the stem; only when a kanji of a choice is above the level.
+      const choiceParts = shuffle.map((k) => joinParts(parts([window[k]])))
+      const explanation = `The sentence: ${ja} ("${sentence.en}") The pieces hold ${pattern.pattern}, which means "${pattern.meaning}".`
+      // Slot 3 until the build spreads the ★ over the level (starSlots).
+      const question = withStar({ id, level, type: 'sentence-building', instruction: INSTRUCTIONS[level], stem: joinParts(stem), choices, answer: 0, order, explanation, source: 'generated', tatoeba: sentence.id }, 3)
+      return choiceParts.some((c) => c.some((p) => p.ruby)) ? { ...question, choiceParts } : question
+    }
   }
   return { reason }
 }
 
-// ---- The build ----
+/** Punctuation in a piece; a 、 at the end of a piece of N1–N2 is none. */
+const mark = (piece) => piece.tokens.some((t, i) => t.pos === '記号' && !(t.surface_form === '、' && i > 0 && i === piece.tokens.length - 1))
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-/** As in grammar-form.mjs: one pattern gives at most this many questions. */
-const PER_PATTERN = 3
+/** At N1–N2, a 、 ends the 文節 before it (考えると、), as in some N1 pieces. */
+const withCommas = (pieces) => pieces.reduce((list, p) => (p.text === '、' && list.length && !mark(list.at(-1)) ? [...list.slice(0, -1), join([list.at(-1), p])] : [...list, p]), [])
 
-async function main() {
-  download(false)
-  const patterns = readPatterns(readDir(join(root, 'content', 'grammar')))
-  const { sentences } = await readTatoeba()
-  const words = JSON.parse(readFileSync(join(root, 'data', 'words.json'), 'utf8'))
-  const tokenize = await makeTokenizer()
-  const easyKanji = new Set()
-  for (const level of LEVELS) {
-    // shortcut: as in build-jlpt.mjs, the kanji of the Words of the level stand for the kanji of the level; use a kanji list by level when one is in the data.
-    for (const w of Object.values(words)) if (w.level === level) for (const ch of w.dictionary) if (KANJI.test(ch)) easyKanji.add(ch)
-    const questions = []
-    const drops = {}
-    // One sentence gives one question of the level.
-    const used = new Set()
-    for (const pattern of patterns.filter((p) => p.level === level && p.re)) {
-      let made = 0
-      for (const sentence of sentences) {
-        if (made === PER_PATTERN) break
-        if (used.has(sentence.id) || pattern.exclude.includes(sentence.id) || pattern.known.includes(sentence.ja) || !pattern.re.test(sentence.ja)) continue
-        const q = buildSentenceQuestion({ pattern, sentence, level, tokens: tokenize(sentence.ja), easyKanji })
-        if (q.reason) drops[q.reason] = (drops[q.reason] ?? 0) + 1
-        else {
-          questions.push(q)
-          used.add(sentence.id)
-          made++
-        }
-      }
-    }
-    const file = join(root, 'data', 'jlpt', level.toLowerCase(), 'sentence-building.json')
-    if (questions.length < QUESTIONS_MIN) {
-      console.log(`${level}: only ${questions.length} questions, not written; dropped:`, drops)
-      continue
-    }
-    mkdirSync(dirname(file), { recursive: true })
-    // One question per line: a rebuild gives a readable diff.
-    writeFileSync(file, `[\n${questions.map((q) => JSON.stringify(q)).join(',\n')}\n]\n`)
-    const stars = [0, 1, 2, 3].map((k) => questions.filter((q) => q.stem.filter((p) => p.slot)[k].slot === 'star').length)
-    console.log(`${level}: ${questions.length} questions, ★ in slots 1–4: ${stars.join(' / ')}; dropped:`, drops)
-  }
+/**
+ * Why 4 pieces give no question, or null. Only one order of the pieces must be right, so 2 pieces that can trade places give
+ * no question: 2 that can stand in many places, 2 modifiers of one noun, 2 〜の phrases (ドイツ語の授業の / 授業のドイツ語の),
+ * or 2 pieces that native sentences put the other way round. next: the piece after the 4; maxPiece: the longest piece.
+ */
+function windowProblem(window, next, seen, maxPiece) {
+  if (window.some((p) => p.text.length > maxPiece)) return DROP.long
+  if (new Set(window.map((p) => p.text)).size < 4) return DROP.same
+  const modifiers = window.filter((p, k) => modifier(p, window[k + 1] ?? next))
+  const noPhrases = window.filter((p) => p.tokens.at(-1).pos_detail_1 === '連体化')
+  if (window.filter(free).length > 1 || modifiers.length > 1 || noPhrases.length > 1) return DROP.free
+  if (window.some((a, k) => window.slice(k + 1).some((b) => seen(b.text + a.text)))) return DROP.native
+  return null
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) await main()
+// ---- The build ----
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  await buildFromPatterns({
+    type: 'sentence-building',
+    build: buildSentenceQuestion,
+    // The patterns of N1–N2 seldom stand in a short sentence.
+    maxLength: (level) => (LONG_LEVELS.includes(level) ? 80 : 40),
+    // shortcut: at N1–N2 one pattern gives up to 5 questions, as Tatoeba has few long sentences; lower it when more native sentences come in.
+    perPattern: (level) => (LONG_LEVELS.includes(level) ? 5 : 3),
+    // 2 patterns of one sentence can give the same 4 pieces.
+    onePerSentence: true,
+    finish: (questions, level) => {
+      // 2 sentences with the same 4 pieces (遅かれ早かれ、君は困った) are one question twice.
+      const pieceSets = new Set()
+      const unique = questions.filter((q) => {
+        const key = q.choices.map((c) => c.replace(/、$/, '')).sort().join('|')
+        return !pieceSets.has(key) && pieceSets.add(key)
+      })
+      const stars = starSlots(unique.map((q) => q.id), level)
+      return unique.map((q, k) => withStar(q, stars[k]))
+    },
+    report: (questions) => `, ★ in slots 1–4: ${[0, 1, 2, 3].map((k) => questions.filter((q) => q.stem.filter((p) => p.slot)[k].slot === 'star').length).join(' / ')}`,
+  })
+}

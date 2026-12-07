@@ -88,11 +88,11 @@ export const readDir = (dir) =>
   )
 
 /**
- * The Tatoeba sentences of the cached export after the filter of ADR 0006. sentences: the ones of MIN_LENGTH to MAX_LENGTH
+ * The Tatoeba sentences of the cached export after the filter of ADR 0006. sentences: the ones of MIN_LENGTH to maxLength
  * characters with an English translation, { ja, en, id }, the shortest first, then the lowest ID. distrusted: the texts of that
  * length that the filter drops. corpus: the texts of any length that the filter keeps.
  */
-export async function readTatoeba() {
+export async function readTatoeba(maxLength = MAX_LENGTH) {
   const trust = await loadTrust()
   const candidates = new Map()
   // Sentences of the right length that the filter drops: each set counts the ones its matches find.
@@ -102,7 +102,7 @@ export async function readTatoeba() {
     const [id, , text, user] = line.split('\t')
     const trusted = !trust.reason({ id: Number(id), user })
     if (trusted) corpus.push(text)
-    if ([...text].length < MIN_LENGTH || [...text].length > MAX_LENGTH) continue
+    if ([...text].length < MIN_LENGTH || [...text].length > maxLength) continue
     if (!trusted) distrusted.push(text)
     else candidates.set(Number(id), text)
   }

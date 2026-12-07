@@ -29,6 +29,7 @@ function problems(level, type, questions) {
       if (slots.length !== 4 || slots.filter((p) => p.slot === 'star').length !== 1) bad('not 4 slots with one ★')
       if ([...(q.order ?? [])].sort().join('') !== '0123' || q.order[star] !== q.answer) bad('no order of the 4 pieces, or the answer is not the piece of the ★ slot')
     }
+    if (q.choiceParts && q.choiceParts.map((parts) => parts.map((p) => p.text).join('')).join('|') !== q.choices.join('|')) bad('the furigana of the choices do not spell the choices')
   }
   return found
 }
@@ -53,9 +54,11 @@ describe('the shipped JLPT Drill questions (issue #123)', () => {
     for (const [level, type, questions] of files().filter(([, type]) => type === 'sentence-building')) {
       const stars = questions.map((q) => q.stem.filter((p) => p.slot).findIndex((p) => p.slot === 'star') + 1)
       const share = stars.filter((s) => s === 3).length / stars.length
-      expect(share, `${level}/${type}`).toBeGreaterThan(0.8)
-      expect(share, `${level}/${type}`).toBeLessThan(0.95)
-      if (!['N1', 'N2'].includes(level)) expect(stars.filter((s) => s === 1 || s === 4), `${level}/${type}`).toEqual([])
+      const long = ['N1', 'N2'].includes(level)
+      // At N1–N2, slots 1 and 4 take about 4% too.
+      expect(share, `${level}/${type}`).toBeGreaterThanOrEqual(long ? 0.81 : 0.85)
+      expect(share, `${level}/${type}`).toBeLessThanOrEqual(0.9)
+      if (!long) expect(stars.filter((s) => s === 1 || s === 4), `${level}/${type}`).toEqual([])
     }
   })
 
@@ -75,5 +78,6 @@ describe('the shipped JLPT Drill questions (issue #123)', () => {
     expect(problems('N5', 'sentence-building', [building])).toEqual([])
     expect(problems('N5', 'sentence-building', [{ ...building, answer: 0 }])).toHaveLength(1)
     expect(problems('N5', 'sentence-building', [{ ...building, stem: building.stem.slice(0, 3) }])).toHaveLength(1)
+    expect(problems('N5', 'sentence-building', [{ ...building, choiceParts: [[{ text: 'あ' }], [{ text: 'い' }], [{ text: 'う' }], [{ text: 'お' }]] }])).toHaveLength(1)
   })
 })

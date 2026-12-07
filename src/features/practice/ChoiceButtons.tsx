@@ -1,9 +1,12 @@
-import { useEffect } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import type { Feedback } from '@/features/practice/useQuizEngine'
 import { cn } from '@/lib/utils'
 
-/** The 4 choices of a Choice question; after the answer, the accepted choice and a wrong pick are marked. The keys 1–4 pick a choice. */
-export function ChoiceButtons({ choices, accepted, feedback, onPick }: { choices: string[]; accepted: string; feedback: Feedback | null; onPick: (choice: string) => void }) {
+/**
+ * The 4 choices of a Choice question; after the answer, the accepted choice and a wrong pick are marked. The keys 1–4 pick a choice.
+ * labels: what each button shows instead of the plain choice, such as the choice with furigana.
+ */
+export function ChoiceButtons({ choices, labels, accepted, feedback, onPick }: { choices: string[]; labels?: ReactNode[]; accepted: string; feedback: Feedback | null; onPick: (choice: string) => void }) {
   useEffect(() => {
     if (feedback) return
     function handleKeyDown(e: KeyboardEvent) {
@@ -32,7 +35,7 @@ export function ChoiceButtons({ choices, accepted, feedback, onPick }: { choices
           >
             <span className="text-muted-foreground rounded-sm border px-2 text-sm font-semibold">{i + 1}</span>
             <span lang="ja" className="jp-text text-xl">
-              {choice}
+              {labels?.[i] ?? choice}
             </span>
           </button>
         )
