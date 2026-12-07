@@ -3,15 +3,13 @@ import { getConversionHint } from './conversionHint'
 import { getVerbForms } from './conjugate'
 import { splitSentence } from './fillInBlank'
 import { kanaForm, kanjiForm, wordWithParenReading } from './furigana'
-import { MEANING, meaningAnswers } from './meaningQuiz'
+import { buildMeaningChoices } from './meaningQuiz'
 import { getLevelLabels } from './options'
 import { explainRule, GROUP_LABELS, type RuleExplanation } from './ruleExplanation'
-import { commaList } from './transformations'
+import { commaList, MEANING } from './transformations'
 import type { DisplayMode, QuestionSpec, QuizOptions, Rules, Transformation, Word, WordConjugations, WordsMap } from './types'
 
 const KATAKANA_PATTERN = /[゠-ヿ]/
-
-const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 function renderWord(kanjiRaw: string, kanjiPlain: string, kana: string, mode: DisplayMode): string {
   if (mode === 'kana') return kana
@@ -31,7 +29,7 @@ export const QUESTION_PHRASES: Record<string, [string, string, string]> = {
   て: ['add the', 'て pattern', 'to the following'],
   'non-て': ['remove the', 'て pattern', 'from the following'],
   potential: ['make the following', 'potential', ''],
-  meaning: ['type the', 'Japanese Word', 'for this meaning'],
+  meaning: ['What does this mean?', '', ''],
   'non-potential': ['make the following', 'non-potential', ''],
   conditional: ['make the following', 'conditional', ''],
   'non-conditional': ['make the following', 'non-conditional', ''],
@@ -103,6 +101,8 @@ export interface QuestionData {
   isKatakana: boolean
   isTrick: boolean
   levelLabels: string[]
+  /** The kana reading of the given Word in a Meaning Quiz question, when it differs from the Word; null otherwise. */
+  givenReading: string | null
   /** The 4 choices of a Choice question; null for a Typed question. */
   choices: Choice[] | null
   /** The Example Sentence of a Fill-in-the-Blank Question, split around the blank; null for other questions. */
@@ -141,7 +141,9 @@ export function buildQuestionData(
   const word: Word = words[entry]
   const forms = getVerbForms(conjugations[entry], readingConjugations?.[entry])
 
-  const mode = options.displayMode
+  // A Meaning Quiz question shows the Form in kanji with its reading below it, whatever "Show Words as" says.
+  const isMeaning = transformation.type === MEANING
+  const mode = isMeaning ? 'kanji' : options.displayMode
 
   // The forms already conjugated from the plain-kana `reading` field
   // (forms.hiragana) are used directly rather than stripping furigana
@@ -150,7 +152,8 @@ export function buildQuestionData(
   const fromCandidatesFurigana = forms.furigana[transformation.from]
   const fromCandidatesKanji = forms.kanji[transformation.from]
   const fromCandidatesKana = forms.hiragana[transformation.from]
-  const candidateIndex = Math.floor(rng() * fromCandidatesFurigana.length)
+  // A Meaning Quiz question shows the first spelling, the one its English choices name.
+  const candidateIndex = transformation.type === MEANING ? 0 : Math.floor(rng() * fromCandidatesFurigana.length)
   const givenWordHtml = renderWord(
     fromCandidatesFurigana[candidateIndex],
     fromCandidatesKanji[candidateIndex],
@@ -177,28 +180,32 @@ export function buildQuestionData(
   const blankIndex = spec.sentence ? Math.max(0, answerKanji.indexOf(spec.sentence.blank), answerKana.indexOf(spec.sentence.blank)) : 0
   const answerIndex = transformation.from === transformation.to && !spec.sentence ? candidateIndex : blankIndex
 
-  // A Meaning Quiz question shows the English meaning and accepts every Word with that meaning.
-  const meaningAnswerSet = transformation.type === MEANING ? meaningAnswers(entry, words, conjugations, readingConjugations) : null
+  // A Meaning Quiz question is Choice only: its Accepted Answer is the English meaning of the Word in the asked Form.
+  const meaningChoices = isMeaning
+    ? buildMeaningChoices(entry, transformation.to, words, (key) => getVerbForms(conjugations[key], readingConjugations?.[key]), rng)
+    : null
+  const meaningAnswer = meaningChoices ? [meaningChoices.find((c) => c.accepted)!.text] : null
+  const givenKana = fromCandidatesKana[candidateIndex] ?? fromCandidatesKana[0]
 
   return {
     spec,
-    questionPhrase: spec.sentence || meaningAnswerSet ? joinPhrase(phraseParts) : describeCarriedTags(joinPhrase(phraseParts), transformation),
+    questionPhrase: spec.sentence || isMeaning ? joinPhrase(phraseParts) : describeCarriedTags(joinPhrase(phraseParts), transformation),
     questionHighlight: phraseParts[1],
-    givenWordHtml: meaningAnswerSet ? escapeHtml(word.meaning) : givenWordHtml,
-    answerKanji: meaningAnswerSet?.kanji ?? answerKanji,
-    answerKana: meaningAnswerSet?.kana ?? answerKana,
-    answerPlain: meaningAnswerSet ? (mode === 'kana' ? meaningAnswerSet.kana : meaningAnswerSet.kanji) : answerPlain,
-    answerReadingHtml: meaningAnswerSet?.readingHtml ?? answerReadingHtml,
+    givenWordHtml,
+    givenReading: isMeaning && givenKana !== fromCandidatesKanji[candidateIndex] ? givenKana : null,
+    answerKanji: meaningAnswer ?? answerKanji,
+    answerKana: meaningAnswer ?? answerKana,
+    answerPlain: meaningAnswer ?? answerPlain,
+    answerReadingHtml: meaningAnswer ?? answerReadingHtml,
     isKatakana: KATAKANA_PATTERN.test(word.reading),
     isTrick: transformation.tags.includes('trick'),
     levelLabels: getLevelLabels(word),
-    // shortcut: the Meaning Quiz stays Typed; issue #118 adds its Choice style.
-    choices: options.answerStyle === 'choice' && !meaningAnswerSet ? buildChoices(transformation.to, forms, mode, rng, answerIndex) : null,
+    choices: meaningChoices ?? (options.answerStyle === 'choice' ? buildChoices(transformation.to, forms, mode, rng, answerIndex) : null),
     sentence: spec.sentence ? { ...splitSentence(spec.sentence.jp, spec.sentence.blank), blank: spec.sentence.blank, en: spec.sentence.en, formLabel } : null,
     explanation: {
       dictionaryHtml,
-      // In a Meaning Quiz the meaning is the question, so the card does not repeat it.
-      meaning: meaningAnswerSet ? '' : word.meaning,
+      // In a Meaning Quiz the meaning is the answer, so the question does not show it.
+      meaning: isMeaning ? '' : word.meaning,
       sentenceJp: word.sentences[0],
       sentenceEn: word.sentences[1],
       notes: word.notes[0] ?? '',

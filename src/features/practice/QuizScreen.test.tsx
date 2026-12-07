@@ -33,6 +33,7 @@ function makeQuestionData(overrides: Partial<QuestionData> = {}): QuestionData {
     isKatakana: false,
     isTrick: false,
     levelLabels: ['N5 (est.)'],
+    givenReading: null,
     choices: null,
     sentence: null,
     explanation: {

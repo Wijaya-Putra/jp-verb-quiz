@@ -11,10 +11,12 @@ export interface Choice {
   /** The choice as the quiz shows it, in the display mode. */
   html: string
   accepted: boolean
+  /** For a Meaning Quiz choice: the Japanese Form that the English means. */
+  jp?: string
 }
 
 /** Fisher-Yates with the given random source. */
-function shuffled<T>(items: T[], rng: () => number): T[] {
+export function shuffled<T>(items: T[], rng: () => number): T[] {
   const out = [...items]
   for (let i = out.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1))

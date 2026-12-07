@@ -148,11 +148,11 @@ describe('OptionsScreen — Answer Style (issue #116)', () => {
     expect(engine.setAnswerStyle).toHaveBeenLastCalledWith('typed')
   })
 
-  it('says that the Meaning Quiz stays Typed for now; Fill-in-the-Blank works in Choice style (issue #117)', () => {
-    renderScreen({ options: { ...DEFAULT_OPTIONS, answerStyle: 'choice', flags: { ...DEFAULT_OPTIONS.flags, fill_in_blank: true } } })
-    expect(screen.queryByText(/Typed for now/)).not.toBeInTheDocument()
-    cleanup()
-    renderScreen({ options: { ...DEFAULT_OPTIONS, answerStyle: 'choice', flags: { ...DEFAULT_OPTIONS.flags, meaning_quiz: true } } })
-    expect(screen.getByText(/The Meaning Quiz is Typed for now/)).toBeInTheDocument()
+  it('turns Typed off in the Meaning Quiz, with the note "This mode is Choice only." (issue #118)', () => {
+    renderScreen({ options: { ...DEFAULT_OPTIONS, answerStyle: 'typed', flags: { ...DEFAULT_OPTIONS.flags, meaning_quiz: true } } })
+    expect(screen.getByRole('button', { name: 'Typed' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Choice (4 choices)' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByText('This mode is Choice only.')).toBeInTheDocument()
+    expect(screen.queryByText('The site remembers your last choice.')).not.toBeInTheDocument()
   })
 })

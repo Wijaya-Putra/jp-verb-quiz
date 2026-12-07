@@ -14,7 +14,7 @@ export function ModePicker({ meaning, onMeaning }: Props) {
       <ModeItem id="conjugation" pressed={!meaning} onClick={() => onMeaning(false)} description="Change a Word into the Form that the question asks for.">
         Conjugation
       </ModeItem>
-      <ModeItem id="meaning" pressed={meaning} onClick={() => onMeaning(true)} description="Read an English meaning and type the Japanese Word.">
+      <ModeItem id="meaning" pressed={meaning} onClick={() => onMeaning(true)} description="See a Form such as 食べなかった. Pick its meaning.">
         Meaning Quiz
       </ModeItem>
     </div>
