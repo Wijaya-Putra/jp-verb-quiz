@@ -2,12 +2,12 @@
 //   node scripts/build-sentences.mjs            (uses the cached Tatoeba export)
 //   node scripts/build-sentences.mjs --refresh  (downloads the latest Tatoeba export first)
 // Keeps a Tatoeba sentence for a Word only when all 3 rules are true:
-//   1. A native-level Japanese speaker owns the sentence.
+//   1. A native Japanese speaker owns the sentence, and no Tatoeba user marks it as not OK (ADR 0006).
 //   2. The sentence has 30 characters or fewer.
 //   3. The sentence contains exactly one Accepted Answer of the Word.
 // Writes data/sentences.json and scripts/sentence-report.md. The same cached export gives the same output.
 import { execFileSync, spawn } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { createReadStream, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
@@ -24,10 +24,13 @@ const FILES = {
   links: 'per_language/jpn/jpn-eng_links.tsv.bz2',
   eng: 'per_language/eng/eng_sentences.tsv.bz2',
   users: 'user_languages.tar.bz2',
+  ratings: 'users_sentences.csv',
 }
 const MAX_LENGTH = 30
 /** Tatoeba skill level 5 = native. */
 const NATIVE_LEVEL = '5'
+/** A Tatoeba review of -1 = "not OK". */
+const NOT_OK = '-1'
 /** Keeps the data file small; the lowest Tatoeba IDs win, so the choice is stable. */
 const PER_WORD_FORM = 2
 
@@ -106,20 +109,53 @@ export function judge(matches, text) {
   return { ok: true, form: forms[0], blank: matches[0].text }
 }
 
+/** Why the native-speaker and quality filter of ADR 0006 drops a sentence. */
+export const DISTRUST = { native: 'not owned by a native Japanese speaker', notOk: 'marked as not OK on Tatoeba' }
+
+/** Throws when either data is missing, because the filter must never be skipped silently. */
+export async function readTrust(userLines, ratingLines) {
+  const natives = new Set()
+  for await (const line of userLines) {
+    const [lang, level, user] = line.split('\t')
+    if (lang === 'jpn' && level === NATIVE_LEVEL) natives.add(user)
+  }
+  const notOk = new Set()
+  for await (const line of ratingLines) {
+    const [, id, review] = line.split('\t')
+    if (review === NOT_OK) notOk.add(Number(id))
+  }
+  const missing = natives.size === 0 ? `user-language data (${FILES.users})` : notOk.size === 0 ? `quality data (${FILES.ratings})` : null
+  if (missing) throw new Error(`The Tatoeba export has no ${missing}. The build needs it to keep only native, not-bad sentences (ADR 0006). Run again with --refresh, or check https://tatoeba.org/downloads.`)
+  return {
+    reason: ({ id, user }) => (!natives.has(user) ? DISTRUST.native : notOk.has(id) ? DISTRUST.notOk : null),
+  }
+}
+
 // ---- Data loading ----
 
 export function download(refresh) {
   mkdirSync(cacheDir, { recursive: true })
   for (const path of Object.values(FILES)) {
     const file = join(cacheDir, path.split('/').pop())
-    if (refresh || !existsSync(file)) execFileSync('curl', ['-sSfL', '-o', file, `${EXPORTS}/${path}`], { stdio: 'inherit' })
+    try {
+      if (refresh || !existsSync(file)) execFileSync('curl', ['-sSfL', '-o', file, `${EXPORTS}/${path}`], { stdio: 'inherit' })
+    } catch (cause) {
+      throw new Error(`Could not download ${EXPORTS}/${path}. The build needs it (ADR 0006); the Tatoeba export can have moved or renamed the file.`, { cause })
+    }
   }
 }
 
-/** Streams the lines of a .bz2 file (or of the single file inside a .tar.bz2). bzip2 ships with Git for Windows, macOS and Linux. */
+/** Both filters of ADR 0006, read from the cached export. */
+export const loadTrust = () => readTrust(lines('users'), lines('ratings'))
+
+/** Streams the lines of a plain file, a .bz2 file or the single file inside a .tar.bz2. bzip2 ships with Git for Windows, macOS and Linux. */
 export async function* lines(name) {
-  // A relative name in cwd: GNU tar reads "C:\..." as a remote host.
   const file = FILES[name].split('/').pop()
+  if (!file.endsWith('.bz2')) {
+    yield* createInterface({ input: createReadStream(join(cacheDir, file)), crlfDelay: Infinity })
+    return
+  }
+  // A relative name in cwd: GNU tar reads "C:\..." as a remote host.
   const options = { cwd: cacheDir, stdio: ['ignore', 'pipe', 'inherit'] }
   const child = file.endsWith('.tar.bz2') ? spawn('tar', ['-xOjf', file], options) : spawn('bzip2', ['-dc', file], options)
   const exit = new Promise((resolve, reject) => {
@@ -131,13 +167,9 @@ export async function* lines(name) {
 }
 
 async function loadEngine() {
-  const { createServer } = await import('vite')
-  const server = await createServer({ configFile: join(root, 'vitest.config.ts'), server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error' })
-  try {
-    return await server.ssrLoadModule('/src/engine/index.ts')
-  } finally {
-    await server.close()
-  }
+  // runnerImport runs in-process: a dev server's ssrLoadModule timed out after 60 s on each module. The engine has only relative imports, so no config.
+  const { runnerImport } = await import('vite')
+  return (await runnerImport(join(root, 'src', 'engine', 'index.ts'), { configFile: false, logLevel: 'error' })).module
 }
 
 async function main() {
@@ -153,19 +185,16 @@ async function main() {
   }
   const answerIndex = buildAnswerIndex(wordForms)
 
-  const natives = new Set()
-  for await (const line of lines('users')) {
-    const [lang, level, user] = line.split('\t')
-    if (lang === 'jpn' && level === NATIVE_LEVEL) natives.add(user)
-  }
+  const trust = await loadTrust()
 
-  const dropped = { 'not owned by a native-level Japanese speaker': 0, [`longer than ${MAX_LENGTH} characters`]: 0, 'no English translation': 0, 'contains no Accepted Answer of any Word': 0 }
+  const dropped = { [DISTRUST.native]: 0, [DISTRUST.notOk]: 0, [`longer than ${MAX_LENGTH} characters`]: 0, 'no English translation': 0, 'contains no Accepted Answer of any Word': 0 }
   const candidates = new Map()
   let total = 0
   for await (const line of lines('jpn')) {
     const [id, , text, user] = line.split('\t')
     total++
-    if (!natives.has(user)) dropped['not owned by a native-level Japanese speaker']++
+    const distrust = trust.reason({ id: Number(id), user })
+    if (distrust) dropped[distrust]++
     else if ([...text].length > MAX_LENGTH) dropped[`longer than ${MAX_LENGTH} characters`]++
     else candidates.set(Number(id), text)
   }
@@ -250,6 +279,7 @@ async function main() {
       '',
     ].join('\n'),
   )
+  console.log(`Example Sentences of Words: kept ${kept.length}, dropped ${Object.values(dropped).reduce((a, b) => a + b, 0)} (${dropped[DISTRUST.native]} not by a native speaker, ${dropped[DISTRUST.notOk]} marked as not OK).`)
   console.log(`Kept ${kept.length} sentences for ${Object.keys(sorted).length} Words. ${noSentence.length} Words have no sentence. See ${reportPath}`)
 }
 

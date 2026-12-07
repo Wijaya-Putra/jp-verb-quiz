@@ -745,9 +745,9 @@
    "id": 10585558
   },
   {
-   "ja": "嫌な予感がする。",
-   "en": "I have a bad feeling.",
-   "id": 12402450
+   "ja": "かび臭い味がする。",
+   "en": "It tastes moldy.",
+   "id": 226241
   }
  ],
  "gachi": [
@@ -4622,11 +4622,6 @@
  ],
  "tari-tomo": [
   {
-   "ja": "一日たりとも英語から離れるな。",
-   "en": "Do not stay away from English, even for a day.",
-   "id": 190255
-  },
-  {
    "ja": "１円たりとも無駄使いはできない。",
    "en": "I can't afford to waste a single yen.",
    "id": 235816
@@ -4635,6 +4630,11 @@
    "ja": "１銭たりともむだにしないのが彼の信条だ。",
    "en": "He makes a religion of never wasting a penny.",
    "id": 235723
+  },
+  {
+   "ja": "彼は一日たりともワインなしではいられない。",
+   "en": "He can't go without wine for even a day.",
+   "id": 3462814
   }
  ],
  "taru": [
