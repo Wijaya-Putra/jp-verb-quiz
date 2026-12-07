@@ -81,15 +81,27 @@ function joins(token) {
   return false
 }
 
-/** A function that gives { kana, romaji } for a Japanese sentence. */
-export async function makeReader() {
+/** A function that splits a Japanese sentence into kuromoji tokens. */
+export async function makeTokenizer() {
   const kuromoji = require('kuromoji')
   const dicPath = join(dirname(require.resolve('kuromoji/package.json')), 'dict')
   const tokenizer = await new Promise((resolve, reject) => kuromoji.builder({ dicPath }).build((error, t) => (error ? reject(error) : resolve(t))))
+  // The dictionary reads a full-width digit (８ → はち) but not a half-width one; both are one character, so positions stay.
+  return (ja) => tokenizer.tokenize(ja.replace(/[0-9]/g, (d) => String.fromCharCode(d.charCodeAt(0) + 0xfee0)))
+}
+
+/** The kana of one token as it is written: a katakana word stays in katakana. */
+export const tokenKana = (t) => (isKatakana(t.surface_form) || !t.reading ? t.surface_form : toHiragana(t.reading))
+
+/** The kana reading of a sentence's tokens. fixReading keeps the length, so a token's place in the reading stays. */
+export const tokensKana = (tokens) => fixReading(tokens.map(tokenKana).join(''))
+
+/** A function that gives { kana, romaji } for a Japanese sentence. */
+export async function makeReader() {
+  const tokenize = await makeTokenizer()
   return (ja) => {
-    // The dictionary reads a full-width digit (８ → はち) but not a half-width one.
-    const tokens = tokenizer.tokenize(ja.replace(/[0-9]/g, (d) => String.fromCharCode(d.charCodeAt(0) + 0xfee0)))
-    const kana = fixReading(tokens.map((t) => (isKatakana(t.surface_form) || !t.reading ? t.surface_form : toHiragana(t.reading))).join(''))
+    const tokens = tokenize(ja)
+    const kana = tokensKana(tokens)
     // Join the kana of a word and its endings first, so a っ at the end of one token doubles the next sound: 降っ + て → futte.
     const words = []
     for (const t of tokens) {
