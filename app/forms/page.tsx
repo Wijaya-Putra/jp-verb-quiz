@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { FORM_FAMILIES, formGloss, groupByFamily } from '@/features/guide/formFamilies'
+import { FORM_FAMILIES, formGloss, groupByFamily } from '@/engine'
 import { formLabel, formSlug, GUIDE_FORMS, OVERVIEWS, taberuForm } from '@/features/guide/guideData'
 
 export const metadata = { title: 'Forms · JP-Verb-Quiz', description: 'Every Form explained: what it means, when to use it, and the rule for each Verb Group.' }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formGloss, formPlace, FORM_FAMILIES } from './formFamilies'
+import { formGloss, formPlace, FORM_FAMILIES } from '@/engine'
 import { GUIDE_FORMS } from './guideData'
 
 const ALL_FORMS = ['dictionary', ...GUIDE_FORMS]

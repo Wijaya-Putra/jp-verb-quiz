@@ -47,6 +47,7 @@ function migrateOptions(stored: Partial<QuizOptions> & { flags?: Record<string, 
     numQuestions: stored.numQuestions ?? DEFAULT_OPTIONS.numQuestions,
     flags: { ...DEFAULT_OPTIONS.flags, ...stored.flags },
     displayMode,
+    answerStyle: stored.answerStyle ?? DEFAULT_OPTIONS.answerStyle,
   }
 }
 
@@ -262,6 +263,10 @@ export function useQuizEngine(search: string = window.location.search) {
     setOptions((prev) => ({ ...prev, displayMode: mode }))
   }
 
+  function setAnswerStyle(answerStyle: QuizOptions['answerStyle']) {
+    setOptions((prev) => ({ ...prev, answerStyle }))
+  }
+
   function resetToDefaults() {
     setOptions(DEFAULT_OPTIONS)
   }
@@ -276,7 +281,8 @@ export function useQuizEngine(search: string = window.location.search) {
     if (wordsLoading) setStartError('The Words are still loading. Try again in a moment.')
     else if (meaningMode) startMeaningQuiz()
     else if (fillMode) startFillInBlank()
-    else startQuizWith(options, questionPool, poolSize)
+    // shortcut: a trick question in Choice style shows its own answer as the given Word; issue #117 decides how Choice asks it.
+    else startQuizWith(options.answerStyle === 'choice' ? { ...options, flags: { ...options.flags, trick: false } } : options, questionPool, poolSize)
   }
 
   /** A Meaning Quiz: random Words of the Quiz Pool, each asked by its English meaning. */
@@ -427,6 +433,7 @@ export function useQuizEngine(search: string = window.location.search) {
     setQuestionFocus,
     setNumQuestions,
     setDisplayMode,
+    setAnswerStyle,
     resetToDefaults,
     startQuiz,
     submitAnswer,

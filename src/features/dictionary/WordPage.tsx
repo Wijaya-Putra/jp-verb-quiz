@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { formSlug, GROUP_HIGHLIGHTS, GROUP_LABELS, kanjiForm, type ExampleSentence, type FormRow, type Word } from '@/engine'
-import { formGloss, formPlace, groupByFamily, type FormFamily } from '@/features/guide/formFamilies'
+import { formGloss, formPlace, groupByFamily, type FormFamily } from '@/engine'
 
 // shortcut: a Word can have 85 Example Sentences; the page shows the first ones. Add paging when a learner asks for more.
 const MAX_SENTENCES = 10
