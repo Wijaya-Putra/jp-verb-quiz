@@ -1,0 +1,121 @@
+import { useEffect, useRef, useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { convertRomajiAtCursor } from '@/engine'
+import { FeedbackBar } from '@/features/practice/FeedbackBar'
+import { JAPANESE_TEXT_PATTERN, QuizHeader, REPORT_URL } from '@/features/practice/QuizScreen'
+import type { useQuizEngine } from '@/features/practice/useQuizEngine'
+import { playCorrectSfx, playTypingSfx, playWrongSfx } from '@/lib/sfx'
+
+type Engine = ReturnType<typeof useQuizEngine>
+type Question = NonNullable<Engine['particleQuestion']>
+
+/** A Particle Question in Typed style: a real sentence with one Particle blanked out, its reading and its translation (issue #121). */
+export function ParticleQuizScreen(engine: Engine) {
+  const { session, particleQuestion: question, feedback } = engine
+  const inputRef = useRef<HTMLInputElement>(null)
+  const [inputError, setInputError] = useState(false)
+
+  // The input stays mounted during feedback, so that a phone keeps its keyboard open. Clear it for each new question.
+  useEffect(() => {
+    if (inputRef.current) inputRef.current.value = ''
+    inputRef.current?.focus()
+  }, [question])
+
+  useEffect(() => {
+    if (!feedback) return
+    if (feedback.correct) playCorrectSfx()
+    else playWrongSfx()
+  }, [feedback])
+
+  if (!session || !question) return null
+  const blank = feedback ? question.particle : '＿'
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    if (feedback) return engine.proceed()
+    const value = inputRef.current?.value.trim()
+    if (!value) return
+    if (!JAPANESE_TEXT_PATTERN.test(value)) return setInputError(true)
+    engine.submitAnswer(value)
+  }
+
+  function handleInput(e: React.FormEvent<HTMLInputElement>) {
+    if (feedback) return
+    playTypingSfx()
+    setInputError(false)
+    const el = e.currentTarget
+    const result = convertRomajiAtCursor(el.value, el.selectionStart ?? el.value.length)
+    if (result) {
+      el.value = result.value
+      el.setSelectionRange(result.cursorPos, result.cursorPos)
+    }
+  }
+
+  return (
+    <main className="mx-auto flex max-w-2xl flex-col gap-4 px-4 pt-4 sm:px-6 sm:pt-6">
+      <QuizHeader session={session} onEnd={engine.endSession} />
+
+      <div className="space-y-2 rounded-lg border p-4 text-center sm:p-6">
+        <p className="text-muted-foreground text-sm">Fill in the missing particle</p>
+        <p lang="ja" data-testid="particle-sentence" className="jp-text text-2xl break-words sm:text-3xl">
+          {question.ja.slice(0, question.blank[0])}
+          <span className="text-blue-ink mx-1 font-semibold">{blank}</span>
+          {question.ja.slice(question.blank[1])}
+        </p>
+        <p lang="ja" data-testid="particle-reading" className="jp-text text-muted-foreground">
+          {question.kana.slice(0, question.kanaBlank[0])}
+          {blank}
+          {question.kana.slice(question.kanaBlank[1])}
+        </p>
+        <p className="text-muted-foreground text-sm">{question.en}</p>
+      </div>
+
+      {/* Sticky above the phone tab bar (h-14), as on the other question screen. */}
+      <div className="bg-background sticky bottom-14 mt-auto space-y-3 border-t py-3 md:bottom-0">
+        {feedback && <FeedbackBar correct={feedback.correct}>{!feedback.correct && <>Accepted Answer: {question.particle}</>}</FeedbackBar>}
+        {/* After the answer only the text field is left, so Enter submits the form and goes on. */}
+        <form onSubmit={handleSubmit} className="flex gap-3">
+          <Input
+            ref={inputRef}
+            lang="ja"
+            aria-label="Your answer"
+            autoComplete="off"
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint={feedback ? 'next' : 'done'}
+            onInput={handleInput}
+            aria-invalid={inputError}
+            aria-describedby={inputError ? 'answer-error' : undefined}
+            className="jp-text text-blue-ink h-12 flex-1 text-xl md:text-xl"
+          />
+          {!feedback && (
+            <Button type="submit" size="lg" className="h-12">
+              Check
+            </Button>
+          )}
+        </form>
+        {inputError && (
+          <p id="answer-error" role="alert" className="text-destructive text-sm">
+            Type the particle in Japanese. Romaji turns into kana as you type.
+          </p>
+        )}
+        <div className="flex items-center justify-between gap-4">
+          <a href={reportHref(question)} target="_blank" rel="noreferrer" className="text-muted-foreground text-sm underline underline-offset-4">
+            Report a problem
+          </a>
+          <Button type="button" size="lg" disabled={!feedback} onClick={engine.proceed}>
+            Next
+          </Button>
+        </div>
+      </div>
+    </main>
+  )
+}
+
+/** A new GitHub issue that names the exact sentence. */
+function reportHref(question: Question): string {
+  const lines = [`Particle: ${question.particle}`, `Tatoeba sentence: https://tatoeba.org/sentences/show/${question.id}`, `Sentence: ${question.ja}`, `Translation: ${question.en}`, '', 'What is wrong:']
+  return `${REPORT_URL}?${new URLSearchParams({ title: `Problem with Particle sentence ${question.id}`, body: lines.join('\n') })}`
+}

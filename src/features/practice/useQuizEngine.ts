@@ -14,12 +14,15 @@ import {
   groupLogByQuestion,
   isSessionComplete,
   meaningQuizSpecs,
+  particleAnswerAccepted,
+  particleQuizSpecs,
   pickQuestionSpec,
   recordAnswer,
   startSession,
   transformationPassesFilters,
   validQuestion,
   wordPassesFilters,
+  type ParticleQuestionsMap,
   type QuestionData,
   type QuestionSpec,
   type QuizOptions,
@@ -94,6 +97,7 @@ function loadSavedSession(conjugations: Record<string, WordConjugations>): Sessi
     const saved = JSON.parse(raw) as SessionState
     // A Meaning Quiz question saved before issue #118 (id "<Word>::meaning") asks no Form: it no longer fits.
     const fits = (spec: QuestionSpec) =>
+      !!spec?.particle ||
       !!conjugations[spec?.entry]?.[spec.transformation?.from]?.forms.length && !!conjugations[spec.entry][spec.transformation.to]?.forms.length && !spec.id.endsWith('::meaning')
     if (!Array.isArray(saved.queue) || saved.queue.length === 0 || !Array.isArray(saved.log) || !saved.queue.every(fits)) return null
     return saved
@@ -111,6 +115,11 @@ function shuffle<T>(items: T[]): void {
 }
 
 export type Screen = 'options' | 'quiz' | 'score'
+
+/** The Practice modes; the options store the mode as the flags meaning_quiz and particle_quiz. */
+export type Mode = 'conjugation' | 'meaning' | 'particles'
+
+const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 
 export interface Feedback {
   correct: boolean
@@ -174,8 +183,10 @@ export function useQuizEngine(search: string = window.location.search) {
   const [screen, setScreen] = useState<Screen>(restored ? 'quiz' : 'options')
   const [session, setSession] = useState<SessionState | null>(restored)
   const [questionData, setQuestionData] = useState<QuestionData | null>(() =>
-    restored ? buildQuestionData(currentSpec(restored)!, words, conjugations, options, Math.random, readingConjugations, rules) : null,
+    restored && !currentSpec(restored)!.particle ? buildQuestionData(currentSpec(restored)!, words, conjugations, options, Math.random, readingConjugations, rules) : null,
   )
+  // The question on screen: it stays until Next, though a correct answer already takes it off the queue.
+  const [particleQuestion, setParticleQuestion] = useState(() => (restored && currentSpec(restored)!.particle) || null)
   const [feedback, setFeedback] = useState<Feedback | null>(null)
   const [showHint, setShowHint] = useState(false)
   const [startError, setStartError] = useState<string | null>(null)
@@ -209,9 +220,11 @@ export function useQuizEngine(search: string = window.location.search) {
   }, [words, conjugations, readingConjugations])
 
   // The Example Sentences are large (~700 KB gzipped), so they load only when the Learner turns Fill-in-the-Blank on.
-  // The Meaning Quiz mode wins over Fill-in-the-Blank, a Conjugation setting.
-  const meaningMode = options.flags.meaning_quiz === true
-  const fillMode = !meaningMode && options.flags.fill_in_blank === true
+  // The Meaning Quiz and the Particles mode win over Fill-in-the-Blank, a Conjugation setting.
+  const particleMode = options.flags.particle_quiz === true
+  const meaningMode = !particleMode && options.flags.meaning_quiz === true
+  const mode: Mode = particleMode ? 'particles' : meaningMode ? 'meaning' : 'conjugation'
+  const fillMode = mode === 'conjugation' && options.flags.fill_in_blank === true
   const [sentences, setSentences] = useState<SentencesMap | null>(null)
   useEffect(() => {
     if (!fillMode || sentences) return
@@ -225,9 +238,27 @@ export function useQuizEngine(search: string = window.location.search) {
   }, [fillMode, sentences])
   const sentencesLoading = fillMode && !sentences
 
+  // The Particle sentences load only for the Particles mode.
+  const [particleData, setParticleData] = useState<ParticleQuestionsMap | null>(null)
+  useEffect(() => {
+    if (!particleMode || particleData) return
+    let cancelled = false
+    import('@/data/particle-questions.json').then((module) => {
+      if (!cancelled) setParticleData(module.default as unknown as ParticleQuestionsMap)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [particleMode, particleData])
+  const particlesLoading = particleMode && !particleData
+
   const poolSize = useMemo(
     () =>
-      meaningMode
+      particleMode
+        ? particleData
+          ? particleQuizSpecs(particleData, options).length
+          : 0
+        : meaningMode
         ? meaningQuizSpecs(words, questionPool, formsByWord, options).length
         : fillMode
           ? sentences
@@ -235,7 +266,7 @@ export function useQuizEngine(search: string = window.location.search) {
             : 0
           : countQuestions(words, options, questionPool, transformations, formsByWord, conjugations),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- options.flags and questionFocus on purpose: typing a question count must not recount the pool
-    [words, meaningMode, fillMode, sentences, questionPool, transformations, formsByWord, conjugations, options.flags, options.questionFocus],
+    [words, particleMode, particleData, meaningMode, fillMode, sentences, questionPool, transformations, formsByWord, conjugations, options.flags, options.questionFocus],
   )
 
   function setFlag(key: string, value: boolean) {
@@ -250,6 +281,10 @@ export function useQuizEngine(search: string = window.location.search) {
       })
       return { ...prev, flags }
     })
+  }
+
+  function setMode(next: Mode) {
+    setOptions((prev) => ({ ...prev, flags: { ...prev.flags, meaning_quiz: next === 'meaning', particle_quiz: next === 'particles' } }))
   }
 
   function setQuestionFocus(value: string) {
@@ -273,13 +308,17 @@ export function useQuizEngine(search: string = window.location.search) {
   }
 
   function renderCurrent(spec: QuestionSpec, opts: QuizOptions = options) {
-    setQuestionData(buildQuestionData(spec, words, conjugations, opts, Math.random, readingConjugations, rules))
+    // A Particle Question has no Word: the Particle screen reads spec.particle.
+    setQuestionData(spec.particle ? null : buildQuestionData(spec, words, conjugations, opts, Math.random, readingConjugations, rules))
+    setParticleQuestion(spec.particle ?? null)
     setFeedback(null)
     setShowHint(false)
   }
 
   function startQuiz() {
-    if (wordsLoading) setStartError('The Words are still loading. Try again in a moment.')
+    // A Particles quiz uses no Words, so it does not wait for them.
+    if (particleMode) startParticleQuiz()
+    else if (wordsLoading) setStartError('The Words are still loading. Try again in a moment.')
     else if (meaningMode) startMeaningQuiz()
     else if (fillMode) startFillInBlank()
     else startQuizWith(options, questionPool, poolSize)
@@ -288,6 +327,15 @@ export function useQuizEngine(search: string = window.location.search) {
   /** A Meaning Quiz: random Word and Form pairs of the Quiz Pool, each asked for its English meaning. */
   function startMeaningQuiz() {
     beginRandomSession(meaningQuizSpecs(words, questionPool, formsByWord, options), 'No Words for the current filters.')
+  }
+
+  /** A Particles quiz: random sentences of the checked Particles. */
+  function startParticleQuiz() {
+    if (!particleData) {
+      setStartError('The Particle sentences are still loading. Try again in a moment.')
+      return
+    }
+    beginRandomSession(particleQuizSpecs(particleData, options), 'No Particle Questions: check at least one Particle.')
   }
 
   /** A quiz of the requested length, picked at random from the specs. */
@@ -361,6 +409,7 @@ export function useQuizEngine(search: string = window.location.search) {
   }
 
   function submitAnswer(response: string) {
+    if (session && particleQuestion) return submitParticleAnswer(response.trim(), particleQuestion)
     if (!session || !questionData) return
 
     const trimmed = response.trim()
@@ -376,8 +425,26 @@ export function useQuizEngine(search: string = window.location.search) {
       correct,
     })
 
+    finishAnswer(nextSession, correct, trimmed)
+  }
+
+  function submitParticleAnswer(response: string, particle: NonNullable<QuestionSpec['particle']>) {
+    const spec = currentSpec(session!)!
+    const correct = particleAnswerAccepted(response, particle.particle)
+    const nextSession = recordAnswer(session!, spec, {
+      id: spec.id,
+      question: particle.en,
+      givenWordHtml: escapeHtml(particle.ja.slice(0, particle.blank[0]) + '＿' + particle.ja.slice(particle.blank[1])),
+      response,
+      answer: [particle.particle],
+      correct,
+    })
+    finishAnswer(nextSession, correct, response)
+  }
+
+  function finishAnswer(nextSession: SessionState, correct: boolean, response: string) {
     setSession(nextSession)
-    setFeedback({ correct, response: trimmed })
+    setFeedback({ correct, response })
 
     if (correct && options.flags.go_to_next_question) {
       proceedFrom(nextSession)
@@ -410,6 +477,7 @@ export function useQuizEngine(search: string = window.location.search) {
   function backToStart() {
     setSession(null)
     setQuestionData(null)
+    setParticleQuestion(null)
     setStartError(null)
     setScreen('options')
   }
@@ -418,6 +486,7 @@ export function useQuizEngine(search: string = window.location.search) {
 
   return {
     options,
+    mode,
     screen,
     session,
     questionData,
@@ -427,9 +496,13 @@ export function useQuizEngine(search: string = window.location.search) {
     poolSize,
     sentencesLoading,
     wordsLoading,
+    particleData,
+    particlesLoading,
+    particleQuestion,
     history,
     setFlag,
     setFlags,
+    setMode,
     setQuestionFocus,
     setNumQuestions,
     setDisplayMode,

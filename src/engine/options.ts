@@ -1,3 +1,4 @@
+import { DEFAULT_PARTICLES, particleFlag } from './particles'
 import type { DisplayMode, QuizOptions, Word, WordsMap } from './types'
 
 export const FORM_OPTION_KEYS = [
@@ -62,6 +63,8 @@ export const DEFAULT_OPTIONS: QuizOptions = {
     go_to_next_question: false,
     fill_in_blank: false,
     meaning_quiz: false,
+    particle_quiz: false,
+    ...Object.fromEntries(DEFAULT_PARTICLES.map((slug) => [particleFlag(slug), true])),
     n5: true,
     n4: true,
     n3: true,

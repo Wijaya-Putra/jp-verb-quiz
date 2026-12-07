@@ -16,9 +16,9 @@ import { cn } from '@/lib/utils'
 type Engine = ReturnType<typeof useQuizEngine>
 type QuestionData = NonNullable<Engine['questionData']>
 
-const REPORT_URL = 'https://github.com/Wijaya-Putra/jp-verb-quiz/issues/new'
+export const REPORT_URL = 'https://github.com/Wijaya-Putra/jp-verb-quiz/issues/new'
 
-const JAPANESE_TEXT_PATTERN =
+export const JAPANESE_TEXT_PATTERN =
   /^[\u{3040}-\u{309f}\u{30a0}-\u{30ff}\u{3190}-\u{319f}\u{31f0}-\u{31ff}\u{3400}-\u{4dbf}\u{4e00}-\u{9ffc}\u{f900}-\u{faff}\u{ff00}-\u{ffef}]*$/u
 
 export function QuizScreen(engine: Engine) {
@@ -76,8 +76,6 @@ export function QuizScreen(engine: Engine) {
 
   if (!session || !questionData) return null
 
-  const progress = (session.masteredCount / session.totalQuestions) * 100
-
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (feedback) {
@@ -109,15 +107,7 @@ export function QuizScreen(engine: Engine) {
 
   return (
     <main className="mx-auto flex max-w-2xl flex-col gap-4 px-4 pt-4 sm:px-6 sm:pt-6">
-      <div className="flex items-center gap-3">
-        <Button variant="ghost" size="icon-sm" className="text-muted-foreground shrink-0" onClick={engine.endSession} aria-label="End session" title="End session">
-          <X />
-        </Button>
-        <Progress value={progress} className="h-1 flex-1" aria-label="Progress" />
-        <span className="text-muted-foreground shrink-0 text-xs tabular-nums">
-          {session.masteredCount} of {session.totalQuestions}
-        </span>
-      </div>
+      <QuizHeader session={session} onEnd={engine.endSession} />
 
       {questionData.levelLabels.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
@@ -215,6 +205,21 @@ export function QuizScreen(engine: Engine) {
         </div>
       </div>
     </main>
+  )
+}
+
+/** The End-session button, the progress bar and "3 of 10". */
+export function QuizHeader({ session, onEnd }: { session: NonNullable<Engine['session']>; onEnd: () => void }) {
+  return (
+    <div className="flex items-center gap-3">
+      <Button variant="ghost" size="icon-sm" className="text-muted-foreground shrink-0" onClick={onEnd} aria-label="End session" title="End session">
+        <X />
+      </Button>
+      <Progress value={(session.masteredCount / session.totalQuestions) * 100} className="h-1 flex-1" aria-label="Progress" />
+      <span className="text-muted-foreground shrink-0 text-xs tabular-nums">
+        {session.masteredCount} of {session.totalQuestions}
+      </span>
+    </div>
   )
 }
 

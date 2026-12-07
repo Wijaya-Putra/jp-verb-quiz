@@ -1,3 +1,5 @@
+import type { ParticleSentence } from './particles'
+
 export interface Word {
   group: string
   dictionary: string
@@ -90,6 +92,8 @@ export interface QuestionSpec {
   transformation: Transformation
   /** Set for a Fill-in-the-Blank Question. Kept in the spec, so that a resumed quiz shows the same sentence. */
   sentence?: ExampleSentence
+  /** Set for a Particle Question; entry is then the Particle's slug. */
+  particle?: ParticleSentence & { particle: string }
 }
 
 export interface VerbFormSet {

@@ -1,22 +1,22 @@
 import type { ReactNode } from 'react'
+import type { Mode } from '@/features/practice/useQuizEngine'
 import { cn } from '@/lib/utils'
 
-interface Props {
-  /** True when the Meaning Quiz is the selected mode; false for Conjugation. */
-  meaning: boolean
-  onMeaning: (meaning: boolean) => void
-}
+const MODES: Array<[Mode, string, string]> = [
+  ['conjugation', 'Conjugation', 'Change a Word into the Form that the question asks for.'],
+  ['meaning', 'Meaning Quiz', 'See a Form such as 食べなかった. Pick its meaning.'],
+  ['particles', 'Particles', 'Fill the missing particle in a real sentence.'],
+]
 
-/** Step 1 of /practice. Conjugation or the Meaning Quiz is the selected mode. */
-export function ModePicker({ meaning, onMeaning }: Props) {
+/** Step 1 of /practice: the selected mode. */
+export function ModePicker({ mode, onMode }: { mode: Mode; onMode: (mode: Mode) => void }) {
   return (
     <div role="group" aria-label="Mode" className="grid gap-2 sm:grid-cols-2">
-      <ModeItem id="conjugation" pressed={!meaning} onClick={() => onMeaning(false)} description="Change a Word into the Form that the question asks for.">
-        Conjugation
-      </ModeItem>
-      <ModeItem id="meaning" pressed={meaning} onClick={() => onMeaning(true)} description="See a Form such as 食べなかった. Pick its meaning.">
-        Meaning Quiz
-      </ModeItem>
+      {MODES.map(([id, label, description]) => (
+        <ModeItem key={id} id={id} pressed={mode === id} onClick={() => onMode(id)} description={description}>
+          {label}
+        </ModeItem>
+      ))}
     </div>
   )
 }
