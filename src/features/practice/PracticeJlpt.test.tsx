@@ -41,7 +41,7 @@ describe('the JLPT Drill setup (issue #123)', () => {
     render(<Practice />)
     fireEvent.click(screen.getByRole('button', { name: 'JLPT Drill' }))
     expect(within(screen.getByRole('group', { name: 'Level' })).getAllByRole('button').map((b) => b.textContent)).toEqual(['N5', 'N4', 'N3', 'N2', 'N1'])
-    expect(within(screen.getByRole('group', { name: 'Section' })).getAllByRole('button').map((b) => b.textContent)).toEqual(['Vocabulary文字・語彙'])
+    expect(within(screen.getByRole('group', { name: 'Section' })).getAllByRole('button').map((b) => b.textContent)).toEqual(['Vocabulary文字・語彙', 'Grammar文法'])
     const type = await screen.findByRole('checkbox', { name: 'Kanji reading (漢字読み)' }, { timeout: 10_000 })
     expect(type).toHaveAttribute('data-state', 'checked')
     expect(screen.getByRole('checkbox', { name: 'Kanji writing (表記)' })).toHaveAttribute('data-state', 'checked')
@@ -64,6 +64,21 @@ describe('the JLPT Drill setup (issue #123)', () => {
     await screen.findByText(/^JLPT questions: [1-9]/, undefined, { timeout: 10_000 })
     expect(screen.getByRole('checkbox', { name: 'Kanji reading (漢字読み)' })).toBeInTheDocument()
     expect(screen.queryByRole('checkbox', { name: 'Kanji writing (表記)' })).not.toBeInTheDocument()
+  })
+
+  it('offers 文法形式の判断 in the Grammar section at each level (issue #125)', async () => {
+    render(<Practice />)
+    fireEvent.click(screen.getByRole('button', { name: 'JLPT Drill' }))
+    for (const level of ['N5', 'N4', 'N3', 'N2', 'N1']) {
+      fireEvent.click(screen.getByRole('button', { name: level }))
+      fireEvent.click(screen.getByRole('button', { name: 'Grammar文法' }))
+      expect(await screen.findByRole('checkbox', { name: 'Grammar form (文法形式の判断)' }, { timeout: 10_000 })).toHaveAttribute('data-state', 'checked')
+    }
+    await screen.findByText(/^JLPT questions: [1-9]/, undefined, { timeout: 10_000 })
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }))
+    expect(screen.getByTestId('jlpt-instruction')).toHaveTextContent(/（\s*）に入れる/)
+    expect(screen.getByTestId('jlpt-stem')).toHaveTextContent(/（\s*）/)
+    expect(choiceButtons()).toHaveLength(4)
   })
 
   it('does not start with every question type turned off', async () => {

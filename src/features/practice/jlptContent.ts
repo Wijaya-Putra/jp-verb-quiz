@@ -7,20 +7,27 @@ export const JLPT_CONTENT: Record<JlptLevel, Partial<Record<JlptType, Load>>> = 
   N5: {
     'kanji-reading': () => import('@/data/jlpt/n5/kanji-reading.json'),
     'kanji-writing': () => import('@/data/jlpt/n5/kanji-writing.json'),
+    'grammar-form': () => import('@/data/jlpt/n5/grammar-form.json'),
   },
   N4: {
     'kanji-reading': () => import('@/data/jlpt/n4/kanji-reading.json'),
     'kanji-writing': () => import('@/data/jlpt/n4/kanji-writing.json'),
+    'grammar-form': () => import('@/data/jlpt/n4/grammar-form.json'),
   },
   N3: {
     'kanji-reading': () => import('@/data/jlpt/n3/kanji-reading.json'),
     'kanji-writing': () => import('@/data/jlpt/n3/kanji-writing.json'),
+    'grammar-form': () => import('@/data/jlpt/n3/grammar-form.json'),
   },
   N2: {
     'kanji-reading': () => import('@/data/jlpt/n2/kanji-reading.json'),
     'kanji-writing': () => import('@/data/jlpt/n2/kanji-writing.json'),
+    'grammar-form': () => import('@/data/jlpt/n2/grammar-form.json'),
   },
-  N1: { 'kanji-reading': () => import('@/data/jlpt/n1/kanji-reading.json') },
+  N1: {
+    'kanji-reading': () => import('@/data/jlpt/n1/kanji-reading.json'),
+    'grammar-form': () => import('@/data/jlpt/n1/grammar-form.json'),
+  },
 }
 
 /** All questions of one level, by type. */
