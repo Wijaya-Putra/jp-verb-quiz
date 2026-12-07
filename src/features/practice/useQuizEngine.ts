@@ -15,6 +15,7 @@ import {
   isSessionComplete,
   meaningQuizSpecs,
   particleAnswerAccepted,
+  particleChoices,
   particleQuizSpecs,
   pickQuestionSpec,
   recordAnswer,
@@ -119,6 +120,13 @@ export type Screen = 'options' | 'quiz' | 'score'
 /** The Practice modes; the options store the mode as the flags meaning_quiz and particle_quiz. */
 export type Mode = 'conjugation' | 'meaning' | 'particles'
 
+/** The Particle Question on screen: its sentence, the Particle's slug for the link to its page, and the 4 choices in Choice style. */
+function particleOnScreen(spec: QuestionSpec, options: QuizOptions) {
+  const p = spec.particle
+  if (!p) return null
+  return { ...p, slug: spec.entry, choices: options.answerStyle === 'choice' ? particleChoices(p.particle, p.ja, p.blank) : null }
+}
+
 const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 
 export interface Feedback {
@@ -186,7 +194,7 @@ export function useQuizEngine(search: string = window.location.search) {
     restored && !currentSpec(restored)!.particle ? buildQuestionData(currentSpec(restored)!, words, conjugations, options, Math.random, readingConjugations, rules) : null,
   )
   // The question on screen: it stays until Next, though a correct answer already takes it off the queue.
-  const [particleQuestion, setParticleQuestion] = useState(() => (restored && currentSpec(restored)!.particle) || null)
+  const [particleQuestion, setParticleQuestion] = useState(() => restored && particleOnScreen(currentSpec(restored)!, options))
   const [feedback, setFeedback] = useState<Feedback | null>(null)
   const [showHint, setShowHint] = useState(false)
   const [startError, setStartError] = useState<string | null>(null)
@@ -265,8 +273,8 @@ export function useQuizEngine(search: string = window.location.search) {
             ? fillInBlankSpecs(words, sentences, questionPool, formsByWord, options).length
             : 0
           : countQuestions(words, options, questionPool, transformations, formsByWord, conjugations),
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- options.flags and questionFocus on purpose: typing a question count must not recount the pool
-    [words, particleMode, particleData, meaningMode, fillMode, sentences, questionPool, transformations, formsByWord, conjugations, options.flags, options.questionFocus],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- options.flags, questionFocus and answerStyle on purpose: typing a question count must not recount the pool
+    [words, particleMode, particleData, meaningMode, fillMode, sentences, questionPool, transformations, formsByWord, conjugations, options.flags, options.questionFocus, options.answerStyle],
   )
 
   function setFlag(key: string, value: boolean) {
@@ -310,7 +318,7 @@ export function useQuizEngine(search: string = window.location.search) {
   function renderCurrent(spec: QuestionSpec, opts: QuizOptions = options) {
     // A Particle Question has no Word: the Particle screen reads spec.particle.
     setQuestionData(spec.particle ? null : buildQuestionData(spec, words, conjugations, opts, Math.random, readingConjugations, rules))
-    setParticleQuestion(spec.particle ?? null)
+    setParticleQuestion(particleOnScreen(spec, opts))
     setFeedback(null)
     setShowHint(false)
   }
@@ -428,7 +436,7 @@ export function useQuizEngine(search: string = window.location.search) {
     finishAnswer(nextSession, correct, trimmed)
   }
 
-  function submitParticleAnswer(response: string, particle: NonNullable<QuestionSpec['particle']>) {
+  function submitParticleAnswer(response: string, particle: NonNullable<ReturnType<typeof particleOnScreen>>) {
     const spec = currentSpec(session!)!
     const correct = particleAnswerAccepted(response, particle.particle)
     const nextSession = recordAnswer(session!, spec, {

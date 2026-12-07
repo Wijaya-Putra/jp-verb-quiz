@@ -52,15 +52,15 @@ describe('pickQuestions (issue #120)', () => {
     { id: 5, ja: '公園で遊ぶ。', en: 'e' },
     { id: 6, ja: '海で泳ぐ。', en: 'f' },
   ]
-  const particles = { de: { particle: 'で', res: [/公園で|海で/], exclude: [6] }, e: { particle: 'へ', res: [], exclude: [] }, demo: { particle: 'でも', res: [], exclude: [] } }
+  const particles = { de: { particle: 'で', uses: [{ title: 'Place of an action', re: /公園で|海で/ }], exclude: [6] }, e: { particle: 'へ', uses: [], exclude: [] }, demo: { particle: 'でも', uses: [], exclude: [] } }
 
-  it("takes the sentences of the Particle's uses first, then more from Tatoeba, and never an excluded one", () => {
+  it("takes the sentences of the Particle's uses first, with the use's title (issue #122), then more from Tatoeba, and never an excluded one", () => {
     const { questions } = pickQuestions(sentences, particles, tokenize, { want: 2, min: 2 })
     expect(questions.de).toEqual({
       particle: 'で',
       offered: true,
       sentences: [
-        { id: 5, ja: '公園で遊ぶ。', en: 'e', kana: 'こうえんであそぶ。', blank: [2, 3], kanaBlank: [4, 5] },
+        { id: 5, ja: '公園で遊ぶ。', en: 'e', kana: 'こうえんであそぶ。', blank: [2, 3], kanaBlank: [4, 5], use: 'Place of an action' },
         { id: 4, ja: '家で寝る。', en: 'd', kana: 'いえでねる。', blank: [1, 2], kanaBlank: [2, 3] },
       ],
     })

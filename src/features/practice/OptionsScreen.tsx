@@ -55,10 +55,9 @@ function OptionsForm({ engine, error, onStart }: { engine: Engine; error: React.
   const { options, poolSize, sentencesLoading, wordsLoading, particlesLoading, particleData } = engine
   // The Meaning Quiz is Choice only and asks no Form change: no Question Focus, Word display, trick questions or Fill-in-the-Blank.
   const meaning = engine.mode === 'meaning'
-  // shortcut: the Particles mode is Typed only until issue #122 adds its Choice style.
   const particles = engine.mode === 'particles'
-  const answerStyle = meaning ? 'choice' : particles ? 'typed' : options.answerStyle
-  const onlyStyle = meaning ? 'Choice' : particles ? 'Typed' : null
+  const answerStyle = meaning ? 'choice' : options.answerStyle
+  const onlyStyle = meaning ? 'Choice' : null
 
   return (
     <div className="space-y-4">
