@@ -8,25 +8,30 @@ export const JLPT_CONTENT: Record<JlptLevel, Partial<Record<JlptType, Load>>> = 
     'kanji-reading': () => import('@/data/jlpt/n5/kanji-reading.json'),
     'kanji-writing': () => import('@/data/jlpt/n5/kanji-writing.json'),
     'grammar-form': () => import('@/data/jlpt/n5/grammar-form.json'),
+    'sentence-building': () => import('@/data/jlpt/n5/sentence-building.json'),
   },
   N4: {
     'kanji-reading': () => import('@/data/jlpt/n4/kanji-reading.json'),
     'kanji-writing': () => import('@/data/jlpt/n4/kanji-writing.json'),
     'grammar-form': () => import('@/data/jlpt/n4/grammar-form.json'),
+    'sentence-building': () => import('@/data/jlpt/n4/sentence-building.json'),
   },
   N3: {
     'kanji-reading': () => import('@/data/jlpt/n3/kanji-reading.json'),
     'kanji-writing': () => import('@/data/jlpt/n3/kanji-writing.json'),
     'grammar-form': () => import('@/data/jlpt/n3/grammar-form.json'),
+    'sentence-building': () => import('@/data/jlpt/n3/sentence-building.json'),
   },
   N2: {
     'kanji-reading': () => import('@/data/jlpt/n2/kanji-reading.json'),
     'kanji-writing': () => import('@/data/jlpt/n2/kanji-writing.json'),
     'grammar-form': () => import('@/data/jlpt/n2/grammar-form.json'),
+    'sentence-building': () => import('@/data/jlpt/n2/sentence-building.json'),
   },
   N1: {
     'kanji-reading': () => import('@/data/jlpt/n1/kanji-reading.json'),
     'grammar-form': () => import('@/data/jlpt/n1/grammar-form.json'),
+    'sentence-building': () => import('@/data/jlpt/n1/sentence-building.json'),
   },
 }
 

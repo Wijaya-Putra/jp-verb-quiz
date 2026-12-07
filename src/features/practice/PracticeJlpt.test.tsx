@@ -81,6 +81,24 @@ describe('the JLPT Drill setup (issue #123)', () => {
     expect(choiceButtons()).toHaveLength(4)
   })
 
+  it('offers 文の組み立て at each level and shows 4 blank slots, one with the ★ (issue #126)', async () => {
+    render(<Practice />)
+    fireEvent.click(screen.getByRole('button', { name: 'JLPT Drill' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Grammar文法' }))
+    for (const level of ['N5', 'N4', 'N3', 'N2', 'N1']) {
+      fireEvent.click(screen.getByRole('button', { name: level }))
+      expect(await screen.findByRole('checkbox', { name: 'Sentence building ★ (文の組み立て)' }, { timeout: 10_000 })).toHaveAttribute('data-state', 'checked')
+    }
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Grammar form (文法形式の判断)' }))
+    await screen.findByText(/^JLPT questions: [1-9]/, undefined, { timeout: 10_000 })
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }))
+    expect(screen.getByTestId('jlpt-instruction')).toHaveTextContent('★')
+    const slots = screen.getByTestId('jlpt-stem').querySelectorAll('[data-slot]')
+    expect(slots).toHaveLength(4)
+    expect([...slots].filter((s) => s.textContent === '★')).toHaveLength(1)
+    expect(choiceButtons()).toHaveLength(4)
+  })
+
   it('does not start with every question type turned off', async () => {
     render(<Practice />)
     fireEvent.click(screen.getByRole('button', { name: 'JLPT Drill' }))
@@ -122,5 +140,29 @@ describe('a JLPT Drill question (issue #123)', () => {
     pick('べんきょうした')
     fireEvent.click(screen.getByRole('button', { name: 'Next' }))
     expect(screen.queryByTestId('jlpt-stem')).not.toBeInTheDocument()
+  })
+})
+
+describe('a 文の組み立て question (issue #126)', () => {
+  const slot = (s: 'blank' | 'star') => ({ text: s === 'star' ? '＿★＿' : '＿＿＿', slot: s })
+  const BUILDING: JlptQuestion = {
+    ...QUESTION,
+    id: 'n4-sentence-building-5-bakari',
+    type: 'sentence-building',
+    instruction: '＿★＿に 入る ものは どれですか。',
+    stem: [{ text: '私は' }, slot('blank'), slot('blank'), slot('star'), slot('blank'), { text: '。' }],
+    choices: ['ばかりです', 'この', '読み始めた', '本を'],
+    order: [1, 3, 2, 0],
+    answer: 2,
+    choiceParts: [[{ text: 'ばかりです' }], [{ text: 'この' }], [{ text: '読', ruby: 'よ' }, { text: 'み' }, { text: '始', ruby: 'はじ' }, { text: 'めた' }], [{ text: '本', ruby: 'ほん' }, { text: 'を' }]],
+  }
+
+  it('shows furigana on a choice with a kanji above the level, and the choice still counts as the answer', () => {
+    openDrill([BUILDING])
+    const buttons = choiceButtons()
+    expect([...buttons[2].querySelectorAll('rt')].map((rt) => rt.textContent)).toEqual(['よ', 'はじ'])
+    expect(buttons[1].querySelector('rt')).toBeNull()
+    fireEvent.keyDown(window, { key: '3' })
+    expect(screen.getAllByRole('alert')[0]).toHaveTextContent('Correct')
   })
 })

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Button } from '@/components/ui/button'
-import type { JlptQuestion } from '@/engine'
+import type { JlptQuestion, JlptStemPart } from '@/engine'
 import { ChoiceButtons } from '@/features/practice/ChoiceButtons'
 import { FeedbackBar } from '@/features/practice/FeedbackBar'
 import { QuizHeader, REPORT_URL } from '@/features/practice/QuizScreen'
@@ -35,20 +35,7 @@ export function JlptQuizScreen(engine: ReturnType<typeof useQuizEngine>) {
           {question.instruction}
         </p>
         <p lang="ja" data-testid="jlpt-stem" className="jp-text text-2xl leading-loose break-words sm:text-3xl">
-          {question.stem.map((part, i) =>
-            part.target ? (
-              <u key={i} className="underline-offset-8">
-                {part.text}
-              </u>
-            ) : part.ruby ? (
-              <ruby key={i}>
-                {part.text}
-                <rt className="text-xs">{part.ruby}</rt>
-              </ruby>
-            ) : (
-              <span key={i}>{part.text}</span>
-            ),
-          )}
+          <StemParts parts={question.stem} />
         </p>
       </div>
 
@@ -61,7 +48,7 @@ export function JlptQuizScreen(engine: ReturnType<typeof useQuizEngine>) {
       {/* Sticky above the phone tab bar (h-14), as on the other question screens. */}
       <div className="bg-background sticky bottom-14 mt-auto space-y-3 border-t py-3 md:bottom-0">
         {feedback && <FeedbackBar correct={feedback.correct}>{!feedback.correct && <>Answer: {answer}</>}</FeedbackBar>}
-        <ChoiceButtons choices={question.choices} accepted={answer} feedback={feedback} onPick={engine.submitAnswer} />
+        <ChoiceButtons choices={question.choices} labels={question.choiceParts?.map((parts, i) => <StemParts key={i} parts={parts} />)} accepted={answer} feedback={feedback} onPick={engine.submitAnswer} />
         <div className="flex items-center justify-between gap-4">
           <a href={reportHref(question)} target="_blank" rel="noreferrer" className="text-muted-foreground text-sm underline underline-offset-4">
             Report a problem
@@ -72,6 +59,29 @@ export function JlptQuizScreen(engine: ReturnType<typeof useQuizEngine>) {
         </div>
       </div>
     </main>
+  )
+}
+
+/** The parts of a sentence or a choice: text, a word with furigana, the underlined target, or a slot of 文の組み立て. */
+function StemParts({ parts }: { parts: JlptStemPart[] }) {
+  return parts.map((part, i) =>
+    part.slot ? (
+      // A blank slot of 文の組み立て, as in the real test: ＿＿ ＿＿ ＿★＿ ＿＿.
+      <span key={i} data-slot={part.slot} className="mx-1 inline-block w-14 border-b-2 border-current text-center align-baseline sm:w-20">
+        {part.slot === 'star' ? '★' : ' '}
+      </span>
+    ) : part.target ? (
+      <u key={i} className="underline-offset-8">
+        {part.text}
+      </u>
+    ) : part.ruby ? (
+      <ruby key={i}>
+        {part.text}
+        <rt className="text-xs">{part.ruby}</rt>
+      </ruby>
+    ) : (
+      <span key={i}>{part.text}</span>
+    ),
   )
 }
 
