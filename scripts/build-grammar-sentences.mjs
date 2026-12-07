@@ -7,22 +7,28 @@
 //   3. contain the match, are not in the pattern's `exclude` list of Tatoeba IDs, and are not already one of its own examples.
 // Each use of a Particle has its own `match`, `exclude` and examples, and gets sentences the same way.
 // The shortest sentences win (a learner reads them more easily), then the lowest Tatoeba IDs, so the same export gives the same output.
-// Writes data/grammar-sentences.json and data/particle-sentences.json.
+// Each Particle also gets up to QUESTIONS_WANTED sentences for its Particle Questions, with the blank marked by kuromoji (issue #120);
+// a Particle with fewer than QUESTIONS_MIN is not offered.
+// Writes data/grammar-sentences.json, data/particle-sentences.json and data/particle-questions.json.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse } from 'yaml'
 import { download, lines, loadTrust } from './build-sentences.mjs'
-import { makeReader } from './reading.mjs'
+import { pickQuestions } from './particle-questions.mjs'
+import { makeReader, makeTokenizer } from './reading.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const grammarDir = join(root, 'content', 'grammar')
 const particleDir = join(root, 'content', 'particles')
 const outPath = join(root, 'data', 'grammar-sentences.json')
 const particleOutPath = join(root, 'data', 'particle-sentences.json')
+const questionsOutPath = join(root, 'data', 'particle-questions.json')
 const MIN_LENGTH = 8
 const MAX_LENGTH = 40
 const PER_PATTERN = 3
+const QUESTIONS_WANTED = 30
+export const QUESTIONS_MIN = 20
 
 function frontmatter(text) {
   const front = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)
@@ -51,6 +57,17 @@ export function readUseMatches(files) {
   return matches
 }
 
+/** slug → { particle, res, exclude }: a Particle's text, the RegExps of its uses and the Tatoeba IDs that any use skips. */
+export function readParticles(files) {
+  const particles = {}
+  for (const [slug, text] of Object.entries(files)) {
+    const data = frontmatter(text)
+    const uses = (data?.uses ?? []).filter((use) => use.match)
+    particles[slug] = { particle: String(data.particle), res: uses.map((use) => new RegExp(use.match)), exclude: uses.flatMap((use) => use.exclude ?? []) }
+  }
+  return particles
+}
+
 /** Picks, for each pattern, the first `limit` sentences (in the given order) that contain its match. */
 export function pickSentences(sentences, matches, limit = PER_PATTERN) {
   const picked = {}
@@ -73,7 +90,8 @@ export const readDir = (dir) =>
 async function main() {
   download(process.argv.includes('--refresh'))
   const matches = readMatches(readDir(grammarDir))
-  const useMatches = readUseMatches(readDir(particleDir))
+  const particleFiles = readDir(particleDir)
+  const useMatches = readUseMatches(particleFiles)
 
   const trust = await loadTrust()
   const candidates = new Map()
@@ -120,6 +138,13 @@ async function main() {
   }
   report('Grammar Patterns', matches, Object.values(sorted).flat().length)
   report('Particles', useMatches, Object.values(particles).flat(2).length)
+
+  const { questions, drops } = pickQuestions(sentences, readParticles(particleFiles), await makeTokenizer(), { want: QUESTIONS_WANTED, min: QUESTIONS_MIN })
+  writeFileSync(questionsOutPath, JSON.stringify(Object.fromEntries(Object.keys(questions).sort().map((slug) => [slug, questions[slug]])), null, 1) + '\n')
+  for (const [slug, q] of Object.entries(questions)) {
+    const dropped = Object.entries(drops[slug]).map(([reason, n]) => `${n} ${reason}`).join(', ')
+    console.log(`Particle Questions ${q.particle} (${slug}): ${q.sentences.length}${q.offered ? '' : ' (not offered)'}; dropped ${dropped || 'none'}.`)
+  }
   const short = Object.keys({ ...matches, ...useMatches }).filter((key) => (picked[key]?.length ?? 0) < PER_PATTERN)
   console.log(`Tatoeba sentences for ${Object.keys(matches).length} Grammar Patterns and ${Object.keys(useMatches).length} Particle uses. Fewer than ${PER_PATTERN}: ${short.join(', ') || 'none'}.`)
 }

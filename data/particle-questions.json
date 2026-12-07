@@ -1,0 +1,10652 @@
+{
+ "bakari": {
+  "particle": "ばかり",
+  "offered": true,
+  "sentences": [
+   {
+    "ja": "昇格したばかりです！",
+    "en": "I just got promoted!",
+    "id": 11491002,
+    "kana": "しょうかくしたばかりです！",
+    "blank": [
+     4,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     10
+    ]
+   },
+   {
+    "ja": "父は帰国したばかりだ。",
+    "en": "My father has just returned from abroad.",
+    "id": 84608,
+    "kana": "ちちはきこくしたばかりだ。",
+    "blank": [
+     6,
+     9
+    ],
+    "kanaBlank": [
+     8,
+     11
+    ]
+   },
+   {
+    "ja": "私は今着いたばかりだ。",
+    "en": "I just arrived now.",
+    "id": 157014,
+    "kana": "わたしはいまついたばかりだ。",
+    "blank": [
+     6,
+     9
+    ],
+    "kanaBlank": [
+     9,
+     12
+    ]
+   },
+   {
+    "ja": "６時を過ぎたばかりだよ。",
+    "en": "It's just past six.",
+    "id": 8899325,
+    "kana": "ろくじをすぎたばかりだよ。",
+    "blank": [
+     6,
+     9
+    ],
+    "kanaBlank": [
+     7,
+     10
+    ]
+   },
+   {
+    "ja": "仕事から帰ったばかりよ。",
+    "en": "I just got back from work.",
+    "id": 9553773,
+    "kana": "しごとからかえったばかりよ。",
+    "blank": [
+     7,
+     10
+    ],
+    "kanaBlank": [
+     9,
+     12
+    ]
+   },
+   {
+    "ja": "その子は泣いてばかりいた。",
+    "en": "He did nothing but cry.",
+    "id": 210227,
+    "kana": "そのこはないてばかりいた。",
+    "blank": [
+     7,
+     10
+    ],
+    "kanaBlank": [
+     7,
+     10
+    ]
+   },
+   {
+    "ja": "彼は校長になったばかりだ。",
+    "en": "He has just become a principal.",
+    "id": 2309349,
+    "kana": "かれはこうちょうになったばかりだ。",
+    "blank": [
+     8,
+     11
+    ],
+    "kanaBlank": [
+     12,
+     15
+    ]
+   },
+   {
+    "ja": "ここには今着いたばかりなの？",
+    "en": "Did you just get here?",
+    "id": 9722237,
+    "kana": "ここにはいまついたばかりなの？",
+    "blank": [
+     8,
+     11
+    ],
+    "kanaBlank": [
+     9,
+     12
+    ]
+   },
+   {
+    "ja": "トムは電車を逃したばかりだ。",
+    "en": "Tom just missed his train.",
+    "id": 11124478,
+    "kana": "トムはでんしゃをのがしたばかりだ。",
+    "blank": [
+     9,
+     12
+    ],
+    "kanaBlank": [
+     12,
+     15
+    ]
+   },
+   {
+    "ja": "コーヒーを飲んだばかりです。",
+    "en": "I've just had a cup of coffee.",
+    "id": 12047430,
+    "kana": "コーヒーをのんだばかりです。",
+    "blank": [
+     8,
+     11
+    ],
+    "kanaBlank": [
+     8,
+     11
+    ]
+   },
+   {
+    "ja": "コーヒーを頂いたばかりです。",
+    "en": "I've just had a cup of coffee.",
+    "id": 12047432,
+    "kana": "コーヒーをいただいたばかりです。",
+    "blank": [
+     8,
+     11
+    ],
+    "kanaBlank": [
+     10,
+     13
+    ]
+   },
+   {
+    "ja": "彼女は１日中泣いてばかりいた。",
+    "en": "She did nothing but cry all day.",
+    "id": 93811,
+    "kana": "かのじょはいちにちちゅうないてばかりいた。",
+    "blank": [
+     9,
+     12
+    ],
+    "kanaBlank": [
+     15,
+     18
+    ]
+   },
+   {
+    "ja": "私は引っ越してきたばかりです。",
+    "en": "I just moved.",
+    "id": 158409,
+    "kana": "わたしはひっこしてきたばかりです。",
+    "blank": [
+     9,
+     12
+    ],
+    "kanaBlank": [
+     11,
+     14
+    ]
+   },
+   {
+    "ja": "私はたった今帰ったばかりです。",
+    "en": "I've only just come back.",
+    "id": 159565,
+    "kana": "わたしはたったいまかえったばかりです。",
+    "blank": [
+     9,
+     12
+    ],
+    "kanaBlank": [
+     13,
+     16
+    ]
+   },
+   {
+    "ja": "ビルは冗談を言ってばかりいた。",
+    "en": "Bill did nothing else but joke.",
+    "id": 197305,
+    "kana": "ビルはじょうだんをいってばかりいた。",
+    "blank": [
+     9,
+     12
+    ],
+    "kanaBlank": [
+     12,
+     15
+    ]
+   },
+   {
+    "ja": "その赤ん坊は泣いてばかりいた。",
+    "en": "The baby did nothing but cry.",
+    "id": 208578,
+    "kana": "そのあかんぼうはないてばかりいた。",
+    "blank": [
+     9,
+     12
+    ],
+    "kanaBlank": [
+     11,
+     14
+    ]
+   },
+   {
+    "ja": "うちの息子は遊んでばかりいる。",
+    "en": "My son is just idling.",
+    "id": 228177,
+    "kana": "うちのむすこはあそんでばかりいる。",
+    "blank": [
+     9,
+     12
+    ],
+    "kanaBlank": [
+     11,
+     14
+    ]
+   },
+   {
+    "ja": "トムは一日中遊んでばかりいる。",
+    "en": "Tom does nothing but play all day.",
+    "id": 2734229,
+    "kana": "トムはいちにちちゅうあそんでばかりいる。",
+    "blank": [
+     9,
+     12
+    ],
+    "kanaBlank": [
+     14,
+     17
+    ]
+   },
+   {
+    "ja": "テニスは始めたばかりなんだよ。",
+    "en": "I've just started playing tennis.",
+    "id": 9938017,
+    "kana": "テニスははじめたばかりなんだよ。",
+    "blank": [
+     7,
+     10
+    ],
+    "kanaBlank": [
+     8,
+     11
+    ]
+   },
+   {
+    "ja": "この本は読み始めたばかりです。",
+    "en": "I've just started to read this book.",
+    "id": 11065667,
+    "kana": "このほんはよみはじめたばかりです。",
+    "blank": [
+     9,
+     12
+    ],
+    "kanaBlank": [
+     11,
+     14
+    ]
+   },
+   {
+    "ja": "イギリスから戻ったばかりなの。",
+    "en": "I have just returned from Britain.",
+    "id": 11935680,
+    "kana": "イギリスからもどったばかりなの。",
+    "blank": [
+     9,
+     12
+    ],
+    "kanaBlank": [
+     10,
+     13
+    ]
+   },
+   {
+    "ja": "つい今し方ここへ着いたばかりだ。",
+    "en": "I arrived here just now.",
+    "id": 202600,
+    "kana": "ついいましがたここへついたばかりだ。",
+    "blank": [
+     11,
+     14
+    ],
+    "kanaBlank": [
+     13,
+     16
+    ]
+   },
+   {
+    "ja": "たった今その事故を見たばかりだ。",
+    "en": "I only just saw the accident.",
+    "id": 203587,
+    "kana": "たったいまそのじこをみたばかりだ。",
+    "blank": [
+     11,
+     14
+    ],
+    "kanaBlank": [
+     12,
+     15
+    ]
+   },
+   {
+    "ja": "その子は１日中泣いてばかりいた。",
+    "en": "The boy did nothing but cry all day long.",
+    "id": 210269,
+    "kana": "そのこはいちにちちゅうないてばかりいた。",
+    "blank": [
+     10,
+     13
+    ],
+    "kanaBlank": [
+     14,
+     17
+    ]
+   },
+   {
+    "ja": "人に頼ってばかりじゃぁダメだよ。",
+    "en": "It's not good to always rely on others.",
+    "id": 10733131,
+    "kana": "ひとにたよってばかりじゃぁダメだよ。",
+    "blank": [
+     5,
+     8
+    ],
+    "kanaBlank": [
+     7,
+     10
+    ]
+   },
+   {
+    "ja": "さぁね。私、今来たばかりだから。",
+    "en": "I don't know. I just got here.",
+    "id": 11325589,
+    "kana": "さぁね。わたし、いまきたばかりだから。",
+    "blank": [
+     9,
+     12
+    ],
+    "kanaBlank": [
+     12,
+     15
+    ]
+   },
+   {
+    "ja": "父はしょっちゅう怒ってばかりいる。",
+    "en": "My father is always getting angry.",
+    "id": 84723,
+    "kana": "ちちはしょっちゅうおこってばかりいる。",
+    "blank": [
+     11,
+     14
+    ],
+    "kanaBlank": [
+     13,
+     16
+    ]
+   },
+   {
+    "ja": "彼女はあたりを見回してばかりいた。",
+    "en": "She did nothing but look around.",
+    "id": 93459,
+    "kana": "かのじょはあたりをみまわしてばかりいた。",
+    "blank": [
+     11,
+     14
+    ],
+    "kanaBlank": [
+     14,
+     17
+    ]
+   },
+   {
+    "ja": "彼は一日中ベッドで寝てばかりいた。",
+    "en": "He did nothing but lie in bed all day.",
+    "id": 109884,
+    "kana": "かれはいちにちちゅうベッドでねてばかりいた。",
+    "blank": [
+     11,
+     14
+    ],
+    "kanaBlank": [
+     16,
+     19
+    ]
+   },
+   {
+    "ja": "一日中、愚痴をこぼしてばかりいる。",
+    "en": "He does nothing but complain all day long.",
+    "id": 109889,
+    "kana": "いちにちちゅう、ぐちをこぼしてばかりいる。",
+    "blank": [
+     11,
+     14
+    ],
+    "kanaBlank": [
+     15,
+     18
+    ]
+   }
+  ]
+ },
+ "dake": {
+  "particle": "だけ",
+  "offered": true,
+  "sentences": [
+   {
+    "ja": "私だけが残った。",
+    "en": "There was no one left but me.",
+    "id": 167347,
+    "kana": "わたしだけがのこった。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "見ているだけだ。",
+    "en": "I'm just looking around.",
+    "id": 175178,
+    "kana": "みているだけだ。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     4,
+     6
+    ]
+   },
+   {
+    "ja": "じゃ、少しだけ。",
+    "en": "Maybe just a short one.",
+    "id": 215731,
+    "kana": "じゃ、すこしだけ。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "見てるだけです。",
+    "en": "I'm just looking.",
+    "id": 2413229,
+    "kana": "みてるだけです。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "願いは一つだけ。",
+    "en": "I have but one wish.",
+    "id": 3449190,
+    "kana": "ねがいはひとつだけ。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "眠たいだけだよ。",
+    "en": "I just want to sleep.",
+    "id": 8601921,
+    "kana": "ねむたいだけだよ。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     4,
+     6
+    ]
+   },
+   {
+    "ja": "少しだけ痛いです。",
+    "en": "It will hurt a little, but not much.",
+    "id": 146859,
+    "kana": "すこしだけいたいです。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "見ているだけです。",
+    "en": "I'm just looking.",
+    "id": 2413217,
+    "kana": "みているだけです。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     4,
+     6
+    ]
+   },
+   {
+    "ja": "疲れてただけだよ。",
+    "en": "I was just tired.",
+    "id": 9817694,
+    "kana": "つかれてただけだよ。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "知りたいだけです。",
+    "en": "I just want to know.",
+    "id": 11563441,
+    "kana": "しりたいだけです。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     4,
+     6
+    ]
+   },
+   {
+    "ja": "言ってみただけだよ！",
+    "en": "I'm just saying!",
+    "id": 4767,
+    "kana": "いってみただけだよ！",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "私だけが空腹だった。",
+    "en": "Nobody was hungry except me.",
+    "id": 167348,
+    "kana": "わたしだけがくうふくだった。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "寝たかっただけだよ。",
+    "en": "I just wanted to sleep.",
+    "id": 9817692,
+    "kana": "ねたかっただけだよ。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "無駄骨を折るだけだ。",
+    "en": "It is like looking for a needle in a haystack.",
+    "id": 10492580,
+    "kana": "むだぼねをおるだけだ。",
+    "blank": [
+     6,
+     8
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "嫉妬してるだけだよ。",
+    "en": "He's just jealous.",
+    "id": 11052295,
+    "kana": "しっとしてるだけだよ。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "これだけは言わせて。",
+    "en": "I want to say one thing.",
+    "id": 12296517,
+    "kana": "これだけはいわせて。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "ただ見ているだけです。",
+    "en": "I'm just looking.",
+    "id": 203622,
+    "kana": "ただみているだけです。",
+    "blank": [
+     6,
+     8
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "挨拶に寄っただけだよ。",
+    "en": "I just stopped by to say hi.",
+    "id": 8748069,
+    "kana": "あいさつによっただけだよ。",
+    "blank": [
+     6,
+     8
+    ],
+    "kanaBlank": [
+     8,
+     10
+    ]
+   },
+   {
+    "ja": "運が良かっただけだよ。",
+    "en": "I was just lucky.",
+    "id": 8849874,
+    "kana": "うんがよかっただけだよ。",
+    "blank": [
+     6,
+     8
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "疲れてるだけだと思う。",
+    "en": "I think I'm just tired.",
+    "id": 9207516,
+    "kana": "つかれてるだけだとおもう。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "習ってみたいだけだよ。",
+    "en": "I just want to learn.",
+    "id": 9529119,
+    "kana": "ならってみたいだけだよ。",
+    "blank": [
+     6,
+     8
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "少しだけ雪が降ったよ。",
+    "en": "It has snowed a bit.",
+    "id": 10330094,
+    "kana": "すこしだけゆきがふったよ。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "仕事してるのは私だけ。",
+    "en": "There's no one at work but me.",
+    "id": 10802089,
+    "kana": "しごとしてるのはわたしだけ。",
+    "blank": [
+     8,
+     10
+    ],
+    "kanaBlank": [
+     11,
+     13
+    ]
+   },
+   {
+    "ja": "死にたくないだけだよ。",
+    "en": "I just don't want to die.",
+    "id": 11052302,
+    "kana": "しにたくないだけだよ。",
+    "blank": [
+     6,
+     8
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "それだけがわたしの望み。",
+    "en": "It is all I want to do.",
+    "id": 205800,
+    "kana": "それだけがわたしののぞみ。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "サイズはこれだけですか。",
+    "en": "Are these all the sizes you have?",
+    "id": 216857,
+    "kana": "サイズはこれだけですか。",
+    "blank": [
+     6,
+     8
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "お水だけでけっこうです。",
+    "en": "Just water, please.",
+    "id": 227007,
+    "kana": "おみずだけでけっこうです。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "冗談を言ってるだけです。",
+    "en": "I'm just kidding.",
+    "id": 398521,
+    "kana": "じょうだんをいってるだけです。",
+    "blank": [
+     7,
+     9
+    ],
+    "kanaBlank": [
+     10,
+     12
+    ]
+   },
+   {
+    "ja": "トムを訪ねたいだけです。",
+    "en": "I just want to visit Tom.",
+    "id": 8577725,
+    "kana": "トムをたずねたいだけです。",
+    "blank": [
+     7,
+     9
+    ],
+    "kanaBlank": [
+     8,
+     10
+    ]
+   },
+   {
+    "ja": "笑ったのは私だけだった。",
+    "en": "I was the only one who laughed.",
+    "id": 8587133,
+    "kana": "わらったのはわたしだけだった。",
+    "blank": [
+     6,
+     8
+    ],
+    "kanaBlank": [
+     9,
+     11
+    ]
+   }
+  ]
+ },
+ "de": {
+  "particle": "で",
+  "offered": true,
+  "sentences": [
+   {
+    "ja": "風邪で頭が痛い。",
+    "en": "My head aches with a cold.",
+    "id": 83980,
+    "kana": "かぜであたまがいたい。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "雨で私は遅れた。",
+    "en": "I was late because of the rain.",
+    "id": 189645,
+    "kana": "あめでわたしはおくれた。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "彼は車で来ます。",
+    "en": "He'll come here by car.",
+    "id": 10558803,
+    "kana": "かれはくるまできます。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "雨で遅れました。",
+    "en": "The rain made me late.",
+    "id": 11065593,
+    "kana": "あめでおくれました。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "バスで行けるよ。",
+    "en": "You can get there by bus.",
+    "id": 11700119,
+    "kana": "バスでいけるよ。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "公園で会えない？",
+    "en": "Can we meet at the park?",
+    "id": 11726736,
+    "kana": "こうえんであえない？",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "家で待ってます。",
+    "en": "I'm waiting at home.",
+    "id": 12037982,
+    "kana": "いえでまってます。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "列車で行きます。",
+    "en": "I'll come by train.",
+    "id": 13115756,
+    "kana": "れっしゃでいきます。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "電車で行きます。",
+    "en": "I'll come by train.",
+    "id": 13115757,
+    "kana": "でんしゃでいきます。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "壁が地震で崩れた。",
+    "en": "The wall gave way in the earthquake.",
+    "id": 83479,
+    "kana": "かべがじしんでくずれた。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "風邪でのどが痛い。",
+    "en": "I have a sore throat from a cold.",
+    "id": 83979,
+    "kana": "かぜでのどがいたい。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "次の駅で降ります。",
+    "en": "I am getting off at the next station.",
+    "id": 150316,
+    "kana": "つぎのえきでおります。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "駅で弁当を買った。",
+    "en": "I bought a box lunch at the station.",
+    "id": 188944,
+    "kana": "えきでべんとうをかった。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "英語で答えなさい。",
+    "en": "Answer in English.",
+    "id": 189212,
+    "kana": "えいごでこたえなさい。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "全部で三千円です。",
+    "en": "That's 3000 yen altogether.",
+    "id": 205018,
+    "kana": "ぜんぶでさんせんえんです。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "鉛筆で書きなさい。",
+    "en": "Write it in pencil.",
+    "id": 232266,
+    "kana": "えんぴつでかきなさい。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "車で家まで送るよ。",
+    "en": "I'll give you a ride home.",
+    "id": 2045907,
+    "kana": "くるまでいえまでおくるよ。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "英語でCをとった。",
+    "en": "I got a C in English.",
+    "id": 2302953,
+    "kana": "えいごでCをとった。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "私は庭で遊びます。",
+    "en": "I'm playing in the garden.",
+    "id": 2786084,
+    "kana": "わたしはにわであそびます。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "トムの家でやろう。",
+    "en": "Let's do that at Tom's house.",
+    "id": 7725397,
+    "kana": "トムのいえでやろう。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "みんなで行こうよ。",
+    "en": "We should all go.",
+    "id": 7947495,
+    "kana": "みんなでいこうよ。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "台所で何を見たの？",
+    "en": "What did you see in the kitchen?",
+    "id": 8663994,
+    "kana": "だいどころでなにをみたの？",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "バスで家に帰るの？",
+    "en": "Are you going home by bus?",
+    "id": 8732926,
+    "kana": "バスでいえにかえるの？",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "車で来たんだよね？",
+    "en": "You came by car, didn't you?",
+    "id": 10138101,
+    "kana": "くるまできたんだよね？",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "この部屋で騒ぐな。",
+    "en": "Don't be noisy in this room.",
+    "id": 10682577,
+    "kana": "このへやでさわぐな。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "全部で十あります。",
+    "en": "There are ten in total.",
+    "id": 10979889,
+    "kana": "ぜんぶでじゅうあります。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "地震で家が揺れた。",
+    "en": "The earthquake shook the house.",
+    "id": 11491038,
+    "kana": "じしんでいえがゆれた。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "自転車で来たんだ。",
+    "en": "I came by bike.",
+    "id": 11551010,
+    "kana": "じてんしゃできたんだ。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "公園で待ってるね。",
+    "en": "I'll wait for you in the park.",
+    "id": 11994173,
+    "kana": "こうえんでまってるね。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "バスで1時間だよ。",
+    "en": "It takes an hour by bus.",
+    "id": 12018727,
+    "kana": "バスでいちじかんだよ。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ "demo": {
+  "particle": "でも",
+  "offered": true,
+  "sentences": [
+   {
+    "ja": "何でもするから。",
+    "en": "I'll do anything.",
+    "id": 187836,
+    "kana": "なにでもするから。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "何でも食べます。",
+    "en": "I'll eat anything.",
+    "id": 8534126,
+    "kana": "なにでもたべます。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "誰でもできるよ。",
+    "en": "Anyone can do it.",
+    "id": 10787133,
+    "kana": "だれでもできるよ。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "何でもできるぜ。",
+    "en": "I can do anything.",
+    "id": 10934574,
+    "kana": "なにでもできるぜ。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "どこでも寝れる。",
+    "en": "I can sleep anywhere.",
+    "id": 12073035,
+    "kana": "どこでもねれる。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "命は誰でも惜しい。",
+    "en": "Life is dear to everybody.",
+    "id": 80750,
+    "kana": "いのちはだれでもおしい。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "何でも食べれるよ。",
+    "en": "I can eat anything.",
+    "id": 9373441,
+    "kana": "なにでもたべれるよ。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "誰でも知ってるし。",
+    "en": "Who doesn't know?",
+    "id": 9809006,
+    "kana": "だれでもしってるし。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "何でもいいですよ。",
+    "en": "Anything is OK with me.",
+    "id": 10187737,
+    "kana": "なにでもいいですよ。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "お茶でも飲もうか？",
+    "en": "Shall we have some tea?",
+    "id": 11582986,
+    "kana": "おちゃでものもうか？",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "コーヒーでも飲め。",
+    "en": "Have some coffee.",
+    "id": 12049570,
+    "kana": "コーヒーでものめ。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     4,
+     6
+    ]
+   },
+   {
+    "ja": "どこでも寝られる。",
+    "en": "I can sleep anywhere.",
+    "id": 12073034,
+    "kana": "どこでもねられる。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "いつでも味方だよ。",
+    "en": "I'm always on your side.",
+    "id": 14093246,
+    "kana": "いつでもみかただよ。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "勝手に何でも使って。",
+    "en": "Make yourself at home.",
+    "id": 147177,
+    "kana": "かってになにでもつかって。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "何でもけっこうです。",
+    "en": "Anything will do.",
+    "id": 187839,
+    "kana": "なにでもけっこうです。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "またいつでもどうぞ。",
+    "en": "Any time.",
+    "id": 195521,
+    "kana": "またいつでもどうぞ。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     4,
+     6
+    ]
+   },
+   {
+    "ja": "だれでも歓迎します。",
+    "en": "All are welcome.",
+    "id": 203166,
+    "kana": "だれでもかんげいします。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "いつでも来て下さい。",
+    "en": "Come and see me whenever you want to.",
+    "id": 228814,
+    "kana": "いつでもきてください。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "彼はいつでも明るい。",
+    "en": "He is always cheerful.",
+    "id": 2233559,
+    "kana": "かれはいつでもあかるい。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "いつでも来ていいよ。",
+    "en": "Come anytime you like.",
+    "id": 2992032,
+    "kana": "いつでもきていいよ。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "何でも聞いていいよ。",
+    "en": "You can ask me anything.",
+    "id": 9819601,
+    "kana": "なにでもきいていいよ。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "いつでも力になるよ。",
+    "en": "I am always ready to help you.",
+    "id": 11376931,
+    "kana": "いつでもちからになるよ。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "日曜日でも、働きます。",
+    "en": "I work even on Sunday.",
+    "id": 6021,
+    "kana": "にちようびでも、はたらきます。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "来る者は誰でも歓迎だ。",
+    "en": "Whoever comes will be welcomed.",
+    "id": 78706,
+    "kana": "くるものはだれでもかんげいだ。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "誰でも間違う事はある。",
+    "en": "Everyone makes a mistake at times.",
+    "id": 136814,
+    "kana": "だれでもまちがうことはある。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "誰でもそれはできるよ。",
+    "en": "Anybody can do that.",
+    "id": 136826,
+    "kana": "だれでもそれはできるよ。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "いつでも力になります。",
+    "en": "You will always find a good friend in me.",
+    "id": 228813,
+    "kana": "いつでもちからになります。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "誰でも時々は間違える。",
+    "en": "Everyone makes mistakes sometimes.",
+    "id": 1036765,
+    "kana": "だれでもときどきはまちがえる。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "トムはいつでも明るい。",
+    "en": "Tom is always cheerful.",
+    "id": 2694313,
+    "kana": "トムはいつでもあかるい。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "いつでも構いませんよ。",
+    "en": "Any time will suit me.",
+    "id": 9125308,
+    "kana": "いつでもかまいませんよ。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   }
+  ]
+ },
+ "e": {
+  "particle": "へ",
+  "offered": true,
+  "sentences": [
+   {
+    "ja": "私は駅へ行った。",
+    "en": "I went to the station.",
+    "id": 158260,
+    "kana": "わたしはえきへいった。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "海外へ行きます。",
+    "en": "I'm going abroad.",
+    "id": 5961296,
+    "kana": "かいがいへいきます。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "うちへ帰ります。",
+    "en": "I'm going home.",
+    "id": 10911425,
+    "kana": "うちへかえります。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "彼は外国へ行った。",
+    "en": "He went abroad.",
+    "id": 108952,
+    "kana": "かれはがいこくへいった。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "私の家へ来なさい。",
+    "en": "Come to my house.",
+    "id": 163944,
+    "kana": "わたしのいえへきなさい。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "学校へ行きなさい。",
+    "en": "Go to school.",
+    "id": 184375,
+    "kana": "がっこうへいきなさい。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "学校への近道だよ。",
+    "en": "It's a shortcut to the school.",
+    "id": 184379,
+    "kana": "がっこうへのちかみちだよ。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "家へ帰りましょう。",
+    "en": "Let us go home.",
+    "id": 187001,
+    "kana": "いえへかえりましょう。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "どこへ行きたいの？",
+    "en": "Where do you want to go?",
+    "id": 200900,
+    "kana": "どこへいきたいの？",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "私はパリへ行った。",
+    "en": "I went to Paris.",
+    "id": 948549,
+    "kana": "わたしはパリへいった。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "学校へ行きたくない。",
+    "en": "I don't want to go to school.",
+    "id": 5210,
+    "kana": "がっこうへいきたくない。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "彼は毎年海外へ行く。",
+    "en": "He goes abroad every year.",
+    "id": 99772,
+    "kana": "かれはまいとしかいがいへいく。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     11,
+     12
+    ]
+   },
+   {
+    "ja": "彼は毎日そこへ行く。",
+    "en": "He goes there every day.",
+    "id": 99799,
+    "kana": "かれはまいにちそこへいく。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   },
+   {
+    "ja": "彼はどこかへ行った。",
+    "en": "He went to some place or other.",
+    "id": 111674,
+    "kana": "かれはどこかへいった。",
+    "blank": [
+     5,
+     6
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "来年外国へ行きます。",
+    "en": "I will go abroad next year.",
+    "id": 152388,
+    "kana": "らいねんがいこくへいきます。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "私は動物園へ行った。",
+    "en": "I went to the zoo.",
+    "id": 154827,
+    "kana": "わたしはどうぶつえんへいった。",
+    "blank": [
+     5,
+     6
+    ],
+    "kanaBlank": [
+     10,
+     11
+    ]
+   },
+   {
+    "ja": "昨日そこへ行ったよ。",
+    "en": "I went there yesterday.",
+    "id": 156813,
+    "kana": "きのうそこへいったよ。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "私たちは川へ行った。",
+    "en": "We went to the river.",
+    "id": 165527,
+    "kana": "わたしたちはかわへいった。",
+    "blank": [
+     5,
+     6
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "勤勉は成功への道だ。",
+    "en": "Diligence is the way to success.",
+    "id": 179973,
+    "kana": "きんべんはせいこうへのみちだ。",
+    "blank": [
+     5,
+     6
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   },
+   {
+    "ja": "まず彼は駅へ行った。",
+    "en": "First of all, he went to the station.",
+    "id": 195560,
+    "kana": "まずかれはえきへいった。",
+    "blank": [
+     5,
+     6
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "なぜそこへ行ったの？",
+    "en": "What did you go there for?",
+    "id": 199252,
+    "kana": "なぜそこへいったの？",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "元の所へ戻しなさい。",
+    "en": "Put it back where it was.",
+    "id": 204598,
+    "kana": "もとのところへもどしなさい。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "そこへ行くつもりだ。",
+    "en": "I intend to go there.",
+    "id": 213591,
+    "kana": "そこへいくつもりだ。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "私は明日学校へ行く。",
+    "en": "I will go to the school tomorrow.",
+    "id": 2664947,
+    "kana": "わたしはあしたがっこうへいく。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     11,
+     12
+    ]
+   },
+   {
+    "ja": "私たちは、西へ行く。",
+    "en": "We're going west.",
+    "id": 8216005,
+    "kana": "わたしたちは、にしへいく。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   },
+   {
+    "ja": "僕の部屋へ行こうよ。",
+    "en": "Let's go to my room.",
+    "id": 11016902,
+    "kana": "ぼくのへやへいこうよ。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "妹は昨日神戸へ行った。",
+    "en": "My sister went to Kobe yesterday.",
+    "id": 81386,
+    "kana": "いもうとはきのうこうべへいった。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     11,
+     12
+    ]
+   },
+   {
+    "ja": "彼女はその店へ行った。",
+    "en": "She went to that store.",
+    "id": 92337,
+    "kana": "かのじょはそのみせへいった。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   },
+   {
+    "ja": "彼は毎年軽井沢へ行く。",
+    "en": "He goes to Karuizawa every year.",
+    "id": 99770,
+    "kana": "かれはまいとしかるいざわへいく。",
+    "blank": [
+     7,
+     8
+    ],
+    "kanaBlank": [
+     12,
+     13
+    ]
+   },
+   {
+    "ja": "彼は車で学校へ行った。",
+    "en": "He drove to school.",
+    "id": 104668,
+    "kana": "かれはくるまでがっこうへいった。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     11,
+     12
+    ]
+   }
+  ]
+ },
+ "ga": {
+  "particle": "が",
+  "offered": true,
+  "sentences": [
+   {
+    "ja": "あ！蝶々がいる！",
+    "en": "Oh, there's a butterfly!",
+    "id": 4753,
+    "kana": "あ！ちょうちょうがいる！",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "私には夢がある。",
+    "en": "I have a dream.",
+    "id": 5035,
+    "kana": "わたしにはゆめがある。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "雨が降っている。",
+    "en": "It is raining.",
+    "id": 5212,
+    "kana": "あめがふっている。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "風が吹いている。",
+    "en": "The wind is blowing.",
+    "id": 84041,
+    "kana": "かぜがふいている。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "風がやみました。",
+    "en": "The wind died away.",
+    "id": 84056,
+    "kana": "かぜがやみました。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "風がおさまった。",
+    "en": "The wind calmed down.",
+    "id": 84066,
+    "kana": "かぜがおさまった。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "微熱があります。",
+    "en": "I have a slight fever.",
+    "id": 85582,
+    "kana": "びねつがあります。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "彼は字が下手だ。",
+    "en": "His handwriting is poor.",
+    "id": 105331,
+    "kana": "かれはじがへただ。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "熱があるんです。",
+    "en": "I have a fever.",
+    "id": 121901,
+    "kana": "ねつがあるんです。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "猫がのびをした。",
+    "en": "The cat stretched itself.",
+    "id": 122006,
+    "kana": "ねこがのびをした。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "鳥には翼がある。",
+    "en": "A bird has wings.",
+    "id": 125809,
+    "kana": "とりにはつばさがある。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "誰がそう思うの？",
+    "en": "Who thinks so?",
+    "id": 137003,
+    "kana": "だれがそうおもうの？",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "台所に猫がいる。",
+    "en": "There is a cat in the kitchen.",
+    "id": 137826,
+    "kana": "だいどころにねこがいる。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "洗う必要がある。",
+    "en": "It needs washing.",
+    "id": 141221,
+    "kana": "あらうひつようがある。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "雪が降り出した。",
+    "en": "It began to snow.",
+    "id": 142023,
+    "kana": "ゆきがふりだした。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "質問があります。",
+    "en": "I have a question.",
+    "id": 149535,
+    "kana": "しつもんがあります。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "私は本が欲しい。",
+    "en": "I want a book.",
+    "id": 152811,
+    "kana": "わたしはほんがほしい。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "先約があります。",
+    "en": "I have a previous appointment.",
+    "id": 164567,
+    "kana": "せんやくがあります。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "桜が満開である。",
+    "en": "The cherry blossoms are in full bloom.",
+    "id": 169589,
+    "kana": "さくらがまんかいである。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "何が起こったの？",
+    "en": "What happened?",
+    "id": 188031,
+    "kana": "なにがおこったの？",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "音楽が好きなの？",
+    "en": "Are you fond of music?",
+    "id": 188300,
+    "kana": "おんがくがすきなの？",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "雨が降っていた。",
+    "en": "It was raining.",
+    "id": 189786,
+    "kana": "あめがふっていた。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "まだ時間がある。",
+    "en": "There is yet time.",
+    "id": 195435,
+    "kana": "まだじかんがある。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "バスが来ますよ。",
+    "en": "There comes the bus.",
+    "id": 198222,
+    "kana": "バスがきますよ。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "ここに本がある。",
+    "en": "Here is a book.",
+    "id": 224390,
+    "kana": "ここにほんがある。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "あの鞄が欲しい。",
+    "en": "I want that bag.",
+    "id": 231111,
+    "kana": "あのかばんがほしい。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "寿司が好きです。",
+    "en": "I like sushi.",
+    "id": 882485,
+    "kana": "すしがすきです。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "どんな色が好き？",
+    "en": "What color do you like?",
+    "id": 1186805,
+    "kana": "どんないろがすき？",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "雪がなくなった。",
+    "en": "The snow has disappeared.",
+    "id": 1271622,
+    "kana": "ゆきがなくなった。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "ここに冠がある。",
+    "en": "There's a crown here.",
+    "id": 1400004,
+    "kana": "ここにかんむりがある。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   }
+  ]
+ },
+ "hodo": {
+  "particle": "ほど",
+  "offered": true,
+  "sentences": [
+   {
+    "ja": "３分ほどちょうだい。",
+    "en": "Give me three minutes.",
+    "id": 9191921,
+    "kana": "さんふんほどちょうだい。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     4,
+     6
+    ]
+   },
+   {
+    "ja": "３分ほど待ちなさい。",
+    "en": "Wait just 3 minutes.",
+    "id": 10070841,
+    "kana": "さんふんほどまちなさい。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     4,
+     6
+    ]
+   },
+   {
+    "ja": "彼は前ほど勉強しない。",
+    "en": "He doesn't study as hard as he used to.",
+    "id": 102981,
+    "kana": "かれはまえほどべんきょうしない。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "早ければ早いほどいい。",
+    "en": "The sooner, the better.",
+    "id": 139697,
+    "kana": "はやければはやいほどいい。",
+    "blank": [
+     6,
+     8
+    ],
+    "kanaBlank": [
+     8,
+     10
+    ]
+   },
+   {
+    "ja": "私は彼ほど身長がない。",
+    "en": "I am not as tall as he.",
+    "id": 153737,
+    "kana": "わたしはかれほどしんちょうがない。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "愛ほど尊いものはない。",
+    "en": "There's nothing as precious as love.",
+    "id": 1614179,
+    "kana": "あいほどとうといものはない。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "５分ほど浸しましょう。",
+    "en": "Steep for about 5 minutes.",
+    "id": 9961024,
+    "kana": "ごふんほどひたしましょう。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "昔ほどお金はないんだ。",
+    "en": "I don't have as much money as I used to have.",
+    "id": 10517494,
+    "kana": "むかしほどおかねはないんだ。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "多ければ多いほど良い。",
+    "en": "The more, the better.",
+    "id": 13066281,
+    "kana": "おおければおおいほどよい。",
+    "blank": [
+     6,
+     8
+    ],
+    "kanaBlank": [
+     8,
+     10
+    ]
+   },
+   {
+    "ja": "時間ほど大切な物はない。",
+    "en": "Nothing is more important than time.",
+    "id": 150565,
+    "kana": "じかんほどたいせつなものはない。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "私は昔ほど健康ではない。",
+    "en": "I'm not as healthy as I used to be.",
+    "id": 155528,
+    "kana": "わたしはむかしほどけんこうではない。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "私は吉雄ほど忙しくない。",
+    "en": "I am not as busy as Yoshio.",
+    "id": 157708,
+    "kana": "わたしはよしおほどいそがしくない。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "今日は昨日ほど暑くない。",
+    "en": "It is not so hot today as yesterday.",
+    "id": 171626,
+    "kana": "きょうはきのうほどあつくない。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "今日は昨日ほど寒くない。",
+    "en": "It is less cold today than it was yesterday.",
+    "id": 171627,
+    "kana": "きょうはきのうほどさむくない。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "健康ほど貴重な物はない。",
+    "en": "Nothing is so precious as health.",
+    "id": 175463,
+    "kana": "けんこうほどきちょうなものはない。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     4,
+     6
+    ]
+   },
+   {
+    "ja": "以前ほど金持ちではない。",
+    "en": "I'm not as rich as I was.",
+    "id": 191164,
+    "kana": "いぜんほどかねもちではない。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "タダほど高いものはない。",
+    "en": "You can't get anything for nothing.",
+    "id": 203633,
+    "kana": "タダほどたかいものはない。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "二日ほど休みをとります。",
+    "en": "I am taking a couple of days off.",
+    "id": 1229048,
+    "kana": "ににちほどやすみをとります。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "トムは私ほどハゲてない。",
+    "en": "Tom isn't as bald as I am.",
+    "id": 8662707,
+    "kana": "トムはわたしほどハゲてない。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "僕ほど若くないんだから。",
+    "en": "You aren't as young as I am.",
+    "id": 9628621,
+    "kana": "ぼくほどわかくないんだから。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "トムは私ほど若くないわ。",
+    "en": "Tom is not as young as I am.",
+    "id": 9963860,
+    "kana": "トムはわたしほどわかくないわ。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "トムは前ほど強くないよ。",
+    "en": "Tom isn't as strong as before.",
+    "id": 9963954,
+    "kana": "トムはまえほどつよくないよ。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "旅行ほど楽しいものはない。",
+    "en": "Nothing is more pleasant than traveling.",
+    "id": 78153,
+    "kana": "りょこうほどたのしいものはない。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     4,
+     6
+    ]
+   },
+   {
+    "ja": "友情ほど貴重なものはない。",
+    "en": "Nothing is so valuable as friendship.",
+    "id": 79391,
+    "kana": "ゆうじょうほどきちょうなものはない。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "平和ほど大切なものはない。",
+    "en": "Nothing is as important as peace.",
+    "id": 83536,
+    "kana": "へいわほどたいせつなものはない。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "彼女は彼ほど背が高くない。",
+    "en": "She is not as tall as he.",
+    "id": 87248,
+    "kana": "かのじょはかれほどせがたかくない。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "私は母ほど早く起きません。",
+    "en": "I don't get up as early as my mother.",
+    "id": 152854,
+    "kana": "わたしはははほどはやくおきません。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "今日は昨日ほど暑くはない。",
+    "en": "It is not so hot today as yesterday.",
+    "id": 171625,
+    "kana": "きょうはきのうほどあつくはない。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "今日は昨日ほど湿気がない。",
+    "en": "It is less humid today than it was yesterday.",
+    "id": 171628,
+    "kana": "きょうはきのうほどしっけがない。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "ベンは見かけほど若くない。",
+    "en": "Ben is not as young as he looks.",
+    "id": 196614,
+    "kana": "ベンはみかけほどわかくない。",
+    "blank": [
+     6,
+     8
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   }
+  ]
+ },
+ "ka": {
+  "particle": "か",
+  "offered": true,
+  "sentences": [
+   {
+    "ja": "家に来ませんか。",
+    "en": "Why don't you come visit us?",
+    "id": 4856,
+    "kana": "いえにきませんか。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "おいくつですか？",
+    "en": "How old are you?",
+    "id": 5078,
+    "kana": "おいくつですか？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "どこにいますか？",
+    "en": "Where are you?",
+    "id": 5319,
+    "kana": "どこにいますか？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "なにか問題でも？",
+    "en": "What's the matter?",
+    "id": 79874,
+    "kana": "なにかもんだいでも？",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "名前は何ですか。",
+    "en": "May I have your name, please?",
+    "id": 80778,
+    "kana": "なまえはなにですか。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "無料なのですか。",
+    "en": "Is it free?",
+    "id": 80874,
+    "kana": "むりょうなのですか。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "彼女は誰ですか。",
+    "en": "Who is she?",
+    "id": 87976,
+    "kana": "かのじょはだれですか。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   },
+   {
+    "ja": "彼にご用ですか。",
+    "en": "Do you want him?",
+    "id": 119093,
+    "kana": "かれにごようですか。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "熱はありますか。",
+    "en": "Any fever?",
+    "id": 121893,
+    "kana": "ねつはありますか。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "着物は着ますか。",
+    "en": "Do you wear a kimono?",
+    "id": 126595,
+    "kana": "きものはきますか。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "誰か助けてくれ。",
+    "en": "Someone help me.",
+    "id": 136892,
+    "kana": "だれかたすけてくれ。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "素材は何ですか？",
+    "en": "What are the materials?",
+    "id": 140647,
+    "kana": "そざいはなにですか？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "専攻は何ですか。",
+    "en": "What's your major?",
+    "id": 141421,
+    "kana": "せんこうはなにですか。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   },
+   {
+    "ja": "初診の方ですか。",
+    "en": "Is this your first visit?",
+    "id": 147503,
+    "kana": "しょしんのほうですか。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   },
+   {
+    "ja": "十時ごろですか。",
+    "en": "Is it about ten o'clock?",
+    "id": 148071,
+    "kana": "じゅうじごろですか。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "趣味は何ですか。",
+    "en": "What do you do for fun?",
+    "id": 148465,
+    "kana": "しゅみはなにですか。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "主演は誰ですか。",
+    "en": "Who plays the lead?",
+    "id": 148710,
+    "kana": "しゅえんはだれですか。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   },
+   {
+    "ja": "試着できますか。",
+    "en": "May I try it on?",
+    "id": 151006,
+    "kana": "試きできますか。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "姉妹はいますか？",
+    "en": "Do you have any sisters?",
+    "id": 168885,
+    "kana": "しまいはいますか？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "散歩しませんか。",
+    "en": "How about going for a walk?",
+    "id": 169347,
+    "kana": "さんぽしませんか。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "採点しましたか。",
+    "en": "Did you mark the papers?",
+    "id": 170310,
+    "kana": "さいてんしましたか。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "今、何時ですか。",
+    "en": "What time is it?",
+    "id": 172923,
+    "kana": "いま、なんじですか。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "野球部員ですか？",
+    "en": "Do you belong to the baseball club?",
+    "id": 176844,
+    "kana": "やきゅうぶいんですか？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   },
+   {
+    "ja": "魚は好きですか。",
+    "en": "Do you like fish?",
+    "id": 182104,
+    "kana": "さかなはすきですか。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "休みたいですか。",
+    "en": "Do you feel like resting?",
+    "id": 182711,
+    "kana": "やすみたいですか。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "夏は好きですか。",
+    "en": "Do you like summer?",
+    "id": 187202,
+    "kana": "なつはすきですか。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "何泊されますか。",
+    "en": "For how many nights?",
+    "id": 187319,
+    "kana": "なんはくされますか。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "何人家族ですか。",
+    "en": "How many people are there in your family?",
+    "id": 187368,
+    "kana": "なんにんかぞくですか。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   },
+   {
+    "ja": "何時閉店ですか。",
+    "en": "What time does it close?",
+    "id": 187410,
+    "kana": "なんじへいてんですか。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   },
+   {
+    "ja": "何時開店ですか。",
+    "en": "What time does it open?",
+    "id": 187422,
+    "kana": "なんじかいてんですか。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   }
+  ]
+ },
+ "kara": {
+  "particle": "から",
+  "offered": true,
+  "sentences": [
+   {
+    "ja": "トムから聞いた。",
+    "en": "Tom told me.",
+    "id": 10907051,
+    "kana": "トムからきいた。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "私は駅から歩いた。",
+    "en": "I walked from the station.",
+    "id": 158274,
+    "kana": "わたしはえきからあるいた。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "中国から来ました。",
+    "en": "I came from China.",
+    "id": 2672966,
+    "kana": "ちゅうごくからきました。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "眠いから、寝るね。",
+    "en": "I'm sleepy, so I'm going to bed.",
+    "id": 9199895,
+    "kana": "ねむいから、ねるね。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "食べてから寝たよ。",
+    "en": "After we ate, we went to sleep.",
+    "id": 10617667,
+    "kana": "たべてからねたよ。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "彼女は９時から働く。",
+    "en": "She works from nine.",
+    "id": 93484,
+    "kana": "かのじょはきゅうじからはたらく。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     11
+    ]
+   },
+   {
+    "ja": "紙は木から作られる。",
+    "en": "Paper is made from wood.",
+    "id": 151205,
+    "kana": "かみはきからつくられる。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     4,
+     6
+    ]
+   },
+   {
+    "ja": "私の家は駅から近い。",
+    "en": "My house is near the station.",
+    "id": 163973,
+    "kana": "わたしのいえはえきからちかい。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     11
+    ]
+   },
+   {
+    "ja": "朝から食欲旺盛だね。",
+    "en": "Your appetite's voracious from first thing in the morning, isn't it!",
+    "id": 907561,
+    "kana": "あさからしょくよくおうせいだね。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "学校は家から遠いの？",
+    "en": "Is your school far from your home?",
+    "id": 4104541,
+    "kana": "がっこうはいえからとおいの？",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "彼らの家は駅から遠い。",
+    "en": "Their house is far from the station.",
+    "id": 98550,
+    "kana": "かれらのいえはえきからとおい。",
+    "blank": [
+     6,
+     8
+    ],
+    "kanaBlank": [
+     9,
+     11
+    ]
+   },
+   {
+    "ja": "授業は９時から始まる。",
+    "en": "School begins at 9.",
+    "id": 148334,
+    "kana": "じゅぎょうはきゅうじからはじまる。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     10,
+     12
+    ]
+   },
+   {
+    "ja": "今朝から停電している。",
+    "en": "The power has been cut off since this morning.",
+    "id": 172313,
+    "kana": "けさからていでんしている。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "考えてから言いなさい。",
+    "en": "You should think before you speak.",
+    "id": 173468,
+    "kana": "かんがえてからいいなさい。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "彼から電話をもらった。",
+    "en": "I had a phone call from him.",
+    "id": 1196408,
+    "kana": "かれからでんわをもらった。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "アメリカから来ました。",
+    "en": "I'm from America.",
+    "id": 2231208,
+    "kana": "アメリカからきました。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     4,
+     6
+    ]
+   },
+   {
+    "ja": "考えてから話しなさい。",
+    "en": "Think before you speak.",
+    "id": 3388440,
+    "kana": "かんがえてからはなしなさい。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "映画館は駅から近いの？",
+    "en": "Is the movie theater near the station?",
+    "id": 3850777,
+    "kana": "えいがかんはえきからちかいの？",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     10
+    ]
+   },
+   {
+    "ja": "明日からまた仕事だよ。",
+    "en": "I have to go to work again tomorrow.",
+    "id": 9042327,
+    "kana": "あしたからまたしごとだよ。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "もう遅いから、帰るよ。",
+    "en": "Since it's already late, I'll go home.",
+    "id": 10619357,
+    "kana": "もうおそいから、かえるよ。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "帰ってから勉強するよ。",
+    "en": "I'll study after I come home.",
+    "id": 11017844,
+    "kana": "かえってからべんきょうするよ。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     4,
+     6
+    ]
+   },
+   {
+    "ja": "今朝からもう大忙しよ。",
+    "en": "I've been very busy since this morning.",
+    "id": 11724961,
+    "kana": "けさからもうおおいそがしよ。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "トムから全部聞いたよ。",
+    "en": "I heard all about it from Tom.",
+    "id": 12167976,
+    "kana": "トムからぜんぶきいたよ。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "彼女から手紙をもらった。",
+    "en": "I received a letter from her.",
+    "id": 95543,
+    "kana": "かのじょからてがみをもらった。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     4,
+     6
+    ]
+   },
+   {
+    "ja": "彼は朝から晩まで働いた。",
+    "en": "He worked from morning till night.",
+    "id": 102116,
+    "kana": "かれはあさからばんまではたらいた。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "彼が来てから出発します。",
+    "en": "I'll leave after he comes.",
+    "id": 121031,
+    "kana": "かれがきてからしゅっぱつします。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "大学は駅から遠いんです。",
+    "en": "Our college is far from the station.",
+    "id": 137633,
+    "kana": "だいがくはえきからとおいんです。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "紙は木材からできている。",
+    "en": "Paper is made from wood.",
+    "id": 151202,
+    "kana": "かみはもくざいからできている。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "私は中国から日本にきた。",
+    "en": "I came to Japan from China.",
+    "id": 155097,
+    "kana": "わたしはちゅうごくからにっぽんにきた。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     9,
+     11
+    ]
+   },
+   {
+    "ja": "数日間東京から離れたい。",
+    "en": "I hope to get away from Tokyo for a few days.",
+    "id": 155596,
+    "kana": "すうにちかんとうきょうからはなれたい。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     11,
+     13
+    ]
+   }
+  ]
+ },
+ "koso": {
+  "particle": "こそ",
+  "offered": true,
+  "sentences": [
+   {
+    "ja": "今こそ行動する時だ。",
+    "en": "Now is the time for action.",
+    "id": 172857,
+    "kana": "いまこそこうどうするときだ。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "君こそ本当の働き者だ。",
+    "en": "You're a real hard worker.",
+    "id": 8670452,
+    "kana": "きみこそほんとうのはたらきものだ。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "今年こそ優勝できそうだ。",
+    "en": "This year in particular, it seems like we can win the championship.",
+    "id": 10990138,
+    "kana": "ことしこそゆうしょうできそうだ。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "こちらこそ、はじめまして。",
+    "en": "Nice to meet you too.",
+    "id": 11021618,
+    "kana": "こちらこそ、はじめまして。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "これこそ求めていたものですよ。",
+    "en": "That's just what I wanted.",
+    "id": 218813,
+    "kana": "これこそもとめていたものですよ。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "これこそ私が探していたCDです。",
+    "en": "This is the very CD I've been looking for.",
+    "id": 218810,
+    "kana": "これこそわたしがさがしていたCDです。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "静かにして。明日こそ酬われます。",
+    "en": "Stay calm. You'll have your reward tomorrow.",
+    "id": 1403513,
+    "kana": "しずかにして。あしたこそ酬われます。",
+    "blank": [
+     8,
+     10
+    ],
+    "kanaBlank": [
+     10,
+     12
+    ]
+   },
+   {
+    "ja": "こちらこそ、よろしくお願いします。",
+    "en": "Nice to meet you too.",
+    "id": 11021619,
+    "kana": "こちらこそ、よろしくおねがいします。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "今度こそはミスをしないようにしよう。",
+    "en": "I'll try not to make mistakes next time.",
+    "id": 172196,
+    "kana": "こんどこそはミスをしないようにしよう。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "「色々ありがとう！」「こちらこそ！」",
+    "en": "\"Thanks a lot!\" \"My pleasure!\"",
+    "id": 11283990,
+    "kana": "「いろいろありがとう！」「こちらこそ！」",
+    "blank": [
+     14,
+     16
+    ],
+    "kanaBlank": [
+     16,
+     18
+    ]
+   },
+   {
+    "ja": "「本当にありがとう」「こちらこそ！」",
+    "en": "“Thank you very much!” “The pleasure is all mine!”",
+    "id": 11795533,
+    "kana": "「ほんとうにありがとう」「こちらこそ！」",
+    "blank": [
+     14,
+     16
+    ],
+    "kanaBlank": [
+     16,
+     18
+    ]
+   },
+   {
+    "ja": "「ごめんね」「こちらこそ、ごめんね」",
+    "en": "\"I'm sorry.\" \"I'm sorry, too.\"",
+    "id": 12817091,
+    "kana": "「ごめんね」「こちらこそ、ごめんね」",
+    "blank": [
+     10,
+     12
+    ],
+    "kanaBlank": [
+     10,
+     12
+    ]
+   },
+   {
+    "ja": "今日こそ、溜まった家事をやっつけるぞ。",
+    "en": "Today is the day I finally bang out all the housework that's been needing to be done.",
+    "id": 10891223,
+    "kana": "きょうこそ、たまったかじをやっつけるぞ。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "これ以上待つのは、それこそ時間の浪費だ。",
+    "en": "It's an absolute waste of time to wait any longer.",
+    "id": 217574,
+    "kana": "これいじょうまつのは、それこそじかんのろうひだ。",
+    "blank": [
+     11,
+     13
+    ],
+    "kanaBlank": [
+     13,
+     15
+    ]
+   },
+   {
+    "ja": "これこそまさに君が必要としているものだ。",
+    "en": "This is the very thing that you need.",
+    "id": 218817,
+    "kana": "これこそまさにきみがひつようとしているものだ。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "「よろしくね」「こちらこそ、よろしくね」",
+    "en": "\"Nice to meet you.\" \"Nice to meet you, too.\"",
+    "id": 10672158,
+    "kana": "「よろしくね」「こちらこそ、よろしくね」",
+    "blank": [
+     11,
+     13
+    ],
+    "kanaBlank": [
+     11,
+     13
+    ]
+   },
+   {
+    "ja": "こちらこそ、私もお会いできてよかったです。",
+    "en": "Likewise, it was nice to meet you.",
+    "id": 5082156,
+    "kana": "こちらこそ、わたしもおあいできてよかったです。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "こちらこそ、どうもありがとうございました。",
+    "en": "Thank you, too.",
+    "id": 9526069,
+    "kana": "こちらこそ、どうもありがとうございました。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "「はじめまして」「こちらこそ、はじめまして」",
+    "en": "\"Nice to meet you.\" \"Nice to meet you, too.\"",
+    "id": 10672154,
+    "kana": "「はじめまして」「こちらこそ、はじめまして」",
+    "blank": [
+     12,
+     14
+    ],
+    "kanaBlank": [
+     12,
+     14
+    ]
+   },
+   {
+    "ja": "彼女のことを愛していたからこそ、結婚しなかったんだ。",
+    "en": "It's because I loved her that I didn't marry her.",
+    "id": 9451659,
+    "kana": "かのじょのことをあいしていたからこそ、けっこんしなかったんだ。",
+    "blank": [
+     13,
+     15
+    ],
+    "kanaBlank": [
+     16,
+     18
+    ]
+   },
+   {
+    "ja": "こちらこそありがとうございました！すごく助かりました！",
+    "en": "Thank you, too! You helped me a lot!",
+    "id": 11120389,
+    "kana": "こちらこそありがとうございました！すごくたすかりました！",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "「よろしくお願いします」「こちらこそ、よろしくお願いします」",
+    "en": "\"Nice to meet you.\" \"Nice to meet you, too.\"",
+    "id": 10672163,
+    "kana": "「よろしくおねがいします」「こちらこそ、よろしくおねがいします」",
+    "blank": [
+     16,
+     18
+    ],
+    "kanaBlank": [
+     17,
+     19
+    ]
+   },
+   {
+    "ja": "彼こそ本物の紳士だ。",
+    "en": "He is a real gentleman.",
+    "id": 119294,
+    "kana": "かれこそほんもののしんしだ。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "それでこそわが娘だ。",
+    "en": "That's what I expected of my daughter.",
+    "id": 205777,
+    "kana": "それでこそわがむすめだ。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "トムこそが真の男だ。",
+    "en": "Tom is a real man.",
+    "id": 8670833,
+    "kana": "トムこそがしんのおとこだ。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "私の方こそ知りたいわ。",
+    "en": "You tell me.",
+    "id": 10508875,
+    "kana": "わたしのほうこそしりたいわ。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "こっちこそ聞きたいよ。",
+    "en": "You tell me.",
+    "id": 10508876,
+    "kana": "こっちこそききたいよ。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "困難があってこその僕。",
+    "en": "I am my struggles.",
+    "id": 10677081,
+    "kana": "こんなんがあってこそのぼく。",
+    "blank": [
+     6,
+     8
+    ],
+    "kanaBlank": [
+     8,
+     10
+    ]
+   },
+   {
+    "ja": "悲しみあってこその幸せだ。",
+    "en": "There is no pleasure without pain.",
+    "id": 11569707,
+    "kana": "かなしみあってこそのしあわせだ。",
+    "blank": [
+     6,
+     8
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "愛すればこそ彼女と結婚したかった。",
+    "en": "It was because I loved her that I wanted to marry her.",
+    "id": 191562,
+    "kana": "あいすればこそかのじょとけっこんしたかった。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   }
+  ]
+ },
+ "kurai": {
+  "particle": "くらい",
+  "offered": true,
+  "sentences": [
+   {
+    "ja": "どのくらい深い？",
+    "en": "How deep?",
+    "id": 200411,
+    "kana": "どのくらいふかい？",
+    "blank": [
+     2,
+     5
+    ],
+    "kanaBlank": [
+     2,
+     5
+    ]
+   },
+   {
+    "ja": "どのくらい高い？",
+    "en": "How high is it?",
+    "id": 200413,
+    "kana": "どのくらいたかい？",
+    "blank": [
+     2,
+     5
+    ],
+    "kanaBlank": [
+     2,
+     5
+    ]
+   },
+   {
+    "ja": "どのくらい広い？",
+    "en": "How big?",
+    "id": 200414,
+    "kana": "どのくらいひろい？",
+    "blank": [
+     2,
+     5
+    ],
+    "kanaBlank": [
+     2,
+     5
+    ]
+   },
+   {
+    "ja": "期間はどのくらい？",
+    "en": "How long do you want it for?",
+    "id": 183398,
+    "kana": "きかんはどのくらい？",
+    "blank": [
+     5,
+     8
+    ],
+    "kanaBlank": [
+     6,
+     9
+    ]
+   },
+   {
+    "ja": "どのくらい遠いの？",
+    "en": "How far?",
+    "id": 200415,
+    "kana": "どのくらいとおいの？",
+    "blank": [
+     2,
+     5
+    ],
+    "kanaBlank": [
+     2,
+     5
+    ]
+   },
+   {
+    "ja": "どのくらい大きい？",
+    "en": "How big?",
+    "id": 4806864,
+    "kana": "どのくらいおおきい？",
+    "blank": [
+     2,
+     5
+    ],
+    "kanaBlank": [
+     2,
+     5
+    ]
+   },
+   {
+    "ja": "高さはどれくらい？",
+    "en": "How high is it?",
+    "id": 8582177,
+    "kana": "たかさはどれくらい？",
+    "blank": [
+     5,
+     8
+    ],
+    "kanaBlank": [
+     6,
+     9
+    ]
+   },
+   {
+    "ja": "どれくらい待った？",
+    "en": "How long have you waited?",
+    "id": 10640275,
+    "kana": "どれくらいまった？",
+    "blank": [
+     2,
+     5
+    ],
+    "kanaBlank": [
+     2,
+     5
+    ]
+   },
+   {
+    "ja": "幅はどれくらいですか。",
+    "en": "How wide is it?",
+    "id": 83895,
+    "kana": "はばはどれくらいですか。",
+    "blank": [
+     4,
+     7
+    ],
+    "kanaBlank": [
+     5,
+     8
+    ]
+   },
+   {
+    "ja": "ここに来てどのくらい？",
+    "en": "How long have you been here?",
+    "id": 224380,
+    "kana": "ここにきてどのくらい？",
+    "blank": [
+     7,
+     10
+    ],
+    "kanaBlank": [
+     7,
+     10
+    ]
+   },
+   {
+    "ja": "トムは3歳くらいです。",
+    "en": "Tom is about three years old.",
+    "id": 8002419,
+    "kana": "トムはさんさいくらいです。",
+    "blank": [
+     5,
+     8
+    ],
+    "kanaBlank": [
+     7,
+     10
+    ]
+   },
+   {
+    "ja": "どれくらい速く歩ける？",
+    "en": "How fast can you walk?",
+    "id": 8924515,
+    "kana": "どれくらいはやくあるける？",
+    "blank": [
+     2,
+     5
+    ],
+    "kanaBlank": [
+     2,
+     5
+    ]
+   },
+   {
+    "ja": "５分くらい浸しといて。",
+    "en": "Steep for about 5 minutes.",
+    "id": 9961025,
+    "kana": "ごふんくらいひたしといて。",
+    "blank": [
+     2,
+     5
+    ],
+    "kanaBlank": [
+     3,
+     6
+    ]
+   },
+   {
+    "ja": "どれくらいなら待てる？",
+    "en": "How long can you wait?",
+    "id": 11915372,
+    "kana": "どれくらいならまてる？",
+    "blank": [
+     2,
+     5
+    ],
+    "kanaBlank": [
+     2,
+     5
+    ]
+   },
+   {
+    "ja": "身長はどれくらいですか。",
+    "en": "How tall are you?",
+    "id": 178180,
+    "kana": "しんちょうはどれくらいですか。",
+    "blank": [
+     5,
+     8
+    ],
+    "kanaBlank": [
+     8,
+     11
+    ]
+   },
+   {
+    "ja": "気温はどのくらいですか。",
+    "en": "What's the temperature?",
+    "id": 183227,
+    "kana": "きおんはどのくらいですか。",
+    "blank": [
+     5,
+     8
+    ],
+    "kanaBlank": [
+     6,
+     9
+    ]
+   },
+   {
+    "ja": "どのくらい滞在しますか。",
+    "en": "How long are you going to stay?",
+    "id": 200409,
+    "kana": "どのくらいたいざいしますか。",
+    "blank": [
+     2,
+     5
+    ],
+    "kanaBlank": [
+     2,
+     5
+    ]
+   },
+   {
+    "ja": "どのくらいの距離ですか。",
+    "en": "How far is it?",
+    "id": 200422,
+    "kana": "どのくらいのきょりですか。",
+    "blank": [
+     2,
+     5
+    ],
+    "kanaBlank": [
+     2,
+     5
+    ]
+   },
+   {
+    "ja": "どのくらいで治りますか。",
+    "en": "How long will it take to get well?",
+    "id": 200428,
+    "kana": "どのくらいでなおりますか。",
+    "blank": [
+     2,
+     5
+    ],
+    "kanaBlank": [
+     2,
+     5
+    ]
+   },
+   {
+    "ja": "私のことどれくらい好き？",
+    "en": "How much do you love me?",
+    "id": 3530464,
+    "kana": "わたしのことどれくらいすき？",
+    "blank": [
+     6,
+     9
+    ],
+    "kanaBlank": [
+     8,
+     11
+    ]
+   },
+   {
+    "ja": "どれくらいお腹すいてる？",
+    "en": "How hungry are you?",
+    "id": 3551585,
+    "kana": "どれくらいおなかすいてる？",
+    "blank": [
+     2,
+     5
+    ],
+    "kanaBlank": [
+     2,
+     5
+    ]
+   },
+   {
+    "ja": "どのくらいお腹へってる？",
+    "en": "How hungry are you?",
+    "id": 3555735,
+    "kana": "どのくらいおなかへってる？",
+    "blank": [
+     2,
+     5
+    ],
+    "kanaBlank": [
+     2,
+     5
+    ]
+   },
+   {
+    "ja": "そのくらい誰でもできる。",
+    "en": "Anyone can manage that.",
+    "id": 5748459,
+    "kana": "そのくらいだれでもできる。",
+    "blank": [
+     2,
+     5
+    ],
+    "kanaBlank": [
+     2,
+     5
+    ]
+   },
+   {
+    "ja": "どれくらいちっちゃいの？",
+    "en": "How small is that?",
+    "id": 9419329,
+    "kana": "どれくらいちっちゃいの？",
+    "blank": [
+     2,
+     5
+    ],
+    "kanaBlank": [
+     2,
+     5
+    ]
+   },
+   {
+    "ja": "１時間くらい昼寝したよ。",
+    "en": "I had a nap for about an hour.",
+    "id": 10608947,
+    "kana": "いちじかんくらいひるねしたよ。",
+    "blank": [
+     3,
+     6
+    ],
+    "kanaBlank": [
+     5,
+     8
+    ]
+   },
+   {
+    "ja": "どれくらい早く着いたの？",
+    "en": "How early did you get there?",
+    "id": 11966057,
+    "kana": "どれくらいはやくついたの？",
+    "blank": [
+     2,
+     5
+    ],
+    "kanaBlank": [
+     2,
+     5
+    ]
+   },
+   {
+    "ja": "どれくらい入院してたの？",
+    "en": "How long were you in hospital?",
+    "id": 12195252,
+    "kana": "どれくらいにゅういんしてたの？",
+    "blank": [
+     2,
+     5
+    ],
+    "kanaBlank": [
+     2,
+     5
+    ]
+   },
+   {
+    "ja": "どれくらいかかるのかしら。",
+    "en": "I wonder how long it's going to take.",
+    "id": 5010,
+    "kana": "どれくらいかかるのかしら。",
+    "blank": [
+     2,
+     5
+    ],
+    "kanaBlank": [
+     2,
+     5
+    ]
+   },
+   {
+    "ja": "後どのくらいで着きますか。",
+    "en": "How soon are we going to arrive?",
+    "id": 174328,
+    "kana": "ごどのくらいでつきますか。",
+    "blank": [
+     3,
+     6
+    ],
+    "kanaBlank": [
+     3,
+     6
+    ]
+   },
+   {
+    "ja": "この車の燃費はどれくらい？",
+    "en": "What mileage do you get with this car?",
+    "id": 221424,
+    "kana": "このくるまのねんぴはどれくらい？",
+    "blank": [
+     9,
+     12
+    ],
+    "kanaBlank": [
+     12,
+     15
+    ]
+   }
+  ]
+ },
+ "made": {
+  "particle": "まで",
+  "offered": true,
+  "sentences": [
+   {
+    "ja": "六時までに戻る。",
+    "en": "I'll be back by six o'clock.",
+    "id": 152249,
+    "kana": "ろくじまでにもどる。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "空港まで送るよ。",
+    "en": "I'll drive you to the airport.",
+    "id": 179328,
+    "kana": "くうこうまでおくるよ。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     4,
+     6
+    ]
+   },
+   {
+    "ja": "彼は駅まで行った。",
+    "en": "He went as far as the station.",
+    "id": 109591,
+    "kana": "かれはえきまでいった。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "私は駅まで歩いた。",
+    "en": "I walked as far as the station.",
+    "id": 158253,
+    "kana": "わたしはえきまであるいた。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "９時までには戻る。",
+    "en": "I will be back by nine.",
+    "id": 234905,
+    "kana": "きゅうじまでにはもどる。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     4,
+     6
+    ]
+   },
+   {
+    "ja": "車で家まで送るよ。",
+    "en": "I'll give you a ride home.",
+    "id": 2045907,
+    "kana": "くるまでいえまでおくるよ。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "今まで何してたの？",
+    "en": "What have you been doing all this while?",
+    "id": 11241492,
+    "kana": "いままでなにしてたの？",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "明日までいなさい。",
+    "en": "Stay until tomorrow.",
+    "id": 12703164,
+    "kana": "あしたまでいなさい。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "朝まで一緒にいよう。",
+    "en": "Stay with me till dawn.",
+    "id": 126223,
+    "kana": "あさまでいっしょにいよう。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "今晩６時まで暇です。",
+    "en": "I am free till 6 o'clock this evening.",
+    "id": 171276,
+    "kana": "こんばんろくじまでひまです。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "今までどこにいたの。",
+    "en": "Where have you been up to now?",
+    "id": 172611,
+    "kana": "いままでどこにいたの。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "９時まであと５分だ。",
+    "en": "It is five minutes to nine.",
+    "id": 234907,
+    "kana": "きゅうじまであとごふんだ。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     4,
+     6
+    ]
+   },
+   {
+    "ja": "六時までに戻ります。",
+    "en": "I'll be back by six o'clock.",
+    "id": 1055803,
+    "kana": "ろくじまでにもどります。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "明日の朝まで待って。",
+    "en": "Wait until tomorrow morning.",
+    "id": 3110692,
+    "kana": "あしたのあさまでまって。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "６時までには帰るよ。",
+    "en": "I'll come home by six o'clock.",
+    "id": 9231705,
+    "kana": "ろくじまでにはかえるよ。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "学校まで歩いたんだ。",
+    "en": "I walked to school.",
+    "id": 9500338,
+    "kana": "がっこうまであるいたんだ。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     4,
+     6
+    ]
+   },
+   {
+    "ja": "４時まで忙しいんだ。",
+    "en": "I'll be busy until four.",
+    "id": 10735476,
+    "kana": "よんじまでいそがしいんだ。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "駅まで歩きましょう。",
+    "en": "Let's walk to the station.",
+    "id": 10983109,
+    "kana": "えきまであるきましょう。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "朝まで待ちましょう。",
+    "en": "Let's wait until morning.",
+    "id": 11505785,
+    "kana": "あさまでまちましょう。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "家まで車で送ろうか？",
+    "en": "Do you want me to drive you home?",
+    "id": 12072809,
+    "kana": "いえまでくるまでおくろうか？",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "明日まで延ばせないの？",
+    "en": "Can't you put it off until tomorrow?",
+    "id": 80370,
+    "kana": "あしたまでのばせないの？",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "明日までには必要です。",
+    "en": "I need to know by tomorrow.",
+    "id": 80378,
+    "kana": "あしたまでにはひつようです。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "試合は来週まで延びた。",
+    "en": "The game was put off until next week.",
+    "id": 151011,
+    "kana": "しあいはらいしゅうまでのびた。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     11
+    ]
+   },
+   {
+    "ja": "犬は家までついてきた。",
+    "en": "The dog followed me to my home.",
+    "id": 175279,
+    "kana": "いぬはいえまでついてきた。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "犬が家までついて来た。",
+    "en": "A dog followed me to my house.",
+    "id": 175362,
+    "kana": "いぬがいえまでついてきた。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "会議は五時まで続いた。",
+    "en": "The meeting lasted until 5.",
+    "id": 185361,
+    "kana": "かいぎはごじまでつづいた。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "駅まで歩いていこうか。",
+    "en": "Shall we walk to the station?",
+    "id": 188833,
+    "kana": "えきまであるいていこうか。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "駅までお供しましょう。",
+    "en": "I'll accompany you to the station.",
+    "id": 188861,
+    "kana": "えきまでおきょうしましょう。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "いつまでに必要ですか。",
+    "en": "How soon do you need it?",
+    "id": 228790,
+    "kana": "いつまでにひつようですか。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "６時まで待ちましょう。",
+    "en": "Let's wait until six o'clock.",
+    "id": 235040,
+    "kana": "ろくじまでまちましょう。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   }
+  ]
+ },
+ "mo": {
+  "particle": "も",
+  "offered": true,
+  "sentences": [
+   {
+    "ja": "誰も来なかった。",
+    "en": "Nobody came.",
+    "id": 5093,
+    "kana": "だれもこなかった。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "彼もそれを見た。",
+    "en": "He saw it also.",
+    "id": 98805,
+    "kana": "かれもそれをみた。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "私も元気ですよ。",
+    "en": "I'm fine too.",
+    "id": 152193,
+    "kana": "わたしもげんきですよ。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "何も忘れてない？",
+    "en": "Are you sure you haven't forgotten anything?",
+    "id": 187660,
+    "kana": "なにもわすれてない？",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "何も変わらない。",
+    "en": "That won't change anything.",
+    "id": 187662,
+    "kana": "なにもかわらない。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "何も問題はない。",
+    "en": "No problem at all!",
+    "id": 1277901,
+    "kana": "なにももんだいはない。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "何もしなかった。",
+    "en": "I didn't do anything.",
+    "id": 2125074,
+    "kana": "なにもしなかった。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "何も知りません。",
+    "en": "I don't know anything.",
+    "id": 2307043,
+    "kana": "なにもしりません。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "僕ももう大人だ。",
+    "en": "I'm an adult now as well.",
+    "id": 3366885,
+    "kana": "ぼくももうおとなだ。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "それもあり得る。",
+    "en": "It's possible.",
+    "id": 3496789,
+    "kana": "それもありえる。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "何もきかないで。",
+    "en": "Don't ask any questions.",
+    "id": 3572193,
+    "kana": "なにもきかないで。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "私も受けました。",
+    "en": "I also got it.",
+    "id": 4757719,
+    "kana": "わたしもうけました。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "私も信じてるよ。",
+    "en": "I also believe that.",
+    "id": 8842274,
+    "kana": "わたしもしんじてるよ。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "私もチェスやる。",
+    "en": "I play chess, too.",
+    "id": 8875139,
+    "kana": "わたしもチェスやる。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "何も感じないよ。",
+    "en": "I don't feel anything.",
+    "id": 9250747,
+    "kana": "なにもかんじないよ。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "私も気になるわ。",
+    "en": "I'm worried, too.",
+    "id": 9524561,
+    "kana": "わたしもきになるわ。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "私も疲れてます。",
+    "en": "I'm tired, too.",
+    "id": 9821323,
+    "kana": "わたしもつかれてます。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "私も疲れました。",
+    "en": "I'm tired, too.",
+    "id": 9821326,
+    "kana": "わたしもつかれました。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "棚には何もない。",
+    "en": "The shelves are empty.",
+    "id": 9974921,
+    "kana": "たなにはなにもない。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "誰も知らないよ。",
+    "en": "No one knows.",
+    "id": 10159677,
+    "kana": "だれもしらないよ。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "私もびっくりよ。",
+    "en": "I was surprised, too.",
+    "id": 10906718,
+    "kana": "わたしもびっくりよ。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "何もできないよ。",
+    "en": "I can't do anything.",
+    "id": 10911439,
+    "kana": "なにもできないよ。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "何もなかったよ。",
+    "en": "Nothing happened.",
+    "id": 10912677,
+    "kana": "なにもなかったよ。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "何も知らないの？",
+    "en": "Don't you know anything?",
+    "id": 11853542,
+    "kana": "なにもしらないの？",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "これもあなたの？",
+    "en": "Is this also yours?",
+    "id": 11871076,
+    "kana": "これもあなたの？",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "私も初心者です。",
+    "en": "I'm a beginner, too.",
+    "id": 12286957,
+    "kana": "わたしもしょしんしゃです。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "あれも気になる。",
+    "en": "I'm interested in that, too.",
+    "id": 13082994,
+    "kana": "あれもきになる。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "部屋に誰もいない。",
+    "en": "There isn't anyone in the room.",
+    "id": 84202,
+    "kana": "へやにだれもいない。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "誰にも分からない。",
+    "en": "No one can tell.",
+    "id": 136745,
+    "kana": "だれにもわからない。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "何も食べたくない。",
+    "en": "I don't feel like eating anything.",
+    "id": 158129,
+    "kana": "なにもたべたくない。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ "nado": {
+  "particle": "など",
+  "offered": true,
+  "sentences": [
+   {
+    "ja": "お茶などいかがでしょう。",
+    "en": "Would you like tea or something?",
+    "id": 1987791,
+    "kana": "おちゃなどいかがでしょう。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "２、４、６などは偶数です。",
+    "en": "Two, four, six, etc. are even numbers.",
+    "id": 235605,
+    "kana": "に、よん、ろくなどはぐうすうです。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "家にお米や缶詰などストックしてる？",
+    "en": "Do you stock things like rice and canned foods at home?",
+    "id": 10661517,
+    "kana": "いえにおべいやかんづめなどストックしてる？",
+    "blank": [
+     7,
+     9
+    ],
+    "kanaBlank": [
+     11,
+     13
+    ]
+   },
+   {
+    "ja": "味噌、納豆などの発酵食品は健康にいい。",
+    "en": "Fermented foods like miso and natto are good for your health.",
+    "id": 11045396,
+    "kana": "みそ、なっとうなどのはっこうしょくひんはけんこうにいい。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "彼らはリンゴ、みかん、卵などを売っている。",
+    "en": "They sell apples, oranges, eggs, and so on.",
+    "id": 97588,
+    "kana": "かれらはリンゴ、みかん、たまごなどをうっている。",
+    "blank": [
+     12,
+     14
+    ],
+    "kanaBlank": [
+     15,
+     17
+    ]
+   },
+   {
+    "ja": "聴衆の中には学生、教師、事務員などがいた。",
+    "en": "Among the audience, there were students, teachers, clerks, and so on.",
+    "id": 126073,
+    "kana": "ちょうしゅうのなかにはがくせい、きょうし、じむいんなどがいた。",
+    "blank": [
+     15,
+     17
+    ],
+    "kanaBlank": [
+     25,
+     27
+    ]
+   },
+   {
+    "ja": "私たちはサンドイッチやケーキなどを食べた。",
+    "en": "We ate sandwiches, cakes, and so on.",
+    "id": 166510,
+    "kana": "わたしたちはサンドイッチやケーキなどをたべた。",
+    "blank": [
+     14,
+     16
+    ],
+    "kanaBlank": [
+     16,
+     18
+    ]
+   },
+   {
+    "ja": "彼はライオンやゾウなどたくさんの動物を銃で撃った。",
+    "en": "He shot many lions, elephants, and other animals.",
+    "id": 2064061,
+    "kana": "かれはライオンやゾウなどたくさんのどうぶつをじゅうでうった。",
+    "blank": [
+     9,
+     11
+    ],
+    "kanaBlank": [
+     10,
+     12
+    ]
+   },
+   {
+    "ja": "私はサッカー、ラグビー、フットボールなどが好きです。",
+    "en": "I am fond of soccer, rugby, football, and so on.",
+    "id": 160664,
+    "kana": "わたしはサッカー、ラグビー、フットボールなどがすきです。",
+    "blank": [
+     18,
+     20
+    ],
+    "kanaBlank": [
+     20,
+     22
+    ]
+   },
+   {
+    "ja": "日本には美しい都市が山ほどある。たとえば京都や奈良など。",
+    "en": "Japan is full of beautiful cities. Kyoto and Nara, for example.",
+    "id": 3464951,
+    "kana": "にっぽんにはうつくしいとしがやまほどある。たとえばきょうとやならなど。",
+    "blank": [
+     25,
+     27
+    ],
+    "kanaBlank": [
+     32,
+     34
+    ]
+   },
+   {
+    "ja": "虫、自動車の排気ガス、台風など、苗木を害するものは多い。",
+    "en": "There are many things that harm young saplings, such as insects, car exhaust, and typhoons.",
+    "id": 11045501,
+    "kana": "むし、じどうしゃのはいきガス、たいふうなど、なえぎをがいするものはおおい。",
+    "blank": [
+     13,
+     15
+    ],
+    "kanaBlank": [
+     19,
+     21
+    ]
+   },
+   {
+    "ja": "アルジェリアから、フランスやスペインなどへ飛ぶことができる。",
+    "en": "From Algeria, you can fly to places like France and Spain.",
+    "id": 10906787,
+    "kana": "アルジェリアから、フランスやスペインなどへとぶことができる。",
+    "blank": [
+     18,
+     20
+    ],
+    "kanaBlank": [
+     18,
+     20
+    ]
+   },
+   {
+    "ja": "コーヒーやお茶などは、どんな方に贈っても喜ばれるギフトです。",
+    "en": "Things like tea and coffee make great gifts for anyone.",
+    "id": 11639998,
+    "kana": "コーヒーやおちゃなどは、どんなほうにおくってもよろこばれるギフトです。",
+    "blank": [
+     7,
+     9
+    ],
+    "kanaBlank": [
+     8,
+     10
+    ]
+   },
+   {
+    "ja": "小さな声でも話すな。まして、大きな声で話すなど、もってのほかだ。",
+    "en": "Don't whisper, let alone speak.",
+    "id": 77167,
+    "kana": "ちいさなこえでもはなすな。まして、おおきなこえではなすなど、もってのほかだ。",
+    "blank": [
+     21,
+     23
+    ],
+    "kanaBlank": [
+     27,
+     29
+    ]
+   },
+   {
+    "ja": "海岸近くで揺れを感じたら、すぐに高台などの安全な場所に避難しましょう。",
+    "en": "If you feel a tremor near the coast, evacuate immediately to high ground or another safe location.",
+    "id": 2677952,
+    "kana": "かいがんちかくでゆれをかんじたら、すぐにたかだいなどのあんぜんなばしょにひなんしましょう。",
+    "blank": [
+     18,
+     20
+    ],
+    "kanaBlank": [
+     24,
+     26
+    ]
+   },
+   {
+    "ja": "嘘などつくもんか。",
+    "en": "I won't lie.",
+    "id": 3507342,
+    "kana": "うそなどつくもんか。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "彼は嘘など言わない。",
+    "en": "He doesn't tell lies.",
+    "id": 109811,
+    "kana": "かれはうそなどいわない。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "完璧なものなどない。",
+    "en": "Nothing's perfect.",
+    "id": 12957183,
+    "kana": "かんぺきなものなどない。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "散歩に行く気など無い。",
+    "en": "I have no mind to go for a walk.",
+    "id": 156645,
+    "kana": "さんぽにいくきなどない。",
+    "blank": [
+     6,
+     8
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "私は英雄などではない。",
+    "en": "I'm not a hero.",
+    "id": 3507377,
+    "kana": "わたしはえいゆうなどではない。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     8,
+     10
+    ]
+   },
+   {
+    "ja": "トムは後悔などしない。",
+    "en": "Tom has no regrets.",
+    "id": 8848212,
+    "kana": "トムはこうかいなどしない。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "私には悩みなど何もない。",
+    "en": "I don't have a care in the world.",
+    "id": 1186801,
+    "kana": "わたしにはなやみなどなにもない。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     10
+    ]
+   },
+   {
+    "ja": "なぜ嘘などついたのですか？",
+    "en": "Why did you lie?",
+    "id": 3468468,
+    "kana": "なぜうそなどついたのですか？",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     4,
+     6
+    ]
+   },
+   {
+    "ja": "トムのことなど気にするな。",
+    "en": "Ignore Tom.",
+    "id": 3488410,
+    "kana": "トムのことなどきにするな。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "ダメな人間など存在しない。",
+    "en": "There's no such thing as a bad person.",
+    "id": 8467994,
+    "kana": "ダメなにんげんなどそんざいしない。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "国民が頑張る必要などない。",
+    "en": "No need for civilians to work hard.",
+    "id": 10995310,
+    "kana": "こくみんががんばるひつようなどない。",
+    "blank": [
+     8,
+     10
+    ],
+    "kanaBlank": [
+     13,
+     15
+    ]
+   },
+   {
+    "ja": "昔は出版の自由などなかった。",
+    "en": "There used to be no freedom of the press.",
+    "id": 142387,
+    "kana": "むかしはしゅっぱんのじゆうなどなかった。",
+    "blank": [
+     7,
+     9
+    ],
+    "kanaBlank": [
+     13,
+     15
+    ]
+   },
+   {
+    "ja": "野郎とキスしたことなどない。",
+    "en": "I have never kissed a guy before.",
+    "id": 12700777,
+    "kana": "やろうとキスしたことなどない。",
+    "blank": [
+     9,
+     11
+    ],
+    "kanaBlank": [
+     10,
+     12
+    ]
+   },
+   {
+    "ja": "愛のない人生など全く無意味だ。",
+    "en": "Life without love is just totally pointless.",
+    "id": 5015,
+    "kana": "あいのないじんせいなどまったくむいみだ。",
+    "blank": [
+     6,
+     8
+    ],
+    "kanaBlank": [
+     9,
+     11
+    ]
+   },
+   {
+    "ja": "誤植のない本などほとんどない。",
+    "en": "There are few books that have no misprints.",
+    "id": 2436265,
+    "kana": "ごしょくのないほんなどほとんどない。",
+    "blank": [
+     6,
+     8
+    ],
+    "kanaBlank": [
+     9,
+     11
+    ]
+   }
+  ]
+ },
+ "ne": {
+  "particle": "ね",
+  "offered": true,
+  "sentences": [
+   {
+    "ja": "彼は冷静ですね。",
+    "en": "He is cool, isn't he?",
+    "id": 98914,
+    "kana": "かれはれいせいですね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   },
+   {
+    "ja": "大きくなったね。",
+    "en": "How you've grown!",
+    "id": 137759,
+    "kana": "おおきくなったね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "相変わらずだね。",
+    "en": "You never change, do you?",
+    "id": 140423,
+    "kana": "あいかわらずだね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "上出来でしたね。",
+    "en": "You have done a very good job.",
+    "id": 146215,
+    "kana": "じょうできでしたね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "私は遅刻ですね。",
+    "en": "I'm late, aren't I?",
+    "id": 155108,
+    "kana": "わたしはちこくですね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   },
+   {
+    "ja": "行きたいですね。",
+    "en": "I'd like to go.",
+    "id": 173407,
+    "kana": "いきたいですね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "見てられないね。",
+    "en": "I can't stand to watch you.",
+    "id": 175170,
+    "kana": "みてられないね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "君は本の虫だね。",
+    "en": "You're a bookworm.",
+    "id": 176874,
+    "kana": "きみはほんのむしだね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   },
+   {
+    "ja": "熱はないですね。",
+    "en": "You don't have a temperature.",
+    "id": 177017,
+    "kana": "ねつはないですね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "とても大きいね。",
+    "en": "They are very big.",
+    "id": 200577,
+    "kana": "とてもおおきいね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "それは困ったね。",
+    "en": "That's too bad.",
+    "id": 205194,
+    "kana": "それはこまったね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "いい天気ですね。",
+    "en": "It's a beautiful day!",
+    "id": 229331,
+    "kana": "いいてんきですね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "いい考えですね。",
+    "en": "That's a good idea!",
+    "id": 229362,
+    "kana": "いいかんがえですね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "いいコートだね。",
+    "en": "That's a nice coat.",
+    "id": 229407,
+    "kana": "いいコートだね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "高い建物ですね。",
+    "en": "That is a high building, is it not?",
+    "id": 229710,
+    "kana": "たかいたてものですね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   },
+   {
+    "ja": "じゃあ、またね。",
+    "en": "I'll see you later.",
+    "id": 941192,
+    "kana": "じゃあ、またね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "忙しそうですね。",
+    "en": "You look busy.",
+    "id": 1059956,
+    "kana": "いそがしそうですね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "天気、悪いよね。",
+    "en": "The weather's bad, isn't it?",
+    "id": 1167506,
+    "kana": "てんき、わるいよね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "斬新な意見だね。",
+    "en": "That's an original idea.",
+    "id": 3559194,
+    "kana": "ざんしんないけんだね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   },
+   {
+    "ja": "それは残念だね。",
+    "en": "That's too bad.",
+    "id": 4591666,
+    "kana": "それはざんねんだね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "そう、みたいね。",
+    "en": "It looks like that, huh?",
+    "id": 4870340,
+    "kana": "そう、みたいね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "疑わしいですね。",
+    "en": "It's doubtful.",
+    "id": 8533505,
+    "kana": "うたがわしいですね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "彼女は小さいね。",
+    "en": "She's small.",
+    "id": 8660376,
+    "kana": "かのじょはちいさいね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   },
+   {
+    "ja": "外、暑そうだね。",
+    "en": "It looks hot outside.",
+    "id": 8879414,
+    "kana": "そと、あつそうだね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "よく見つけたね。",
+    "en": "Good catch.",
+    "id": 8916459,
+    "kana": "よくみつけたね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "よく気付いたね！",
+    "en": "Good catch!",
+    "id": 8916462,
+    "kana": "よくきづいたね！",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "彼はのんきだね。",
+    "en": "He is easygoing.",
+    "id": 8933544,
+    "kana": "かれはのんきだね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "彼女、太ったね。",
+    "en": "She gained weight.",
+    "id": 9028528,
+    "kana": "かのじょ、ふとったね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   },
+   {
+    "ja": "トム、太ったね。",
+    "en": "Tom gained weight.",
+    "id": 9028539,
+    "kana": "トム、ふとったね。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "何とかなるよね？",
+    "en": "It's going to be all right, isn't it?",
+    "id": 9030431,
+    "kana": "なんとかなるよね？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   }
+  ]
+ },
+ "ni": {
+  "particle": "に",
+  "offered": true,
+  "sentences": [
+   {
+    "ja": "家に来ませんか。",
+    "en": "Why don't you come visit us?",
+    "id": 4856,
+    "kana": "いえにきませんか。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "どこにいますか？",
+    "en": "Where are you?",
+    "id": 5319,
+    "kana": "どこにいますか？",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "僕は家にいるよ。",
+    "en": "I'll stay home.",
+    "id": 81982,
+    "kana": "ぼくはいえにいるよ。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "彼は店に行った。",
+    "en": "He's gone to the shops.",
+    "id": 101917,
+    "kana": "かれはみせにいった。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "彼は駅に着いた。",
+    "en": "He arrived at the station.",
+    "id": 109599,
+    "kana": "かれはえきについた。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "彼の後ろにいる。",
+    "en": "I'm behind him.",
+    "id": 117484,
+    "kana": "かれのうしろにいる。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "彼が最初に来た。",
+    "en": "He was the first to come.",
+    "id": 120345,
+    "kana": "かれがさいしょにきた。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "鳥になりたいな。",
+    "en": "I wish I were a bird.",
+    "id": 125811,
+    "kana": "とりになりたいな。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "地下鉄に乗ろう。",
+    "en": "Let's take the subway.",
+    "id": 127015,
+    "kana": "ちかてつにのろう。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "先日彼に会った。",
+    "en": "I met him the other day.",
+    "id": 141448,
+    "kana": "せんじつかれにあった。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "私は彼に会った。",
+    "en": "I saw him.",
+    "id": 154185,
+    "kana": "わたしはかれにあった。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "私は公園に行く。",
+    "en": "I go to the park.",
+    "id": 157179,
+    "kana": "わたしはこうえんにいく。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "私は家にいます。",
+    "en": "I am at home.",
+    "id": 158047,
+    "kana": "わたしはいえにいます。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "私は1時に寝た。",
+    "en": "I went to bed at one o'clock.",
+    "id": 162060,
+    "kana": "わたしはいちじにねた。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "今駅に着いたわ。",
+    "en": "We just arrived at the station.",
+    "id": 172532,
+    "kana": "いまえきについたわ。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "金持ちになった。",
+    "en": "He became rich.",
+    "id": 179668,
+    "kana": "かねもちになった。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "一緒に行かない？",
+    "en": "Do you want to come along?",
+    "id": 190532,
+    "kana": "いっしょにいかない？",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "一緒に行きます。",
+    "en": "I'm coming with you.",
+    "id": 190548,
+    "kana": "いっしょにいきます。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "すぐに行きます。",
+    "en": "I'm coming at once.",
+    "id": 214893,
+    "kana": "すぐにいきます。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "すぐここに来い。",
+    "en": "Come here at once.",
+    "id": 214984,
+    "kana": "すぐここにこい。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "うちに来ないか。",
+    "en": "Won't you come over to my place?",
+    "id": 228243,
+    "kana": "うちにこないか。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "８時に起こして。",
+    "en": "Get me up at eight.",
+    "id": 234935,
+    "kana": "はちじにおこして。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "８階にあります。",
+    "en": "It's on the eighth floor.",
+    "id": 234951,
+    "kana": "はちかいにあります。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "３時にしようよ。",
+    "en": "Let's make it three.",
+    "id": 235320,
+    "kana": "さんじにしようよ。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "僕は車にいます。",
+    "en": "I'm in the car.",
+    "id": 724659,
+    "kana": "ぼくはくるまにいます。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "町に来ましたか？",
+    "en": "Did you come to town?",
+    "id": 882523,
+    "kana": "まちにきましたか？",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "海外に行きたい。",
+    "en": "I want to go abroad.",
+    "id": 1200846,
+    "kana": "かいがいにいきたい。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "馬に乗りなさい。",
+    "en": "Get on the horse.",
+    "id": 1273309,
+    "kana": "うまにのりなさい。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "家に帰らなきゃ。",
+    "en": "I have to go home.",
+    "id": 1323430,
+    "kana": "いえにかえらなきゃ。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "六時には戻るよ。",
+    "en": "I'll be back at six.",
+    "id": 1504934,
+    "kana": "ろくじにはもどるよ。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   }
+  ]
+ },
+ "no": {
+  "particle": "の",
+  "offered": true,
+  "sentences": [
+   {
+    "ja": "ここから遠いの？",
+    "en": "Is it far from here?",
+    "id": 5055,
+    "kana": "ここからとおいの？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "あなたの名前は？",
+    "en": "What is your name?",
+    "id": 5061,
+    "kana": "あなたのなまえは？",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "勉強は難しいの？",
+    "en": "Is the school work hard?",
+    "id": 83293,
+    "kana": "べんきょうはむずかしいの？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     11,
+     12
+    ]
+   },
+   {
+    "ja": "彼女の髪は短い。",
+    "en": "She has short hair.",
+    "id": 94068,
+    "kana": "かのじょのかみはみじかい。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "彼はいくつなの？",
+    "en": "How old is he?",
+    "id": 114689,
+    "kana": "かれはいくつなの？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "彼の靴は茶色だ。",
+    "en": "His shoes are brown.",
+    "id": 117753,
+    "kana": "かれのくつはちゃいろだ。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "知らなかったの？",
+    "en": "Didn't you know that?",
+    "id": 127078,
+    "kana": "しらなかったの？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "誰を待ってるの？",
+    "en": "Who are you waiting for?",
+    "id": 127458,
+    "kana": "だれをまってるの？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "誰がそう思うの？",
+    "en": "Who thinks so?",
+    "id": 137003,
+    "kana": "だれがそうおもうの？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "彼を招待したの？",
+    "en": "Did you invite him?",
+    "id": 146448,
+    "kana": "かれをしょうたいしたの？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     10,
+     11
+    ]
+   },
+   {
+    "ja": "私の妹は有名だ。",
+    "en": "My sister is famous.",
+    "id": 162593,
+    "kana": "わたしのいもうとはゆうめいだ。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "私の眼鏡はどこ？",
+    "en": "Where are my glasses?",
+    "id": 163890,
+    "kana": "わたしのめがねはどこ？",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "私のかばんです。",
+    "en": "This is my bag.",
+    "id": 164225,
+    "kana": "わたしのかばんです。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "君はどうするの？",
+    "en": "What are you doing?",
+    "id": 177640,
+    "kana": "きみはどうするの？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "うれしくないの？",
+    "en": "Aren't you happy?",
+    "id": 177896,
+    "kana": "うれしくないの？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "何時に始まるの？",
+    "en": "What time does it start?",
+    "id": 187440,
+    "kana": "なんじにはじまるの？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "何ていう曲なの？",
+    "en": "What's the name of this tune?",
+    "id": 187808,
+    "kana": "なにていうきょくなの？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   },
+   {
+    "ja": "何でわたしなの？",
+    "en": "Why me?",
+    "id": 187820,
+    "kana": "なんでわたしなの？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "何が言いたいの？",
+    "en": "What are you implying?",
+    "id": 187971,
+    "kana": "なにがいいたいの？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "何が起こったの？",
+    "en": "What happened?",
+    "id": 188031,
+    "kana": "なにがおこったの？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "音楽が好きなの？",
+    "en": "Are you fond of music?",
+    "id": 188300,
+    "kana": "おんがくがすきなの？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "もう終わったの？",
+    "en": "Are you through yet?",
+    "id": 194167,
+    "kana": "もうおわったの？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "なんて言ったの？",
+    "en": "What did you say?",
+    "id": 198891,
+    "kana": "なんていったの？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "なに噛んでるの？",
+    "en": "What are you crunching on?",
+    "id": 199091,
+    "kana": "なにかんでるの？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "なぜいけないの？",
+    "en": "Why not?",
+    "id": 199266,
+    "kana": "なぜいけないの？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "どうして私なの？",
+    "en": "Why me?",
+    "id": 201455,
+    "kana": "どうしてわたしなの？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "この道でいいの？",
+    "en": "Am I on the right road?",
+    "id": 220313,
+    "kana": "このみちでいいの？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "いつ働いてるの？",
+    "en": "When do you work?",
+    "id": 228623,
+    "kana": "いつはたらいてるの？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "いつ出発するの？",
+    "en": "When are you off?",
+    "id": 228639,
+    "kana": "いつしゅっぱつするの？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   },
+   {
+    "ja": "いつ結婚するの？",
+    "en": "When are you going to say, I do?",
+    "id": 228667,
+    "kana": "いつけっこんするの？",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   }
+  ]
+ },
+ "o": {
+  "particle": "を",
+  "offered": true,
+  "sentences": [
+   {
+    "ja": "野菜を食べたら？",
+    "en": "Why don't you eat some vegetables?",
+    "id": 5160,
+    "kana": "やさいをたべたら？",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "彼女は私を見た。",
+    "en": "She looked at me.",
+    "id": 89275,
+    "kana": "かのじょはわたしをみた。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "彼もそれを見た。",
+    "en": "He saw it also.",
+    "id": 98805,
+    "kana": "かれもそれをみた。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "本を読み続けた。",
+    "en": "I continued reading the book.",
+    "id": 123362,
+    "kana": "ほんをよみつづけた。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "昼食を食べよう。",
+    "en": "Let's have lunch.",
+    "id": 126378,
+    "kana": "ちゅうしょくをたべよう。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "黒板を見なさい。",
+    "en": "Look at the blackboard.",
+    "id": 172973,
+    "kana": "こくばんをみなさい。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "何を飲みますか。",
+    "en": "What will you have to drink?",
+    "id": 187577,
+    "kana": "なにをのみますか。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "それを見せてよ。",
+    "en": "Let me have a look at it.",
+    "id": 204605,
+    "kana": "それをみせてよ。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "これを買います。",
+    "en": "I'll take it.",
+    "id": 217615,
+    "kana": "これをかいます。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "お酒を飲もうよ。",
+    "en": "Let's have sake.",
+    "id": 227035,
+    "kana": "おさけをのもうよ。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "あの建物を見て。",
+    "en": "Look at that building.",
+    "id": 231063,
+    "kana": "あのたてものをみて。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "彼は道を渡った。",
+    "en": "He crossed the street.",
+    "id": 2252792,
+    "kana": "かれはみちをわたった。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "馬は草を食べる。",
+    "en": "Horses eat grass.",
+    "id": 2354089,
+    "kana": "うまはくさをたべる。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "今夜トムを見た。",
+    "en": "I saw Tom tonight.",
+    "id": 2784792,
+    "kana": "こんやトムをみた。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "トムを見つけて。",
+    "en": "Find Tom.",
+    "id": 3573587,
+    "kana": "トムをみつけて。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "みんな夢を見る。",
+    "en": "Everyone dreams.",
+    "id": 7486097,
+    "kana": "みんなゆめをみる。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "トムは何を買う？",
+    "en": "What's Tom buying?",
+    "id": 7577218,
+    "kana": "トムはなにをかう？",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "ピザを食べよう。",
+    "en": "Let's eat pizza.",
+    "id": 8075137,
+    "kana": "ピザをたべよう。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "豆腐を食べます。",
+    "en": "I eat tofu.",
+    "id": 8534154,
+    "kana": "とうふをたべます。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "象は草を食べる。",
+    "en": "Elephants eat grass.",
+    "id": 8579807,
+    "kana": "ぞうはくさをたべる。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "早く。外を見て！",
+    "en": "Quick. Look outside!",
+    "id": 8634757,
+    "kana": "はやく。そとをみて！",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "苺を食べてたよ。",
+    "en": "I was eating some strawberries.",
+    "id": 8637304,
+    "kana": "いちごをたべてたよ。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "彼は左右を見た。",
+    "en": "He looked left and right.",
+    "id": 8693841,
+    "kana": "かれはさゆうをみた。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "家を買いたいな。",
+    "en": "I want to buy a house.",
+    "id": 8728757,
+    "kana": "いえをかいたいな。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "梨を食べたんだ。",
+    "en": "I ate a pear.",
+    "id": 9162491,
+    "kana": "なしをたべたんだ。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "ネズミを見たの。",
+    "en": "I saw a mouse.",
+    "id": 9995028,
+    "kana": "ネズミをみたの。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "緑茶を飲んだよ。",
+    "en": "I drank some green tea.",
+    "id": 10134455,
+    "kana": "りょくちゃをのんだよ。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "あの夕日を見て。",
+    "en": "Look at the setting sun.",
+    "id": 10148209,
+    "kana": "あのゆうひをみて。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "猫は鼠を食べる。",
+    "en": "The cat eats mice.",
+    "id": 10458205,
+    "kana": "ねこはねずみをたべる。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "薬を飲みなさい。",
+    "en": "Take your medicine.",
+    "id": 10473141,
+    "kana": "くすりをのみなさい。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   }
+  ]
+ },
+ "sae": {
+  "particle": "さえ",
+  "offered": true,
+  "sentences": [
+   {
+    "ja": "雨がやみさえすればなあ。",
+    "en": "If only the rain would stop.",
+    "id": 189829,
+    "kana": "あめがやみさえすればなあ。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "そして十分な水さえない。",
+    "en": "And there is not even enough water.",
+    "id": 213496,
+    "kana": "そしてじゅうぶんなみずさえない。",
+    "blank": [
+     7,
+     9
+    ],
+    "kanaBlank": [
+     11,
+     13
+    ]
+   },
+   {
+    "ja": "名前さえ言わないつもり？",
+    "en": "Aren't you even going to tell me your name?",
+    "id": 10135988,
+    "kana": "なまえさえいわないつもり？",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "水がありさえすればいい。",
+    "en": "All we need is water.",
+    "id": 10516148,
+    "kana": "みずがありさえすればいい。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "子供でさえもそれはわかる。",
+    "en": "Even a child can understand that.",
+    "id": 168690,
+    "kana": "こどもでさえもそれはわかる。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     4,
+     6
+    ]
+   },
+   {
+    "ja": "ただ待ってさえいればいい。",
+    "en": "All you have to do is to wait.",
+    "id": 177667,
+    "kana": "ただまってさえいればいい。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "雨がやんでくれさえしたら。",
+    "en": "If only the rain would stop.",
+    "id": 189817,
+    "kana": "あめがやんでくれさえしたら。",
+    "blank": [
+     7,
+     9
+    ],
+    "kanaBlank": [
+     8,
+     10
+    ]
+   },
+   {
+    "ja": "君は彼に従ってさえいればいい。",
+    "en": "You only have to follow him.",
+    "id": 2226031,
+    "kana": "きみはかれにしたがってさえいればいい。",
+    "blank": [
+     7,
+     9
+    ],
+    "kanaBlank": [
+     11,
+     13
+    ]
+   },
+   {
+    "ja": "暇さえあれば、本を読んでます。",
+    "en": "In my spare time, I enjoy reading.",
+    "id": 11682515,
+    "kana": "ひまさえあれば、ほんをよんでます。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "父は暇さえあれば釣りに行きます。",
+    "en": "Dad goes fishing whenever he's free.",
+    "id": 84628,
+    "kana": "ちちはひまさえあればつりにいきます。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "彼は自分の名前さえ書けなかった。",
+    "en": "The man couldn't so much as write his own name.",
+    "id": 104837,
+    "kana": "かれはじぶんのなまえさえかけなかった。",
+    "blank": [
+     7,
+     9
+    ],
+    "kanaBlank": [
+     10,
+     12
+    ]
+   },
+   {
+    "ja": "天気さえ良ければ明日出発します。",
+    "en": "I'll leave tomorrow, weather permitting.",
+    "id": 125133,
+    "kana": "てんきさえよければあしたしゅっぱつします。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "英語の試験さえなければいいのに。",
+    "en": "If only we didn't have to take a test in English.",
+    "id": 189183,
+    "kana": "えいごのしけんさえなければいいのに。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "フランス語が話せさえすればなあ。",
+    "en": "If only I could speak French.",
+    "id": 196987,
+    "kana": "ふらんすごがはなせさえすればなあ。",
+    "blank": [
+     8,
+     10
+    ],
+    "kanaBlank": [
+     9,
+     11
+    ]
+   },
+   {
+    "ja": "ただ彼を信じさえすればいいのだ。",
+    "en": "You have only to believe him.",
+    "id": 203609,
+    "kana": "ただかれをしんじさえすればいいのだ。",
+    "blank": [
+     6,
+     8
+    ],
+    "kanaBlank": [
+     8,
+     10
+    ]
+   },
+   {
+    "ja": "コツさえ覚えれば、朝飯前ですよ。",
+    "en": "It's a snap once you get the hang of it.",
+    "id": 224132,
+    "kana": "コツさえおぼえれば、あさめしまえですよ。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "雨がやみさえすればいいのになあ。",
+    "en": "If only it would stop raining!",
+    "id": 237033,
+    "kana": "あめがやみさえすればいいのになあ。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "先生でさえその問題は解けなかった。",
+    "en": "Even the teacher could not solve the problem.",
+    "id": 141762,
+    "kana": "せんせいでさえそのもんだいはとけなかった。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "彼はあなたの名前さえ知らないのよ。",
+    "en": "He doesn't even know your name.",
+    "id": 10565525,
+    "kana": "かれはあなたのなまえさえしらないのよ。",
+    "blank": [
+     8,
+     10
+    ],
+    "kanaBlank": [
+     10,
+     12
+    ]
+   },
+   {
+    "ja": "自分さえよければそれでいいわけね。",
+    "en": "You only care about yourself.",
+    "id": 11574478,
+    "kana": "じぶんさえよければそれでいいわけね。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "姉は暇さえあれば体重を量っています。",
+    "en": "My sister is always weighing herself.",
+    "id": 168911,
+    "kana": "あねはひまさえあればたいじゅうをはかっています。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "その男は自分の名前さえ書けなかった。",
+    "en": "The man couldn't so much as write his own name.",
+    "id": 208041,
+    "kana": "そのおとこはじぶんのなまえさえかけなかった。",
+    "blank": [
+     9,
+     11
+    ],
+    "kanaBlank": [
+     13,
+     15
+    ]
+   },
+   {
+    "ja": "君は指示に従ってさえいればいいのです。",
+    "en": "You have only to follow the directions.",
+    "id": 177250,
+    "kana": "きみはしじにしたがってさえいればいいのです。",
+    "blank": [
+     8,
+     10
+    ],
+    "kanaBlank": [
+     11,
+     13
+    ]
+   },
+   {
+    "ja": "焼きたてパンとコーヒーさえあれば幸せ。",
+    "en": "As long as I have fresh bread and coffee I'm content.",
+    "id": 8602044,
+    "kana": "やきたてパンとコーヒーさえあればしあわせ。",
+    "blank": [
+     11,
+     13
+    ],
+    "kanaBlank": [
+     11,
+     13
+    ]
+   },
+   {
+    "ja": "お前のアドバイスを聞いてさえおけばな。",
+    "en": "If only I had taken your advice.",
+    "id": 10629313,
+    "kana": "おまえのアドバイスをきいてさえおけばな。",
+    "blank": [
+     12,
+     14
+    ],
+    "kanaBlank": [
+     13,
+     15
+    ]
+   },
+   {
+    "ja": "あなたさえよければ、私はかまいませんよ。",
+    "en": "It's OK with me if it's OK with you.",
+    "id": 233898,
+    "kana": "あなたさえよければ、わたしはかまいませんよ。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "トムは自分の名前さえ書くことが出来ない。",
+    "en": "Tom can't even write his own name.",
+    "id": 1413063,
+    "kana": "トムはじぶんのなまえさえかくことができない。",
+    "blank": [
+     8,
+     10
+    ],
+    "kanaBlank": [
+     10,
+     12
+    ]
+   },
+   {
+    "ja": "とにかく雨さえ止めば、出かけられるだろう。",
+    "en": "Anyway, if it just stops raining, then we might be able to go out.",
+    "id": 200457,
+    "kana": "とにかくあめさえやめば、でかけられるだろう。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "自分さえよければいいって考え方が一番嫌い。",
+    "en": "The mindset that \"It's OK as long as I'm OK.\" is the one I hate the most.",
+    "id": 3131932,
+    "kana": "じぶんさえよければいいってかんがえかたがいちばんぎらい。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "ここに名前と住所を書きさえすればいいんだ。",
+    "en": "All you have to do is to write your name and address here.",
+    "id": 11609766,
+    "kana": "ここになまえとじゅうしょをかきさえすればいいんだ。",
+    "blank": [
+     11,
+     13
+    ],
+    "kanaBlank": [
+     15,
+     17
+    ]
+   }
+  ]
+ },
+ "shika": {
+  "particle": "しか",
+  "offered": true,
+  "sentences": [
+   {
+    "ja": "金は少ししかない。",
+    "en": "I have little money.",
+    "id": 179727,
+    "kana": "きんはすこししかない。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "私しか居ないのか？",
+    "en": "Am I alone here?",
+    "id": 2353997,
+    "kana": "わたししかいないのか？",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "あと1日しかない。",
+    "en": "There's only a day left.",
+    "id": 2464847,
+    "kana": "あといちにちしかない。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "夢でしかなかった。",
+    "en": "It was only a dream.",
+    "id": 9529087,
+    "kana": "ゆめでしかなかった。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "霧しか見えなかった。",
+    "en": "We could see nothing but fog.",
+    "id": 10540443,
+    "kana": "きりしかみえなかった。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "2時間しかないんだ。",
+    "en": "I only have two hours.",
+    "id": 11052188,
+    "kana": "にじかんしかないんだ。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     4,
+     6
+    ]
+   },
+   {
+    "ja": "友人は少ししかいない。",
+    "en": "I have few friends.",
+    "id": 79351,
+    "kana": "ゆうじんはすこししかいない。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     10
+    ]
+   },
+   {
+    "ja": "彼は果物しか食べない。",
+    "en": "He eats nothing more than fruit.",
+    "id": 109209,
+    "kana": "かれはくだものしかたべない。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "千円しか持ってません。",
+    "en": "I have no more than one thousand yen.",
+    "id": 155443,
+    "kana": "せんえんしかもってません。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     4,
+     6
+    ]
+   },
+   {
+    "ja": "トムには尊敬しかない。",
+    "en": "I have nothing but respect for Tom.",
+    "id": 10908941,
+    "kana": "トムにはそんけいしかない。",
+    "blank": [
+     6,
+     8
+    ],
+    "kanaBlank": [
+     8,
+     10
+    ]
+   },
+   {
+    "ja": "自分でやるしかないよ。",
+    "en": "You'll have to do that on your own.",
+    "id": 11752934,
+    "kana": "じぶんでやるしかないよ。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "ここでしか買えないよ。",
+    "en": "You can only buy it here.",
+    "id": 11839587,
+    "kana": "ここでしかかえないよ。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "女の子しかいなかった。",
+    "en": "There were only girls.",
+    "id": 12882301,
+    "kana": "おんなのこしかいなかった。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "若い時は、一度しかない。",
+    "en": "You are only young once.",
+    "id": 148817,
+    "kana": "わかいときは、いちどしかない。",
+    "blank": [
+     7,
+     9
+    ],
+    "kanaBlank": [
+     10,
+     12
+    ]
+   },
+   {
+    "ja": "座って待つしかなかった。",
+    "en": "There was no choice but to sit and wait.",
+    "id": 170846,
+    "kana": "すわってまつしかなかった。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "ここには６人しかいない。",
+    "en": "There are no more than six persons here.",
+    "id": 224466,
+    "kana": "ここにはろくにんしかいない。",
+    "blank": [
+     6,
+     8
+    ],
+    "kanaBlank": [
+     8,
+     10
+    ]
+   },
+   {
+    "ja": "五千円しか持っていない。",
+    "en": "I have only five thousand yen.",
+    "id": 1174262,
+    "kana": "ごせんえんしかもっていない。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "行くしかなかったんだよ。",
+    "en": "I had no choice but to go.",
+    "id": 9118444,
+    "kana": "いくしかなかったんだよ。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "ベッドは１つしかないよ。",
+    "en": "There's only one bed.",
+    "id": 10481824,
+    "kana": "ベッドはひとつしかないよ。",
+    "blank": [
+     6,
+     8
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "彼を待つしかないんです。",
+    "en": "We have to wait for him.",
+    "id": 10638045,
+    "kana": "かれをまつしかないんです。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "この文書は１部しかない。",
+    "en": "There's only one copy of this document.",
+    "id": 10906810,
+    "kana": "このぶんしょはいちぶしかない。",
+    "blank": [
+     7,
+     9
+    ],
+    "kanaBlank": [
+     10,
+     12
+    ]
+   },
+   {
+    "ja": "コーシャしか食べません。",
+    "en": "I only eat kosher food.",
+    "id": 12268047,
+    "kana": "コーシャしかたべません。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     4,
+     6
+    ]
+   },
+   {
+    "ja": "トムは果物しか食べない。",
+    "en": "Tom eats nothing but fruit.",
+    "id": 12356046,
+    "kana": "トムはくだものしかたべない。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "ハイライトしか見てない。",
+    "en": "I only watched the highlights.",
+    "id": 12725692,
+    "kana": "ハイライトしかみてない。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "快楽しか求めない人もいる。",
+    "en": "Some people pursue only pleasure.",
+    "id": 185166,
+    "kana": "かいらくしかもとめないひともいる。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     4,
+     6
+    ]
+   },
+   {
+    "ja": "うちには小さな庭しかない。",
+    "en": "We have only a small garden.",
+    "id": 228245,
+    "kana": "うちにはちいさなにわしかない。",
+    "blank": [
+     8,
+     10
+    ],
+    "kanaBlank": [
+     10,
+     12
+    ]
+   },
+   {
+    "ja": "我々にはあと三日しかない。",
+    "en": "We've only got three days left.",
+    "id": 4067856,
+    "kana": "われわれにはあとさんにちしかない。",
+    "blank": [
+     8,
+     10
+    ],
+    "kanaBlank": [
+     12,
+     14
+    ]
+   },
+   {
+    "ja": "ここには数日間しかいない。",
+    "en": "I'm only here for a couple of days.",
+    "id": 8584541,
+    "kana": "ここにはすうにちかんしかいない。",
+    "blank": [
+     7,
+     9
+    ],
+    "kanaBlank": [
+     10,
+     12
+    ]
+   },
+   {
+    "ja": "フランス語しか知らないの。",
+    "en": "French is the only language I know.",
+    "id": 9748980,
+    "kana": "ふらんすごしかしらないの。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "４人しか試験に出なかった。",
+    "en": "Only four people showed up for the exam.",
+    "id": 10181541,
+    "kana": "よんにんしかしけんにでなかった。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     4,
+     6
+    ]
+   }
+  ]
+ },
+ "to": {
+  "particle": "と",
+  "offered": true,
+  "sentences": [
+   {
+    "ja": "彼は来ると思う。",
+    "en": "I think he'll come.",
+    "id": 99142,
+    "kana": "かれはくるとおもう。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "彼は誰だと思う？",
+    "en": "Who do you think he is?",
+    "id": 102306,
+    "kana": "かれはだれだとおもう？",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "晴れだと思うよ。",
+    "en": "I think it will be sunny.",
+    "id": 143025,
+    "kana": "はれだとおもうよ。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "俺はいいと思う。",
+    "en": "I think it's OK.",
+    "id": 188379,
+    "kana": "おれはいいとおもう。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "ないと思うけど。",
+    "en": "I don't think so.",
+    "id": 199355,
+    "kana": "ないとおもうけど。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "誰が勝つと思う？",
+    "en": "Who do you think will win?",
+    "id": 3169758,
+    "kana": "だれがかつとおもう？",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "うんと言ってよ。",
+    "en": "Just say yes.",
+    "id": 3506579,
+    "kana": "うんといってよ。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "美味しいと思う。",
+    "en": "I think this tastes good.",
+    "id": 8635926,
+    "kana": "おいしいとおもう。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "地震かと思った。",
+    "en": "I thought it was an earthquake.",
+    "id": 8802864,
+    "kana": "じしんかとおもった。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "遅れると思うよ。",
+    "en": "I think I'll be late.",
+    "id": 8887768,
+    "kana": "おくれるとおもうよ。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "晴れると思うよ。",
+    "en": "I think it'll be sunny.",
+    "id": 9682682,
+    "kana": "はれるとおもうよ。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "いくらだと思う？",
+    "en": "Can you guess the price?",
+    "id": 9813714,
+    "kana": "いくらだとおもう？",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "熱があると思う。",
+    "en": "I think I have a fever.",
+    "id": 10015361,
+    "kana": "ねつがあるとおもう。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "トムと遊びたい？",
+    "en": "Do you want to play with Tom?",
+    "id": 10593098,
+    "kana": "トムとあそびたい？",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "正しいと思うよ。",
+    "en": "I think that's correct.",
+    "id": 10971988,
+    "kana": "ただしいとおもうよ。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "本当だと思うよ。",
+    "en": "I think it's true.",
+    "id": 11009612,
+    "kana": "ほんとうだとおもうよ。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "姉と弟がいます。",
+    "en": "I have a sister and a brother.",
+    "id": 11047968,
+    "kana": "あねとおとうとがいます。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "雪が降ると思う？",
+    "en": "Do you think it's going to snow?",
+    "id": 11469935,
+    "kana": "ゆきがふるとおもう？",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "家にいると思う。",
+    "en": "I think I'll stay at home.",
+    "id": 11609983,
+    "kana": "いえにいるとおもう。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "危ないと思うよ。",
+    "en": "I think it's dangerous.",
+    "id": 11633718,
+    "kana": "あぶないとおもうよ。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "死ぬかと思った。",
+    "en": "I thought I was going to die.",
+    "id": 11709171,
+    "kana": "しぬかとおもった。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "雨になると思う？",
+    "en": "Do you think that it'll rain?",
+    "id": 12057976,
+    "kana": "あめになるとおもう？",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "雨が降ると思う？",
+    "en": "Do you think that it'll rain?",
+    "id": 12057980,
+    "kana": "あめがふるとおもう？",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "冗談かと思った。",
+    "en": "I took it as a joke.",
+    "id": 12164782,
+    "kana": "じょうだんかとおもった。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "間に合うと思う。",
+    "en": "I think I'll make it.",
+    "id": 12360646,
+    "kana": "まにあうとおもう。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "寝てると思った？",
+    "en": "Did you think I was sleeping?",
+    "id": 13681800,
+    "kana": "ねてるとおもった？",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "何をしてたと思う？",
+    "en": "What do you think I've been doing?",
+    "id": 4877,
+    "kana": "なにをしてたとおもう？",
+    "blank": [
+     5,
+     6
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "僕は本当だと思う。",
+    "en": "I think it's true.",
+    "id": 82058,
+    "kana": "ぼくはほんとうだとおもう。",
+    "blank": [
+     5,
+     6
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "僕が正しいと思う。",
+    "en": "I think I'm right.",
+    "id": 82372,
+    "kana": "ぼくがただしいとおもう。",
+    "blank": [
+     5,
+     6
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "彼女は来ると思う。",
+    "en": "I think that she will come.",
+    "id": 86350,
+    "kana": "かのじょはくるとおもう。",
+    "blank": [
+     5,
+     6
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   }
+  ]
+ },
+ "wa": {
+  "particle": "は",
+  "offered": true,
+  "sentences": [
+   {
+    "ja": "僕は左利きです。",
+    "en": "I'm left-handed.",
+    "id": 81890,
+    "kana": "ぼくはひだりききです。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "僕は君を信じる。",
+    "en": "I believe you.",
+    "id": 81926,
+    "kana": "ぼくはきみをしんじる。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "僕は歌い続けた。",
+    "en": "I carried on singing.",
+    "id": 81979,
+    "kana": "ぼくはうたいつづけた。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "僕は家にいるよ。",
+    "en": "I'll stay home.",
+    "id": 81982,
+    "kana": "ぼくはいえにいるよ。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "僕はホッとした。",
+    "en": "I felt much more relaxed.",
+    "id": 82027,
+    "kana": "ぼくはホッとした。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "僕はいい気分だ。",
+    "en": "I feel fine.",
+    "id": 82128,
+    "kana": "ぼくはいいきぶんだ。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "母は早起きです。",
+    "en": "My mother is an early riser.",
+    "id": 82899,
+    "kana": "ははははやおきです。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "母は泣いていた。",
+    "en": "My mother was in tears.",
+    "id": 83009,
+    "kana": "はははないていた。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "彼は腹をたてた。",
+    "en": "He became irritated.",
+    "id": 83865,
+    "kana": "かれははらをたてた。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "父は今不在です。",
+    "en": "Father is away now.",
+    "id": 84575,
+    "kana": "ちちはこんふざいです。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "父は海軍にいた。",
+    "en": "My father was in the navy.",
+    "id": 84619,
+    "kana": "ちちはかいぐんにいた。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "彼女は涙もろい。",
+    "en": "She is easily moved to tears.",
+    "id": 86239,
+    "kana": "かのじょはなみだもろい。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "彼女は魅力的だ。",
+    "en": "She is attractive.",
+    "id": 86602,
+    "kana": "かのじょはみりょくてきだ。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "彼女は壁の花だ。",
+    "en": "She is just a wallflower.",
+    "id": 86816,
+    "kana": "かのじょはかべのはなだ。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "彼女は父親似だ。",
+    "en": "She takes after her father.",
+    "id": 86889,
+    "kana": "かのじょはちちおやにだ。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "彼女は筆不精だ。",
+    "en": "She is a poor correspondent.",
+    "id": 87053,
+    "kana": "かのじょはふでぶしょうだ。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "彼女は毒舌家だ。",
+    "en": "She has a sharp tongue.",
+    "id": 87679,
+    "kana": "かのじょはどくぜつかだ。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "彼女は朝寝坊だ。",
+    "en": "She is a late riser.",
+    "id": 87867,
+    "kana": "かのじょはあさねぼうだ。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "彼女は誰ですか。",
+    "en": "Who is she?",
+    "id": 87976,
+    "kana": "かのじょはだれですか。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "彼女は誰かしら。",
+    "en": "I wonder who she is.",
+    "id": 87979,
+    "kana": "かのじょはだれかしら。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "彼女は走者です。",
+    "en": "She is a runner.",
+    "id": 88158,
+    "kana": "かのじょはそうしゃです。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "彼女は早起きだ。",
+    "en": "She is an early riser.",
+    "id": 88191,
+    "kana": "かのじょははやおきだ。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "彼女は双子です。",
+    "en": "She is a twin.",
+    "id": 88195,
+    "kana": "かのじょはふたごです。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "彼女は先生です。",
+    "en": "She is a teacher.",
+    "id": 88248,
+    "kana": "かのじょはせんせいです。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "彼女は人がいい。",
+    "en": "She is good-natured.",
+    "id": 88469,
+    "kana": "かのじょはひとがいい。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "彼女は色が黒い。",
+    "en": "She is dark-skinned.",
+    "id": 88618,
+    "kana": "かのじょはいろがくろい。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "彼女は私を見た。",
+    "en": "She looked at me.",
+    "id": 89275,
+    "kana": "かのじょはわたしをみた。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "彼女は幸せです。",
+    "en": "She is happy.",
+    "id": 90141,
+    "kana": "かのじょはしあわせです。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "彼女は五歳です。",
+    "en": "She is five years old.",
+    "id": 90182,
+    "kana": "かのじょはごさいです。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "彼女は禁煙した。",
+    "en": "She broke herself of the habit of smoking.",
+    "id": 90429,
+    "kana": "かのじょはきんえんした。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   }
+  ]
+ },
+ "ya": {
+  "particle": "や",
+  "offered": true,
+  "sentences": [
+   {
+    "ja": "魚や肉を売っているんだよ。",
+    "en": "They sell fish and meat.",
+    "id": 182093,
+    "kana": "さかなやにくをうっているんだよ。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "新鮮な野菜や果物は健康にいい。",
+    "en": "Fresh fruit and vegetables are good for your health.",
+    "id": 2976568,
+    "kana": "しんせんなやさいやくだものはけんこうにいい。",
+    "blank": [
+     5,
+     6
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "冷蔵庫の中に野菜や卵があります。",
+    "en": "There are vegetables and eggs in the refrigerator.",
+    "id": 10984940,
+    "kana": "れいぞうこのなかにやさいやたまごがあります。",
+    "blank": [
+     8,
+     9
+    ],
+    "kanaBlank": [
+     12,
+     13
+    ]
+   },
+   {
+    "ja": "家にお米や缶詰などストックしてる？",
+    "en": "Do you stock things like rice and canned foods at home?",
+    "id": 10661517,
+    "kana": "いえにおべいやかんづめなどストックしてる？",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "例えば、猫や犬のような動物が好きです。",
+    "en": "I like animals, for example, cats and dogs.",
+    "id": 162131,
+    "kana": "たとえば、ねこやいぬのようなどうぶつがすきです。",
+    "blank": [
+     5,
+     6
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "肉や魚を使っていない料理はどれですか？",
+    "en": "Which of these dishes don't have meat or fish in them?",
+    "id": 9667453,
+    "kana": "にくやさかなをつかっていないりょうりはどれですか？",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "私たちはサンドイッチやケーキなどを食べた。",
+    "en": "We ate sandwiches, cakes, and so on.",
+    "id": 166510,
+    "kana": "わたしたちはサンドイッチやケーキなどをたべた。",
+    "blank": [
+     10,
+     11
+    ],
+    "kanaBlank": [
+     12,
+     13
+    ]
+   },
+   {
+    "ja": "テニスやゴルフのようなスポーツは好きではない。",
+    "en": "I don't like such sports as tennis and golf.",
+    "id": 202186,
+    "kana": "テニスやゴルフのようなスポーツはすきではない。",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "彼はライオンやゾウなどたくさんの動物を銃で撃った。",
+    "en": "He shot many lions, elephants, and other animals.",
+    "id": 2064061,
+    "kana": "かれはライオンやゾウなどたくさんのどうぶつをじゅうでうった。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "野菜や果物はいくら食べても太らないって本当ですか？",
+    "en": "Is it true that you won't gain weight no matter how many vegetables and fruits you eat?",
+    "id": 2724922,
+    "kana": "やさいやくだものはいくらたべてもふとらないってほんとうですか？",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "毎日学校に行く途中、たくさんの犬や猫を見かけます。",
+    "en": "On my way to school every day, I usually see many dogs and cats.",
+    "id": 10335252,
+    "kana": "まいにちがっこうにいくとちゅう、たくさんのいぬやねこをみかけます。",
+    "blank": [
+     16,
+     17
+    ],
+    "kanaBlank": [
+     23,
+     24
+    ]
+   },
+   {
+    "ja": "そんなテニスやゴルフみたいなスポーツは好きじゃない。",
+    "en": "I don't like such sports as tennis and golf.",
+    "id": 1166393,
+    "kana": "そんなテニスやゴルフみたいなスポーツはすきじゃない。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "日本には美しい都市が山ほどある。たとえば京都や奈良など。",
+    "en": "Japan is full of beautiful cities. Kyoto and Nara, for example.",
+    "id": 3464951,
+    "kana": "にっぽんにはうつくしいとしがやまほどある。たとえばきょうとやならなど。",
+    "blank": [
+     22,
+     23
+    ],
+    "kanaBlank": [
+     29,
+     30
+    ]
+   },
+   {
+    "ja": "そんなわけでダチョウの肉は牛肉や豚肉の２倍以上の値段となる。",
+    "en": "That's why ostrich meat costs more than twice as much as beef and pork.",
+    "id": 204184,
+    "kana": "そんなわけでダチョウのにくはぎゅうにくやぶたにくのにばいいじょうのねだんとなる。",
+    "blank": [
+     15,
+     16
+    ],
+    "kanaBlank": [
+     19,
+     20
+    ]
+   },
+   {
+    "ja": "アルジェリアから、フランスやスペインなどへ飛ぶことができる。",
+    "en": "From Algeria, you can fly to places like France and Spain.",
+    "id": 10906787,
+    "kana": "アルジェリアから、フランスやスペインなどへとぶことができる。",
+    "blank": [
+     13,
+     14
+    ],
+    "kanaBlank": [
+     13,
+     14
+    ]
+   },
+   {
+    "ja": "コーヒーやお茶などは、どんな方に贈っても喜ばれるギフトです。",
+    "en": "Things like tea and coffee make great gifts for anyone.",
+    "id": 11639998,
+    "kana": "コーヒーやおちゃなどは、どんなほうにおくってもよろこばれるギフトです。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "中国やチベットの山に住んでいる白黒の熊はパンダと呼ばれている。",
+    "en": "The black and white bears living in the mountains of China and Tibet are called pandas.",
+    "id": 126487,
+    "kana": "ちゅうごくやチベットのやまにすんでいるしろくろのくまはパンダとよばれている。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "これでもいいや。",
+    "en": "This'll do.",
+    "id": 3491493,
+    "kana": "これでもいいや。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "どうでもいいや！",
+    "en": "Whatever!",
+    "id": 8533941,
+    "kana": "どうでもいいや！",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "能天気なやつめ。",
+    "en": "You're happy-go-lucky.",
+    "id": 9107096,
+    "kana": "のうてんきなやつめ。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "よく分かんないや。",
+    "en": "I don't really get it.",
+    "id": 10588283,
+    "kana": "よくわかんないや。",
+    "blank": [
+     7,
+     8
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "そのアバターやだ。",
+    "en": "I don't like your avatar.",
+    "id": 11853812,
+    "kana": "そのアバターやだ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "かっこつけやがって。",
+    "en": "You poser!",
+    "id": 11023077,
+    "kana": "かっこつけやがって。",
+    "blank": [
+     5,
+     6
+    ],
+    "kanaBlank": [
+     5,
+     6
+    ]
+   },
+   {
+    "ja": "彼らは鹿や狐を狩った。",
+    "en": "They hunted deer and foxes.",
+    "id": 98059,
+    "kana": "かれらはしかやきつねをかった。",
+    "blank": [
+     4,
+     5
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "地震や洪水は天災です。",
+    "en": "Earthquakes and floods are natural disasters.",
+    "id": 126868,
+    "kana": "じしんやこうずいはてんさいです。",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     3,
+     4
+    ]
+   },
+   {
+    "ja": "余計なことしやがって。",
+    "en": "Damn it, doing such things are uncalled for.",
+    "id": 10976989,
+    "kana": "よけいなことしやがって。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "かわい子ぶりやがって。",
+    "en": "Stop the cute girl act, bitch!",
+    "id": 11023078,
+    "kana": "かわいこぶりやがって。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "菜の花や月は東に日は西に",
+    "en": "Rape blossoms... Moon in the East. Sun in the West.",
+    "id": 1618204,
+    "kana": "なのはなやつきはひがしにひはにしに",
+    "blank": [
+     3,
+     4
+    ],
+    "kanaBlank": [
+     4,
+     5
+    ]
+   },
+   {
+    "ja": "閑さや岩に染み入る蝉の声",
+    "en": "Quietness! The cicada song soaks into the rocks.",
+    "id": 1718139,
+    "kana": "閑さやいわにしみいるせみのこえ",
+    "blank": [
+     2,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   },
+   {
+    "ja": "指やつま先の感覚がない。",
+    "en": "I can't feel my fingers or my toes.",
+    "id": 8764389,
+    "kana": "ゆびやつまさきのかんかくがない。",
+    "blank": [
+     1,
+     2
+    ],
+    "kanaBlank": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ "yo": {
+  "particle": "よ",
+  "offered": true,
+  "sentences": [
+   {
+    "ja": "夕食ができたよ。",
+    "en": "Dinner is ready.",
+    "id": 79116,
+    "kana": "ゆうしょくができたよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   },
+   {
+    "ja": "歩くの疲れたよ。",
+    "en": "I am tired from walking.",
+    "id": 81753,
+    "kana": "あるくのつかれたよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "聞こえませんよ。",
+    "en": "I can't hear you.",
+    "id": 83623,
+    "kana": "きこえませんよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "氷山の一角だよ。",
+    "en": "It's the tip of the iceberg.",
+    "id": 85370,
+    "kana": "ひょうざんのいっかくだよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     11,
+     12
+    ]
+   },
+   {
+    "ja": "彼はもう出たよ。",
+    "en": "He has left already.",
+    "id": 110590,
+    "kana": "かれはもうでたよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "当てが外れたよ。",
+    "en": "I wasn't counting on that.",
+    "id": 124115,
+    "kana": "あてがはずれたよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "賭けてもいいよ。",
+    "en": "I'd bet my life on it.",
+    "id": 124589,
+    "kana": "かけてもいいよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "息抜きしようよ。",
+    "en": "Let's ease up.",
+    "id": 139893,
+    "kana": "いきぬきしようよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "寝る時間ですよ。",
+    "en": "It's time to go to bed.",
+    "id": 145664,
+    "kana": "ねるじかんですよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "冗談が受けたよ。",
+    "en": "My joke went over very well.",
+    "id": 146122,
+    "kana": "じょうだんがうけたよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   },
+   {
+    "ja": "酒でも飲もうよ。",
+    "en": "Let's have a drink or something.",
+    "id": 148456,
+    "kana": "さけでものもうよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "私も元気ですよ。",
+    "en": "I'm fine too.",
+    "id": 152193,
+    "kana": "わたしもげんきですよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   },
+   {
+    "ja": "私は結構ですよ。",
+    "en": "That's fine with me.",
+    "id": 157331,
+    "kana": "わたしはけっこうですよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     10,
+     11
+    ]
+   },
+   {
+    "ja": "私はいいですよ。",
+    "en": "It's OK with me.",
+    "id": 161450,
+    "kana": "わたしはいいですよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "誤解しないでよ。",
+    "en": "Don't get me wrong.",
+    "id": 174212,
+    "kana": "ごかいしないでよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "言い過ぎですよ。",
+    "en": "You are going too far.",
+    "id": 174810,
+    "kana": "いいすぎですよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "働きすぎですよ。",
+    "en": "You work too hard.",
+    "id": 177029,
+    "kana": "はたらきすぎですよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "脅かさないでよ。",
+    "en": "Don't scare me like that!",
+    "id": 180084,
+    "kana": "おびやかさないでよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "甘えは禁物だよ。",
+    "en": "You shouldn't expect things to be easy.",
+    "id": 183879,
+    "kana": "あまえはきんもつだよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   },
+   {
+    "ja": "会えて嬉しいよ。",
+    "en": "I'm glad to see you.",
+    "id": 185455,
+    "kana": "あえてうれしいよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "音楽を聞こうよ。",
+    "en": "Let's listen to some music.",
+    "id": 188264,
+    "kana": "おんがくをきこうよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "一息いれようよ。",
+    "en": "Let's take a break.",
+    "id": 190375,
+    "kana": "ひといきいれようよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   },
+   {
+    "ja": "ものは試しだよ。",
+    "en": "You'll never know unless you try.",
+    "id": 193176,
+    "kana": "ものはためしだよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "もう待てないよ。",
+    "en": "I can't wait any more.",
+    "id": 194039,
+    "kana": "もうまてないよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "バスが来ますよ。",
+    "en": "There comes the bus.",
+    "id": 198222,
+    "kana": "バスがきますよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "テレビみようよ。",
+    "en": "Let's watch TV.",
+    "id": 201975,
+    "kana": "テレビみようよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "それを見せてよ。",
+    "en": "Let me have a look at it.",
+    "id": 204605,
+    "kana": "それをみせてよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     6,
+     7
+    ]
+   },
+   {
+    "ja": "それは辞書だよ。",
+    "en": "It's a dictionary.",
+    "id": 205102,
+    "kana": "それはじしょだよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     7,
+     8
+    ]
+   },
+   {
+    "ja": "それで十分だよ。",
+    "en": "You've done more than enough.",
+    "id": 205726,
+    "kana": "それでじゅうぶんだよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     9,
+     10
+    ]
+   },
+   {
+    "ja": "そりゃ大金だよ。",
+    "en": "It's not a little money.",
+    "id": 205970,
+    "kana": "そりゃたいきんだよ。",
+    "blank": [
+     6,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     9
+    ]
+   }
+  ]
+ },
+ "yori": {
+  "particle": "より",
+  "offered": true,
+  "sentences": [
+   {
+    "ja": "彼は君より強い。",
+    "en": "He's stronger than you.",
+    "id": 108038,
+    "kana": "かれはきみよりつよい。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "金は鉄より重い。",
+    "en": "Gold is heavier than iron.",
+    "id": 179719,
+    "kana": "きんはてつよりおもい。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "弟は俺より強い。",
+    "en": "My brother is stronger than me.",
+    "id": 8584535,
+    "kana": "おとうとはおれよりつよい。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "水は油よりも重い。",
+    "en": "Water is heavier than oil.",
+    "id": 143730,
+    "kana": "みずはあぶらよりもおもい。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "円はドルより安い。",
+    "en": "The yen is weaker than the dollar.",
+    "id": 188813,
+    "kana": "えんはドルよりやすい。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "彼女は彼より若い。",
+    "en": "She's younger than him.",
+    "id": 1452432,
+    "kana": "かのじょはかれよりわかい。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "兄貴は俺より強い。",
+    "en": "My brother is stronger than me.",
+    "id": 8584536,
+    "kana": "あにきはおれよりつよい。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "猫は犬より小さい。",
+    "en": "Cats are smaller than dogs.",
+    "id": 10339702,
+    "kana": "ねこはいぬよりちいさい。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "トムは私より速い。",
+    "en": "Tom is faster than me.",
+    "id": 10919390,
+    "kana": "トムはわたしよりはやい。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "新聞は本より安い。",
+    "en": "The newspaper costs less than the book.",
+    "id": 11062069,
+    "kana": "しんぶんはほんよりやすい。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "昨日よりも暑いね。",
+    "en": "Today is hotter than yesterday.",
+    "id": 11700177,
+    "kana": "きのうよりもあついね。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "父は母より２歳若い。",
+    "en": "My father is two years younger than my mother is.",
+    "id": 84371,
+    "kana": "ちちはははよりにさいわかい。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "彼は私より力が強い。",
+    "en": "He is stronger than I am.",
+    "id": 105624,
+    "kana": "かれはわたしよりちからがつよい。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "弟は私より背が高い。",
+    "en": "My younger brother is taller than I.",
+    "id": 125430,
+    "kana": "おとうとはわたしよりせがたかい。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     8,
+     10
+    ]
+   },
+   {
+    "ja": "私は彼より2歳若い。",
+    "en": "I am two years younger than he.",
+    "id": 153734,
+    "kana": "わたしはかれよりにさいわかい。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "昨日より雲が多いな。",
+    "en": "There's more cloud today than yesterday.",
+    "id": 169934,
+    "kana": "きのうよりくもがおおいな。",
+    "blank": [
+     2,
+     4
+    ],
+    "kanaBlank": [
+     3,
+     5
+    ]
+   },
+   {
+    "ja": "彼は僕より足が速い。",
+    "en": "He can run faster than I can.",
+    "id": 2239664,
+    "kana": "かれはぼくよりあしがはやい。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "只より高い物はない。",
+    "en": "There's no such thing as a free lunch.",
+    "id": 2246307,
+    "kana": "ただよりたかいものはない。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "妻は私より３歳若い。",
+    "en": "My wife is three years younger than I am.",
+    "id": 7577123,
+    "kana": "つまはわたしよりさんさいわかい。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "身長はトムより高い？",
+    "en": "Are you taller than Tom?",
+    "id": 8836499,
+    "kana": "しんちょうはトムよりたかい？",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     10
+    ]
+   },
+   {
+    "ja": "俺、トムより上手さ。",
+    "en": "I'm better than Tom.",
+    "id": 9939458,
+    "kana": "おれ、トムよりじょうずさ。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     5,
+     7
+    ]
+   },
+   {
+    "ja": "夏より春の方が好き。",
+    "en": "I prefer spring to summer.",
+    "id": 10741336,
+    "kana": "なつよりはるのほうがすき。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "赤より青の方が好き。",
+    "en": "I like blue better than red.",
+    "id": 10989488,
+    "kana": "あかよりあおのほうがすき。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "前よりすごくいいね。",
+    "en": "It's far better than before.",
+    "id": 11073115,
+    "kana": "まえよりすごくいいね。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "何よりも牛肉が好き。",
+    "en": "I like beef more than anything.",
+    "id": 11178742,
+    "kana": "なによりもぎゅうにくがすき。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "英語、私より上手ね。",
+    "en": "Your English is better than mine.",
+    "id": 11848338,
+    "kana": "えいご、わたしよりじょうずね。",
+    "blank": [
+     4,
+     6
+    ],
+    "kanaBlank": [
+     7,
+     9
+    ]
+   },
+   {
+    "ja": "夏より冬が好きだな。",
+    "en": "I like winter more than summer.",
+    "id": 12344366,
+    "kana": "なつよりふゆがすきだな。",
+    "blank": [
+     1,
+     3
+    ],
+    "kanaBlank": [
+     2,
+     4
+    ]
+   },
+   {
+    "ja": "私は冬より夏が好きだ。",
+    "en": "I like summer better than winter.",
+    "id": 154884,
+    "kana": "わたしはふゆよりなつがすきだ。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "私は海より山が好きだ。",
+    "en": "I like mountains better than seas.",
+    "id": 157945,
+    "kana": "わたしはうみよりやまがすきだ。",
+    "blank": [
+     3,
+     5
+    ],
+    "kanaBlank": [
+     6,
+     8
+    ]
+   },
+   {
+    "ja": "今年は去年よりも寒い。",
+    "en": "It is colder this year than last year.",
+    "id": 171326,
+    "kana": "ことしはきょねんよりもさむい。",
+    "blank": [
+     5,
+     7
+    ],
+    "kanaBlank": [
+     8,
+     10
+    ]
+   }
+  ]
+ }
+}
