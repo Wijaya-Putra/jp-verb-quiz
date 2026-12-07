@@ -2,7 +2,7 @@
 //   node scripts/build-grammar-sentences.mjs            (uses the cached Tatoeba export)
 //   node scripts/build-grammar-sentences.mjs --refresh  (downloads the latest Tatoeba export first)
 // For each Grammar Pattern with a `match`, keeps up to PER_PATTERN Tatoeba sentences that
-//   1. a native-level Japanese speaker owns,
+//   1. a native Japanese speaker owns and no Tatoeba user marks as not OK (ADR 0006),
 //   2. have MIN_LENGTH to MAX_LENGTH characters and an English translation,
 //   3. contain the match, are not in the pattern's `exclude` list of Tatoeba IDs, and are not already one of its own examples.
 // Each use of a Particle has its own `match`, `exclude` and examples, and gets sentences the same way.
@@ -12,7 +12,7 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse } from 'yaml'
-import { download, lines } from './build-sentences.mjs'
+import { download, lines, loadTrust } from './build-sentences.mjs'
 import { makeReader } from './reading.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -23,7 +23,6 @@ const particleOutPath = join(root, 'data', 'particle-sentences.json')
 const MIN_LENGTH = 8
 const MAX_LENGTH = 40
 const PER_PATTERN = 3
-const NATIVE_LEVEL = '5'
 
 function frontmatter(text) {
   const front = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)
@@ -64,7 +63,7 @@ export function pickSentences(sentences, matches, limit = PER_PATTERN) {
   return picked
 }
 
-const readDir = (dir) =>
+export const readDir = (dir) =>
   Object.fromEntries(
     readdirSync(dir)
       .filter((f) => f.endsWith('.mdx'))
@@ -76,15 +75,15 @@ async function main() {
   const matches = readMatches(readDir(grammarDir))
   const useMatches = readUseMatches(readDir(particleDir))
 
-  const natives = new Set()
-  for await (const line of lines('users')) {
-    const [lang, level, user] = line.split('\t')
-    if (lang === 'jpn' && level === NATIVE_LEVEL) natives.add(user)
-  }
+  const trust = await loadTrust()
   const candidates = new Map()
+  // Sentences of the right length that the filter drops: each set counts the ones its matches find.
+  const distrusted = []
   for await (const line of lines('jpn')) {
     const [id, , text, user] = line.split('\t')
-    if (natives.has(user) && [...text].length >= MIN_LENGTH && [...text].length <= MAX_LENGTH) candidates.set(Number(id), text)
+    if ([...text].length < MIN_LENGTH || [...text].length > MAX_LENGTH) continue
+    if (trust.reason({ id: Number(id), user })) distrusted.push(text)
+    else candidates.set(Number(id), text)
   }
   const englishOf = new Map()
   for await (const line of lines('links')) {
@@ -115,6 +114,12 @@ async function main() {
   }
   const particles = Object.fromEntries(Object.keys(byParticle).sort().map((slug) => [slug, Array.from(byParticle[slug], (list) => list ?? [])]))
   writeFileSync(particleOutPath, JSON.stringify(particles, null, 1) + '\n')
+  const report = (name, set, kept) => {
+    const res = Object.values(set).map((m) => m.re)
+    console.log(`${name}: kept ${kept}, dropped ${distrusted.filter((ja) => res.some((re) => re.test(ja))).length} not by a native speaker or marked as not OK.`)
+  }
+  report('Grammar Patterns', matches, Object.values(sorted).flat().length)
+  report('Particles', useMatches, Object.values(particles).flat(2).length)
   const short = Object.keys({ ...matches, ...useMatches }).filter((key) => (picked[key]?.length ?? 0) < PER_PATTERN)
   console.log(`Tatoeba sentences for ${Object.keys(matches).length} Grammar Patterns and ${Object.keys(useMatches).length} Particle uses. Fewer than ${PER_PATTERN}: ${short.join(', ') || 'none'}.`)
 }

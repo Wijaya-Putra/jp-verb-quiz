@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildAnswerIndex, findAnswers, judge } from './build-sentences.mjs'
+import { buildAnswerIndex, DISTRUST, findAnswers, judge, readTrust } from './build-sentences.mjs'
 
 const index = buildAnswerIndex({
   書く: { dictionary: ['書く'], past: ['書いた'], conditional: ['書いたら'], 'imperative negative': ['書くな'] },
@@ -54,5 +54,23 @@ describe('the 2 bugs that the data test found', () => {
     expect(findAnswers('申し訳ない。', idx).get('ある')).toBeUndefined()
     expect(findAnswers('机があった。', idx).get('ある')).toBeUndefined() // が + あった: same script, skipped
     expect([...findAnswers('机、あった。', idx).get('ある')].map((m) => m.text)).toEqual(['あった'])
+  })
+})
+
+describe('readTrust, the native-speaker and quality filter (issue #119)', () => {
+  const users = ['jpn\t5\tkenji\t', 'jpn\t4\tsam\t', 'eng\t5\tsam\t']
+  const ratings = ['kenji\t10\t1\tx\tx', 'sam\t11\t-1\tx\tx', 'sam\t12\t0\tx\tx']
+
+  it('trusts a sentence only when a native Japanese speaker owns it and no user marks it as not OK', async () => {
+    const trust = await readTrust(users, ratings)
+    expect(trust.reason({ id: 10, user: 'kenji' })).toBeNull()
+    expect(trust.reason({ id: 10, user: 'sam' })).toBe(DISTRUST.native)
+    expect(trust.reason({ id: 11, user: 'kenji' })).toBe(DISTRUST.notOk)
+    expect(trust.reason({ id: 12, user: 'kenji' })).toBeNull()
+  })
+
+  it('stops with a clear message when the export lacks the user-language or the quality data', async () => {
+    await expect(readTrust([], ratings)).rejects.toThrow(/user-language data/)
+    await expect(readTrust(users, [])).rejects.toThrow(/quality data/)
   })
 })
