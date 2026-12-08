@@ -74,6 +74,8 @@ describe('the JLPT Drill setup (issue #123)', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Grammar文法' }))
       expect(await screen.findByRole('checkbox', { name: 'Grammar form (文法形式の判断)' }, { timeout: 10_000 })).toHaveAttribute('data-state', 'checked')
     }
+    // The Grammar section also has 文の組み立て (issue #126): turned off, so the first question is always 文法形式の判断.
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Sentence building ★ (文の組み立て)' }))
     await screen.findByText(/^JLPT questions: [1-9]/, undefined, { timeout: 10_000 })
     fireEvent.click(screen.getByRole('button', { name: 'Start' }))
     expect(screen.getByTestId('jlpt-instruction')).toHaveTextContent(/（\s*）に入れる/)

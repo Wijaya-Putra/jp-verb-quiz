@@ -1,0 +1,136 @@
+// The AI check of ADR 0006 (issue #127): `npm run ai-check [-- <content files>]` checks the new or changed AI-written questions, by default in data/jlpt, stores each result in the question, drops each question that fails, and writes scripts/ai-check-report.md.
+import { execFile } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join, relative, resolve, sep } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { loadJmdict } from './check-words.mjs'
+import { makeTokenizer } from './reading.mjs'
+
+/** A hash of everything in a question but its stored AI check result: a changed question needs a new check. */
+export function contentHash(question) {
+  const { aiCheck: _, ...content } = question
+  return createHash('sha256').update(JSON.stringify(content)).digest('hex').slice(0, 16)
+}
+
+/** True when an AI-written question has a passed AI check of its current content. */
+export const aiCheckIsCurrent = (q) => q.aiCheck?.passed === true && q.aiCheck.hash === contentHash(q)
+
+/** The question as a learner sees it, without the answer key, with the choices numbered 1–4 as in the instruction: the target in 【】, furigana in （）, ★ and blanks as ＿＿. */
+export function questionText(q) {
+  const stem = q.stem.map((p) => (p.slot ? (p.slot === 'star' ? '＿★＿' : '＿＿') : p.target ? `【${p.text}】` : p.ruby ? `${p.text}（${p.ruby}）` : p.text)).join('')
+  return [`JLPT ${q.level}, ${q.type}`, q.instruction, stem, ...q.choices.map((c, i) => `${i + 1}: ${c}`)].join('\n')
+}
+
+// shortcut: particles, endings, symbols, numbers, suffixes and dependent words (こと, さん) are not looked up in JMdict, as kuromoji splits them off; look them up too if a bad one ever passes.
+const SKIP_POS = new Set(['助詞', '助動詞', '記号', 'フィラー'])
+const SKIP_DETAIL = new Set(['数', '接尾', '非自立'])
+
+/** The words of the question that kuromoji does not know or JMdict does not have. */
+export function unknownWords(q, { tokenize, inJmdict }) {
+  const text = [q.instruction, q.stem.map((p) => p.text).join(''), ...q.choices].join('\n')
+  const words = tokenize(text).filter((t) => t.word_type === 'UNKNOWN' || (!SKIP_POS.has(t.pos) && !SKIP_DETAIL.has(t.pos_detail_1) && !inJmdict(t.basic_form) && !inJmdict(t.surface_form)))
+  return [...new Set(words.map((t) => t.surface_form.trim()).filter(Boolean))]
+}
+
+export const SOLVER_SCHEMA = { type: 'object', properties: { choice: { type: 'integer', minimum: 1, maximum: 4 } }, required: ['choice'] }
+export const JUDGE_SCHEMA = {
+  type: 'object',
+  properties: { natural: { type: 'boolean' }, levelRight: { type: 'boolean' }, explanationRight: { type: 'boolean' }, reasons: { type: 'string' } },
+  required: ['natural', 'levelRight', 'explanationRight', 'reasons'],
+}
+
+/** The AI check of one AI-written question (ADR 0006): ask(role, prompt, schema, solver) asks a new AI, so each answer is separate. */
+export async function checkQuestion(q, { ask, tokenize, inJmdict }) {
+  const text = questionText(q)
+  const solverPrompt = `Answer this Japanese test question. Give the number (1–4) of the one correct choice.\n\n${text}`
+  const solvers = await Promise.all([0, 1, 2].map(async (n) => (await ask('solver', solverPrompt, SOLVER_SCHEMA, n)).choice - 1))
+  const judgePrompt = [
+    `Judge this Japanese test question, written by an AI for learners of JLPT ${q.level}. Say if the Japanese is natural, if the level is right for ${q.level}, and if the explanation is correct. Give your reasons in English.`,
+    text,
+    `Answer: ${q.answer + 1}`,
+    `Explanation: ${q.explanation}`,
+  ].join('\n\n')
+  const judge = await ask('judge', judgePrompt, JUDGE_SCHEMA)
+  const unknown = unknownWords(q, { tokenize, inJmdict })
+  const passed = solvers.every((c) => c === q.answer) && judge.natural && judge.levelRight && judge.explanationRight && unknown.length === 0
+  return { passed, hash: contentHash(q), solvers, judge, unknownWords: unknown }
+}
+
+// ---- The run: node scripts/ai-check.mjs [content files], by default every file in data/jlpt ----
+
+/** A path with / on every platform, for the report. */
+const posix = (path) => path.split(sep).join('/')
+const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+// 3 different models: one model's mistake cannot pass all 3 solvers.
+const SOLVER_MODELS = ['opus', 'sonnet', 'haiku']
+const JUDGE_MODEL = 'opus'
+
+/** Asks a new headless Claude Code session, with no tools, settings or project files, so each solver is separate and cheap. */
+function askClaude(role, prompt, schema, solver) {
+  const args = ['-p', '--model', role === 'solver' ? SOLVER_MODELS[solver] : JUDGE_MODEL, '--tools', '', '--strict-mcp-config', '--disable-slash-commands', '--setting-sources', '', '--no-session-persistence', '--output-format', 'json', '--json-schema', JSON.stringify(schema), '--system-prompt', 'You check Japanese test questions for learners. Answer only in the JSON shape you are given.']
+  return new Promise((done, reject) => {
+    // A temp folder as the working folder: no CLAUDE.md of this repo reaches the AI.
+    const child = execFile('claude', args, { cwd: tmpdir(), maxBuffer: 10 * 1024 * 1024 }, (error, stdout) => {
+      if (error) return reject(error)
+      const out = JSON.parse(stdout)
+      if (out.is_error || !out.structured_output) return reject(new Error(`claude gave no answer: ${out.result}`))
+      done(out.structured_output)
+    })
+    child.stdin.end(prompt)
+  })
+}
+
+/** A function that says if JMdict has a word, in kanji or in kana. */
+function makeJmdictLookup() {
+  const texts = new Set()
+  for (const w of loadJmdict().words) for (const form of [...w.kanji, ...w.kana]) texts.add(form.text)
+  return (word) => texts.has(word)
+}
+
+const contentFiles = () => {
+  const dir = join(root, 'data', 'jlpt')
+  return readdirSync(dir).flatMap((level) => readdirSync(join(dir, level)).map((file) => join(dir, level, file)))
+}
+
+async function main() {
+  const files = process.argv.length > 2 ? process.argv.slice(2).map((f) => resolve(f)) : contentFiles()
+  const deps = { ask: askClaude, tokenize: await makeTokenizer(), inJmdict: makeJmdictLookup() }
+  const report = []
+  for (const file of files) {
+    const questions = JSON.parse(readFileSync(file, 'utf8'))
+    const name = posix(relative(root, file))
+    const kept = []
+    for (const [i, q] of questions.entries()) {
+      if (q.source !== 'ai' || aiCheckIsCurrent(q)) {
+        kept.push(q)
+        continue
+      }
+      const { aiCheck: _, ...content } = q
+      const result = await checkQuestion(content, deps)
+      report.push({ file: name, id: q.id, result })
+      console.log(`${q.id}: ${result.passed ? 'passed' : 'dropped'}`)
+      // A question that fails is dropped, not fixed by hand (ADR 0006).
+      if (result.passed) kept.push({ ...content, aiCheck: result })
+      // Saved after each question, so a later failed AI call keeps the results already paid for. One question per line: a readable diff.
+      writeFileSync(file, `[\n${[...kept, ...questions.slice(i + 1)].map((q) => JSON.stringify(q)).join(',\n')}\n]\n`)
+    }
+  }
+  if (!report.length) return console.log('No new or changed AI-written questions.')
+  const line = ({ file, id, result: r }) =>
+    `| ${file} | ${id} | ${r.passed ? 'passed' : '**dropped**'} | ${r.solvers.join(', ')} | ${[!r.judge.natural && 'unnatural', !r.judge.levelRight && 'wrong level', !r.judge.explanationRight && 'wrong explanation'].filter(Boolean).join(', ') || 'ok'}: ${r.judge.reasons.replace(/\|/g, '/').replace(/\n/g, ' ')} | ${r.unknownWords.join(' ') || '–'} |`
+  const md = [
+    '# AI check report',
+    '',
+    `Made by \`node scripts/ai-check.mjs\` on ${new Date().toISOString().slice(0, 10)}: the AI-written questions that this run checked. Solvers: ${SOLVER_MODELS.join(', ')}; judge: ${JUDGE_MODEL}. Do not edit by hand.`,
+    '',
+    '| File | Question | Result | Solver choices | Judge | Unknown words |',
+    '| --- | --- | --- | --- | --- | --- |',
+    ...report.map(line),
+    '',
+  ]
+  writeFileSync(join(root, 'scripts', 'ai-check-report.md'), md.join('\n'))
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) await main()

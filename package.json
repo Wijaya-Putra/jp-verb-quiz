@@ -13,6 +13,7 @@
     "forms": "node scripts/forms.mjs",
     "test:coverage": "vitest run --coverage",
     "check-words": "node scripts/check-words.mjs",
+    "ai-check": "node scripts/ai-check.mjs",
     "build-sentences": "node scripts/build-sentences.mjs",
     "build-words": "node scripts/build-words.mjs",
     "import-grammar": "node scripts/import-grammar.mjs",
