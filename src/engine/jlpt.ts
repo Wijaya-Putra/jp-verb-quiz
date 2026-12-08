@@ -56,7 +56,28 @@ export interface JlptQuestion {
   choiceParts?: JlptStemPart[][]
   /** The Tatoeba ID of the sentence, for a generated question. */
   tatoeba?: number
+  /** A Reading question: the passage it asks about, and the ID of the passage record. */
+  passage?: JlptStemPart[]
+  passageId?: string
 }
+
+/** A Reading content record (issue #130): one passage with its questions; each question has its own stored AI check. */
+export interface JlptPassage {
+  id: string
+  level: JlptLevel
+  type: JlptType
+  instruction: string
+  passage: JlptStemPart[]
+  source: 'ai'
+  questions: Pick<JlptQuestion, 'stem' | 'choices' | 'answer' | 'explanation' | 'choiceParts' | 'aiCheck'>[]
+}
+
+/** The questions of one content record: a question itself, or the questions of a passage. */
+export const recordQuestions = (record: JlptQuestion | JlptPassage): JlptQuestion[] => ('questions' in record ? flattenPassage(record) : [record])
+
+/** The questions of a passage record, each with the passage, as the drill and the checks see them. */
+export const flattenPassage = ({ questions, ...p }: JlptPassage): JlptQuestion[] =>
+  questions.map((q, i) => ({ id: `${p.id}-${i + 1}`, level: p.level, type: p.type, instruction: p.instruction, passageId: p.id, passage: p.passage, source: p.source, ...q }))
 
 /** The options of the JLPT Drill: one level, one section, and the types the learner turned off. */
 export interface JlptOptions {

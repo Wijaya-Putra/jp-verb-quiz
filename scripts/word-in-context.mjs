@@ -58,6 +58,8 @@ export async function addBatch(type, build, batchFile) {
     const questions = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : []
     const ids = new Set(questions.map((q) => q.id))
     const added = items.map((item) => build(item, { tokenize, easyKanji })).filter((q) => !ids.has(q.id))
+    const twice = added.find((q, i) => added.findIndex((o) => o.id === q.id) !== i)
+    if (twice) throw new Error(`${twice.id} is twice in the batch: give each item its own n`)
     // One question per line, as ai-check.mjs writes it.
     writeFileSync(file, `[\n${[...questions, ...added].map((q) => JSON.stringify(q)).join(',\n')}\n]\n`)
     console.log(`${level}: ${added.length} questions added`)

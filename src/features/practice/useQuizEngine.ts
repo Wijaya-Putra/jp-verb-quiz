@@ -302,8 +302,17 @@ export function useQuizEngine(search: string = window.location.search) {
   const jlptSections = JLPT_SECTIONS.filter((s) => JLPT_TYPES.some((t) => t.section === s.id && JLPT_CONTENT[jlptLevel][t.id]))
   const jlptSection = jlptSections.find((s) => s.id === options.jlpt.section)?.id ?? jlptSections[0]?.id
   const jlptTypes = JLPT_TYPES.filter((t) => t.section === jlptSection && JLPT_CONTENT[jlptLevel][t.id])
-  const jlptPool = useMemo(
-    () => (jlptData?.level === jlptLevel ? jlptTypes.filter((t) => !options.jlpt.off.includes(t.id)).flatMap((t) => jlptData.questions[t.id] ?? []) : []),
+  // The units of a drill: one question, or the questions of one passage, which stay together and in order (issue #130).
+  const jlptPool = useMemo(() => {
+    if (jlptData?.level !== jlptLevel) return []
+    const units = new Map<string, JlptQuestion[]>()
+    for (const q of jlptTypes.filter((t) => !options.jlpt.off.includes(t.id)).flatMap((t) => jlptData.questions[t.id] ?? [])) {
+      const unit = units.get(q.passageId ?? q.id)
+      if (unit) unit.push(q)
+      else units.set(q.passageId ?? q.id, [q])
+    }
+    return [...units.values()]
+  },
     // eslint-disable-next-line react-hooks/exhaustive-deps -- jlptTypes follows from the level and the section
     [jlptData, jlptLevel, jlptSection, options.jlpt.off],
   )
@@ -413,7 +422,11 @@ export function useQuizEngine(search: string = window.location.search) {
       setStartError('The JLPT questions are still loading. Try again in a moment.')
       return
     }
-    beginRandomSession(jlptPool.map(jlptSpec), 'No JLPT questions: turn on at least one question type.')
+    // The number counts units: questions, or in Reading passages, so that a passage is never cut off.
+    const units = [...jlptPool]
+    shuffle(units)
+    const count = Math.max(1, parseInt(options.numQuestions, 10) || 0)
+    beginSession(units.slice(0, count).flat().map(jlptSpec), options, 'No JLPT questions: turn on at least one question type.')
   }
 
   /** A quiz of the requested length, picked at random from the specs. */

@@ -5,6 +5,7 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { recordQuestions } from '../src/engine/jlpt.ts'
 import { loadJmdict } from './check-words.mjs'
 import { makeTokenizer } from './reading.mjs'
 
@@ -19,8 +20,8 @@ export const aiCheckIsCurrent = (q) => q.aiCheck?.passed === true && q.aiCheck.h
 
 /** The question as a learner sees it, without the answer key, with the choices numbered 1–4 as in the instruction: the target in 【】, furigana in （）, ★ and blanks as ＿＿. */
 export function questionText(q) {
-  const stem = q.stem.map((p) => (p.slot ? (p.slot === 'star' ? '＿★＿' : '＿＿') : p.target ? `【${p.text}】` : p.ruby ? `${p.text}（${p.ruby}）` : p.text)).join('')
-  return [`JLPT ${q.level}, ${q.type}`, q.instruction, stem, ...q.choices.map((c, i) => `${i + 1}: ${c}`)].join('\n')
+  const text = (parts) => parts.map((p) => (p.slot ? (p.slot === 'star' ? '＿★＿' : '＿＿') : p.target ? `【${p.text}】` : p.ruby ? `${p.text}（${p.ruby}）` : p.text)).join('')
+  return [`JLPT ${q.level}, ${q.type}`, q.instruction, ...(q.passage ? [text(q.passage)] : []), text(q.stem), ...q.choices.map((c, i) => `${i + 1}: ${c}`)].join('\n')
 }
 
 // shortcut: particles, endings, symbols, numbers, suffixes and dependent words (こと, さん) are not looked up in JMdict, as kuromoji splits them off; look them up too if a bad one ever passes.
@@ -29,7 +30,8 @@ const SKIP_DETAIL = new Set(['数', '接尾', '非自立'])
 
 /** The words of the question that kuromoji does not know or JMdict does not have. */
 export function unknownWords(q, { tokenize, inJmdict }) {
-  const text = [q.instruction, q.stem.map((p) => p.text).join(''), ...q.choices].join('\n')
+  // The marks ①, ② of underlined parts are symbols that kuromoji does not know.
+  const text = [q.instruction, ...(q.passage ? [q.passage.map((p) => p.text).join('')] : []), q.stem.map((p) => p.text).join(''), ...q.choices].join('\n').replace(/[①-⑳]/g, '')
   const words = tokenize(text).filter((t) => t.word_type === 'UNKNOWN' || (!SKIP_POS.has(t.pos) && !SKIP_DETAIL.has(t.pos_detail_1) && !inJmdict(t.basic_form) && !inJmdict(t.surface_form)))
   return [...new Set(words.map((t) => t.surface_form.trim()).filter(Boolean))]
 }
@@ -56,6 +58,31 @@ export async function checkQuestion(q, { ask, tokenize, inJmdict }) {
   const unknown = unknownWords(q, { tokenize, inJmdict })
   const passed = solvers.every((c) => c === q.answer) && judge.natural && judge.levelRight && judge.explanationRight && unknown.length === 0
   return { passed, hash: contentHash(q), solvers, judge, unknownWords: unknown }
+}
+
+/**
+ * The AI check of one content record: a question, or a passage with its questions (issue #130). Checks only the questions without a current
+ * result, and stops at the first that fails. Returns the record with the results stored, or null when it is dropped, and each new result by question ID.
+ */
+export async function checkRecord(record, deps) {
+  const questions = recordQuestions(record)
+  const checked = []
+  const results = []
+  for (const q of questions) {
+    if (aiCheckIsCurrent(q)) {
+      results.push(q.aiCheck)
+      continue
+    }
+    const { aiCheck: _, ...content } = q
+    const result = await checkQuestion(content, deps)
+    checked.push({ id: q.id, result })
+    // A question that fails is dropped, not fixed by hand (ADR 0006); a passage goes with it.
+    if (!result.passed) return { record: null, checked }
+    results.push(result)
+  }
+  const { aiCheck: _, ...content } = record
+  const kept = record.questions ? { ...record, questions: record.questions.map((q, i) => ({ ...q, aiCheck: results[i] })) } : { ...content, aiCheck: results[0] }
+  return { record: kept, checked }
 }
 
 // ---- The run: node scripts/ai-check.mjs [content files], by default every file in data/jlpt ----
@@ -99,22 +126,22 @@ async function main() {
   const deps = { ask: askClaude, tokenize: await makeTokenizer(), inJmdict: makeJmdictLookup() }
   const report = []
   for (const file of files) {
-    const questions = JSON.parse(readFileSync(file, 'utf8'))
+    const records = JSON.parse(readFileSync(file, 'utf8'))
     const name = posix(relative(root, file))
     const kept = []
-    for (const [i, q] of questions.entries()) {
-      if (q.source !== 'ai' || aiCheckIsCurrent(q)) {
-        kept.push(q)
+    for (const [i, record] of records.entries()) {
+      if (record.source !== 'ai') {
+        kept.push(record)
         continue
       }
-      const { aiCheck: _, ...content } = q
-      const result = await checkQuestion(content, deps)
-      report.push({ file: name, id: q.id, result })
-      console.log(`${q.id}: ${result.passed ? 'passed' : 'dropped'}`)
-      // A question that fails is dropped, not fixed by hand (ADR 0006).
-      if (result.passed) kept.push({ ...content, aiCheck: result })
-      // Saved after each question, so a later failed AI call keeps the results already paid for. One question per line: a readable diff.
-      writeFileSync(file, `[\n${[...kept, ...questions.slice(i + 1)].map((q) => JSON.stringify(q)).join(',\n')}\n]\n`)
+      const { record: checkedRecord, checked } = await checkRecord(record, deps)
+      for (const { id, result } of checked) {
+        report.push({ file: name, id, result })
+        console.log(`${id}: ${result.passed ? 'passed' : 'dropped'}`)
+      }
+      if (checkedRecord) kept.push(checkedRecord)
+      // Saved after each record, so a later failed AI call keeps the results already paid for. One record per line: a readable diff.
+      writeFileSync(file, `[\n${[...kept, ...records.slice(i + 1)].map((r) => JSON.stringify(r)).join(',\n')}\n]\n`)
     }
   }
   if (!report.length) return console.log('No new or changed AI-written questions.')

@@ -16,7 +16,7 @@ Git pushes do not deploy (`git.deploymentEnabled: false` in `vercel.json`, to sa
 
 Write content with AI only when no source exists (ADR 0006), mainly JLPT reading passages. To ship an AI-written JLPT Drill question:
 
-1. Add the question to its content file in `data/jlpt/<level>/` with `"source": "ai"` and no `aiCheck`. For 文脈規定, write a batch file and run `node scripts/word-in-context.mjs <batch.json>`: it adds the furigana and mixes the answer place (format at the top of the script; rules in `docs/research/jlpt-question-rules.md` 4.4). For 言い換え類義, do the same with `node scripts/paraphrase.mjs <batch.json>` (rules in 4.5).
+1. Add the question to its content file in `data/jlpt/<level>/` with `"source": "ai"` and no `aiCheck`. For 文脈規定, write a batch file and run `node scripts/word-in-context.mjs <batch.json>`: it adds the furigana and mixes the answer place (format at the top of the script; rules in `docs/research/jlpt-question-rules.md` 4.4). For 言い換え類義, do the same with `node scripts/paraphrase.mjs <batch.json>` (rules in 4.5). For a Reading short passage (内容理解（短文）), do the same with `node scripts/short-passage.mjs <batch.json>` (rules in 6.1, 6.2 and 6.8): a passage record holds the passage and its questions, and the AI check drops the whole passage when one of its questions fails.
 2. Run `npm run ai-check` (or `npm run ai-check -- <file>` for one file). It needs the `claude` command, signed in.
 3. Read `scripts/ai-check-report.md`. The step drops a question that fails. Do not fix a dropped question by hand to make it pass: write a new one and run the step again.
 4. Commit the content file with the stored `aiCheck` results and the report.
