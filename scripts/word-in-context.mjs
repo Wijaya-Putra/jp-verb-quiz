@@ -10,7 +10,7 @@ import { hash, joinParts, kana, tokenParts } from './build-jlpt.mjs'
 import { LEVELS } from './jlpt-patterns.mjs'
 import { makeTokenizer } from './reading.mjs'
 
-const KANJI = /[\p{Script=Han}々]/u
+export const KANJI = /[\p{Script=Han}々]/u
 const BLANK = '（　　）'
 
 /** The instruction in the wording style of each level (research 4.4). */
@@ -23,7 +23,7 @@ INSTRUCTIONS.N4 = INSTRUCTIONS.N5
 INSTRUCTIONS.N2 = INSTRUCTIONS.N1
 
 /** The parts of a text, with furigana on each kanji not in easyKanji. */
-const partsOf = (text, tokenize, easyKanji) => tokenize(text).flatMap((t) => tokenParts(t.surface_form, kana(t), easyKanji))
+export const partsOf = (text, tokenize, easyKanji) => tokenize(text).flatMap((t) => tokenParts(t.surface_form, kana(t), easyKanji))
 
 /**
  * One 文脈規定 question from a batch item { n, level, ja, choices, explanation }, where choices[0] is the answer; the question puts it at a place from the sentence. easyKanji: the kanji of the level and below.
@@ -42,9 +42,10 @@ export function buildWordInContext({ n, level, ja, choices: [correct, ...distrac
   return choiceParts.some((parts) => parts.some((p) => p.ruby)) ? { ...q, choiceParts } : q
 }
 
-async function main() {
+/** Adds the AI-written questions of a batch file to data/jlpt/<level>/<type>.json, with build(item, { tokenize, easyKanji }) for each item. */
+export async function addBatch(type, build, batchFile) {
   const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-  const batch = JSON.parse(readFileSync(resolve(process.argv[2]), 'utf8'))
+  const batch = JSON.parse(readFileSync(resolve(batchFile), 'utf8'))
   const words = Object.values(JSON.parse(readFileSync(join(root, 'data', 'words.json'), 'utf8')))
   const tokenize = await makeTokenizer()
   const easyKanji = new Set()
@@ -53,14 +54,14 @@ async function main() {
     for (const w of words) if (w.level === level) for (const ch of w.dictionary) if (KANJI.test(ch)) easyKanji.add(ch)
     const items = batch.filter((item) => item.level === level)
     if (!items.length) continue
-    const file = join(root, 'data', 'jlpt', level.toLowerCase(), 'word-in-context.json')
+    const file = join(root, 'data', 'jlpt', level.toLowerCase(), `${type}.json`)
     const questions = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : []
     const ids = new Set(questions.map((q) => q.id))
-    const added = items.map((item) => buildWordInContext(item, { tokenize, easyKanji })).filter((q) => !ids.has(q.id))
+    const added = items.map((item) => build(item, { tokenize, easyKanji })).filter((q) => !ids.has(q.id))
     // One question per line, as ai-check.mjs writes it.
     writeFileSync(file, `[\n${[...questions, ...added].map((q) => JSON.stringify(q)).join(',\n')}\n]\n`)
     console.log(`${level}: ${added.length} questions added`)
   }
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) await main()
+if (process.argv[1] === fileURLToPath(import.meta.url)) await addBatch('word-in-context', buildWordInContext, process.argv[2])
