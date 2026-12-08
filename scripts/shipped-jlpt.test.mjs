@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { JLPT_LEVELS, JLPT_TYPES } from '@/engine/jlpt'
+import { flattenPassage, JLPT_LEVELS, JLPT_TYPES, recordQuestions } from '@/engine/jlpt'
 import { JLPT_CONTENT } from '@/features/practice/jlptContent'
 import { aiCheckIsCurrent, contentHash } from './ai-check.mjs'
 
@@ -13,8 +13,14 @@ const files = () =>
   readdirSync(dir).flatMap((level) => readdirSync(join(dir, level)).map((file) => [level.toUpperCase(), file.replace(/\.json$/, ''), JSON.parse(readFileSync(join(dir, level, file), 'utf8'))]))
 
 /** "id: why" for each bad question of one content file. */
-function problems(level, type, questions) {
+function problems(level, type, records) {
   const found = []
+  // A Reading record is a passage with its questions (issue #130): each question is checked with the passage.
+  const questions = records.flatMap((r) => {
+    if (!('questions' in r)) return [r]
+    if (!r.passage?.length || !r.questions?.length) found.push(`${r.id}: no passage or no questions`)
+    return flattenPassage(r)
+  })
   for (const q of questions) {
     const bad = (why) => found.push(`${q.id}: ${why}`)
     if (!JLPT_LEVELS.includes(q.level) || q.level !== level) bad(`unknown level ${q.level} or not the level of its file`)
@@ -41,7 +47,7 @@ describe('the shipped JLPT Drill questions (issue #123)', () => {
   })
 
   it('have unique IDs', () => {
-    const ids = files().flatMap(([, , questions]) => questions.map((q) => q.id))
+    const ids = files().flatMap(([, , records]) => records.flatMap(recordQuestions).map((q) => q.id))
     expect(ids.length).toBe(new Set(ids).size)
   })
 
@@ -88,5 +94,19 @@ describe('the shipped JLPT Drill questions (issue #123)', () => {
     expect(problems('N5', 'sentence-building', [{ ...building, answer: 0 }])).toHaveLength(1)
     expect(problems('N5', 'sentence-building', [{ ...building, stem: building.stem.slice(0, 3) }])).toHaveLength(1)
     expect(problems('N5', 'sentence-building', [{ ...building, choiceParts: [[{ text: 'あ' }], [{ text: 'い' }], [{ text: 'う' }], [{ text: 'お' }]] }])).toHaveLength(1)
+  })
+})
+
+describe('the shipped Reading passages (issue #130)', () => {
+  const question = { stem: [{ text: 'x' }], choices: ['あ', 'い', 'う', 'え'], answer: 0, explanation: 'x' }
+  const record = { id: 'p', level: 'N5', type: 'short-passage', instruction: 'x', passage: [{ text: 'x' }], source: 'ai', questions: [question] }
+  const checked = (r) => ({ ...r, questions: r.questions.map((q, i) => ({ ...q, aiCheck: { passed: true, hash: contentHash({ ...flattenPassage(r)[i], aiCheck: undefined }) } })) })
+
+  it('check each question of a passage record, with the passage, and fail a record with no passage or no questions', () => {
+    expect(problems('N5', 'short-passage', [checked(record)])).toEqual([])
+    expect(problems('N5', 'short-passage', [record])).toHaveLength(1)
+    expect(problems('N5', 'short-passage', [checked({ ...record, questions: [{ ...question, answer: 5 }] })]).length).toBeGreaterThan(0)
+    expect(problems('N5', 'short-passage', [{ ...record, passage: [] }])).toContain('p: no passage or no questions')
+    expect(problems('N5', 'short-passage', [{ ...record, questions: [] }])).toContain('p: no passage or no questions')
   })
 })

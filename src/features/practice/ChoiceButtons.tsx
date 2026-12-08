@@ -4,9 +4,9 @@ import { cn } from '@/lib/utils'
 
 /**
  * The 4 choices of a Choice question; after the answer, the accepted choice and a wrong pick are marked. The keys 1–4 pick a choice.
- * labels: what each button shows instead of the plain choice, such as the choice with furigana.
+ * labels: what each button shows instead of the plain choice, such as the choice with furigana. long: the choices are sentences, one per row.
  */
-export function ChoiceButtons({ choices, labels, accepted, feedback, onPick }: { choices: string[]; labels?: ReactNode[]; accepted: string; feedback: Feedback | null; onPick: (choice: string) => void }) {
+export function ChoiceButtons({ choices, labels, long, accepted, feedback, onPick }: { choices: string[]; labels?: ReactNode[]; long?: boolean; accepted: string; feedback: Feedback | null; onPick: (choice: string) => void }) {
   useEffect(() => {
     if (feedback) return
     function handleKeyDown(e: KeyboardEvent) {
@@ -19,7 +19,7 @@ export function ChoiceButtons({ choices, labels, accepted, feedback, onPick }: {
   }, [choices, feedback, onPick])
 
   return (
-    <div role="group" aria-label="Choices" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+    <div role="group" aria-label="Choices" className={cn('grid gap-2', long ? 'grid-cols-1' : 'grid-cols-2 sm:grid-cols-4')}>
       {choices.map((choice, i) => {
         const mark = feedback && (choice === accepted ? 'accepted' : feedback.response === choice ? 'picked' : null)
         return (
@@ -34,7 +34,7 @@ export function ChoiceButtons({ choices, labels, accepted, feedback, onPick }: {
             )}
           >
             <span className="text-muted-foreground rounded-sm border px-2 text-sm font-semibold">{i + 1}</span>
-            <span lang="ja" className="jp-text text-xl">
+            <span lang="ja" className={cn('jp-text text-left', long ? 'text-base' : 'text-xl')}>
               {labels?.[i] ?? choice}
             </span>
           </button>

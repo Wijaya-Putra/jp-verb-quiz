@@ -6,6 +6,7 @@ import { FeedbackBar } from '@/features/practice/FeedbackBar'
 import { QuizHeader, REPORT_URL } from '@/features/practice/QuizScreen'
 import type { useQuizEngine } from '@/features/practice/useQuizEngine'
 import { playCorrectSfx, playWrongSfx } from '@/lib/sfx'
+import { cn } from '@/lib/utils'
 
 /** A JLPT Drill question (issue #123): the instruction in Japanese, the sentence with the target underlined, 4 choices and an English explanation. */
 export function JlptQuizScreen(engine: ReturnType<typeof useQuizEngine>) {
@@ -26,36 +27,60 @@ export function JlptQuizScreen(engine: ReturnType<typeof useQuizEngine>) {
   if (!session || !question) return null
   const answer = question.choices[question.answer]
 
+  const { passage } = question
+  const instruction = (
+    <p lang="ja" data-testid="jlpt-instruction" className="jp-text text-muted-foreground text-sm">
+      {question.instruction}
+    </p>
+  )
+
   return (
-    <main className="mx-auto flex max-w-2xl flex-col gap-4 px-4 pt-4 sm:px-6 sm:pt-6">
+    <main className={cn('mx-auto flex flex-col gap-4 px-4 pt-4 sm:px-6 sm:pt-6', passage ? 'max-w-5xl' : 'max-w-2xl')}>
       <QuizHeader session={session} onEnd={engine.endSession} />
 
-      <div className="space-y-4 rounded-lg border p-4 sm:p-6">
-        <p lang="ja" data-testid="jlpt-instruction" className="jp-text text-muted-foreground text-sm">
-          {question.instruction}
-        </p>
-        <p lang="ja" data-testid="jlpt-stem" className="jp-text text-2xl leading-loose break-words sm:text-3xl">
-          <StemParts parts={question.stem} />
-        </p>
-      </div>
+      {/* A Reading question (issue #130): the passage left and the question right on wide screens, stacked on a phone. */}
+      <div className={passage ? 'flex flex-1 flex-col gap-4 md:grid md:grid-cols-2' : 'contents'}>
+        {passage && (
+          <article className="space-y-3 rounded-lg border p-4 sm:p-6">
+            {instruction}
+            <p lang="ja" data-testid="jlpt-passage" className="jp-text text-lg leading-loose break-words whitespace-pre-line">
+              <StemParts parts={passage} />
+            </p>
+          </article>
+        )}
+        <div className={passage ? 'flex flex-col gap-4' : 'contents'}>
+          {passage ? (
+            <p lang="ja" data-testid="jlpt-stem" className="jp-text text-lg font-semibold leading-loose break-words">
+              <StemParts parts={question.stem} />
+            </p>
+          ) : (
+            <div className="space-y-4 rounded-lg border p-4 sm:p-6">
+              {instruction}
+              <p lang="ja" data-testid="jlpt-stem" className="jp-text text-2xl leading-loose break-words sm:text-3xl">
+                <StemParts parts={question.stem} />
+              </p>
+            </div>
+          )}
 
-      {feedback && (
-        <aside aria-label="Explanation" className="border-border border-l-2 pl-4 text-sm">
-          <p>{question.explanation}</p>
-        </aside>
-      )}
+          {feedback && (
+            <aside aria-label="Explanation" className="border-border border-l-2 pl-4 text-sm">
+              <p>{question.explanation}</p>
+            </aside>
+          )}
 
-      {/* Sticky above the phone tab bar (h-14), as on the other question screens. */}
-      <div className="bg-background sticky bottom-14 mt-auto space-y-3 border-t py-3 md:bottom-0">
-        {feedback && <FeedbackBar correct={feedback.correct}>{!feedback.correct && <>Answer: {answer}</>}</FeedbackBar>}
-        <ChoiceButtons choices={question.choices} labels={question.choiceParts?.map((parts, i) => <StemParts key={i} parts={parts} />)} accepted={answer} feedback={feedback} onPick={engine.submitAnswer} />
-        <div className="flex items-center justify-between gap-4">
-          <a href={reportHref(question)} target="_blank" rel="noreferrer" className="text-muted-foreground text-sm underline underline-offset-4">
-            Report a problem
-          </a>
-          <Button ref={nextRef} type="button" size="lg" disabled={!feedback} onClick={engine.proceed}>
-            Next
-          </Button>
+          {/* Sticky above the phone tab bar (h-14), as on the other question screens. */}
+          <div className="bg-background sticky bottom-14 mt-auto space-y-3 border-t py-3 md:bottom-0">
+            {feedback && <FeedbackBar correct={feedback.correct}>{!feedback.correct && <>Answer: {answer}</>}</FeedbackBar>}
+            <ChoiceButtons choices={question.choices} labels={question.choiceParts?.map((parts, i) => <StemParts key={i} parts={parts} />)} long={!!passage} accepted={answer} feedback={feedback} onPick={engine.submitAnswer} />
+            <div className="flex items-center justify-between gap-4">
+              <a href={reportHref(question)} target="_blank" rel="noreferrer" className="text-muted-foreground text-sm underline underline-offset-4">
+                Report a problem
+              </a>
+              <Button ref={nextRef} type="button" size="lg" disabled={!feedback} onClick={engine.proceed}>
+                Next
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
     </main>
@@ -90,6 +115,7 @@ function reportHref(question: JlptQuestion): string {
   const lines = [
     `JLPT question: ${question.id}`,
     ...(question.tatoeba ? [`Tatoeba sentence: https://tatoeba.org/sentences/show/${question.tatoeba}`] : []),
+    ...(question.passage ? [`Passage: ${question.passage.map((p) => p.text).join('')}`] : []),
     `Sentence: ${question.stem.map((p) => p.text).join('')}`,
     `Choices: ${question.choices.join(' / ')}`,
     '',

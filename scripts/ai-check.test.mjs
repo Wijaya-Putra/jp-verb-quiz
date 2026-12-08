@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { checkQuestion, contentHash } from './ai-check.mjs'
+import { flattenPassage } from '../src/engine/jlpt.ts'
+import { aiCheckIsCurrent, checkQuestion, checkRecord, contentHash } from './ai-check.mjs'
 
 const question = {
   id: 'n5-grammar-form-ai-1',
@@ -56,5 +57,39 @@ describe('the AI check of an AI-written question (issue #127)', () => {
     expect(unknown).toMatchObject({ passed: false, unknownWords: ['ぽよ'] })
     const notInJmdict = await checkQuestion(question, deps(fakeAi([0, 0, 0]), [token('パン'), token('を', '助詞')], []))
     expect(notInJmdict).toMatchObject({ passed: false, unknownWords: ['パン'] })
+  })
+})
+
+describe('the AI check of a passage record (issue #130)', () => {
+  const passage = {
+    id: 'n5-short-passage-ai-1',
+    level: 'N5',
+    type: 'short-passage',
+    instruction: 'つぎの ぶんしょうを 読んで、しつもんに こたえて ください。',
+    passage: [{ text: 'けさ パンを 食べました。' }, { text: 'それから', target: true }, { text: ' 学校へ 行きました。' }],
+    source: 'ai',
+    questions: [
+      { stem: [{ text: 'けさ 何を 食べましたか。' }], choices: ['パン', 'ごはん', 'りんご', 'たまご'], answer: 0, explanation: 'けさ パンを 食べました.' },
+      { stem: [{ text: '「それから」は いつですか。' }], choices: ['あさ', 'ひる', 'よる', 'きのう'], answer: 0, explanation: 'After breakfast.' },
+    ],
+  }
+  const known = [token('パン')]
+
+  it('shows each solver the passage with the underlined part in 【】, and stores a passed result in each question', async () => {
+    const ai = fakeAi([0, 0, 0, 0, 0, 0])
+    const { record, checked } = await checkRecord(passage, deps(ai, known))
+    expect(checked.map((c) => c.id)).toEqual(['n5-short-passage-ai-1-1', 'n5-short-passage-ai-1-2'])
+    expect(ai.shown.find((s) => s.role === 'solver').prompt).toContain('けさ パンを 食べました。【それから】 学校へ 行きました。')
+    expect(record.questions.map((q) => q.aiCheck.passed)).toEqual([true, true])
+    expect(flattenPassage(record).every(aiCheckIsCurrent)).toBe(true)
+    // Checked once: a second run asks no AI.
+    const again = fakeAi([])
+    expect((await checkRecord(record, deps(again, known))).checked).toEqual([])
+    expect(again.shown).toEqual([])
+  })
+
+  it('drops the whole passage when one of its questions fails', async () => {
+    const { record } = await checkRecord(passage, deps(fakeAi([0, 0, 0, 0, 1, 0]), known))
+    expect(record).toBeNull()
   })
 })

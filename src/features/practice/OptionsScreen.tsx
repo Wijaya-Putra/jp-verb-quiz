@@ -94,7 +94,7 @@ function OptionsForm({ engine, error, onStart }: { engine: Engine; error: React.
 
       <div className="flex flex-wrap items-end gap-4">
         <div className="space-y-1.5">
-          <Label htmlFor="numQuestions">Number of Questions</Label>
+          <Label htmlFor="numQuestions">{jlpt && engine.jlptSection === 'reading' ? 'Number of Passages' : 'Number of Questions'}</Label>
           <Input id="numQuestions" type="number" inputMode="numeric" min={1} className="w-28" value={options.numQuestions} onChange={(e) => engine.setNumQuestions(e.target.value)} />
         </div>
         {engine.mode === 'conjugation' && (
@@ -130,7 +130,7 @@ function OptionsForm({ engine, error, onStart }: { engine: Engine; error: React.
         {jlpt
           ? engine.jlptLoading
             ? 'Loading JLPT questions…'
-            : `JLPT questions: ${poolSize}`
+            : `JLPT ${engine.jlptSection === 'reading' ? 'passages' : 'questions'}: ${poolSize}`
           : particles
             ? particlesLoading
               ? 'Loading Particle sentences…'

@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { DEFAULT_OPTIONS, startSession, type JlptQuestion, type QuestionSpec } from '@/engine'
+import { DEFAULT_OPTIONS, flattenPassage, startSession, type JlptQuestion, type QuestionSpec } from '@/engine'
 import { PracticeScreen } from './PracticeApp'
 import { useQuizEngine } from './useQuizEngine'
 
@@ -41,7 +41,7 @@ describe('the JLPT Drill setup (issue #123)', () => {
     render(<Practice />)
     fireEvent.click(screen.getByRole('button', { name: 'JLPT Drill' }))
     expect(within(screen.getByRole('group', { name: 'Level' })).getAllByRole('button').map((b) => b.textContent)).toEqual(['N5', 'N4', 'N3', 'N2', 'N1'])
-    expect(within(screen.getByRole('group', { name: 'Section' })).getAllByRole('button').map((b) => b.textContent)).toEqual(['Vocabulary文字・語彙', 'Grammar文法'])
+    expect(within(screen.getByRole('group', { name: 'Section' })).getAllByRole('button').map((b) => b.textContent)).toEqual(['Vocabulary文字・語彙', 'Grammar文法', 'Reading読解'])
     const type = await screen.findByRole('checkbox', { name: 'Kanji reading (漢字読み)' }, { timeout: 10_000 })
     expect(type).toHaveAttribute('data-state', 'checked')
     expect(screen.getByRole('checkbox', { name: 'Kanji writing (表記)' })).toHaveAttribute('data-state', 'checked')
@@ -204,5 +204,50 @@ describe('a 文の組み立て question (issue #126)', () => {
     expect(buttons[1].querySelector('rt')).toBeNull()
     fireEvent.keyDown(window, { key: '3' })
     expect(screen.getAllByRole('alert')[0]).toHaveTextContent('Correct')
+  })
+})
+
+describe('the Reading short passages (issue #130)', () => {
+  it('offers 内容理解（短文） in the Reading section at each level, and counts passages, not questions', async () => {
+    render(<Practice />)
+    fireEvent.click(screen.getByRole('button', { name: 'JLPT Drill' }))
+    for (const level of ['N5', 'N4', 'N3', 'N2', 'N1']) {
+      fireEvent.click(screen.getByRole('button', { name: level }))
+      fireEvent.click(await screen.findByRole('button', { name: 'Reading読解' }, { timeout: 10_000 }))
+      expect(await screen.findByRole('checkbox', { name: 'Short passages (内容理解（短文）)' }, { timeout: 10_000 })).toHaveAttribute('data-state', 'checked')
+    }
+    expect(screen.getByLabelText('Number of Passages')).toBeInTheDocument()
+    await screen.findByText(/^JLPT passages: [1-9]/, undefined, { timeout: 10_000 })
+    fireEvent.change(screen.getByLabelText('Number of Passages'), { target: { value: '1' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }))
+    expect(screen.getByTestId('jlpt-passage')).toHaveTextContent(/./)
+    expect(choiceButtons()).toHaveLength(4)
+  })
+
+  const PASSAGE = flattenPassage({
+    id: 'n4-short-passage-ai-1',
+    level: 'N4',
+    type: 'short-passage',
+    instruction: 'つぎの文章を読んで、質問に答えてください。',
+    passage: [{ text: '①' }, { text: 'このメモ', target: true }, { text: 'を読んだら、' }, { text: '机', ruby: 'つくえ' }, { text: 'の上の本を図書館に返してください。' }],
+    source: 'ai',
+    questions: [
+      { stem: [{ text: '①「このメモ」はだれが読みますか。' }], choices: ['先生', '母', '私', '友だち'], answer: 2, explanation: 'The memo is for the reader.' },
+      { stem: [{ text: '本をどこに返しますか。' }], choices: ['図書館', '学校', '家', '店'], answer: 0, explanation: '図書館に返してください.' },
+    ],
+  })
+
+  it('shows the passage with its underlined part and furigana beside the question, and keeps the passage for its next question', () => {
+    openDrill(PASSAGE)
+    const passage = screen.getByTestId('jlpt-passage')
+    expect(passage.querySelector('u')).toHaveTextContent('このメモ')
+    expect(passage.querySelector('rt')).toHaveTextContent('つくえ')
+    expect(screen.getByTestId('jlpt-instruction')).toHaveTextContent('つぎの文章を読んで')
+    expect(screen.getByTestId('jlpt-stem')).toHaveTextContent('①「このメモ」はだれが読みますか。')
+    pick('私')
+    expect(screen.getAllByRole('alert')[0]).toHaveTextContent('Correct')
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    expect(screen.getByTestId('jlpt-passage')).toHaveTextContent('図書館に返してください')
+    expect(screen.getByTestId('jlpt-stem')).toHaveTextContent('本をどこに返しますか。')
   })
 })
