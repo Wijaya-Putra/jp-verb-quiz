@@ -27,7 +27,11 @@ export function JlptQuizScreen(engine: ReturnType<typeof useQuizEngine>) {
   if (!session || !question) return null
   const answer = question.choices[question.answer]
 
-  const { passage } = question
+  const { passage, passageId } = question
+  // The other questions of the passage that the learner answered (issue #131): the last try of each, shown as one line with the answer.
+  const ofPassage = (id: string) => !!passageId && id.startsWith(`${passageId}-`)
+  const answered = [...new Map(session.log.filter((e) => ofPassage(e.id) && e.id !== question.id).map((e) => [e.id, e])).values()]
+  const passageSize = new Set([...session.log.map((e) => e.id), ...session.queue.map((s) => s.id)].filter(ofPassage)).size
   const instruction = (
     <p lang="ja" data-testid="jlpt-instruction" className="jp-text text-muted-foreground text-sm">
       {question.instruction}
@@ -50,9 +54,25 @@ export function JlptQuizScreen(engine: ReturnType<typeof useQuizEngine>) {
         )}
         <div className={passage ? 'flex flex-col gap-4' : 'contents'}>
           {passage ? (
-            <p lang="ja" data-testid="jlpt-stem" className="jp-text text-lg font-semibold leading-loose break-words">
-              <StemParts parts={question.stem} />
-            </p>
+            <>
+              {answered.map((e) => (
+                <div key={e.id} data-testid="jlpt-answered" className="bg-muted/50 space-y-1 rounded-lg border px-4 py-3 text-sm">
+                  <p lang="ja" className="jp-text truncate" dangerouslySetInnerHTML={{ __html: e.givenWordHtml }} />
+                  <p lang="ja" className="jp-text text-muted-foreground truncate">
+                    Answer: {e.answer[0]}
+                  </p>
+                </div>
+              ))}
+              {passageSize > 1 && (
+                <p className="text-muted-foreground text-sm font-semibold">
+                  {/* The number in the ID, not the count of answers: a wrong answer brings the question back at the end of the session. */}
+                  Question {question.id.slice(question.id.lastIndexOf('-') + 1)} of {passageSize}
+                </p>
+              )}
+              <p lang="ja" data-testid="jlpt-stem" className="jp-text text-lg font-semibold leading-loose break-words">
+                <StemParts parts={question.stem} />
+              </p>
+            </>
           ) : (
             <div className="space-y-4 rounded-lg border p-4 sm:p-6">
               {instruction}

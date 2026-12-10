@@ -215,6 +215,8 @@ describe('the Reading short passages (issue #130)', () => {
       fireEvent.click(screen.getByRole('button', { name: level }))
       fireEvent.click(await screen.findByRole('button', { name: 'Reading読解' }, { timeout: 10_000 }))
       expect(await screen.findByRole('checkbox', { name: 'Short passages (内容理解（短文）)' }, { timeout: 10_000 })).toHaveAttribute('data-state', 'checked')
+      // 内容理解（中文） (issue #131) too.
+      expect(screen.getByRole('checkbox', { name: 'Mid passages (内容理解（中文）)' })).toHaveAttribute('data-state', 'checked')
     }
     expect(screen.getByLabelText('Number of Passages')).toBeInTheDocument()
     await screen.findByText(/^JLPT passages: [1-9]/, undefined, { timeout: 10_000 })
@@ -249,5 +251,52 @@ describe('the Reading short passages (issue #130)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Next' }))
     expect(screen.getByTestId('jlpt-passage')).toHaveTextContent('図書館に返してください')
     expect(screen.getByTestId('jlpt-stem')).toHaveTextContent('本をどこに返しますか。')
+  })
+})
+
+describe('the Reading mid passages (issue #131)', () => {
+  const MID = flattenPassage({
+    id: 'n3-mid-passage-ai-1',
+    level: 'N3',
+    type: 'mid-passage',
+    instruction: 'つぎの文章を読んで、質問に答えなさい。',
+    passage: [{ text: '私の町では、毎年秋に川の掃除をする。' }, { text: '①' }, { text: '初めて参加したとき', target: true }, { text: '、面倒だと思った。' }],
+    source: 'ai',
+    questions: [
+      { stem: [{ text: '①' }, { text: '初めて参加したとき', target: true }, { text: '、どう思ったか。' }], choices: ['楽しい', '面倒だ', 'こわい', 'さびしい'], answer: 1, explanation: 'x' },
+      { stem: [{ text: '掃除はいつか。' }], choices: ['春', '夏', '秋', '冬'], answer: 2, explanation: 'x' },
+      { stem: [{ text: 'どこを掃除するか。' }], choices: ['川', '山', '駅', '学校'], answer: 0, explanation: 'x' },
+    ],
+  })
+  const answered = () => screen.queryAllByTestId('jlpt-answered').map((el) => el.textContent)
+
+  it('keeps the passage on screen for its 3 questions, shows one question at a time, and collapses each answered question to one line with its answer', () => {
+    openDrill(MID)
+    expect(screen.getByText('Question 1 of 3')).toBeInTheDocument()
+    expect(answered()).toEqual([])
+
+    pick('面倒だ')
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    expect(screen.getByTestId('jlpt-passage')).toHaveTextContent('川の掃除をする')
+    expect(screen.getByText('Question 2 of 3')).toBeInTheDocument()
+    expect(screen.getByTestId('jlpt-stem')).toHaveTextContent('掃除はいつか。')
+    expect(answered()).toEqual(['①初めて参加したとき、どう思ったか。Answer: 面倒だ'])
+    expect(answered()[0]).not.toContain('楽しい')
+
+    // A wrong answer still collapses, with the right answer.
+    pick('春')
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    expect(screen.getByText('Question 3 of 3')).toBeInTheDocument()
+    expect(screen.getByTestId('jlpt-stem')).toHaveTextContent('どこを掃除するか。')
+    expect(answered()).toEqual(['①初めて参加したとき、どう思ったか。Answer: 面倒だ', '掃除はいつか。Answer: 秋'])
+
+    pick('川')
+    expect(screen.getAllByRole('alert')[0]).toHaveTextContent('Correct')
+
+    // The wrong answer of question 2 brings it back at the end, still labelled as question 2.
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    expect(screen.getByText('Question 2 of 3')).toBeInTheDocument()
+    expect(screen.getByTestId('jlpt-stem')).toHaveTextContent('掃除はいつか。')
+    expect(answered()).toHaveLength(2)
   })
 })
