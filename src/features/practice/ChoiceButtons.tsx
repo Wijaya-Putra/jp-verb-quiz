@@ -19,7 +19,7 @@ export function ChoiceButtons({ choices, labels, long, accepted, feedback, onPic
   }, [choices, feedback, onPick])
 
   return (
-    <div role="group" aria-label="Choices" className={cn('grid gap-2', long ? 'grid-cols-1' : 'grid-cols-2 sm:grid-cols-4')}>
+    <div role="group" aria-label="Choices" className="grid grid-cols-1 gap-2">
       {choices.map((choice, i) => {
         const mark = feedback && (choice === accepted ? 'accepted' : feedback.response === choice ? 'picked' : null)
         return (
