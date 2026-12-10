@@ -95,7 +95,7 @@ const SOLVER_MODELS = ['opus', 'sonnet', 'haiku']
 const JUDGE_MODEL = 'opus'
 
 /** Asks a new headless Claude Code session, with no tools, settings or project files, so each solver is separate and cheap. */
-function askClaude(role, prompt, schema, solver) {
+export function askClaude(role, prompt, schema, solver) {
   const args = ['-p', '--model', role === 'solver' ? SOLVER_MODELS[solver] : JUDGE_MODEL, '--tools', '', '--strict-mcp-config', '--disable-slash-commands', '--setting-sources', '', '--no-session-persistence', '--output-format', 'json', '--json-schema', JSON.stringify(schema), '--system-prompt', 'You check Japanese test questions for learners. Answer only in the JSON shape you are given.']
   return new Promise((done, reject) => {
     // A temp folder as the working folder: no CLAUDE.md of this repo reaches the AI.
