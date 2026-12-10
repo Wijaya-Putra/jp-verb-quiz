@@ -12,6 +12,7 @@ export const JLPT_CONTENT: Record<JlptLevel, Partial<Record<JlptType, Load>>> = 
     'grammar-form': () => import('@/data/jlpt/n5/grammar-form.json'),
     'sentence-building': () => import('@/data/jlpt/n5/sentence-building.json'),
     'short-passage': () => import('@/data/jlpt/n5/short-passage.json'),
+    'mid-passage': () => import('@/data/jlpt/n5/mid-passage.json'),
   },
   N4: {
     'kanji-reading': () => import('@/data/jlpt/n4/kanji-reading.json'),
@@ -21,6 +22,7 @@ export const JLPT_CONTENT: Record<JlptLevel, Partial<Record<JlptType, Load>>> = 
     'grammar-form': () => import('@/data/jlpt/n4/grammar-form.json'),
     'sentence-building': () => import('@/data/jlpt/n4/sentence-building.json'),
     'short-passage': () => import('@/data/jlpt/n4/short-passage.json'),
+    'mid-passage': () => import('@/data/jlpt/n4/mid-passage.json'),
   },
   N3: {
     'kanji-reading': () => import('@/data/jlpt/n3/kanji-reading.json'),
@@ -30,6 +32,7 @@ export const JLPT_CONTENT: Record<JlptLevel, Partial<Record<JlptType, Load>>> = 
     'grammar-form': () => import('@/data/jlpt/n3/grammar-form.json'),
     'sentence-building': () => import('@/data/jlpt/n3/sentence-building.json'),
     'short-passage': () => import('@/data/jlpt/n3/short-passage.json'),
+    'mid-passage': () => import('@/data/jlpt/n3/mid-passage.json'),
   },
   N2: {
     'kanji-reading': () => import('@/data/jlpt/n2/kanji-reading.json'),
@@ -39,6 +42,7 @@ export const JLPT_CONTENT: Record<JlptLevel, Partial<Record<JlptType, Load>>> = 
     'grammar-form': () => import('@/data/jlpt/n2/grammar-form.json'),
     'sentence-building': () => import('@/data/jlpt/n2/sentence-building.json'),
     'short-passage': () => import('@/data/jlpt/n2/short-passage.json'),
+    'mid-passage': () => import('@/data/jlpt/n2/mid-passage.json'),
   },
   N1: {
     'kanji-reading': () => import('@/data/jlpt/n1/kanji-reading.json'),
@@ -47,6 +51,7 @@ export const JLPT_CONTENT: Record<JlptLevel, Partial<Record<JlptType, Load>>> = 
     'grammar-form': () => import('@/data/jlpt/n1/grammar-form.json'),
     'sentence-building': () => import('@/data/jlpt/n1/sentence-building.json'),
     'short-passage': () => import('@/data/jlpt/n1/short-passage.json'),
+    'mid-passage': () => import('@/data/jlpt/n1/mid-passage.json'),
   },
 }
 

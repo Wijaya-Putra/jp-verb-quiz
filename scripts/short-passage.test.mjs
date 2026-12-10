@@ -55,3 +55,10 @@ describe('buildShortPassage (issue #130)', () => {
     expect(() => buildShortPassage(item, { tokenize, easyKanji: new Set() })).toThrow(/店/)
   })
 })
+
+describe('buildShortPassage for mid passages (issue #131)', () => {
+  it('makes a mid-passage record with its own ID when given the type', () => {
+    const p = buildShortPassage(ITEM, { tokenize, easyKanji: new Set([...'近本屋楽店大古便利']) }, 'mid-passage')
+    expect(p).toMatchObject({ id: 'n3-mid-passage-ai-1', type: 'mid-passage', instruction: 'つぎの文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。' })
+  })
+})
